@@ -2,36 +2,34 @@
 
 using System.IO;
 using System.Windows.Controls;
-using Bodoconsult.App.Wpf.Charting.Services;
+using Bodoconsult.App.Wpf.Charting.ChartHandlers;
+using Bodoconsult.App.Wpf.Charting.Interfaces;
 
 namespace Bodoconsult.App.Wpf.Charting.Models;
 
 /// <summary>
-/// Base class for 3D surface charts
+/// Base class for surface charts
 /// </summary>
-public abstract class Base3DChart
+public abstract class BaseChart : IChart3D
 {
-    /// <summary>
-    /// Use interpolation for chart drawing
-    /// </summary>
-    public bool UseInterpolation { get; set; }
-
-    /// <summary>
-    /// Number of interpolation steps between to values. Default 2
-    /// </summary>
-    public int NumberOfInterpolations { get; set; }
-
     /// <summary>
     /// Default ctor
     /// </summary>
-    protected Base3DChart()
+    protected BaseChart()
     {
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
             ChartStyle = new ChartStyle();
         });
-        UseInterpolation = true;
-        NumberOfInterpolations = 2;
+    }
+
+    /// <summary>
+    /// Create the chart handler
+    /// </summary>
+    /// <exception cref="NotSupportedException">Override in derived classes</exception>
+    protected virtual IChartHandler CreateChartHandler()
+    {
+        throw new NotSupportedException("Override in derived classes");
     }
 
     /// <summary>
@@ -40,10 +38,10 @@ public abstract class Base3DChart
     public ChartStyle ChartStyle { get; protected set; }
 
     /// <summary>
-    /// Load values general data needed to draw the chart. 
-    /// Overrides must call base.LoadValues(); as last instruction in the overridden method
+    /// Load general data needed to draw the chart. 
+    /// Overrides must call base.LoadGeneralData(); as last instruction in the overridden method
     /// </summary>
-    public virtual void LoadValues()
+    public virtual void LoadGeneralData()
     {
         var ds = ChartStyle.DataSeries;
         ds.XLimitMin = ChartStyle.Xmin;
@@ -53,11 +51,11 @@ public abstract class Base3DChart
     }
 
     /// <summary>
-    /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas
+    /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas or loading real world data
     /// </summary>
     public virtual void CalculateValues()
     {
-
+        throw new NotSupportedException("Override in derived classes");
     }
 
     /// <summary>
@@ -66,17 +64,12 @@ public abstract class Base3DChart
     /// <param name="path"></param>
     /// <param name="width">width in pixels</param>
     /// <param name="height">height in pixels</param>
-    public virtual void ExportChartAsPng(string path, double width=1024, double height=768)
+    public virtual void ExportChartAsPng(string path, double width = 1024, double height = 768)
     {
         ChartStyle.Width = width;
         ChartStyle.Height = height;
 
-        var chart = new SurfaceChartHandler(ChartStyle)
-        {
-            UseInterpolation = UseInterpolation,
-            NumberOfInterpolations = NumberOfInterpolations
-        };
-        
+        var chart = CreateChartHandler();
         chart.DrawChartToPng(path);
     }
 
@@ -85,17 +78,12 @@ public abstract class Base3DChart
     /// </summary>
     /// <param name="width">width in pixels</param>
     /// <param name="height">height in pixels</param>
-    public virtual MemoryStream? ExportChartAsStream(double width=1024, double height=768)
+    public virtual MemoryStream? ExportChartAsStream(double width = 1024, double height = 768)
     {
         ChartStyle.Width = width;
         ChartStyle.Height = height;
 
-        var chart = new SurfaceChartHandler(ChartStyle)
-        {
-            UseInterpolation = UseInterpolation,
-            NumberOfInterpolations = NumberOfInterpolations
-        };
-        
+        var chart = CreateChartHandler();
         return chart.DrawChartToStream();
     }
 
@@ -103,20 +91,14 @@ public abstract class Base3DChart
     /// Draw chart in a canvas
     /// </summary>
     /// <returns></returns>
-    public Canvas? ExportAsCanvas(double width=1024, double height=768)
+    public Canvas? ExportAsCanvas(double width = 1024, double height = 768)
     {
         ChartStyle.Width = width;
         ChartStyle.Height = height;
 
-        var chart = new SurfaceChartHandler(ChartStyle)
-        {
-            UseInterpolation = UseInterpolation,
-            NumberOfInterpolations = NumberOfInterpolations
-        };
-
+        var chart = CreateChartHandler();
         return chart.DrawChart();
     }
-
 
     /// <summary>
     /// Draw surface chart directly into a canvas to show in WPF UI
@@ -127,12 +109,33 @@ public abstract class Base3DChart
         ChartStyle.Width = canvas.ActualWidth;
         ChartStyle.Height = canvas.ActualHeight;
 
-        var chart = new SurfaceChartHandler(ChartStyle)
-        {
-            UseInterpolation = UseInterpolation,
-            NumberOfInterpolations = NumberOfInterpolations
-        };
-
+        var chart = CreateChartHandler();
         chart.DrawChart(canvas);
+    }
+}
+
+/// <summary>
+/// Base class for surface charts
+/// </summary>
+public abstract class BaseSurfaceChart : BaseChart
+{
+    ///// <summary>
+    ///// Default ctor
+    ///// </summary>
+    //protected BaseSurfaceChart()
+    //{
+    //    System.Windows.Application.Current.Dispatcher.Invoke(() =>
+    //    {
+    //        ChartStyle = new ChartStyle();
+    //    });
+    //}
+
+    /// <summary>
+    /// Create the chart handler
+    /// </summary>
+    /// <returns>Chart handler instance</returns>
+    protected override IChartHandler CreateChartHandler()
+    {
+        return new SurfaceChartHandler(ChartStyle);
     }
 }

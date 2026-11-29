@@ -44,7 +44,7 @@ public class DataSeriesSurface : DataSeriesLine3D
     public double ZLimitMin { get; set; }
 
     /// <summary>
-    /// Spacing of the x axis
+    /// Spacing of the x-axis
     /// </summary>
     public double XSpacing { get; set; }
     /// <summary>

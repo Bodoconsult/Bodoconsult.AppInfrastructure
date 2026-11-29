@@ -5,7 +5,7 @@ using Bodoconsult.App.Wpf.Charting.Models;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.Data;
 
-public class MonteCarloTimePathSurfaceChart : Base3DChart
+public class MonteCarloTimePathSurfaceChart : BaseSurfaceChart
 {
 
     public MonteCarloTimePathSurfaceChart()
@@ -50,7 +50,7 @@ public class MonteCarloTimePathSurfaceChart : Base3DChart
     /// <summary>
     /// Load values general data needed to draw the chart
     /// </summary>
-    public override void LoadValues()
+    public override void LoadGeneralData()
     {
         var ds = ChartStyle.DataSeries;
 
@@ -68,7 +68,7 @@ public class MonteCarloTimePathSurfaceChart : Base3DChart
         ds.XSpacing = Xspacing;
         ds.YSpacing = Yspacing;
 
-        base.LoadValues();
+        base.LoadGeneralData();
     }
 
     /// <summary>

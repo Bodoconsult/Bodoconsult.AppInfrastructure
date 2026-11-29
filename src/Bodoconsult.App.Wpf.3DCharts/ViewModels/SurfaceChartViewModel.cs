@@ -15,7 +15,7 @@ namespace Bodoconsult.App.Wpf.Charting.ViewModels;
 public class SurfaceChartViewModel : ViewModelBase
 {
 
-    private Base3DChart? _chart;
+    private BaseSurfaceChart? _chart;
 
     //private readonly IViewManager _viewManager;
 
@@ -90,10 +90,10 @@ public class SurfaceChartViewModel : ViewModelBase
     /// Used for first init of the _chart
     /// </summary>
     /// <param name="data"></param>
-    public void DataChanged(Base3DChart data)
+    public void DataChanged(BaseSurfaceChart data)
     {
         _chart = data;
-        _chart.LoadValues();
+        _chart.LoadGeneralData();
         _chart.CalculateValues();
 
         AddChart();

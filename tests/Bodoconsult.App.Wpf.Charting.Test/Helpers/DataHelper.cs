@@ -1,15 +1,92 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using Bodoconsult.App.Wpf.Charting.ChartBuilders;
 using Bodoconsult.App.Wpf.Charting.Models;
 using System.Windows.Media.Media3D;
 
-namespace Bodoconsult.App.Wpf.Charting.Test.Utilities;
+namespace Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
-public class DataUtility
+public static class DataHelper
 {
+    public static ChartStyle GetModel()
+    {
+        ChartStyle? model = null;
+
+        System.Windows.Application.Current.Dispatcher.Invoke(() =>
+        {
+            model = new ChartStyle
+            {
+                GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid,
+                Elevation = 30,
+                Azimuth = -37,
+                Title = "Risikoanalyse Projekt Infrastruktur XY",
+                IsColorBar = true,
+                XLabel = "Absatz",
+                YLabel = "Betriebskosten",
+                ZLabel = "Wahrscheinlichkeit"
+            };
+
+            Peak3D(model);
+        });
+
+        ArgumentNullException.ThrowIfNull(model);
+
+        return model;
+    }
+
+    public static ChartStyle GetModelHisto()
+    {
+        ChartStyle? model = null;
+
+        System.Windows.Application.Current.Dispatcher.Invoke(() =>
+        {
+            model = new ChartStyle
+            {
+                GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid,
+                Elevation = 30,
+                Azimuth = -37,
+                Title = "Risikoanalyse Projekt Infrastruktur XY",
+                IsColorBar = true,
+                XLabel = "Absatz",
+                YLabel = "Betriebskosten",
+                ZLabel = "Wahrscheinlichkeit",
+                Xmin = 2017,
+                Xmax = 2026,
+                XTick = 1,
+                Ymin = 0,
+                Ymax = 1.5,
+                YTick = 0.1,
+                Zmin = 0,
+                Zmax = 45,
+                ZTick = 5,
+                NumberFormatZ = "0",
+                NumberFormatX = "0",
+                NumberFormatY = "P1"
+            };
+
+            Histogram(model);
+        });
+
+        ArgumentNullException.ThrowIfNull(model);
+
+        return model;
+    }
+
+    public static void SetModel(ChartStyle model)
+    {
+        model.GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid;
+        model.Elevation = 30;
+        model.Azimuth = -37;
+        model.Title = "Ertrag in Abhängigkeit von Nutzungsentgelt und Betriebskosten";
+        model.IsColorBar = true;
+        model.XLabel = "Nutzungsentgelte [%]";
+        model.YLabel = "Betriebskosten [%]";
+        model.ZLabel = "Ertrag [%]";
+        model.NumberFormatX = "#,##0%";
+    }
+
     public static void Peak3D(ChartStyle cs)
     {
-
         var ds = cs.DataSeries;
 
         cs.Xmin = -3;
@@ -45,47 +122,8 @@ public class DataUtility
         }
         ds.PointArray = pts;
     }
-
-    public static void Sinc3D(ChartStyle cs)
-    {
-
-        var ds = cs.DataSeries;
-
-        cs.Xmin = -8;
-        cs.Xmax = 8;
-        cs.Ymin = -8;
-        cs.Ymax = 8;
-        cs.Zmin = -0.5f;
-        cs.Zmax = 1;
-        cs.XTick = 4;
-        cs.YTick = 4;
-        cs.ZTick = 0.5f;
-
-        ds.XLimitMin = cs.Xmin;
-        ds.YLimitMin = cs.Ymin;
-        ds.XSpacing = 0.5;
-        ds.YSpacing = 0.5;
-        ds.XNumber = Convert.ToInt16((cs.Xmax - cs.Xmin) / ds.XSpacing) + 1;
-        ds.YNumber = Convert.ToInt16((cs.Ymax - cs.Ymin) / ds.YSpacing) + 1;
-
-        var pts = new Point3D[ds.XNumber, ds.YNumber];
-        for (var i = 0; i < ds.XNumber; i++)
-        {
-            for (var j = 0; j < ds.YNumber; j++)
-            {
-                var x = ds.XLimitMin + i * ds.XSpacing;
-                var y = ds.YLimitMin + j * ds.YSpacing;
-                var r = Math.Sqrt(x * x + y * y) + 0.000001;
-                var z = Math.Sin(r) / r;
-                pts[i, j] = new Point3D(x, y, z);
-            }
-        }
-        ds.PointArray = pts;
-    }
-
     public static void Histogram(ChartStyle cs)
     {
-
         var ds = cs.DataSeries;
 
         //cs.Xmin = 0;

@@ -5,6 +5,7 @@ using System.IO;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Test.Data;
+using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
 // ReSharper disable InconsistentNaming
 
@@ -14,17 +15,19 @@ namespace Bodoconsult.App.Wpf.Charting.Test;
 [TestFixture]
 public class Peak3DChartTests
 {
+    private readonly string _tempPath = Path.GetTempPath();
+
     [Test]
-    public void TestExportChartAsPng()
+    public void ExportChartAsPng_ValidChartData_ChartExported()
     {
         //Arrange
-        const string fileName = @"C:\temp\chart3D_Peak3DChart_Export.Png";
+        var fileName = Path.Combine(_tempPath, "chart3D_Peak3DChart_Export.png");
 
         var c = new Peak3DChart();
 
         DataHelper.SetModel(c.ChartStyle);
 
-        c.LoadValues();
+        c.LoadGeneralData();
         c.CalculateValues();
 
         // Act
@@ -36,17 +39,17 @@ public class Peak3DChartTests
     }
 
     [Test]
-    public void TestExportChartAsPng_ShowPercentages()
+    public void ExportChartAsPng_ShowPercentages_ChartExported()
     {
         //Arrange
-        const string fileName = @"C:\temp\chart3D_Peak3DChart_ExportPercentage.Png";
+        var fileName = Path.Combine(_tempPath, "chart3D_Peak3DChart_ExportPercentage.png");
 
         var c = new Peak3DChart();
 
         DataHelper.SetModel(c.ChartStyle);
 
         c.ChartStyle.NumberFormatX = "#,##0%";
-        c.LoadValues();
+        c.LoadGeneralData();
         c.CalculateValues();
 
         // Act

@@ -1,51 +1,41 @@
-﻿using System.Drawing;
+﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
+
+using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Bodoconsult.App.Helpers;
+using Bodoconsult.App.Wpf.Charting.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Models;
-using Bodoconsult.App.Wpf.Charting.Styling;
 using Bodoconsult.App.Wpf.Helpers;
 using Color = System.Windows.Media.Color;
 
-namespace Bodoconsult.App.Wpf.Charting.Services;
+namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;
 
 /// <summary>
 /// Handles the creation of a 3D surface chart
 /// </summary>
-public class SurfaceChartHandler
+public abstract class BaseChartHandler : IChartHandler
 {
     /// <summary>
     /// Default ctor
     /// </summary>
-    public SurfaceChartHandler(ChartStyle chartStyle)
+    protected BaseChartHandler(ChartStyle chartStyle)
     {
-        UseInterpolation = true;
-        NumberOfInterpolations = 2;
         ChartStyle = chartStyle;
     }
 
     /// <summary>
-    /// Use interpolation for chart drawing
-    /// </summary>
-    public bool UseInterpolation { get; set; }
-
-    /// <summary>
-    /// Number of interpolation steps between to values. Default 2
-    /// </summary>
-    public int NumberOfInterpolations { get; set; }
-
-    /// <summary>
     /// Styling information and series data for the surface chart
     /// </summary>
-    public ChartStyle ChartStyle { get;  }
+    public ChartStyle ChartStyle { get; }
 
     /// <summary>
     /// Draws the chart in a new canvas
     /// </summary>
-    /// <returns></returns>
+    /// <returns>Canvas with the drawn chart or null</returns>
     public Canvas? DrawChart()
     {
         Canvas? canvas = null;
@@ -55,6 +45,7 @@ public class SurfaceChartHandler
             canvas = new Canvas();
         });
 
+        ArgumentNullException.ThrowIfNull(canvas);
         return DrawChart(canvas);
     }
 
@@ -62,78 +53,10 @@ public class SurfaceChartHandler
     /// Draws a chart in an existing canvas
     /// </summary>
     /// <param name="canvas">Canvas to draw the chart on</param>
-    /// <returns>Canvas with the drawn chart</returns>
-    public Canvas? DrawChart(Canvas? canvas)
+    /// <returns>Canvas with the drawn chart or null</returns>
+    public virtual Canvas? DrawChart(Canvas canvas)
     {
-        // No data points
-        if (ChartStyle.DataSeries.PointArray.Length==0)
-        {
-            return null;
-        }
-        
-        System.Windows.Application.Current.Dispatcher.Invoke(() =>
-        {
-
-            //var e1 = ChartCanvas.Children.Count;
-
-            //ChartStyle.Background = Background;
-
-
-            //if (SecondBackgroundColor == Colors.Transparent)
-            //{
-            //    ChartStyle.Background = new SolidColorBrush(BackgroundColor);
-            //}
-            //else
-            //{
-            //    var brush = new LinearGradientBrush
-            //    {
-            //        StartPoint = new Point(0, 0),
-            //        EndPoint = new Point(0, 1)
-            //    };
-
-            //    brush.GradientStops.Add(new GradientStop(BackgroundColor, 0.0));
-            //    brush.GradientStops.Add(new GradientStop(SecondBackgroundColor, 1.0));
-
-            //    ChartStyle.Background = brush;
-            //}
-
-            //// Background ChartArea
-            //if (ChartAreaSecondBackgroundColor == Colors.Transparent)
-            //{
-            //    ChartStyle.ChartAreaBackground = new SolidColorBrush(ChartAreaBackgroundColor);
-            //}
-            //else
-            //{
-            //    var brush = new LinearGradientBrush
-            //    {
-            //        StartPoint = new Point(0, 0),
-            //        EndPoint = new Point(0, 1)
-            //    };
-
-            //    brush.GradientStops.Add(new GradientStop(ChartAreaBackgroundColor, 0.0));
-            //    brush.GradientStops.Add(new GradientStop(ChartAreaSecondBackgroundColor, 1.0));
-
-            //    ChartStyle.ChartAreaBackground = brush;
-            //}
-
-
-
-            var dsc = new DrawSurfaceChart
-            {
-                ChartCanvas = canvas,
-                SurfaceChartType = DrawSurfaceChart.SurfaceChartTypeEnum.Surface,
-                IsColormap = false,
-                IsHiddenLine = true,
-                IsInterp = UseInterpolation,
-                NumberInterp = NumberOfInterpolations,
-                Colormap = { ColormapBrushType = ColormapBrush.ColormapBrushEnum.Jet }
-            };
-            dsc.CreateChart(ChartStyle);
-
-
-        });
-
-        return canvas;
+        throw new NotSupportedException("Override method in derived classes");
     }
 
     /// <summary>
@@ -174,8 +97,8 @@ public class SurfaceChartHandler
         {
             var canvas = DrawChart();
             erg = WpfHelper.RenderCanvasToImageStream(canvas,
-                (int) ChartStyle.Width,
-                (int) ChartStyle.Height,
+                (int)ChartStyle.Width,
+                (int)ChartStyle.Height,
                 WpfHelper.ImageFormat.Png);
 
             var image = RoundCorners(System.Drawing.Image.FromStream(erg), 50);
@@ -251,7 +174,7 @@ public class SurfaceChartHandler
             // Fill Background
             if (ChartStyle.PaperColor != Colors.Transparent)
             {
-                g.FillRectangle(new SolidBrush(ConvertToDrawingColor( ChartStyle.PaperColor)), 0, 0, shadowedImageEnd.Width, shadowedImageEnd.Height);
+                g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor)), 0, 0, shadowedImageEnd.Width, shadowedImageEnd.Height);
             }
 
             var left = (int)(image.Width * ChartStyle.ChartShadow);

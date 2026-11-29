@@ -2,7 +2,7 @@
 
 using System.Windows;
 using System.Windows.Media;
-using Bodoconsult.App.Wpf.Charting.Services;
+using Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
 namespace Bodoconsult.App.Wpf.Charting.Models;
 
@@ -32,7 +32,7 @@ public class ChartStyle
         Elevation = 30;
         ZLabel = "Z Axis";
         YLabel = "Y Axis";
-        XLabel = "X Axis";
+        XLabel = "x-axis";
         Title = "My 3D Chart";
         IsZGrid = true;
         IsYGrid = true;
@@ -48,10 +48,10 @@ public class ChartStyle
         LabelColor = Brushes.Black;
         LabelFont = new FontFamily("Calibri");
         GridlineThickness = 2;
-        GridlinePattern = DrawSurfaceChart.GridlinePatternEnum.Dash;
+        GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Dash;
         GridlineColor = Brushes.LightGray;
         AxisThickness = 2;
-        AxisPattern = DrawSurfaceChart.AxisPatternEnum.Solid;
+        AxisPattern = BaseChartBuilder.AxisPatternEnum.Solid;
         AxisColor = Brushes.Black;
         DataSeries = new DataSeriesSurface();
 
@@ -85,8 +85,6 @@ public class ChartStyle
         
 
     #endregion
-
-
 
     #region Public properties:  
 
@@ -155,7 +153,7 @@ public class ChartStyle
     /// <summary>
     /// Axis pattern
     /// </summary>
-    public DrawSurfaceChart.AxisPatternEnum AxisPattern { get; set; }
+    public BaseChartBuilder.AxisPatternEnum AxisPattern { get; set; }
 
     /// <summary>
     /// Axis width
@@ -170,7 +168,7 @@ public class ChartStyle
     /// <summary>
     /// Gridline pattern
     /// </summary>
-    public DrawSurfaceChart.GridlinePatternEnum GridlinePattern { get; set; }
+    public BaseChartBuilder.GridlinePatternEnum GridlinePattern { get; set; }
 
     /// <summary>
     /// Gridline width
@@ -181,7 +179,6 @@ public class ChartStyle
     /// Color of the paper the chart is printed on 
     /// </summary>
     public Color PaperColor { get; set; }
-
 
     /// <summary>
     /// Font for labels
@@ -227,7 +224,6 @@ public class ChartStyle
     /// </summary>
     public double TickFontSize { get; set; }
 
-
     /// <summary>
     /// Copyright to print on the chart
     /// </summary>
@@ -248,7 +244,6 @@ public class ChartStyle
     /// </summary>
     public double CopyrightFontSize { get; set; }
 
-
     /// <summary>
     /// Width of the surrounding border of the chart
     /// </summary>
@@ -264,14 +259,13 @@ public class ChartStyle
     /// </summary>
     public double Width { get; set; }
 
-
     /// <summary>
     /// Height of the chart
     /// </summary>
     public double Height { get; set; }
 
     /// <summary>
-    /// X axis grid visible?
+    /// x-axis grid visible?
     /// </summary>
     public bool IsXGrid { get; set; }
 
@@ -291,7 +285,7 @@ public class ChartStyle
     public string Title { get; set; }
 
     /// <summary>
-    /// X axis label
+    /// x-axis label
     /// </summary>
     public string XLabel { get; set; }
 
@@ -316,11 +310,11 @@ public class ChartStyle
     public double Azimuth { get; set; }
 
     /// <summary>
-    /// Max value for x axis
+    /// Max value for x-axis
     /// </summary>
     public double Xmax { get; set; }
     /// <summary>
-    /// Min value for x axis
+    /// Min value for x-axis
     /// </summary>
     public double Xmin { get; set; }
 
@@ -344,21 +338,29 @@ public class ChartStyle
     public double Zmin { get; set; }
 
     /// <summary>
-    /// Tick for x axis
+    /// Tick for x-axis
     /// </summary>
     public double XTick { get; set; }
 
     /// <summary>
-    /// Tick for y axis
+    /// Tick for y-axis
     /// </summary>
     public double YTick { get; set; }
 
     /// <summary>
-    /// Tick for z axis
+    /// Tick for z-axis
     /// </summary>
     public double ZTick { get; set; }
 
+    /// <summary>
+    /// Use interpolation for chart drawing if available. If false then the chart is drawn with the original values only. Default is false
+    /// </summary>
+    public bool UseInterpolation { get; set; }
+
+    /// <summary>
+    /// Number of interpolation steps between to values. Default 2
+    /// </summary>
+    public int NumberOfInterpolations { get; set; } = 2;
+
     #endregion
-
-
 }

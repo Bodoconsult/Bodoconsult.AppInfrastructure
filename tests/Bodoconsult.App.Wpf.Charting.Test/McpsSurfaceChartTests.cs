@@ -5,6 +5,7 @@ using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Test.Data;
 using System.Diagnostics;
 using System.IO;
+using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
 // ReSharper disable InconsistentNaming
 
@@ -13,12 +14,14 @@ namespace Bodoconsult.App.Wpf.Charting.Test;
 [TestFixture]
 public class McpsSurfaceChartTests
 {
+    private readonly string _tempPath = Path.GetTempPath();
+
     [Apartment(ApartmentState.STA)]
     [Test]
     public void ExportChartAsPng_ValidChart_ChartExported()
     {
         //Arrange
-        const string fileName = @"C:\temp\chart3D_MonteCarloTimePathSurfaceChart_Export.Png";
+        var fileName = Path.Combine(_tempPath, "chart3D_MonteCarloTimePathSurfaceChart_Export.png");
 
         var input = new McpsSurfaceChartInputData
         {
@@ -38,7 +41,7 @@ public class McpsSurfaceChartTests
 
         DataHelper.SetModel(c.ChartStyle);
 
-        c.LoadValues();
+        c.LoadGeneralData();
         c.CalculateValues();
 
         // Act
@@ -72,7 +75,7 @@ public class McpsSurfaceChartTests
 
         var c = new McpsSurfaceChart(input);
 
-        c.LoadValues();
+        c.LoadGeneralData();
         c.CalculateValues();
 
 

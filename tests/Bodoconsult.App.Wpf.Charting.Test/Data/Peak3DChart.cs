@@ -5,16 +5,15 @@ using Bodoconsult.App.Wpf.Charting.Models;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.Data;
 
-public class Peak3DChart: Base3DChart
+/// <summary>
+/// Sample implementation of a peak 3D chart
+/// </summary>
+public class Peak3DChart: BaseSurfaceChart
 {
-
-    public Peak3DChart()
-    { }
-
     /// <summary>
     /// Load values general data needed to draw the chart
     /// </summary>
-    public override void LoadValues()
+    public override void LoadGeneralData()
     {
         var ds = ChartStyle.DataSeries;
 
@@ -32,11 +31,11 @@ public class Peak3DChart: Base3DChart
         ds.XSpacing = 0.2;
         ds.YSpacing = 0.2;
             
-        base.LoadValues();
+        base.LoadGeneralData();
     }
 
     /// <summary>
-    /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas
+    /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas or loading real world data
     /// </summary>
     public override void CalculateValues()
     {

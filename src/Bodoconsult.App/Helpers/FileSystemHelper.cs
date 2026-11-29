@@ -61,7 +61,7 @@ public static class FileSystemHelper
             FileName = fileName,
             UseShellExecute = true
         };
-        Process.Start(startInfo);
+        Process.Start(startInfo)?.WaitForExit(5000);
     }
 
     /// <summary>

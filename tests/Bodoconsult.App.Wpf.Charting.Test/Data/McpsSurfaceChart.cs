@@ -6,26 +6,29 @@ using Bodoconsult.App.Wpf.Charting.Models;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.Data;
 
-public class McpsSurfaceChart : Base3DChart
+/// <summary>
+/// Represents a 3D surface chart for MCPS data
+/// </summary>
+public class McpsSurfaceChart : BaseSurfaceChart
 {
-
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="inputData">Real world data for the chart (instead of math formula)</param>
     public McpsSurfaceChart(McpsSurfaceChartInputData inputData) 
     {
         InputData = inputData;
     }
 
-
-    #region Input data
-
+    /// <summary>
+    /// Real world data for the chart (instead of math formula)
+    /// </summary>
     public McpsSurfaceChartInputData InputData { get;  }
-
-
-    #endregion         
-
+    
     /// <summary>
     /// Load values general data needed to draw the chart
     /// </summary>
-    public override void LoadValues()
+    public override void LoadGeneralData()
     {
         var ds = ChartStyle.DataSeries;
 
@@ -38,11 +41,11 @@ public class McpsSurfaceChart : Base3DChart
         ds.XSpacing = InputData.Xspacing;
         ds.YSpacing = InputData.Yspacing;
 
-        base.LoadValues();
+        base.LoadGeneralData();
     }
 
     /// <summary>
-    /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas
+    /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas or loading real world data
     /// </summary>
     public override void CalculateValues()
     {
@@ -85,8 +88,6 @@ public class McpsSurfaceChart : Base3DChart
         {
             InputData.Ytick = ChartHelper.GetScalingForAxis(InputData.Ymin, InputData.Ymax);
         }
-
-
 
         var scaling = ChartHelper.GetMinMaxForAxis(ref min, ref max);
 
