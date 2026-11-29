@@ -7,18 +7,20 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
-using static Bodoconsult.App.Wpf.Charting.ChartBuilders.SurfaceChartBuilder;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
-public class WaterfallChartBuilder : BaseChartBuilder
+/// <summary>
+/// Builder for creating a surface chart with waterfall effect
+/// </summary>
+public class SurfaceWaterfallChartBuilder : BaseChartBuilder
 {
     /// <summary>
     /// Default ctor
     /// </summary>
     /// <param name="chartStyle">Current chart style</param>
     /// <param name="canvas">Current canvas</param>
-    public WaterfallChartBuilder(ChartStyle chartStyle, Canvas canvas) : base(chartStyle, canvas)
+    public SurfaceWaterfallChartBuilder(ChartStyle3D chartStyle, Canvas canvas) : base(chartStyle, canvas)
     { }
 
     /// <summary>
@@ -33,8 +35,8 @@ public class WaterfallChartBuilder : BaseChartBuilder
         var pt3 = new Point3D[pts.GetLength(0) + 2];
         var zValues = new double[pts.Length];
         var pta = new Point[pts.GetLength(0) + 2];
-        ChartStyle.Zmin = ds.ZDataMin();
-        ChartStyle.Zmax = ds.ZDataMax();
+        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
+        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
 
         for (var j = 0; j < pts.GetLength(1); j++)
         {

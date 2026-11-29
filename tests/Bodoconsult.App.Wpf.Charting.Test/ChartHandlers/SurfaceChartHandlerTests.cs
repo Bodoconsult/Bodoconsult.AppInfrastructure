@@ -28,13 +28,6 @@ public class SurfaceChartHandlerTests
 
         var chart = new SurfaceChartHandler(DataHelper.GetModel());
 
-        //chart.ChartStyle.Elevation = -30;
-        //chart.ChartStyle.Azimuth = -80;
-        //chart.ChartStyle.DataAreaBackground = Brushes.Red;
-
-        //Debug.Print(chart.ChartStyle.Elevation.ToString(CultureInfo.InvariantCulture));
-        //Debug.Print(chart.ChartStyle.Azimuth.ToString(CultureInfo.InvariantCulture));
-
         // Act
         chart.DrawChartToPng(fileName);
 
@@ -43,28 +36,4 @@ public class SurfaceChartHandlerTests
         Assert.That(File.Exists(fileName));
         FileSystemHelper.RunInDebugMode(fileName);
     }
-
-    //[Test]
-    //public void DrawChartToPng_Histogram_ChartExported()
-    //{
-    //    const string fileName = @"C:\temp\chart3D_Export_Histogram.png";
-    //    FileSystemHelper.DeleteFile(fileName);
-
-    //    var chart = new SurfaceChartHandler(DataHelper.GetModelHisto());
-
-    //    //chart.ChartStyle.Elevation = -30;
-    //    //chart.ChartStyle.Azimuth = -80;
-    //    //chart.ChartStyle.DataAreaBackground = Brushes.Red;
-
-    //    //Debug.Print(chart.ChartStyle.Elevation.ToString(CultureInfo.InvariantCulture));
-    //    //Debug.Print(chart.ChartStyle.Azimuth.ToString(CultureInfo.InvariantCulture));
-
-    //    // Act
-    //    chart.DrawChartToPng(fileName);
-
-    //    // Assert
-    //    Wait.Until(() => File.Exists(fileName));
-    //    Assert.That(File.Exists(fileName));
-    //    FileSystemHelper.RunInDebugMode(fileName);
-    //}
 }

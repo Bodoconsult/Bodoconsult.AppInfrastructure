@@ -15,7 +15,7 @@ public class MeshChartHandler : BaseChartHandler
     /// <summary>
     /// Default ctor
     /// </summary>
-    public MeshChartHandler(ChartStyle chartStyle) : base(chartStyle)
+    public MeshChartHandler(ChartStyle3D chartStyle) : base(chartStyle)
     { }
 
     /// <summary>

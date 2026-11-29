@@ -9,7 +9,7 @@ namespace Bodoconsult.App.Wpf.Charting.Test.ChartHandlers;
 
 [Apartment(ApartmentState.STA)]
 [TestFixture]
-public class MeshZChartHandlerTests
+public class MeshWaterfallChartHandlerTests  
 {
     private readonly string _tempPath = Path.GetTempPath();
 
@@ -19,7 +19,7 @@ public class MeshZChartHandlerTests
         var fileName = Path.Combine(_tempPath, "chart3D_MeshZ_Export.png");
         FileSystemHelper.DeleteFile(fileName);
 
-        var chart = new MeshZChartHandler(DataHelper.GetModel());
+        var chart = new MeshWaterfallChartHandler(DataHelper.GetModel());
 
         //chart.ChartStyle.Elevation = -30;
         //chart.ChartStyle.Azimuth = -80;
@@ -36,29 +36,4 @@ public class MeshZChartHandlerTests
         Assert.That(File.Exists(fileName));
         FileSystemHelper.RunInDebugMode(fileName);
     }
-
-    //[Test]
-    //public void DrawChartToPng_Histogram_ChartExported()
-    //{
-    //    const string fileName = @"C:\temp\chart3D_Export_Histogram.png";
-
-    //    var chart = new SurfaceChartHandler(GetModelHisto())
-    //    {
-    //        UseInterpolation = false
-    //    };
-
-    //    //chart.ChartStyle.Elevation = -30;
-    //    //chart.ChartStyle.Azimuth = -80;
-    //    //chart.ChartStyle.DataAreaBackground = Brushes.Red;
-
-    //    //Debug.Print(chart.ChartStyle.Elevation.ToString(CultureInfo.InvariantCulture));
-    //    //Debug.Print(chart.ChartStyle.Azimuth.ToString(CultureInfo.InvariantCulture));
-
-    //    // Act
-    //    chart.DrawChartToPng(fileName);
-
-    //    // Assert
-    //    Assert.That(File.Exists(fileName));
-    //    FileSystemHelper.RunInDebugMode(fileName);
-    //}
 }

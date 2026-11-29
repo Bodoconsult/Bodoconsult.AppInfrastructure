@@ -3,12 +3,12 @@
 using System.Windows.Media.Media3D;
 using Bodoconsult.App.Wpf.Charting.Models;
 
-namespace Bodoconsult.App.Wpf.Charting.Test.Data;
+namespace Bodoconsult.App.Wpf.Charting.Test.ChartSamples;
 
 /// <summary>
-/// Sample implementation of a peak 3D chart
+/// Sample implementation of a surface chart
 /// </summary>
-public class Peak3DChart: BaseSurfaceChart
+public class SampleSurfaceChart: BaseSurfaceChart
 {
     /// <summary>
     /// Load values general data needed to draw the chart
@@ -27,7 +27,6 @@ public class Peak3DChart: BaseSurfaceChart
         ChartStyle.YTick = 1;
         ChartStyle.ZTick = 4;
 
-
         ds.XSpacing = 0.2;
         ds.YSpacing = 0.2;
             
@@ -41,6 +40,7 @@ public class Peak3DChart: BaseSurfaceChart
     {
         var ds = ChartStyle.DataSeries;
         var pts = new Point3D[ds.XNumber, ds.YNumber];
+        
         for (var i = 0; i < ds.XNumber; i++)
         {
             for (var j = 0; j < ds.YNumber; j++)
@@ -54,6 +54,7 @@ public class Peak3DChart: BaseSurfaceChart
                 pts[i, j] = new Point3D(x, y, z);
             }
         }
+        
         ds.PointArray = pts;
     }
 }

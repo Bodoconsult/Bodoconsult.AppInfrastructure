@@ -705,4 +705,22 @@ public static class WpfHelper
         bitmap.Freeze();
         return bitmap;
     }
+
+    /// <summary>
+    /// Get the multiplier for converting DIU relativ to 96dpi
+    /// </summary>
+    /// <param name="visual">Current visual</param>
+    /// <returns>dpi factor</returns>
+    public static double GetDpi(Visual visual)
+    {
+        var windowHandleSource = PresentationSource.FromVisual(visual) as HwndSource;
+
+        if (windowHandleSource?.CompositionTarget is null)
+        {
+            return 1.0;
+        }
+
+        var screenMatrix = windowHandleSource.CompositionTarget.TransformToDevice;
+        return screenMatrix.M11;
+    }
 }

@@ -5,6 +5,7 @@ using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Test.Data;
 using System.Diagnostics;
 using System.IO;
+using Bodoconsult.App.Wpf.Charting.Test.ChartSamples;
 using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
 // ReSharper disable InconsistentNaming
@@ -37,7 +38,7 @@ public class McpsSurfaceChartTests
             NumberFormatZ = "#,##0"
         };
 
-        var c = new McpsSurfaceChart(input);
+        var c = new RealWorldSurfaceChart(input);
 
         DataHelper.SetModel(c.ChartStyle);
 
@@ -57,7 +58,7 @@ public class McpsSurfaceChartTests
     public void TestExportChartAsXps()
     {
         //Arrange
-        const string fileName = @"C:\temp\chart3D_MonteCarloTimePathSurfaceChart_Export.xps";
+        var fileName = Path.Combine(_tempPath, "chart3D_MonteCarloTimePathSurfaceChart_Export.xps");
 
         var input = new McpsSurfaceChartInputData
         {
@@ -73,7 +74,7 @@ public class McpsSurfaceChartTests
             NumberFormatZ = "#,##0"
         };
 
-        var c = new McpsSurfaceChart(input);
+        var c = new RealWorldSurfaceChart(input);
 
         c.LoadGeneralData();
         c.CalculateValues();

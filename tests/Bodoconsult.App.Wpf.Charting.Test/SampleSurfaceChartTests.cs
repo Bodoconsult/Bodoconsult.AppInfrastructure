@@ -1,9 +1,8 @@
 // Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
-using System.Diagnostics;
 using System.IO;
 using Bodoconsult.App.Helpers;
-using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Test.ChartSamples;
 using Bodoconsult.App.Wpf.Charting.Test.Data;
 using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
@@ -13,7 +12,7 @@ namespace Bodoconsult.App.Wpf.Charting.Test;
 
 [Apartment(ApartmentState.STA)]
 [TestFixture]
-public class Peak3DChartTests
+public class SampleSurfaceChartTests
 {
     private readonly string _tempPath = Path.GetTempPath();
 
@@ -21,9 +20,9 @@ public class Peak3DChartTests
     public void ExportChartAsPng_ValidChartData_ChartExported()
     {
         //Arrange
-        var fileName = Path.Combine(_tempPath, "chart3D_Peak3DChart_Export.png");
+        var fileName = Path.Combine(_tempPath, "chart3D_SampleSurfaceChart_Export.png");
 
-        var c = new Peak3DChart();
+        var c = new SampleSurfaceChart();
 
         DataHelper.SetModel(c.ChartStyle);
 
@@ -42,13 +41,13 @@ public class Peak3DChartTests
     public void ExportChartAsPng_ShowPercentages_ChartExported()
     {
         //Arrange
-        var fileName = Path.Combine(_tempPath, "chart3D_Peak3DChart_ExportPercentage.png");
+        var fileName = Path.Combine(_tempPath, "chart3D_SampleSurfaceChart_ExportPercentage.png");
 
-        var c = new Peak3DChart();
+        var c = new SampleSurfaceChart();
 
         DataHelper.SetModel(c.ChartStyle);
 
-        c.ChartStyle.NumberFormatX = "#,##0%";
+        c.ChartStyle.XAxisNumberformat = "#,##0%";
         c.LoadGeneralData();
         c.CalculateValues();
 

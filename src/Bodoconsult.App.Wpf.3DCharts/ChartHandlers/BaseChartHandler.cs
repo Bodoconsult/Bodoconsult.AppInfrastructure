@@ -6,9 +6,11 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Extensions;
 using Bodoconsult.App.Wpf.Helpers;
 using Color = System.Windows.Media.Color;
 
@@ -22,7 +24,7 @@ public abstract class BaseChartHandler : IChartHandler
     /// <summary>
     /// Default ctor
     /// </summary>
-    protected BaseChartHandler(ChartStyle chartStyle)
+    protected BaseChartHandler(ChartStyle3D chartStyle)
     {
         ChartStyle = chartStyle;
     }
@@ -30,7 +32,7 @@ public abstract class BaseChartHandler : IChartHandler
     /// <summary>
     /// Styling information and series data for the surface chart
     /// </summary>
-    public ChartStyle ChartStyle { get; }
+    public ChartStyle3D ChartStyle { get; }
 
     /// <summary>
     /// Draws the chart in a new canvas
@@ -129,9 +131,9 @@ public abstract class BaseChartHandler : IChartHandler
             g.SmoothingMode = SmoothingMode.HighQuality;
 
             // Fill Background
-            if (ChartStyle.PaperColor != Colors.Transparent)
+            if (ChartStyle.PaperColor != TypoColors.Transparent)
             {
-                g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor)), 0, 0, image.Width, image.Height);
+                g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor.ToColor())), 0, 0, image.Width, image.Height);
             }
 
             // Rounded corners
@@ -148,7 +150,7 @@ public abstract class BaseChartHandler : IChartHandler
                 gp1.AddArc(1, 1 + roundedImage.Height - cornerRadius - 2, cornerRadius, cornerRadius, 90, 90);
                 gp1.CloseFigure();
 
-                g.DrawPath(new System.Drawing.Pen(ConvertToDrawingColor(ChartStyle.ChartBorderColor), ChartStyle.ChartBorderWidth), gp1);
+                g.DrawPath(new System.Drawing.Pen(ConvertToDrawingColor(ChartStyle.ChartBorderColor.ToColor()), ChartStyle.ChartBorderWidth), gp1);
             }
         }
 
@@ -172,9 +174,9 @@ public abstract class BaseChartHandler : IChartHandler
             g.SmoothingMode = SmoothingMode.HighQuality;
 
             // Fill Background
-            if (ChartStyle.PaperColor != Colors.Transparent)
+            if (ChartStyle.PaperColor != TypoColors.Transparent)
             {
-                g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor)), 0, 0, shadowedImageEnd.Width, shadowedImageEnd.Height);
+                g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor.ToColor())), 0, 0, shadowedImageEnd.Width, shadowedImageEnd.Height);
             }
 
             var left = (int)(image.Width * ChartStyle.ChartShadow);

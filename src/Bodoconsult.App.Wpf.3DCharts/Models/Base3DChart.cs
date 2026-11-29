@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Windows.Controls;
+using Bodoconsult.App.Abstractions.Helpers;
 using Bodoconsult.App.Wpf.Charting.ChartHandlers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
 
@@ -19,7 +20,7 @@ public abstract class BaseChart : IChart3D
     {
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
-            ChartStyle = new ChartStyle();
+            ChartStyle = new ChartStyle3D();
         });
     }
 
@@ -35,7 +36,7 @@ public abstract class BaseChart : IChart3D
     /// <summary>
     /// Keeps the current <see cref="ChartStyle"/> object for the chart
     /// </summary>
-    public ChartStyle ChartStyle { get; protected set; }
+    public ChartStyle3D ChartStyle { get; protected set; }
 
     /// <summary>
     /// Load general data needed to draw the chart. 
@@ -64,7 +65,7 @@ public abstract class BaseChart : IChart3D
     /// <param name="path"></param>
     /// <param name="width">width in pixels</param>
     /// <param name="height">height in pixels</param>
-    public virtual void ExportChartAsPng(string path, double width = 1024, double height = 768)
+    public virtual void ExportChartAsPng(string path, int width = 1024, int height = 768)
     {
         ChartStyle.Width = width;
         ChartStyle.Height = height;
@@ -78,7 +79,7 @@ public abstract class BaseChart : IChart3D
     /// </summary>
     /// <param name="width">width in pixels</param>
     /// <param name="height">height in pixels</param>
-    public virtual MemoryStream? ExportChartAsStream(double width = 1024, double height = 768)
+    public virtual MemoryStream? ExportChartAsStream(int width = 1024, int height = 768)
     {
         ChartStyle.Width = width;
         ChartStyle.Height = height;
@@ -91,7 +92,7 @@ public abstract class BaseChart : IChart3D
     /// Draw chart in a canvas
     /// </summary>
     /// <returns></returns>
-    public Canvas? ExportAsCanvas(double width = 1024, double height = 768)
+    public Canvas? ExportAsCanvas(int width = 1024, int height = 768)
     {
         ChartStyle.Width = width;
         ChartStyle.Height = height;
@@ -106,8 +107,8 @@ public abstract class BaseChart : IChart3D
     /// <param name="canvas">Canvas to draw the chart in</param>
     public void DrawToCanvas(Canvas canvas)
     {
-        ChartStyle.Width = canvas.ActualWidth;
-        ChartStyle.Height = canvas.ActualHeight;
+        ChartStyle.Width = MeasurementHelper.GetPxFromDiu(canvas.ActualWidth);
+        ChartStyle.Height = MeasurementHelper.GetPxFromDiu(canvas.ActualHeight);
 
         var chart = CreateChartHandler();
         chart.DrawChart(canvas);

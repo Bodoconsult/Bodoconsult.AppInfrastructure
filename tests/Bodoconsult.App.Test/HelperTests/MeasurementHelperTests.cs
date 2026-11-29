@@ -126,4 +126,44 @@ internal class MeasurementHelperTests
         Assert.That(result, Is.EqualTo(569));
     }
 
+    [Test]
+    public void GetPxFromDiu_24diu96dpi_ReturnsPx()
+    {
+        // Arrange 
+        const double input = 24;    // diu
+
+        // Act  
+        var result = MeasurementHelper.GetPxFromDiu(input);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(24));
+    }
+
+    [Test]
+    public void GetPxFromDiu_24diu96dpiVersion2_ReturnsPx()
+    {
+        // Arrange 
+        const double input = 24;    // diu
+        const double dpiFactor = 1.0; // 96 dpi
+
+        // Act  
+        var result = MeasurementHelper.GetPxFromDiu(input, dpiFactor);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(24));
+    }
+
+    [Test]
+    public void GetPxFromDiu_24diu120dpi_ReturnsPx()
+    {
+        // Arrange 
+        const double input = 24;    // diu
+        const double dpiFactor = 1.25; // 120 dpi
+
+        // Act  
+        var result = MeasurementHelper.GetPxFromDiu(input, dpiFactor);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(19));
+    }
 }

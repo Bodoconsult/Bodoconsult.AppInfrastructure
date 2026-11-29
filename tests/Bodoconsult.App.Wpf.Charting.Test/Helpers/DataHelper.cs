@@ -8,13 +8,13 @@ namespace Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
 public static class DataHelper
 {
-    public static ChartStyle GetModel()
+    public static ChartStyle3D GetModel()
     {
-        ChartStyle? model = null;
+        ChartStyle3D? model = null;
 
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
-            model = new ChartStyle
+            model = new ChartStyle3D
             {
                 GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid,
                 Elevation = 30,
@@ -26,7 +26,7 @@ public static class DataHelper
                 ZLabel = "Wahrscheinlichkeit"
             };
 
-            Peak3D(model);
+            SurfaceSample1(model);
         });
 
         ArgumentNullException.ThrowIfNull(model);
@@ -34,13 +34,13 @@ public static class DataHelper
         return model;
     }
 
-    public static ChartStyle GetModelHisto()
+    public static ChartStyle3D GetModelHisto()
     {
-        ChartStyle? model = null;
+        ChartStyle3D? model = null;
 
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
-            model = new ChartStyle
+            model = new ChartStyle3D
             {
                 GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid,
                 Elevation = 30,
@@ -59,9 +59,9 @@ public static class DataHelper
                 Zmin = 0,
                 Zmax = 45,
                 ZTick = 5,
-                NumberFormatZ = "0",
-                NumberFormatX = "0",
-                NumberFormatY = "P1"
+                XAxisNumberformat = "0",
+                YAxisNumberformat = "0",
+                ZAxisNumberformat = "0"
             };
 
             Histogram(model);
@@ -72,7 +72,7 @@ public static class DataHelper
         return model;
     }
 
-    public static void SetModel(ChartStyle model)
+    public static void SetModel(ChartStyle3D model)
     {
         model.GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid;
         model.Elevation = 30;
@@ -82,10 +82,10 @@ public static class DataHelper
         model.XLabel = "Nutzungsentgelte [%]";
         model.YLabel = "Betriebskosten [%]";
         model.ZLabel = "Ertrag [%]";
-        model.NumberFormatX = "#,##0%";
+        model.XAxisNumberformat = "#,##0%";
     }
 
-    public static void Peak3D(ChartStyle cs)
+    public static void SurfaceSample1(ChartStyle3D cs)
     {
         var ds = cs.DataSeries;
 
@@ -122,7 +122,8 @@ public static class DataHelper
         }
         ds.PointArray = pts;
     }
-    public static void Histogram(ChartStyle cs)
+
+    public static void Histogram(ChartStyle3D cs)
     {
         var ds = cs.DataSeries;
 

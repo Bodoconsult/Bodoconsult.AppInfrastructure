@@ -36,29 +36,4 @@ public class MeshChartHandlerTests
         Assert.That(File.Exists(fileName));
         FileSystemHelper.RunInDebugMode(fileName);
     }
-
-    //[Test]
-    //public void DrawChartToPng_Histogram_ChartExported()
-    //{
-    //    const string fileName = @"C:\temp\chart3D_Export_Histogram.png";
-
-    //    var chart = new SurfaceChartHandler(GetModelHisto())
-    //    {
-    //        UseInterpolation = false
-    //    };
-
-    //    //chart.ChartStyle.Elevation = -30;
-    //    //chart.ChartStyle.Azimuth = -80;
-    //    //chart.ChartStyle.DataAreaBackground = Brushes.Red;
-
-    //    //Debug.Print(chart.ChartStyle.Elevation.ToString(CultureInfo.InvariantCulture));
-    //    //Debug.Print(chart.ChartStyle.Azimuth.ToString(CultureInfo.InvariantCulture));
-
-    //    // Act
-    //    chart.DrawChartToPng(fileName);
-
-    //    // Assert
-    //    Assert.That(File.Exists(fileName));
-    //    FileSystemHelper.RunInDebugMode(fileName);
-    //}
 }

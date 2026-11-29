@@ -277,4 +277,21 @@ public static class MeasurementHelper
         var result = cm / 2.54f * TwipsPerInchTypographicPoint / 15f;
         return (int)result;
     }
+
+    /// <summary>
+    /// Get pixels from DIU
+    /// </summary>
+    /// <param name="diu">DIU</param>
+    /// <param name="dpiFactor">Factor relative to 96dpi. Choose the default (1.0), if the screen has 96dpi. If it has 120dpi, choose 1.125 (= 120/96)</param>
+    /// <returns>Pixels</returns>
+    public static int GetPxFromDiu(double diu, double dpiFactor = 1.0)
+    {
+        if (Math.Abs(dpiFactor) < 0.0001)
+        {
+            return (int)diu;
+        }
+
+        var result = diu / dpiFactor;
+        return (int)result;
+    }
 }

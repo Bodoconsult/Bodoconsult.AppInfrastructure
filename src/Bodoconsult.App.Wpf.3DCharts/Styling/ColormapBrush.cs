@@ -41,12 +41,12 @@ public class ColormapBrush
     }
 
     /// <summary>
-    /// Minimum to show on y axis
+    /// Minimum to show on y-axis
     /// </summary>
     public double Ymin { get; set; }
 
     /// <summary>
-    /// Maximum to show on y axis
+    /// Maximum to show on y-axis
     /// </summary>
     public double Ymax
     {

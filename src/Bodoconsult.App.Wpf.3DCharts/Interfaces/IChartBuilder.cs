@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Bodoconsult.App.Wpf.Charting.Styling;
 
-namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
+namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
 public interface IChartBuilder
 {

@@ -19,7 +19,7 @@ public class MeshChartBuilder : BaseChartBuilder
     /// </summary>
     /// <param name="chartStyle">Current chart style</param>
     /// <param name="canvas">Current canvas</param>
-    public MeshChartBuilder(ChartStyle chartStyle, Canvas canvas) : base(chartStyle, canvas)
+    public MeshChartBuilder(ChartStyle3D chartStyle, Canvas canvas) : base(chartStyle, canvas)
     { }
 
     /// <summary>
@@ -33,8 +33,8 @@ public class MeshChartBuilder : BaseChartBuilder
 
         var pts = Points;
         var zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = ds.ZDataMin();
-        ChartStyle.Zmax = ds.ZDataMax();
+        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
+        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
 
         for (var i = 0; i < pts.GetLength(0); i++)
         {

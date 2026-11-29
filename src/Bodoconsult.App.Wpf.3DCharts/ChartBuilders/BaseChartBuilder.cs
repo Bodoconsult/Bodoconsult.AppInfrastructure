@@ -6,9 +6,12 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Helpers;
+using Bodoconsult.App.Wpf.Charting.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.App.Wpf.Extensions;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
@@ -36,14 +39,14 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// <summary>
     /// Chart style
     /// </summary>
-    protected readonly ChartStyle ChartStyle;
+    protected readonly ChartStyle3D ChartStyle;
 
     /// <summary>
     /// Default ctor
     /// </summary>
     /// <param name="chartStyle">Current chart style</param>
     /// <param name="canvas">Current canvas</param>
-    protected BaseChartBuilder(ChartStyle chartStyle, Canvas canvas)
+    protected BaseChartBuilder(ChartStyle3D chartStyle, Canvas canvas)
     {
         //ChartCanvas = new Canvas();
         ChartStyle = chartStyle;
@@ -92,9 +95,9 @@ public abstract class BaseChartBuilder : IChartBuilder
                 ChartCanvas.Height = ChartStyle.Height;
             }
 
-            if (!string.IsNullOrEmpty(ChartStyle.NumberFormatX) && string.IsNullOrEmpty(ChartStyle.NumberFormatZ))
+            if (!string.IsNullOrEmpty(ChartStyle.XAxisNumberformat) && string.IsNullOrEmpty(ChartStyle.ZAxisNumberformat))
             {
-                ChartStyle.NumberFormatZ = ChartStyle.NumberFormatX;
+                ChartStyle.ZAxisNumberformat = ChartStyle.XAxisNumberformat;
             }
 
 
@@ -111,16 +114,16 @@ public abstract class BaseChartBuilder : IChartBuilder
             //Canvas.Width = Width;
             //Canvas.Height = Height;
 
-            ChartCanvas.Background = ChartStyle.Background;
+            ChartCanvas.Background = ChartStyle.Background.ToSolidBrush();
 
-            if (!Equals(ChartStyle.Background, Brushes.Transparent))
+            if (!Equals(ChartStyle.Background.TypoColor, TypoColors.Transparent))
             {
                 var rect = new Rectangle
                 {
                     Width = ChartStyle.Width,
                     Height = ChartStyle.Height,
-                    Fill = ChartStyle.Background,
-                    Stroke = ChartStyle.Background,
+                    Fill = ChartStyle.Background.ToSolidBrush(),
+                    Stroke = ChartStyle.Background.ToSolidBrush(),
                 };
 
                 ChartCanvas.Children.Add(rect);
@@ -163,8 +166,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         ChartStyle.TickFontSize *= ratio;
         ChartStyle.CopyrightFontSize *= ratio;
         ChartStyle.ChartBorderWidth = (int)(ChartStyle.ChartBorderWidth * ratio);
-        ChartStyle.GridlineThickness *= ratio;
-        ChartStyle.AxisThickness *= ratio;
+        ChartStyle.GridlineWidth *= ratio;
+        ChartStyle.AxisWidth *= ratio;
     }
 
     private void AddChartArea()
@@ -175,7 +178,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         var tb = new TextBlock
         {
             Text = ChartStyle.Title,
-            Foreground = ChartStyle.TitleColor,
+            Foreground = ChartStyle.TitleColor.ToSolidBrush(),
             FontSize = ChartStyle.TitleFontSize,
             FontFamily = ChartStyle.TitleFont,
             FontWeight = FontWeights.Bold
@@ -210,13 +213,13 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
 
         var top = height + titleSize.Height + 10;
-
+                
         var rect = new Rectangle
         {
             Width = ChartStyle.Width * (1 - 2 * marginX),
             Height = ChartStyle.Height - top - 0.025 * ChartStyle.Height,
-            Fill = ChartStyle.ChartAreaBackground,
-            Stroke = ChartStyle.ChartAreaBackground
+            Fill = ChartStyle.ChartAreaBackground.ToSolidBrush(),
+            Stroke = ChartStyle.ChartAreaBackground.ToSolidBrush()
         };
 
         ChartCanvas.Children.Add(rect);
@@ -238,7 +241,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         var copyright = new TextBlock
         {
             Text = ChartStyle.Copyright,
-            Foreground = ChartStyle.TitleColor,
+            Foreground = ChartStyle.TitleColor.ToSolidBrush(),
             FontSize = ChartStyle.CopyrightFontSize,
             FontFamily = ChartStyle.CopyrightFont
         };
@@ -434,8 +437,8 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// </summary>
     protected void AddGridlinePattern()
     {
-        _gridline.Stroke = ChartStyle.GridlineColor;
-        _gridline.StrokeThickness = ChartStyle.GridlineThickness;
+        _gridline.Stroke = ChartStyle.GridLineColor.ToSolidBrush();
+        _gridline.StrokeThickness = ChartStyle.GridlineWidth;
 
         switch (ChartStyle.GridlinePattern)
         {
@@ -460,8 +463,8 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// </summary>
     protected void AddAxisPattern()
     {
-        _axisLine.Stroke = ChartStyle.AxisColor;
-        _axisLine.StrokeThickness = ChartStyle.AxisThickness;
+        _axisLine.Stroke = ChartStyle.AxisLineColor.ToSolidBrush();
+        _axisLine.StrokeThickness = ChartStyle.AxisWidth;
 
         switch (ChartStyle.AxisPattern)
         {
@@ -548,8 +551,8 @@ public abstract class BaseChartBuilder : IChartBuilder
     {
         _axisLine = new Line
         {
-            Stroke = ChartStyle.AxisColor,
-            StrokeThickness = ChartStyle.AxisThickness
+            Stroke = ChartStyle.AxisLineColor.ToSolidBrush(),
+            StrokeThickness = ChartStyle.AxisWidth
         };
         AddAxisPattern();
         _axisLine.X1 = pt1.X;
@@ -711,7 +714,7 @@ public abstract class BaseChartBuilder : IChartBuilder
     {
         var line = new Line
         {
-            Stroke = ChartStyle.AxisColor,
+            Stroke = ChartStyle.AxisLineColor.ToSolidBrush(),
             X1 = pt1.X,
             Y1 = pt1.Y,
             X2 = pt2.X,
@@ -1061,8 +1064,8 @@ public abstract class BaseChartBuilder : IChartBuilder
     {
         _gridline = new Line
         {
-            Stroke = ChartStyle.GridlineColor,
-            StrokeThickness = ChartStyle.GridlineThickness
+            Stroke = ChartStyle.GridLineColor.ToSolidBrush(),
+            StrokeThickness = ChartStyle.GridlineWidth
         };
         AddGridlinePattern();
         _gridline.X1 = pt1.X;
@@ -1169,7 +1172,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         tb = new TextBlock
         {
             Text = ChartStyle.ZLabel,
-            Foreground = ChartStyle.LabelColor,
+            Foreground = ChartStyle.LabelColor.ToSolidBrush(),
             FontFamily = ChartStyle.LabelFont,
             FontSize = ChartStyle.LabelFontSize,
             FontWeight = FontWeights.Bold
@@ -1191,7 +1194,7 @@ public abstract class BaseChartBuilder : IChartBuilder
     {
         var pta = AddXAxisLabel();
 
-        // Add y axis label:
+        // Add y-axis label:
         var offset = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.25;
         //var offset1 = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.15;
         var labelSpace = offset;
@@ -1231,7 +1234,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         var tb = new TextBlock
         {
             Text = ChartStyle.YLabel,
-            Foreground = ChartStyle.LabelColor,
+            Foreground = ChartStyle.LabelColor.ToSolidBrush(),
             FontFamily = ChartStyle.LabelFont,
             FontSize = ChartStyle.LabelFontSize,
             FontWeight = FontWeights.Bold
@@ -1287,7 +1290,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         var tb = new TextBlock
         {
             Text = ChartStyle.XLabel,
-            Foreground = ChartStyle.LabelColor,
+            Foreground = ChartStyle.LabelColor.ToSolidBrush(),
             FontFamily = ChartStyle.LabelFont,
             FontSize = ChartStyle.LabelFontSize,
             FontWeight = FontWeights.Bold
@@ -1364,14 +1367,14 @@ public abstract class BaseChartBuilder : IChartBuilder
             var pt = new Point3D(_chartBoxCoordinate[2].X - xlabelSpace, _chartBoxCoordinate[2].Y - ylabelSpace, z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
-            var labelText = !string.IsNullOrEmpty(ChartStyle.NumberFormatZ)
-                ? z.ToString(ChartStyle.NumberFormatZ)
+            var labelText = !string.IsNullOrEmpty(ChartStyle.ZAxisNumberformat)
+                ? z.ToString(ChartStyle.ZAxisNumberformat)
                 : z.ToString(CultureInfo.InvariantCulture);
 
             tb = new TextBlock
             {
                 Text = labelText,
-                Foreground = ChartStyle.TickColor,
+                Foreground = ChartStyle.TickColor.ToSolidBrush(),
                 FontFamily = ChartStyle.TickFont,
                 FontSize = ChartStyle.TickFontSize,
                 TextAlignment = TextAlignment.Center
@@ -1425,14 +1428,14 @@ public abstract class BaseChartBuilder : IChartBuilder
             var pt = new Point3D(_chartBoxCoordinate[1].X + labelSpace, y, _chartBoxCoordinate[1].Z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
-            var labelText = !string.IsNullOrEmpty(ChartStyle.NumberFormatY)
-                ? y.ToString(ChartStyle.NumberFormatY)
+            var labelText = !string.IsNullOrEmpty(ChartStyle.YAxisNumberformat)
+                ? y.ToString(ChartStyle.YAxisNumberformat)
                 : y.ToString(CultureInfo.InvariantCulture);
 
             var tb = new TextBlock
             {
                 Text = labelText,
-                Foreground = ChartStyle.TickColor,
+                Foreground = ChartStyle.TickColor.ToSolidBrush(),
                 FontFamily = ChartStyle.TickFont,
                 FontSize = ChartStyle.TickFontSize,
                 TextAlignment = TextAlignment.Center
@@ -1470,14 +1473,14 @@ public abstract class BaseChartBuilder : IChartBuilder
             var pt = new Point3D(x, _chartBoxCoordinate[1].Y + labelSpace, _chartBoxCoordinate[1].Z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
-            var labelText = !string.IsNullOrEmpty(ChartStyle.NumberFormatX)
-                ? x.ToString(ChartStyle.NumberFormatX)
+            var labelText = !string.IsNullOrEmpty(ChartStyle.XAxisNumberformat)
+                ? x.ToString(ChartStyle.XAxisNumberformat)
                 : x.ToString(CultureInfo.InvariantCulture);
 
             var tb = new TextBlock
             {
                 Text = labelText,
-                Foreground = ChartStyle.TickColor,
+                Foreground = ChartStyle.TickColor.ToSolidBrush(),
                 FontFamily = ChartStyle.TickFont,
                 FontSize = ChartStyle.TickFontSize,
                 TextAlignment = TextAlignment.Center

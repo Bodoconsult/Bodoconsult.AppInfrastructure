@@ -8,14 +8,14 @@ using Bodoconsult.App.Wpf.Charting.Styling;
 namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;
 
 /// <summary>
-/// Handles the creation of a 3D mesh chart
+/// Handles the creation of a 3D mesh chart with waterfall effect
 /// </summary>
-public class MeshZChartHandler : BaseChartHandler
+public class MeshWaterfallChartHandler : BaseChartHandler
 {
     /// <summary>
     /// Default ctor
     /// </summary>
-    public MeshZChartHandler(ChartStyle chartStyle) : base(chartStyle)
+    public MeshWaterfallChartHandler(ChartStyle3D chartStyle) : base(chartStyle)
     { }
 
     /// <summary>
@@ -33,7 +33,7 @@ public class MeshZChartHandler : BaseChartHandler
 
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
-            var dsc = new MeshZChartBuilder(ChartStyle, canvas)
+            var dsc = new MeshWaterfallChartBuilder(ChartStyle, canvas)
             {
                 IsColormap = false,
                 IsHiddenLine = true,

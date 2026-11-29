@@ -9,6 +9,9 @@ using System.Windows.Shapes;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
+/// <summary>
+/// Builder for surface charts
+/// </summary>
 public class SurfaceChartBuilder : BaseChartBuilder
 {
     /// <summary>
@@ -16,7 +19,7 @@ public class SurfaceChartBuilder : BaseChartBuilder
     /// </summary>
     /// <param name="chartStyle">Current chart style</param>
     /// <param name="canvas">Current canvas</param>
-    public SurfaceChartBuilder(ChartStyle chartStyle, Canvas canvas) : base(chartStyle, canvas)
+    public SurfaceChartBuilder(ChartStyle3D chartStyle, Canvas canvas) : base(chartStyle, canvas)
     { }
 
     /// <summary>
@@ -31,8 +34,8 @@ public class SurfaceChartBuilder : BaseChartBuilder
 
         var pts1 = new Point3D[length0, length1];
         //double[,] zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = ds.ZDataMin();
-        ChartStyle.Zmax = ds.ZDataMax();
+        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
+        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
 
         for (var i = 0; i < length0; i++)
         {
@@ -55,8 +58,7 @@ public class SurfaceChartBuilder : BaseChartBuilder
         }
     }
 
-    private void CreateSurfaceWithInterpolation(int length0, int length1, Point3D[,] pts1, double zmin, double zmax,
-        DataSeriesSurface ds, Point3D[,] pts)
+    private void CreateSurfaceWithInterpolation(int length0, int length1, Point3D[,] pts1, double zmin, double zmax, DataSeries ds, Point3D[,] pts)
     {
         for (var i = 0; i < length0 - 1; i++)
         {
@@ -101,8 +103,7 @@ public class SurfaceChartBuilder : BaseChartBuilder
         }
     }
 
-    private void CreateSurfaceWithoutInterpolation(int length0, int length1, Point3D[,] pts, DataSeriesSurface ds,
-        Point3D[,] pts1, double zmin, double zmax)
+    private void CreateSurfaceWithoutInterpolation(int length0, int length1, Point3D[,] pts, DataSeries ds, Point3D[,] pts1, double zmin, double zmax)
     {
         for (var i = 0; i < length0 - 1; i++)
         {

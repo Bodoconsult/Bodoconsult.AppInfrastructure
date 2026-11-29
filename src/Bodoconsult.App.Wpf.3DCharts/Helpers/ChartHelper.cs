@@ -11,10 +11,46 @@ namespace Bodoconsult.App.Wpf.Charting.Helpers;
 public static class ChartHelper
 {
     /// <summary>
+    /// Get minimum value for z-axis
+    /// </summary>
+    /// <param name="pointArray">Array of 3D points</param>
+    /// <returns>Z-axis minimum value</returns>
+    public static double ZDataMin(Point3D[,] pointArray)
+    {
+        var zmin = double.PositiveInfinity;
+        for (var i = 0; i < pointArray.GetLength(0); i++)
+        {
+            for (var j = 0; j < pointArray.GetLength(1); j++)
+            {
+                zmin = Math.Min(zmin, pointArray[i, j].Z);
+            }
+        }
+        return zmin;
+    }
+
+    /// <summary>
+    /// Get maximum value for z axis
+    /// </summary>
+    /// <param name="pointArray">Array of 3D points</param>
+    /// <returns>Z-axis maximum value</returns>
+    public static double ZDataMax(Point3D[,] pointArray)
+    {
+        var zmax = double.NegativeInfinity;
+        for (var i = 0; i < pointArray.GetLength(0); i++)
+        {
+            for (var j = 0; j < pointArray.GetLength(1); j++)
+            {
+                zmax = Math.Max(zmax, pointArray[i, j].Z);
+            }
+        }
+        return zmax;
+    }
+
+    /// <summary>
     /// Get the eight points defining grid dimensions
     /// </summary>
     /// <returns>8 points defining the grid</returns>
-    public static Point3D[] GetGridPoints(ChartStyle chartStyle)
+    public static Point3D[] GetGridPoints(ChartStyle3D chartStyle)
     {
         var pta = new Point3D[8];
         pta[0] = new Point3D(chartStyle.Xmax, chartStyle.Ymin, chartStyle.Zmin);
@@ -32,7 +68,7 @@ public static class ChartHelper
     /// Get the coordinates of the chart box
     /// </summary>
     /// <returns>4 points defining the chart box</returns>
-    public static Point3D[] GetCoordinatesOfChartBox(ChartStyle chartStyle)
+    public static Point3D[] GetCoordinatesOfChartBox(ChartStyle3D chartStyle)
     {
         var pta = GetGridPoints(chartStyle);
 
@@ -77,7 +113,7 @@ public static class ChartHelper
     /// <param name="chartStyle">Chart style</param>
     /// <param name="transformationMatrix">Current transformation matrix</param>
     /// <returns>Normalized point</returns>
-    public static Point3D Normalize3D(Point3D pt, ChartStyle chartStyle, Matrix3D transformationMatrix)
+    public static Point3D Normalize3D(Point3D pt, ChartStyle3D chartStyle, Matrix3D transformationMatrix)
     {
         var result = new Point3D();
 

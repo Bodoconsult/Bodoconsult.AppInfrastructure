@@ -11,7 +11,7 @@ public interface IChartHandler
     /// <summary>
     /// Styling information and series data for the surface chart
     /// </summary>
-    ChartStyle ChartStyle { get; }
+    ChartStyle3D ChartStyle { get; }
 
     /// <summary>
     /// Draws the chart in a new canvas

@@ -14,7 +14,7 @@ public interface IChart3D
     /// <summary>
     /// Keeps the current <see cref="ChartStyle"/> object for the chart
     /// </summary>
-    ChartStyle ChartStyle { get; }
+    ChartStyle3D ChartStyle { get; }
 
     /// <summary>
     /// Load general data needed to draw the chart. 

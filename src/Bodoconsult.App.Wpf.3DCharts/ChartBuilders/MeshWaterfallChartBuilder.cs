@@ -11,16 +11,16 @@ using Bodoconsult.App.Wpf.Charting.Models;
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
 /// <summary>
-/// Builder for meshZ charts
+/// Builder for mesh charts with waterfall effect
 /// </summary>
-public class MeshZChartBuilder : BaseChartBuilder
+public class MeshWaterfallChartBuilder : BaseChartBuilder
 {
     /// <summary>
     /// Default ctor
     /// </summary>
     /// <param name="chartStyle">Current chart style</param>
     /// <param name="canvas">Current canvas</param>
-    public MeshZChartBuilder(ChartStyle chartStyle, Canvas canvas) : base(chartStyle, canvas)
+    public MeshWaterfallChartBuilder(ChartStyle3D chartStyle, Canvas canvas) : base(chartStyle, canvas)
     { }
 
     /// <summary>
@@ -33,8 +33,8 @@ public class MeshZChartBuilder : BaseChartBuilder
         var pts = Points;
         var pts1 = new Point3D[pts.GetLength(0), pts.GetLength(1)];
         var zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = ds.ZDataMin();
-        ChartStyle.Zmax = ds.ZDataMax();
+        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
+        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
 
         for (var i = 0; i < pts.GetLength(0); i++)
         {
