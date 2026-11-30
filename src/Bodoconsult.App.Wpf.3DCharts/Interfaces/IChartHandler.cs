@@ -3,9 +3,13 @@
 using System.IO;
 using System.Windows.Controls;
 using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
+/// <summary>
+/// Interface for chart handlers calling internally the real chart builder instances
+/// </summary>
 public interface IChartHandler
 {
     /// <summary>

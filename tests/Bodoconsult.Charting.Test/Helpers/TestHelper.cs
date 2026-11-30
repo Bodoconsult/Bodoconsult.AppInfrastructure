@@ -85,7 +85,7 @@ public static class TestHelper
 
         //
         chartData.ChartStyle  = chartStyle;
-        chartData.Copyright = "(c) Testfirma";
+        chartData.ChartStyle.Copyright = "(c) Testfirma";
 
     }
 

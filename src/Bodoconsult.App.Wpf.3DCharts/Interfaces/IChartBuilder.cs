@@ -6,22 +6,15 @@ using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
+/// <summary>
+/// Interface for chart builders containing the logic for chart creation
+/// </summary>
 public interface IChartBuilder
 {
     /// <summary>
     /// Brush used for color map
     /// </summary>
     ColormapBrush Colormap { get; set; }
-
-    /// <summary>
-    /// Show color map: true/false
-    /// </summary>
-    bool IsColormap { get; set; }
-
-    /// <summary>
-    /// Line hidden?
-    /// </summary>
-    bool IsHiddenLine { get; set; }
 
     /// <summary>
     /// The current canvas to draw in

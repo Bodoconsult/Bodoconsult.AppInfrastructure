@@ -76,7 +76,7 @@ public class BaseChart<T> : IChart where T : IChartItemData
     /// </summary>
     public virtual void AddTitle()
     {
-        Chart.Title(ChartData.Title);
+        Chart.Title(ChartData.ChartStyle.Title);
         //Chart.Axes.Title.FullFigureCenter = true;
 
         var title = Chart.Axes.Title.Label;
@@ -117,9 +117,9 @@ public class BaseChart<T> : IChart where T : IChartItemData
         // Titels for axis
 
         // X axis
-        var label = string.IsNullOrEmpty(ChartData.XLabelText)
+        var label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
             ? ChartData.PropertiesToUseForChart[0]
-            : ChartData.XLabelText;
+            : ChartData.ChartStyle.XLabel;
 
         var labelStyleX = Chart.Axes.Bottom.Label;
         labelStyleX.Text = label;
@@ -128,13 +128,13 @@ public class BaseChart<T> : IChart where T : IChartItemData
         labelStyleX.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
 
         // Y axis
-        if (string.IsNullOrEmpty(ChartData.YLabelText))
+        if (string.IsNullOrEmpty(ChartData.ChartStyle.YLabel))
         {
             label = ChartData.PropertiesToUseForChart.Count > 1 ? ChartData.PropertiesToUseForChart[1] : string.Empty;
         }
         else
         {
-            label = ChartData.YLabelText;
+            label = ChartData.ChartStyle.YLabel;
         }
 
         if (string.IsNullOrEmpty(label))
@@ -170,7 +170,6 @@ public class BaseChart<T> : IChart where T : IChartItemData
             {
                 return null;
             }
-
         }
     }
 

@@ -3,6 +3,7 @@
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
 using Bodoconsult.App.Wpf.Charting.Models;
 using System.Windows.Media.Media3D;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
@@ -20,7 +21,7 @@ public static class DataHelper
                 Elevation = 30,
                 Azimuth = -37,
                 Title = "Risikoanalyse Projekt Infrastruktur XY",
-                IsColorBar = true,
+                IsColormap = true,
                 XLabel = "Absatz",
                 YLabel = "Betriebskosten",
                 ZLabel = "Wahrscheinlichkeit"
@@ -46,7 +47,7 @@ public static class DataHelper
                 Elevation = 30,
                 Azimuth = -37,
                 Title = "Risikoanalyse Projekt Infrastruktur XY",
-                IsColorBar = true,
+                IsColormap = true,
                 XLabel = "Absatz",
                 YLabel = "Betriebskosten",
                 ZLabel = "Wahrscheinlichkeit",
@@ -78,7 +79,7 @@ public static class DataHelper
         model.Elevation = 30;
         model.Azimuth = -37;
         model.Title = "Ertrag in Abhängigkeit von Nutzungsentgelt und Betriebskosten";
-        model.IsColorBar = true;
+        model.IsColormap = true;
         model.XLabel = "Nutzungsentgelte [%]";
         model.YLabel = "Betriebskosten [%]";
         model.ZLabel = "Ertrag [%]";

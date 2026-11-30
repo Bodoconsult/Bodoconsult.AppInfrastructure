@@ -33,10 +33,10 @@ public class SurfaceWaterfallChartHandler : BaseChartHandler
 
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
+            //ChartStyle.IsHiddenLine = true;
+
             var dsc = new SurfaceWaterfallChartBuilder(ChartStyle, canvas)
             {
-                IsColormap = false,
-                IsHiddenLine = true,
                 Colormap = { ColormapBrushType = ColormapBrush.ColormapBrushEnum.Jet }
             };
             dsc.CreateChart();

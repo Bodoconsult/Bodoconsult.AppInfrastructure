@@ -31,12 +31,15 @@ public class MeshWaterfallChartHandler : BaseChartHandler
             return null;
         }
 
+
+
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
+            ChartStyle.IsHiddenLine = false;
+            ChartStyle.IsColormap = false;
+
             var dsc = new MeshWaterfallChartBuilder(ChartStyle, canvas)
             {
-                IsColormap = false,
-                IsHiddenLine = true,
                 Colormap = { ColormapBrushType = ColormapBrush.ColormapBrushEnum.Jet }
             };
             dsc.CreateChart();

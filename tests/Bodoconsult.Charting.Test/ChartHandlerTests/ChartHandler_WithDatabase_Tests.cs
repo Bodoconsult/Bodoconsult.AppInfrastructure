@@ -37,12 +37,15 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Jahre",
-            YLabelText = "Anteil in %",
             FileName = fileName,
             ChartType = ChartType.LineChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Jahre",
+                YLabel = "Anteil in %"
+            }
             //PaperColor = Color.Red
         };
 
@@ -83,12 +86,15 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Monate",
-            YLabelText = "Wert",
             FileName = fileName,
             ChartType = ChartType.LineChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Monate",
+                YLabel = "Wert"
+            }
             //PaperColor = Color.Red
         };
 
@@ -119,12 +125,15 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Monate",
-            YLabelText = "Wert",
             FileName = fileName,
             ChartType = ChartType.LineChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Monate",
+                YLabel = "Wert"
+            }
             //PaperColor = Color.Red
         };
 
@@ -155,12 +164,15 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            //XLabelText = "Anlageklassen",
-            //YLabelText = "Anteil in %",
             FileName = fileName,
             ChartType = ChartType.PointChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            }
             //PaperColor = Color.Red
         };
 
@@ -178,12 +190,9 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.StartFile(fileName);
     }
 
-
-
     [Test]
     public void TestRealLife_Chart60001()
     {
-
         var fileName = Path.Combine(TestHelper.TestResultPath, "ScottPlott_Chart60001.png");
 
         if (File.Exists(fileName))
@@ -193,12 +202,15 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
             FileName = fileName,
             ChartType = ChartType.LineChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            }
             //PaperColor = Color.Red
         };
 
@@ -216,9 +228,6 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.StartFile(fileName);
     }
 
-
-
-
     [Test]
     public void TestRealLife_Chart60002()
     {
@@ -232,12 +241,15 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            //XLabelText = "Anlageklassen",
-            //YLabelText = "Anteil in %",
             FileName = fileName,
             ChartType = ChartType.StackedColumnChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                //XLabel = "Anlageklassen",
+                //YLabel = "Anteil in %"
+            }
             //PaperColor = Color.Red
         };
 
@@ -255,11 +267,9 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.StartFile(fileName);
     }
 
-
     [Test]
     public void TestRealLife_Chart60002_Barchart()
     {
-
         var fileName = Path.Combine(TestHelper.TestResultPath, "ScottPlott_Chart60012.png");
 
         if (File.Exists(fileName))
@@ -269,10 +279,13 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            //XLabelText = "Anlageklassen",
-            //YLabelText = "Anteil in %",
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                //XLabel = "Anlageklassen",
+                //YLabel = "Anteil in %"
+            },
             FileName = fileName,
             ChartType = ChartType.StackedBarChart,
             //PaperColor = Color.Red
@@ -305,10 +318,13 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            //XLabelText = "Anlageklassen",
-            //YLabelText = "Anteil in %",
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                //XLabel = "Anlageklassen",
+                //YLabel = "Anteil in %"
+            },
             FileName = fileName,
             ChartType = ChartType.StackedColumn100Chart,
             //PaperColor = Color.Red
@@ -341,10 +357,13 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            },
             FileName = fileName,
             ChartType = ChartType.PieChart,
             //PaperColor = Color.Red
@@ -411,10 +430,13 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            },
             FileName = fileName,
             ChartType = ChartType.ColumnChart,
             //PaperColor = Color.Red

@@ -15,7 +15,6 @@ namespace Bodoconsult.Charting.Test.ChartHandlerTests;
 
 public class ChartHandler_NoDatabase_LowRes_Tests : BaseChartHandlerTests
 {
-
     public ChartHandler_NoDatabase_LowRes_Tests()
     {
         HighResolution = false;
@@ -36,27 +35,27 @@ public class ChartHandler_NoDatabase_LowRes_Tests : BaseChartHandlerTests
 
         // Assert
         Assert.That(result.ChartData, Is.SameAs(data));
-
     }
 
     [Test]
     public void BarChart_AsJpeg()
     {
-
         var fileName = Path.Combine(TestHelper.TestResultPath, "ScottPlott_BarChart.jpg");
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
-
             FileName = fileName,
             ChartType = ChartType.BarChart,
-            Quality = 60
+            Quality = 60,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -73,5 +72,4 @@ public class ChartHandler_NoDatabase_LowRes_Tests : BaseChartHandlerTests
 
         TestHelper.StartFile(fileName);
     }
-
 }

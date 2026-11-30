@@ -122,9 +122,9 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
         // Titels for axis
 
         // X axis: write y value as x title
-        var label = string.IsNullOrEmpty(ChartData.YLabelText)
+        var label = string.IsNullOrEmpty(ChartData.ChartStyle.YLabel)
             ? ChartData.PropertiesToUseForChart[1]
-            : ChartData.YLabelText;
+            : ChartData.ChartStyle.YLabel;
 
         var labelStyle = Chart.Axes.Bottom.Label;
         labelStyle.Text = label;
@@ -133,9 +133,9 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
         labelStyle.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
 
         // Y axis: write x value as x title
-        label = string.IsNullOrEmpty(ChartData.XLabelText)
+        label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
             ? ChartData.PropertiesToUseForChart[0]
-            : ChartData.XLabelText;
+            : ChartData.ChartStyle.XLabel;
 
         labelStyle = Chart.Axes.Left.Label;
         labelStyle.Text = label;

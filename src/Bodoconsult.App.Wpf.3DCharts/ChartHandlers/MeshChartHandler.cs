@@ -33,10 +33,11 @@ public class MeshChartHandler : BaseChartHandler
 
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
+            ChartStyle.IsHiddenLine = false;
+            ChartStyle.IsColormap = false;
+
             var dsc = new MeshChartBuilder(ChartStyle, canvas)
             {
-                IsColormap = false,
-                IsHiddenLine = true,
                 Colormap = { ColormapBrushType = ColormapBrush.ColormapBrushEnum.Jet }
             };
             dsc.CreateChart();

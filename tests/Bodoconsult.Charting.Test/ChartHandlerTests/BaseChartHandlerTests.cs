@@ -21,7 +21,6 @@ public abstract class BaseChartHandlerTests
     [Test]
     public void StackedBarChart_AsPng()
     {
-
         // const string sql = "EXEC Vermoegen_Db.[dbo].SetFinDBUser 'bodoprivate' exec Vermoegen_Db.[dbo].[GetAnteilswerte] 120, 1";
         var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_StackedBarChart.png");
 
@@ -29,13 +28,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteilswert",
             FileName = fileName,
             ChartType = ChartType.StackedBarChart,
-
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteilswert"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data);
@@ -56,7 +57,6 @@ public abstract class BaseChartHandlerTests
     [Test]
     public void StackedColumnChart_AsPng()
     {
-
         //const string sql = "EXEC Vermoegen_Db.[dbo].SetFinDBUser 'bodoprivate' exec Vermoegen_Db.[dbo].[GetAnteilswerte] 120, 1";
 
         var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_StackedColumnChart.png");
@@ -65,13 +65,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteilswert",
             FileName = fileName,
             ChartType = ChartType.StackedColumnChart,
-
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteilswert"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data);
@@ -100,12 +102,16 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteilswert",
+
             FileName = fileName,
             ChartType = ChartType.StackedColumn100Chart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteilswert"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data);
@@ -132,11 +138,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            YLabelText = "Anteil in %",
+
             FileName = fileName,
             ChartType = ChartType.PieChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                YLabel = "Anteil in %"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -162,12 +172,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Risiko in %",
-            YLabelText = "Rendite in %",
             FileName = fileName,
             ChartType = ChartType.PointChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Risiko in %",
+                YLabel = "Rendite in %"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -195,13 +208,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Risiko",
-            YLabelText = "Rendite",
             FileName = fileName,
             ChartType = ChartType.PointChart,
-
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Risiko",
+                YLabel = "Rendite"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -233,14 +248,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
-
             FileName = fileName,
             ChartType = ChartType.BarChart,
-
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -268,17 +284,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
-
-
             FileName = fileName,
             ChartType = ChartType.ColumnChart,
-
-
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -304,12 +318,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteilwert",
             FileName = fileName,
             ChartType = ChartType.LineChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteilwert"
+            }
             //PaperColor = Color.Red
         };
 
@@ -337,8 +354,6 @@ public abstract class BaseChartHandlerTests
         TestHelper.StartFile(fileName);
     }
 
-
-
     [Test]
     public void LineChart_SmallValues_AsPng()
     {
@@ -349,13 +364,15 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
             FileName = fileName,
             ChartType = ChartType.LineChart,
-
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
@@ -393,20 +410,23 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Histogram",
-            Copyright = "Testfirma",
-            XLabelText = "Klasse",
-            YLabelText = "Anzahl",
-
             FileName = fileName,
-            ChartType = ChartType.Histogram
+            ChartType = ChartType.Histogram,
+            ChartStyle =
+            {
+                Title = "Histogram",
+                Copyright = "Testfirma",
+                XLabel = "Klasse",
+                YLabel = "Anzahl",
+                XAxisNumberformat = "0.0%",
+                YAxisNumberformat = "0.0%"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.ChartSampleHistogram(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "0.0%";
-        data.ChartStyle.YAxisNumberformat = "0.0%";
+
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -434,19 +454,23 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-            Title = "Test portfolio",
-            Copyright = "Testfirma",
-            XLabelText = "Anlageklassen",
-            YLabelText = "Anteil in %",
             FileName = fileName,
-            ChartType = ChartType.LineChart
+            ChartType = ChartType.LineChart,
+            ChartStyle =
+            {
+                Title = "Test portfolio",
+                Copyright = "Testfirma",
+                XLabel = "Anlageklassen",
+                YLabel = "Anteil in %",
+                XAxisNumberformat = "0.0%",
+                YAxisNumberformat = "0.0%"
+            }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.ChartSampleSmallValues(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "0,0%";
-        data.ChartStyle.YAxisNumberformat = "0,0%";
+
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -651,16 +675,17 @@ public abstract class BaseChartHandlerTests
 
         var data = new ChartData
         {
-
-            Title = "Return",
-            Copyright = "Testfirma",
-            XLabelText = "Periods",
-            YLabelText = "Return in %",
-
             DataSource = TestDataHelper.ChartSampleStockChart(),
 
             FileName = fileName,
             ChartType = ChartType.StockChart,
+            ChartStyle =
+            {
+                Title = "Return",
+                Copyright = "Testfirma",
+                XLabel = "Periods",
+                YLabel = "Return in %"
+            }
             //YAxisNumberformat = "0"
         };
 
@@ -682,7 +707,5 @@ public abstract class BaseChartHandlerTests
         x.Export();
 
         TestHelper.StartFile(fileName);
-
     }
-
 }

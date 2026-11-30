@@ -2,6 +2,7 @@
 
 using System.Windows.Media.Media3D;
 using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.Helpers;
 
@@ -136,7 +137,7 @@ public static class ChartHelper
             yShift = 0.95;
             yScale = 1;
         }
-        if (chartStyle.IsColorBar)
+        if (chartStyle.IsColormap)
         {
             xShift = 0.95;
             xScale = 0.9;

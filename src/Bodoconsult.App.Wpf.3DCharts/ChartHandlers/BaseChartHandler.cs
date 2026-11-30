@@ -10,6 +10,7 @@ using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Styling;
 using Bodoconsult.App.Wpf.Extensions;
 using Bodoconsult.App.Wpf.Helpers;
 using Color = System.Windows.Media.Color;
@@ -103,7 +104,7 @@ public abstract class BaseChartHandler : IChartHandler
                 (int)ChartStyle.Height,
                 WpfHelper.ImageFormat.Png);
 
-            var image = RoundCorners(System.Drawing.Image.FromStream(erg), 50);
+            var image = RoundCorners(System.Drawing.Image.FromStream(erg), ChartStyle.ChartBorderCornerRadius);
             erg.Close();
 
             erg = new MemoryStream();

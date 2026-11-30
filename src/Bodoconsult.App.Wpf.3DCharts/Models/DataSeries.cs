@@ -19,7 +19,7 @@ public class DataSeries
     /// <summary>
     /// Line color to use for series
     /// </summary>
-    public Brush LineColor { get; set; } = new SolidColorBrush(Colors.Black);
+    public Brush LineColor { get; set; } = new SolidColorBrush(Colors.DarkGray);
 
     /// <summary>
     /// Line usde for series
@@ -29,7 +29,7 @@ public class DataSeries
     /// <summary>
     /// Line width for series
     /// </summary>
-    public double LineThickness { get; set; } = 1;
+    public double LineThickness { get; set; } = 0.5;
 
     /// <summary>
     /// Line pattern to use for series

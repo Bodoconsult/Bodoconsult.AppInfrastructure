@@ -171,9 +171,9 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
         // Titels for axis
 
         // X axis
-        var label = string.IsNullOrEmpty(ChartData.XLabelText)
+        var label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
             ? ChartData.PropertiesToUseForChart[0]
-            : ChartData.XLabelText;
+            : ChartData.ChartStyle.XLabel;
 
         var labelStyle = Chart.Axes.Bottom.Label;
         labelStyle.Text = label;
@@ -183,9 +183,9 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
         labelStyle.Padding = 5;
 
         // Y axis
-        label = string.IsNullOrEmpty(ChartData.YLabelText)
+        label = string.IsNullOrEmpty(ChartData.ChartStyle.YLabel)
             ? ChartData.PropertiesToUseForChart[1]
-            : ChartData.YLabelText;
+            : ChartData.ChartStyle.YLabel;
 
         labelStyle = Chart.Axes.Left.Label;
         labelStyle.Text = label;

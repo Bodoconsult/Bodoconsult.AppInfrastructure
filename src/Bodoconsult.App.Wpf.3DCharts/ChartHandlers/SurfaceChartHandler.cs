@@ -33,10 +33,10 @@ public class SurfaceChartHandler : BaseChartHandler
         
         System.Windows.Application.Current.Dispatcher.Invoke(() =>
         {
+            ChartStyle.IsHiddenLine = true;
+
             var dsc = new SurfaceChartBuilder(ChartStyle, canvas)
             {
-                IsColormap = false,
-                IsHiddenLine = true,
                 Colormap = { ColormapBrushType = ColormapBrush.ColormapBrushEnum.Jet }
             };
             dsc.CreateChart();

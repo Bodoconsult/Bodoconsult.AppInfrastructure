@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using Bodoconsult.App.Wpf.Charting.Helpers;
 using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
@@ -81,13 +82,13 @@ public class MeshChartBuilder : BaseChartBuilder
                 plg.Stroke = Brushes.Black;
                 plg.StrokeThickness = ds.LineThickness;
                 plg.Fill = Brushes.White;
-                if (!IsHiddenLine)
+                if (!ChartStyle.IsHiddenLine)
                 {
                     plg.Fill = Brushes.Transparent;
                 }
-                if (IsColormap)
+                if (ChartStyle.IsColormap)
                 {
-                    plg.Stroke = GetBrush(zValues[ii, jj], ChartStyle.Zmin, ChartStyle.Zmax);
+                    plg.Stroke = GetBrushDependingOnValue(zValues[ii, jj], ChartStyle.Zmin, ChartStyle.Zmax);
                 }
                 ChartCanvas.Children.Add(plg);
             }

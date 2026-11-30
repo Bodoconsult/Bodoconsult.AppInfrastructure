@@ -22,7 +22,6 @@ public class ColumnChart<T> : BaseChart<T> where T : IChartItemData
     /// </summary>
     public override void CreateChart()
     {
-
         //var style = ChartData.ChartStyle;
 
         _labels = new string[ChartData.DataSource.Count];
@@ -64,8 +63,6 @@ public class ColumnChart<T> : BaseChart<T> where T : IChartItemData
             values9[index] = item.YValue9;
             values10[index] = item.YValue10;
         }
-
-
 
         if (values1.Any(x => Math.Abs(x) > 0.0000001)) PlotBar(indexers, values1);
         if (values2.Any(x => Math.Abs(x) > 0.0000001)) PlotBar(indexers, values2);
@@ -158,6 +155,4 @@ public class ColumnChart<T> : BaseChart<T> where T : IChartItemData
             Chart.Axes.Bottom.MajorTickStyle.Length = 0;
         };
     }
-
-
 }

@@ -54,7 +54,7 @@ public class MonteCarloTimePathSurfaceChart : BaseSurfaceChart
     {
         var ds = ChartStyle.DataSeries;
 
-        ChartStyle.NumberFormatX = "#,##0.0";
+        ChartStyle.XAxisNumberformat = "#,##0.0";
         ChartStyle.Xmin = Xmin;
         ChartStyle.Xmax = Xmax;
         ChartStyle.Ymin = Ymin;

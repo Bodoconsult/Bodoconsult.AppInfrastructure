@@ -3,6 +3,7 @@
 using Bodoconsult.App.Wpf.Charting.Models;
 using System.IO;
 using System.Windows.Controls;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
@@ -33,20 +34,20 @@ public interface IChart3D
     /// <param name="path"></param>
     /// <param name="width">width in pixels</param>
     /// <param name="height">height in pixels</param>
-    void ExportChartAsPng(string path, double width=1024, double height=768);
+    void ExportChartAsPng(string path, int width=1024, int height=768);
 
     /// <summary>
     /// Export the chart as PNG file
     /// </summary>
     /// <param name="width">width in pixels</param>
     /// <param name="height">height in pixels</param>
-    MemoryStream? ExportChartAsStream(double width=1024, double height=768);
+    MemoryStream? ExportChartAsStream(int width=1024, int height=768);
 
     /// <summary>
     /// Draw chart in a canvas
     /// </summary>
     /// <returns></returns>
-    Canvas? ExportAsCanvas(double width=1024, double height=768);
+    Canvas? ExportAsCanvas(int width=1024, int height=768);
 
     /// <summary>
     /// Draw surface chart directly into a canvas to show in WPF UI

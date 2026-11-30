@@ -148,11 +148,6 @@ public class ChartStyle: ICloneable
     /// </summary>
     public int SeriesLineWidth { get; set; }
 
-    ///// <summary>
-    ///// Export charts in high quality
-    ///// </summary>
-    //public bool HighQuality { get; set; }
-
     /// <summary>
     /// Base font size used for the charts. Use <see cref="TitleFontSizeDelta"/>, <see cref="CopyrightFontSizeDelta"/>, <see cref="AxisLabelFontSizeDelta"/>, <see cref="LegendFontSizeDelta"/>
     /// and <see cref="AxisTitleFontSizeDelta"/> to adjusted font sizes for certain elements relative to base font size
@@ -180,11 +175,6 @@ public class ChartStyle: ICloneable
     public int Width { get; set; } = 900;
 
     /// <summary>
-    /// Template file name without path (template must be placed in subfolder \Template)
-    /// </summary>
-    public string Template { get; set; } = "default.xml";
-
-    /// <summary>
     /// Numberformat used to format values of YAxis (based on en-US culture)
     /// </summary>
     public string YAxisNumberformat { get; set; } = "#,##0";
@@ -202,7 +192,7 @@ public class ChartStyle: ICloneable
     /// <summary>
     /// Copyright to print on the chart
     /// </summary>
-    public string Copyright { get; set; } = string.Empty;
+    public string Copyright { get; set; } = "Bodoconsult GmbH";
 
     /// <summary>
     /// x-axis label
@@ -218,11 +208,6 @@ public class ChartStyle: ICloneable
     /// Radius in pixels for the border corners. If no rounded corners requested for the chart, set BorderCornerRadius=0
     /// </summary>
     public int ChartBorderCornerRadius { get; set; } = 20;
-
-    /// <summary>
-    /// MS Chart have unrequested margin bottom. With CorrectiveFactor measured in pixels you can remove this margin. Margin is size dependent.
-    /// </summary>
-    public int CorrectiveFactor { get; set; } = 5;
 
     /// <summary>
     /// Width of the surrounding border of the chart
@@ -303,11 +288,10 @@ public class ChartStyle: ICloneable
     /// </summary>
     public TypoColor TickColor { get; set; } = TypoColors.Black;
 
-
     /// <summary>
     /// Create a shallow clone of the object
     /// </summary>
-    /// <returns></returns>
+    /// <returns>Cloned object</returns>
     public object Clone()
     {
         return MemberwiseClone();

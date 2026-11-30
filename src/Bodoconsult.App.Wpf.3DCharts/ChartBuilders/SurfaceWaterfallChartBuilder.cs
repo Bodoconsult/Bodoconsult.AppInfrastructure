@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
@@ -48,7 +49,7 @@ public class SurfaceWaterfallChartBuilder : BaseChartBuilder
                     jj = pts.GetLength(1) - 1 - j;
                 }
             }
-            else if (ChartStyle.Elevation < 0)
+            else
             {
                 jj = pts.GetLength(1) - 1 - j;
                 if (ChartStyle.Azimuth is >= -90 and < 90)
@@ -89,9 +90,9 @@ public class SurfaceWaterfallChartBuilder : BaseChartBuilder
                     Stroke = Brushes.Black,
                     StrokeThickness = ds.LineThickness
                 };
-                if (IsColormap)
+                if (ChartStyle.IsColormap)
                 {
-                    line.Stroke = GetBrush(i < pt3.Length - 1 ? zValues[i] : zValues[i - 1], ChartStyle.Zmin, ChartStyle.Zmax);
+                    line.Stroke = GetBrushDependingOnValue(i < pt3.Length - 1 ? zValues[i] : zValues[i - 1], ChartStyle.Zmin, ChartStyle.Zmax);
                 }
                 line.X1 = pta[i - 1].X;
                 line.Y1 = pta[i - 1].Y;

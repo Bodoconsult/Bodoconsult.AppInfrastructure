@@ -4,15 +4,15 @@ using System.Windows;
 using System.Windows.Media;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
+using Bodoconsult.App.Wpf.Charting.Models;
 
-namespace Bodoconsult.App.Wpf.Charting.Models;
+namespace Bodoconsult.App.Wpf.Charting.Styling;
 
 /// <summary>
-/// 
+/// Chartstyle enhancements for 3D charts
 /// </summary>
 public class ChartStyle3D: ChartStyle
 {
-
     #region Ctor
 
     /// <summary>
@@ -58,19 +58,9 @@ public class ChartStyle3D: ChartStyle
     public DataSeries DataSeries { get; set; } = new();
 
     /// <summary>
-    /// Background for the chart
-    /// </summary>
-    public TypoBrush Background { get; set; }
-
-    /// <summary>
     /// Numberformat to use for z-axis labels only: default is value of <see cref="ChartStyle.XAxisNumberformat"/>
     /// </summary>
     public string ZAxisNumberformat { get; set; } = "#,##0.00";
-
-    /// <summary>
-    /// Show color bar
-    /// </summary>
-    public bool IsColorBar { get; set; }
 
     /// <summary>
     /// Axis pattern
@@ -177,6 +167,16 @@ public class ChartStyle3D: ChartStyle
     /// Number of interpolation steps between to values. Default 2
     /// </summary>
     public int NumberOfInterpolations { get; set; } = 2;
+
+    /// <summary>
+    /// Show color map: true/false. Default: false
+    /// </summary>
+    public bool IsColormap { get; set; } = false;
+
+    /// <summary>
+    /// Line hidden?
+    /// </summary>
+    public bool IsHiddenLine { get; set; }
 
     #endregion
 }

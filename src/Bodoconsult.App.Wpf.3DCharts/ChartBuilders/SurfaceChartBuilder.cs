@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
@@ -98,6 +99,11 @@ public class SurfaceChartBuilder : BaseChartBuilder
                 plg.Points.Add(new Point(pts[ii, j + 1].X, pts[ii, j + 1].Y));
                 plg.Points.Add(new Point(pts[ii + 1, j + 1].X, pts[ii + 1, j + 1].Y));
                 plg.Points.Add(new Point(pts[ii + 1, j].X, pts[ii + 1, j].Y));
+
+                plg.StrokeThickness = ds.LineThickness;
+                plg.Stroke = ds.LineColor;
+                plg.Fill = GetBrushDependingOnValue(pts1[ii, j].Z, ChartStyle.Zmin, ChartStyle.Zmax);
+
                 ChartCanvas.Children.Add(plg);
             }
         }
@@ -139,7 +145,7 @@ public class SurfaceChartBuilder : BaseChartBuilder
 
                 plg.StrokeThickness = ds.LineThickness;
                 plg.Stroke = ds.LineColor;
-                plg.Fill = GetBrush(pts1[ii, jj].Z, ChartStyle.Zmin, ChartStyle.Zmax);
+                plg.Fill = GetBrushDependingOnValue(pts1[ii, jj].Z, ChartStyle.Zmin, ChartStyle.Zmax);
                 ChartCanvas.Children.Add(plg);
             }
         }

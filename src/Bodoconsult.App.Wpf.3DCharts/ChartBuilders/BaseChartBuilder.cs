@@ -59,16 +59,6 @@ public abstract class BaseChartBuilder : IChartBuilder
     public ColormapBrush Colormap { get; set; } = new();
 
     /// <summary>
-    /// Show color map: true/false
-    /// </summary>
-    public bool IsColormap { get; set; } = true;
-
-    /// <summary>
-    /// Line hidden?
-    /// </summary>
-    public bool IsHiddenLine { get; set; }
-
-    /// <summary>
     /// The current canvas to draw in
     /// </summary>
     public Canvas ChartCanvas { get; }
@@ -114,16 +104,16 @@ public abstract class BaseChartBuilder : IChartBuilder
             //Canvas.Width = Width;
             //Canvas.Height = Height;
 
-            ChartCanvas.Background = ChartStyle.Background.ToSolidBrush();
+            ChartCanvas.Background = ChartStyle.BackgroundColor.ToSolidBrush();
 
-            if (!Equals(ChartStyle.Background.TypoColor, TypoColors.Transparent))
+            if (!Equals(ChartStyle.BackgroundColor, TypoColors.Transparent))
             {
                 var rect = new Rectangle
                 {
                     Width = ChartStyle.Width,
                     Height = ChartStyle.Height,
-                    Fill = ChartStyle.Background.ToSolidBrush(),
-                    Stroke = ChartStyle.Background.ToSolidBrush(),
+                    Fill = ChartStyle.BackgroundColor.ToSolidBrush(),
+                    Stroke = ChartStyle.BackgroundColor.ToSolidBrush(),
                 };
 
                 ChartCanvas.Children.Add(rect);
@@ -218,8 +208,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         {
             Width = ChartStyle.Width * (1 - 2 * marginX),
             Height = ChartStyle.Height - top - 0.025 * ChartStyle.Height,
-            Fill = ChartStyle.ChartAreaBackground.ToSolidBrush(),
-            Stroke = ChartStyle.ChartAreaBackground.ToSolidBrush()
+            Fill = GetBrush(ChartStyle.BackgroundColor, ChartStyle.BackgroundSecondColor, ChartStyle.BackGradientStyle),
+            Stroke = ChartStyle.BackgroundColor.ToSolidBrush()
         };
 
         ChartCanvas.Children.Add(rect);
@@ -229,6 +219,25 @@ public abstract class BaseChartBuilder : IChartBuilder
 
         // Copyright
         AddCopyright(rect, top);
+    }
+        
+    private static Brush GetBrush(TypoColor color, TypoColor secondColor, GradientStyle gradientStyle)
+    {
+        if (gradientStyle == GradientStyle.None || secondColor.Equals(TypoColors.Transparent) || color.Equals(secondColor))
+        {
+            return color.ToSolidBrush();
+        }
+
+        var brush = new LinearGradientBrush
+        {
+            StartPoint = new Point(0, 0),
+            EndPoint = new Point(0, 1)
+        };
+
+        brush.GradientStops.Add(new GradientStop(color.ToColor(), 0.0));
+        brush.GradientStops.Add(new GradientStop(secondColor.ToColor(), 1.0));
+
+        return brush;
     }
 
     private void AddCopyright(Rectangle rect, double top)
@@ -260,7 +269,7 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// <param name="zmax">Maximum z value</param>
     public void AddColorBar(double zmin, double zmax)
     {
-        if (!ChartStyle.IsColorBar || !IsColormap)
+        if (!ChartStyle.IsColormap)
         {
             return;
         }
@@ -288,7 +297,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
         for (var i = 0; i < 63; i++)
         {
-            var brush = GetBrush(pts[i].Z, zmin, zmax);
+            var brush = GetBrushDependingOnValue(pts[i].Z, zmin, zmax);
             var y1 = y + height - (pts[i].Z - zmin) * height / (zmax - zmin);
             var y2 = y + height - (pts[i + 1].Z - zmin) * height / (zmax - zmin);
             var plg = new Polygon();
@@ -348,13 +357,13 @@ public abstract class BaseChartBuilder : IChartBuilder
     }
 
     /// <summary>
-    /// 
+    /// Get the brush depending on the color map
     /// </summary>
-    /// <param name="z"></param>
-    /// <param name="zmin"></param>
-    /// <param name="zmax"></param>
-    /// <returns></returns>
-    public SolidColorBrush GetBrush(double z, double zmin, double zmax)
+    /// <param name="z">Current z value</param>
+    /// <param name="zmin">Minimum z value</param>
+    /// <param name="zmax">Maximum z value</param>
+    /// <returns>Solid color brush</returns>
+    public SolidColorBrush GetBrushDependingOnValue(double z, double zmin, double zmax)
     {
         Colormap.Ydivisions = (int)((zmax - zmin) / (Colormap.ColormapLength - 1));
         Colormap.Ymin = zmin;
@@ -417,7 +426,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             for (var j = 0; j < npoints; j++)
             {
                 var plg = new Polygon();
-                Brush brush = GetBrush(pts1[i, j].Z, zmin, zmax);
+                Brush brush = GetBrushDependingOnValue(pts1[i, j].Z, zmin, zmax);
                 plg.Fill = brush;
                 plg.StrokeThickness = 0.1;
                 plg.Stroke = brush;
@@ -1046,7 +1055,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         //_chartStyle.ChartAreaBackground
         var polygon = new Polygon
         {
-            Fill = ChartStyle.DataAreaBackground
+            Fill = ChartStyle.BackgroundColor.ToSolidBrush()
         };
         polygon.Points.Add(new Point(point1.X, point1.Y));
         polygon.Points.Add(new Point(point2.X, point2.Y));

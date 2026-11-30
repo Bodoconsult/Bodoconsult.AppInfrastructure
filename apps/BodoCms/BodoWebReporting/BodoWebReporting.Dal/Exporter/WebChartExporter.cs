@@ -137,12 +137,14 @@ public class WebChartExporter
                     chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
                     {
                         ChartStyle = Typography.ChartStyle,
-                        Title = WebChart.Title,
-                        Copyright = $"© {WebChart.Copyright}",
-                        YLabelText = WebChart.YUnit,
+      
                         FileName = WebChart.FileName,
                         ChartType = WebChart.ChartType
                     };
+
+                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
+                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
+                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartUtility.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
@@ -154,12 +156,13 @@ public class WebChartExporter
                     chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
                     {
                         ChartStyle = Typography.ChartStyle,
-                        Title = WebChart.Title,
-                        Copyright = $"© {WebChart.Copyright}",
-                        YLabelText = WebChart.YUnit,
                         FileName = WebChart.FileName,
                         ChartType = WebChart.ChartType
                     };
+
+                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
+                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
+                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartUtility.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
@@ -168,12 +171,13 @@ public class WebChartExporter
                     chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
                     {
                         ChartStyle = Typography.ChartStyle,
-                        Title = WebChart.Title,
-                        Copyright = $"© {WebChart.Copyright}",
-                        YLabelText = WebChart.YUnit,
                         FileName = WebChart.FileName,
                         ChartType = WebChart.ChartType
                     };
+
+                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
+                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
+                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartUtility.DataTableToPieChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
@@ -182,12 +186,13 @@ public class WebChartExporter
                     chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
                     {
                         ChartStyle = Typography.ChartStyle,
-                        Title = WebChart.Title,
-                        Copyright = $"© {WebChart.Copyright}",
-                        YLabelText = WebChart.YUnit,
                         FileName = WebChart.FileName,
                         ChartType = WebChart.ChartType
                     };
+
+                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
+                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
+                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartUtility.DataTableToPointChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 

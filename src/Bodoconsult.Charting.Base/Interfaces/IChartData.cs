@@ -8,7 +8,7 @@ namespace Bodoconsult.Charting.Base.Interfaces;
 /// <summary>
 /// Interface for all data needed for a chart to be created
 /// </summary>
-public interface IChartData
+public interface IChartData: ICloneable
 {
     /// <summary>
     /// Data source to be shown in the chart
@@ -36,50 +36,40 @@ public interface IChartData
     /// </summary>
     IList<string> PropertiesToUseForChart { get; set; }
 
-
     /// <summary>
     /// Contains all the labels used for legends in a chart
     /// </summary>
     IList<string> LabelsForSeries { get; set; }
 
-
-    /// <summary>
-    /// Title to print on the chart
-    /// </summary>
-    string Title { get; set; }
-
-
-    /// <summary>
-    /// Text for Y-axis label
-    /// </summary>
-    string YLabelText { get; set; }
+    ///// <summary>
+    ///// Title to print on the chart
+    ///// </summary>
+    //string Title { get; set; }
 
 
-    /// <summary>
-    /// Text for X-axis label
-    /// </summary>
-    string XLabelText { get; set; }
+    ///// <summary>
+    ///// Text for Y-axis label
+    ///// </summary>
+    //string YLabelText { get; set; }
+
+
+    ///// <summary>
+    ///// Text for X-axis label
+    ///// </summary>
+    //string XLabelText { get; set; }
 
     /// <summary>
     /// Name of the property representing the X-Axis values
     /// </summary>
     string XName { get; set; }
 
-
-    /// <summary>
-    /// Name of copyright holder to print on the chart
-    /// </summary>
-    string Copyright { get; set; }
+    ///// <summary>
+    ///// Name of copyright holder to print on the chart
+    ///// </summary>
+    //string Copyright { get; set; }
 
     /// <summary>
     /// Export image quality between 1 and 100 for JPEG export
     /// </summary>
     int Quality { get; set; }
-
-    /// <summary>
-    /// Creates a shallow clone of the object. ChartStyle is cloned explicitly.
-    /// </summary>
-    /// <returns></returns>
-    object Clone();
-
 }

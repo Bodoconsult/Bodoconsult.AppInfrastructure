@@ -659,7 +659,7 @@ public static class WpfHelper
     /// <returns><see cref="BitmapImage"/></returns>
     public static BitmapImage GetBitmapImageFromBytes(ReadOnlySpan<byte> bytes)
     {
-        using var ms = new MemoryStream(bytes.ToArray());
+        using var ms = new MemoryStream([.. bytes]);
         var bitmap = new BitmapImage();
         bitmap.BeginInit();
         bitmap.StreamSource = ms;
@@ -686,7 +686,7 @@ public static class WpfHelper
     /// <returns><see cref="BitmapImage"/></returns>
     public static BitmapImage GetBitmapImageFromBytes(byte[] bytes)
     {
-        using var ms = new MemoryStream(bytes.ToArray());
+        using var ms = new MemoryStream([.. bytes]);
         var bitmap = new BitmapImage();
         bitmap.BeginInit();
         bitmap.StreamSource = ms;

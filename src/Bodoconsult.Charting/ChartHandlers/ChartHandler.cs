@@ -193,9 +193,11 @@ public class ChartHandler : IChartHandler
             bs.DrawBitmap(bytes, effLeft, effTop, effLeft + effWidth, effTop + effHeight);
 
             // Copyright
-            if (!string.IsNullOrEmpty(ChartData.Copyright))
+            var copyright = ChartData.ChartStyle.Copyright;
+
+            if (!string.IsNullOrEmpty(copyright))
             {
-                bs.DrawText(ChartData.Copyright, effLeft + effWidth - ChartData.ChartStyle.ChartBorderCornerRadius - 5,
+                bs.DrawText(copyright, effLeft + effWidth - ChartData.ChartStyle.ChartBorderCornerRadius - 5,
                     effTop + effHeight - 5, ChartData.ChartStyle.FontName,
                     ChartData.ChartStyle.CopyrightFontSizeDelta * ChartData.ChartStyle.FontSize,
                     ChartData.ChartStyle.CopyrightColor.ToSkiaColor(), SKTextAlign.Right);
@@ -211,7 +213,6 @@ public class ChartHandler : IChartHandler
     /// <returns></returns>
     private IChart CreateBaseChart()
     {
-
         AdjustChartDataToRequestedSize();
 
         if (ChartData.DataSource is null)
@@ -224,16 +225,14 @@ public class ChartHandler : IChartHandler
             throw new Exception("ChartHandler.Export: PropertiesToUseForChart is empty");
         }
 
-
         if (string.IsNullOrEmpty(ChartData.XName))
         {
             ChartData.XName = ChartData.PropertiesToUseForChart[0];
         }
 
-
-        if (string.IsNullOrEmpty(ChartData.XLabelText))
+        if (string.IsNullOrEmpty(ChartData.ChartStyle.XLabel))
         {
-            ChartData.XLabelText = ChartData.XName;
+            ChartData.ChartStyle.XLabel = ChartData.XName;
         }
 
         if (ChartData.LabelsForSeries.Count == 0)
@@ -266,7 +265,6 @@ public class ChartHandler : IChartHandler
 
     private void AdjustChartDataToRequestedSize()
     {
-
         var ratio = (float)(1.0 + (ChartData.ChartStyle.Width / 750F - 1F) * 0.92);
 
         if (ratio < 1)

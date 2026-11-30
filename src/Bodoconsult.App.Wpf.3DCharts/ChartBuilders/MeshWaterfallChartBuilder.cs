@@ -7,6 +7,7 @@ using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
 using Bodoconsult.App.Wpf.Charting.Helpers;
 using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
@@ -82,13 +83,13 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
                 plg.Stroke = Brushes.Black;
                 plg.StrokeThickness = ds.LineThickness;
                 plg.Fill = Brushes.White;
-                if (!IsHiddenLine)
+                if (!ChartStyle.IsHiddenLine)
                 {
                     plg.Fill = Brushes.Transparent;
                 }
-                if (IsColormap)
+                if (ChartStyle.IsColormap)
                 {
-                    plg.Stroke = GetBrush(zValues[ii, jj], ChartStyle.Zmin, ChartStyle.Zmax);
+                    plg.Stroke = GetBrushDependingOnValue(zValues[ii, jj], ChartStyle.Zmin, ChartStyle.Zmax);
                 }
                 ChartCanvas.Children.Add(plg);
             }
@@ -138,13 +139,13 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
             plg.Points.Add(new Point(pta[1].X, pta[1].Y));
             plg.Points.Add(new Point(pta[2].X, pta[2].Y));
             plg.Points.Add(new Point(pta[3].X, pta[3].Y));
-            if (!IsHiddenLine)
+            if (!ChartStyle.IsHiddenLine)
             {
                 plg.Fill = Brushes.Transparent;
             }
-            if (IsColormap)
+            if (ChartStyle.IsColormap)
             {
-                plg.Stroke = GetBrush(pts1[i, jj].Z, ChartStyle.Zmin, ChartStyle.Zmax);
+                plg.Stroke = GetBrushDependingOnValue(pts1[i, jj].Z, ChartStyle.Zmin, ChartStyle.Zmax);
             }
             ChartCanvas.Children.Add(plg);
         }
@@ -189,13 +190,13 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
             plg.Points.Add(new Point(pta[1].X, pta[1].Y));
             plg.Points.Add(new Point(pta[2].X, pta[2].Y));
             plg.Points.Add(new Point(pta[3].X, pta[3].Y));
-            if (!IsHiddenLine)
+            if (!ChartStyle.IsHiddenLine)
             {
                 plg.Fill = Brushes.Transparent;
             }
-            if (IsColormap)
+            if (ChartStyle.IsColormap)
             {
-                plg.Stroke = GetBrush(pts1[ii, j].Z, ChartStyle.Zmin, ChartStyle.Zmax);
+                plg.Stroke = GetBrushDependingOnValue(pts1[ii, j].Z, ChartStyle.Zmin, ChartStyle.Zmax);
             }
             ChartCanvas.Children.Add(plg);
         }

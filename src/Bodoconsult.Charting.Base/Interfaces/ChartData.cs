@@ -20,26 +20,6 @@ public class ChartData : IChartData, ICloneable
         DataSource = new List<IChartItemData>();
     }
 
-    ///// <summary>
-    ///// Constructor with default style to load
-    ///// </summary>
-    ///// <param name="style"></param>
-    //public ChartData(DefaultStyles style)
-    //{
-    //    // ToDo: reaction on style
-    //}
-
-
-    ///// <summary>
-    ///// Load style from a file
-    ///// </summary>
-    ///// <param name="fileNameStyleSheet">file name of a JSON serialiazed style sheet. Structure is derived from <see cref="ChartStyle"/></param>
-    //public ChartData(string fileNameStyleSheet)
-    //{
-    //    // ToDo: reaction on fileName
-    //}
-
-
     private void BaseConstructor()
     {
         ChartStyle = new ChartStyle();
@@ -79,29 +59,9 @@ public class ChartData : IChartData, ICloneable
     public IList<string> LabelsForSeries { get; set; }
 
     /// <summary>
-    /// Title to print on the chart
-    /// </summary>
-    public string Title { get; set; }
-
-    /// <summary>
-    /// Text for Y-axis label
-    /// </summary>
-    public string YLabelText { get; set; }
-
-    /// <summary>
-    /// Text for X-axis label
-    /// </summary>
-    public string XLabelText { get; set; }
-
-    /// <summary>
     /// Name of the property representing the X-Axis values
     /// </summary>
     public string XName { get; set; }
-
-    /// <summary>
-    /// Name of copyright holder to print on the chart
-    /// </summary>
-    public string Copyright { get; set; }
 
     /// <summary>
     /// Export image quality between 1 and 100 for JPEG export
