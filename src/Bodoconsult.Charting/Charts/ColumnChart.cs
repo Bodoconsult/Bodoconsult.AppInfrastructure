@@ -151,7 +151,11 @@ public class ColumnChart<T> : BaseChart<T> where T : IChartItemData
                 Ticks[i] = new Tick(Ticks[i].Position, label);
             }
 
-            Chart.Axes.Bottom.TickLabelStyle.IsVisible = false;
+            var tickStyle = Chart.Axes.Bottom.TickLabelStyle;
+            tickStyle.IsVisible = false;
+            tickStyle.FontName = style.FontName;
+            tickStyle.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
+
             Chart.Axes.Bottom.MajorTickStyle.Length = 0;
         };
     }

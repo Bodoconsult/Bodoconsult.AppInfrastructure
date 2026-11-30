@@ -1,6 +1,5 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
-using System.Globalization;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
@@ -147,6 +146,8 @@ public class BaseChart<T> : IChart where T : IChartItemData
         labelStyleY.FontName = style.FontName;
         labelStyleY.Bold = true;
         labelStyleY.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
+
+        FormatTicks();
     }
 
     /// <summary>
@@ -221,5 +222,23 @@ public class BaseChart<T> : IChart where T : IChartItemData
             10 => Colors.Blue,
             _ => Color.RandomHue()
         };
+    }
+
+    /// <summary>
+    /// Format ticks
+    /// </summary>
+    protected void FormatTicks()
+    {
+        var style = ChartData.ChartStyle;
+
+        var tickStyleX = Chart.Axes.Bottom.TickLabelStyle;
+        tickStyleX.IsVisible = false;
+        tickStyleX.FontName = style.FontName;
+        tickStyleX.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
+
+        var tickStyleY = Chart.Axes.Left.TickLabelStyle;
+        tickStyleY.IsVisible = false;
+        tickStyleY.FontName = style.FontName;
+        tickStyleY.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
     }
 }

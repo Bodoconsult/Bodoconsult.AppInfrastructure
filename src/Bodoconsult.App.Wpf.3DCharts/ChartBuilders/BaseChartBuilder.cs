@@ -1,17 +1,16 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.App.Wpf.Charting.Helpers;
+using Bodoconsult.App.Wpf.Charting.Interfaces;
+using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.App.Wpf.Extensions;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
-using Bodoconsult.App.Abstractions.Interfaces;
-using Bodoconsult.App.Wpf.Charting.Helpers;
-using Bodoconsult.App.Wpf.Charting.Interfaces;
-using Bodoconsult.App.Wpf.Charting.Models;
-using Bodoconsult.App.Wpf.Charting.Styling;
-using Bodoconsult.App.Wpf.Extensions;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 
@@ -149,12 +148,12 @@ public abstract class BaseChartBuilder : IChartBuilder
 
     private void AdjustChartDataToRequestedSize()
     {
-        var ratio = (float)(1.0 + (ChartStyle.Width / 1024 - 1) * 0.92);
+        var ratio = (float)(1.0 + (ChartStyle.Width / 1024.0 - 1) * 0.92);
 
-        ChartStyle.LabelFontSize *= ratio;
-        ChartStyle.TitleFontSize *= ratio;
-        ChartStyle.TickFontSize *= ratio;
-        ChartStyle.CopyrightFontSize *= ratio;
+        //ChartStyle.LabelFontSize *= ratio;
+        //ChartStyle.TitleFontSize *= ratio;
+        //ChartStyle.TickFontSize *= ratio;
+        //ChartStyle.CopyrightFontSize *= ratio;
         ChartStyle.ChartBorderWidth = (int)(ChartStyle.ChartBorderWidth * ratio);
         ChartStyle.GridlineWidth *= ratio;
         ChartStyle.AxisWidth *= ratio;
@@ -163,14 +162,15 @@ public abstract class BaseChartBuilder : IChartBuilder
     private void AddChartArea()
     {
         const double marginX = 0.04;
+        var titleFontSize = Math.Round((double)ChartStyle.FontSize * ChartStyle.TitleFontSizeDelta, 0);
 
         // Add Title
         var tb = new TextBlock
         {
             Text = ChartStyle.Title,
             Foreground = ChartStyle.TitleColor.ToSolidBrush(),
-            FontSize = ChartStyle.TitleFontSize,
-            FontFamily = ChartStyle.TitleFont,
+            FontSize = titleFontSize,
+            FontFamily = new FontFamily(ChartStyle.TitleFontName),
             FontWeight = FontWeights.Bold
         };
         tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -186,19 +186,19 @@ public abstract class BaseChartBuilder : IChartBuilder
                 {
                     Text = ChartStyle.Title,
                     Foreground = new SolidColorBrush(Colors.Gray),
-                    FontSize = ChartStyle.TitleFontSize,
-                    FontFamily = ChartStyle.TitleFont,
+                    FontSize = Math.Round((double)ChartStyle.FontSize * ChartStyle.TitleFontSizeDelta, 0),
+                    FontFamily = new FontFamily(ChartStyle.TitleFontName),
                     FontWeight = FontWeights.Bold
                 };
                 shadow.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
                 ChartCanvas.Children.Add(shadow);
-                Canvas.SetLeft(shadow, ChartStyle.Width / 2 - titleSize.Width / 2 + 0.1 * ChartStyle.TitleFontSize);
-                Canvas.SetTop(shadow, height + 0.1 * ChartStyle.TitleFontSize);
+                Canvas.SetLeft(shadow, ChartStyle.Width / 2.0 - titleSize.Width / 2 + 0.1 * titleFontSize);
+                Canvas.SetTop(shadow, height + 0.1 * titleFontSize);
             }
 
             ChartCanvas.Children.Add(tb);
-            Canvas.SetLeft(tb, ChartStyle.Width / 2 - titleSize.Width / 2);
+            Canvas.SetLeft(tb, ChartStyle.Width / 2.0 - titleSize.Width / 2);
             Canvas.SetTop(tb, height);
         }
 
@@ -251,14 +251,14 @@ public abstract class BaseChartBuilder : IChartBuilder
         {
             Text = ChartStyle.Copyright,
             Foreground = ChartStyle.TitleColor.ToSolidBrush(),
-            FontSize = ChartStyle.CopyrightFontSize,
-            FontFamily = ChartStyle.CopyrightFont
+            FontSize = ChartStyle.CopyrightFontSizeDelta * ChartStyle.FontSize,
+            FontFamily = new FontFamily(ChartStyle.FontName)
         };
         copyright.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var copyrightSize = copyright.DesiredSize;
 
         ChartCanvas.Children.Add(copyright);
-        Canvas.SetLeft(copyright, ChartStyle.Width / 2 + rect.Width / 2 - copyrightSize.Width);
+        Canvas.SetLeft(copyright, ChartStyle.Width / 2.0 + rect.Width / 2.0 - copyrightSize.Width);
         Canvas.SetTop(copyright, top + rect.Height - copyrightSize.Height);
     }
 
@@ -277,8 +277,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         var tb = new TextBlock
         {
             Text = "A",
-            FontFamily = ChartStyle.TickFont,
-            FontSize = ChartStyle.TickFontSize
+            FontFamily = new FontFamily(ChartStyle.FontName),
+            FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta
         };
         tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var tickSize = tb.DesiredSize;
@@ -329,8 +329,8 @@ public abstract class BaseChartBuilder : IChartBuilder
             tb = new TextBlock
             {
                 Text = Math.Round(z, 2).ToString(CultureInfo.InvariantCulture),
-                FontFamily = ChartStyle.TickFont,
-                FontSize = ChartStyle.TickFontSize
+                FontFamily = new FontFamily(ChartStyle.FontName),
+                FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta
             };
             ChartCanvas.Children.Add(tb);
             Canvas.SetLeft(tb, x + width + 5);
@@ -446,21 +446,28 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// </summary>
     protected void AddGridlinePattern()
     {
+        if (ChartStyle.GridlineWidth < 0.001 || ChartStyle.GridlinePattern == TypoLinePatternEnum.None)
+        {
+            _gridline.Stroke = TypoColors.Transparent.ToSolidBrush();
+            _gridline.StrokeThickness = 0;
+            return;
+        }
+
         _gridline.Stroke = ChartStyle.GridLineColor.ToSolidBrush();
         _gridline.StrokeThickness = ChartStyle.GridlineWidth;
 
         switch (ChartStyle.GridlinePattern)
         {
-            case GridlinePatternEnum.Dash:
+            case TypoLinePatternEnum.Dash:
                 _gridline.StrokeDashArray = [4, 3];
                 break;
-            case GridlinePatternEnum.Dot:
+            case TypoLinePatternEnum.Dot:
                 _gridline.StrokeDashArray = [1, 2];
                 break;
-            case GridlinePatternEnum.DashDot:
+            case TypoLinePatternEnum.DashDot:
                 _gridline.StrokeDashArray = [4, 2, 1, 2];
                 break;
-            case GridlinePatternEnum.Solid:
+            case TypoLinePatternEnum.Solid:
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
@@ -472,73 +479,33 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// </summary>
     protected void AddAxisPattern()
     {
+        if (ChartStyle.AxisWidth < 0.001 || ChartStyle.AxisPattern == TypoLinePatternEnum.None)
+        {
+            _axisLine.Stroke = TypoColors.Transparent.ToSolidBrush();
+            _axisLine.StrokeThickness = 0;
+            return;
+        }
+
         _axisLine.Stroke = ChartStyle.AxisLineColor.ToSolidBrush();
         _axisLine.StrokeThickness = ChartStyle.AxisWidth;
 
         switch (ChartStyle.AxisPattern)
         {
-            case AxisPatternEnum.Dash:
+            case TypoLinePatternEnum.Dash:
                 _axisLine.StrokeDashArray = [4, 3];
                 break;
-            case AxisPatternEnum.Dot:
+            case TypoLinePatternEnum.Dot:
                 _axisLine.StrokeDashArray = [1, 2];
                 break;
-            case AxisPatternEnum.DashDot:
+            case TypoLinePatternEnum.DashDot:
                 _axisLine.StrokeDashArray = [4, 2, 1, 2];
                 break;
-            case AxisPatternEnum.Solid:
+            case TypoLinePatternEnum.Solid:
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
         }
     }
-    /// <summary>
-    /// Gridline patterns available
-    /// </summary>
-    public enum GridlinePatternEnum
-    {
-        /// <summary>
-        /// Solid pattern
-        /// </summary>
-        Solid = 0,
-        /// <summary>
-        /// Dashed pattern
-        /// </summary>
-        Dash = 1,
-        /// <summary>
-        /// Dotted pattern
-        /// </summary>
-        Dot = 2,
-        /// <summary>
-        /// Dashed and dotted pattern
-        /// </summary>
-        DashDot = 3
-    }
-
-    /// <summary>
-    /// Axis patterns available
-    /// </summary>
-    public enum AxisPatternEnum
-    {
-        /// <summary>
-        /// Solid pattern
-        /// </summary>
-        Solid = 0,
-        /// <summary>
-        /// Dashed pattern
-        /// </summary>
-        Dash = 1,
-        /// <summary>
-        /// Dotted pattern
-        /// </summary>
-        Dot = 2,
-        /// <summary>
-        /// Dashed and dotted pattern
-        /// </summary>
-        DashDot = 3
-    }
-
-
 
     #endregion
 
@@ -1182,8 +1149,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         {
             Text = ChartStyle.ZLabel,
             Foreground = ChartStyle.LabelColor.ToSolidBrush(),
-            FontFamily = ChartStyle.LabelFont,
-            FontSize = ChartStyle.LabelFontSize,
+            FontFamily = new FontFamily(ChartStyle.FontName),
+            FontSize = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
             FontWeight = FontWeights.Bold
         };
 
@@ -1244,8 +1211,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         {
             Text = ChartStyle.YLabel,
             Foreground = ChartStyle.LabelColor.ToSolidBrush(),
-            FontFamily = ChartStyle.LabelFont,
-            FontSize = ChartStyle.LabelFontSize,
+            FontFamily = new FontFamily(ChartStyle.FontName),
+            FontSize = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
             FontWeight = FontWeights.Bold
         };
         tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -1300,8 +1267,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         {
             Text = ChartStyle.XLabel,
             Foreground = ChartStyle.LabelColor.ToSolidBrush(),
-            FontFamily = ChartStyle.LabelFont,
-            FontSize = ChartStyle.LabelFontSize,
+            FontFamily = new FontFamily(ChartStyle.FontName),
+            FontSize = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
             FontWeight = FontWeights.Bold
         };
         tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -1384,8 +1351,8 @@ public abstract class BaseChartBuilder : IChartBuilder
             {
                 Text = labelText,
                 Foreground = ChartStyle.TickColor.ToSolidBrush(),
-                FontFamily = ChartStyle.TickFont,
-                FontSize = ChartStyle.TickFontSize,
+                FontFamily = new FontFamily(ChartStyle.FontName),
+                FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta,
                 TextAlignment = TextAlignment.Center
             };
             tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -1445,8 +1412,8 @@ public abstract class BaseChartBuilder : IChartBuilder
             {
                 Text = labelText,
                 Foreground = ChartStyle.TickColor.ToSolidBrush(),
-                FontFamily = ChartStyle.TickFont,
-                FontSize = ChartStyle.TickFontSize,
+                FontFamily = new FontFamily(ChartStyle.FontName),
+                FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta,
                 TextAlignment = TextAlignment.Center
             };
             tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -1490,11 +1457,11 @@ public abstract class BaseChartBuilder : IChartBuilder
             {
                 Text = labelText,
                 Foreground = ChartStyle.TickColor.ToSolidBrush(),
-                FontFamily = ChartStyle.TickFont,
-                FontSize = ChartStyle.TickFontSize,
+                FontFamily = new FontFamily(ChartStyle.FontName),
+                FontSize = ChartStyle.FontSize* ChartStyle.AxisLabelFontSizeDelta,
                 TextAlignment = TextAlignment.Center
             };
-
+             
             ChartCanvas.Children.Add(tb);
             Canvas.SetLeft(tb, pt.X);
             Canvas.SetTop(tb, pt.Y);

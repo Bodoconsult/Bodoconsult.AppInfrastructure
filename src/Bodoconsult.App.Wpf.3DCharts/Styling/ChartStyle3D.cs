@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
-using System.Windows;
-using System.Windows.Media;
 using Bodoconsult.App.Abstractions.Interfaces;
-using Bodoconsult.App.Wpf.Charting.ChartBuilders;
 using Bodoconsult.App.Wpf.Charting.Models;
 
 namespace Bodoconsult.App.Wpf.Charting.Styling;
@@ -61,57 +58,6 @@ public class ChartStyle3D: ChartStyle
     /// Numberformat to use for z-axis labels only: default is value of <see cref="ChartStyle.XAxisNumberformat"/>
     /// </summary>
     public string ZAxisNumberformat { get; set; } = "#,##0.00";
-
-    /// <summary>
-    /// Axis pattern
-    /// </summary>
-    public BaseChartBuilder.AxisPatternEnum AxisPattern { get; set; } = BaseChartBuilder.AxisPatternEnum.Solid;
-
-    /// <summary>
-    /// Gridline pattern
-    /// </summary>
-    public BaseChartBuilder.GridlinePatternEnum GridlinePattern { get; set; } = BaseChartBuilder.GridlinePatternEnum.Dash;
-
-    /// <summary>
-    /// Font for labels
-    /// </summary>
-    public FontFamily LabelFont { get; set; } = new("Calibri");
-
-    /// <summary>
-    /// Label font size
-    /// </summary>
-    public double LabelFontSize { get; set; } = (double)new FontSizeConverter().ConvertFrom("13pt");
-
-    /// <summary>
-    /// Font used for chart title
-    /// </summary>
-    public FontFamily TitleFont { get; set; } = new("Cambria");
-
-    /// <summary>
-    /// Font size used for chart title
-    /// </summary>
-    public double TitleFontSize { get; set; } = (double)new FontSizeConverter().ConvertFrom("15pt");
-
-    /// <summary>
-    /// Font used for chart tick
-    /// </summary>
-    public FontFamily TickFont { get; set; } = new("Calibri");
-
-
-    /// <summary>
-    /// Font size used for chart tick
-    /// </summary>
-    public double TickFontSize { get; set; } = (double)new FontSizeConverter().ConvertFrom("11pt");
-
-    /// <summary>
-    /// Font to use for copyright
-    /// </summary>
-    public FontFamily CopyrightFont { get; set; } = new("Calibri");
-
-    /// <summary>
-    /// Font size to use for copyright
-    /// </summary>
-    public double CopyrightFontSize { get; set; } = (double)new FontSizeConverter().ConvertFrom("9pt");
 
     /// <summary>
     /// Z axis grid visible

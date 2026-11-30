@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
 using Bodoconsult.App.Wpf.Charting.Models;
 using System.Windows.Media.Media3D;
@@ -17,7 +18,7 @@ public static class DataHelper
         {
             model = new ChartStyle3D
             {
-                GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid,
+                GridlinePattern = TypoLinePatternEnum.Dot,
                 Elevation = 30,
                 Azimuth = -37,
                 Title = "Risikoanalyse Projekt Infrastruktur XY",
@@ -43,7 +44,7 @@ public static class DataHelper
         {
             model = new ChartStyle3D
             {
-                GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid,
+                GridlinePattern = TypoLinePatternEnum.Solid,
                 Elevation = 30,
                 Azimuth = -37,
                 Title = "Risikoanalyse Projekt Infrastruktur XY",
@@ -75,7 +76,7 @@ public static class DataHelper
 
     public static void SetModel(ChartStyle3D model)
     {
-        model.GridlinePattern = BaseChartBuilder.GridlinePatternEnum.Solid;
+        model.GridlinePattern = TypoLinePatternEnum.Solid;
         model.Elevation = 30;
         model.Azimuth = -37;
         model.Title = "Ertrag in Abhängigkeit von Nutzungsentgelt und Betriebskosten";

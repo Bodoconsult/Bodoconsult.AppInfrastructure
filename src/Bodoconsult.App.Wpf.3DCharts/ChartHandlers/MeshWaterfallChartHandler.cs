@@ -2,7 +2,6 @@
 
 using System.Windows.Controls;
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
-using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;

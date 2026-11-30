@@ -82,8 +82,6 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
 
     private void PlotBar(double[] xValues, double[] yValues)
     {
-
-
         var bars = Chart.Add.Bars(xValues, yValues);
         bars.ValueLabelStyle.Bold = true;
         bars.ValueLabelStyle.FontSize = ChartData.ChartStyle.FontSize;
@@ -107,7 +105,6 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
     /// </summary>
     public override void Formatting()
     {
-
         base.Formatting();
 
         var style = ChartData.ChartStyle;
@@ -118,6 +115,7 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
         Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
+
 
         // Titels for axis
 

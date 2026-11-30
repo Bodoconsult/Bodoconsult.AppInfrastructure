@@ -44,9 +44,19 @@ public class ChartStyle: ICloneable
     public double AxisWidth { get; set; }
 
     /// <summary>
+    /// Gridline width
+    /// </summary>
+    public double GridlineWidth { get; set; }
+
+    /// <summary>
     /// Color of the grid lines
     /// </summary>
     public TypoColor GridLineColor { get; set; } = TypoColors.CornflowerBlue;
+
+    /// <summary>
+    /// Gridline pattern. Default: TypoLinePatternEnum.Dash
+    /// </summary>
+    public TypoLinePatternEnum GridlinePattern { get; set; } = TypoLinePatternEnum.Dash;
 
     /// <summary>
     /// Color of the chart area border
@@ -117,6 +127,11 @@ public class ChartStyle: ICloneable
     /// Factor to higher or lower font size for axis titles relative to <see cref="FontSize"/>
     /// </summary>
     public float AxisTitleFontSizeDelta { get; set; } = 1.1F;
+
+    /// <summary>
+    /// Axis line pattern
+    /// </summary>
+    public TypoLinePatternEnum AxisPattern { get; set; } = TypoLinePatternEnum.Solid;
 
     /// <summary>
     /// Font name used for the chart title
@@ -192,7 +207,7 @@ public class ChartStyle: ICloneable
     /// <summary>
     /// Copyright to print on the chart
     /// </summary>
-    public string Copyright { get; set; } = "Bodoconsult GmbH";
+    public string Copyright { get; set; } = "© Bodoconsult GmbH";
 
     /// <summary>
     /// x-axis label
@@ -267,11 +282,6 @@ public class ChartStyle: ICloneable
     /// Min value for y-axis
     /// </summary>
     public double Ymin { get; set; }
-
-    /// <summary>
-    /// Gridline width
-    /// </summary>
-    public double GridlineWidth { get; set; }
 
     /// <summary>
     /// x-axis grid visible? Default: false
