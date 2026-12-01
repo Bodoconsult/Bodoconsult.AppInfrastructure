@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
 using Bodoconsult.App.Abstractions.Interfaces;
-using Bodoconsult.App.Wpf.Charting.Models;
+using System.Windows.Media.Media3D;
 
 namespace Bodoconsult.App.Wpf.Charting.Styling;
 
 /// <summary>
-/// Chartstyle enhancements for 3D charts
+/// Chartstyle enhancements for 3D charts like surface and mesh charts
 /// </summary>
 public class ChartStyle3D: ChartStyle
 {
@@ -25,24 +25,8 @@ public class ChartStyle3D: ChartStyle
         IsYGrid = true;
         IsXGrid = true;
 
-        //var brush = new LinearGradientBrush
-        //{
-        //    StartPoint = new Point(0, 0),
-        //    EndPoint = new Point(0, 1)
-        //};
-
-        //brush.GradientStops.Add(new GradientStop(Color.FromRgb(208, 223, 255), 0.0));
-        //brush.GradientStops.Add(new GradientStop(Colors.White, 1.0));
-
-
-        //Background = brush;
-        //Copyright = "Bodoconsult GmbH";
-        //ChartBorderColor = TypoColor.FromArgb(208, 223, 255);
-        //ChartBorderWidth = 2;
-        Width = 1024;
-        Height = 768;
-        //ChartShadow = 0.0175;
-        //ChartShadowColor = TypoColors.DimGray;
+        //Width = 1024;
+        //Height = 768;
     }
 
     #endregion
@@ -50,9 +34,27 @@ public class ChartStyle3D: ChartStyle
     #region Public properties  
 
     /// <summary>
-    /// Data series to print in the surface chart
+    /// Data points for chart surface
     /// </summary>
-    public DataSeries DataSeries { get; set; } = new();
+    public Point3D[,] PointArray { get; set; } = new Point3D[0, 0];
+
+
+    #region Chart formatting
+
+    /// <summary>
+    /// Mesh line color to use for series
+    /// </summary>
+    public TypoColor MeshLineColor { get; set; } = TypoColors.DarkGray;
+
+    /// <summary>
+    /// Mesh line width for series
+    /// </summary>
+    public double MeshLineWidth { get; set; } = 0.5;
+
+    /// <summary>
+    /// Mesh line pattern to use for series
+    /// </summary>
+    public TypoLinePatternEnum MeshLinePattern { get; set; } = TypoLinePatternEnum.Solid;
 
     /// <summary>
     /// Numberformat to use for z-axis labels only: default is value of <see cref="ChartStyle.XAxisNumberformat"/>
@@ -90,19 +92,19 @@ public class ChartStyle3D: ChartStyle
     public double Zmin { get; set; } = -6;
 
     /// <summary>
-    /// Tick for x-axis
+    /// Distance from one tick to the next for x-axis
     /// </summary>
-    public double XTick { get; set; } = 1;
+    public double XTickDistance { get; set; } = 1;
 
     /// <summary>
-    /// Tick for y-axis
+    /// Distance from one tick to the next for y-axis
     /// </summary>
-    public double YTick { get; set; } = 1;
+    public double YTickDistance { get; set; } = 1;
 
     /// <summary>
-    /// Tick for z-axis
+    /// Distance from one tick to the next for z-axis
     /// </summary>
-    public double ZTick { get; set; } = 3;
+    public double ZTickDistance { get; set; } = 3;
 
     /// <summary>
     /// Use interpolation for chart drawing if available. If false then the chart is drawn with the original values only. Default is false
@@ -123,6 +125,45 @@ public class ChartStyle3D: ChartStyle
     /// Line hidden?
     /// </summary>
     public bool IsHiddenLine { get; set; }
+
+    #endregion
+
+    #region Math formulas
+
+    /// <summary>
+    /// Lower limit value for x-axis datapoint generation (used in math formulas)
+    /// </summary>
+    public double XLimitMin { get; set; } = -5;
+
+    /// <summary>
+    /// Lower limit value for y-axis datapoint generation (used in math formulas)
+    /// </summary>
+    public double YLimitMin { get; set; } = 5;
+
+    /// <summary>
+    /// Spacing of the x-axis datapoint generation(used in math formulas)
+    /// </summary>
+    public double XSpacing { get; set; } = 1;
+
+    /// <summary>
+    /// Spacing of the y-axis datapoint generation (used in math formulas)
+    /// </summary>
+    public double YSpacing { get; set; } = 1;
+
+    /// <summary>
+    /// Number of datapoints on the x-axis (used in math formulas)
+    /// </summary>
+    public int XNumber { get; set; } = 10;
+
+    /// <summary>
+    /// Number of datapoints on the y-axis (used in math formulas)
+    /// </summary>
+    public int YNumber { get; set; } = 10;
+
+    #endregion
+
+
+
 
     #endregion
 }

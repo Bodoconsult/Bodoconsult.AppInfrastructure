@@ -26,21 +26,39 @@ public void DrawChartToPng_Peak3D_ChartExported()
     Assert.That(File.Exists(fileName));
     FileSystemHelper.RunInDebugMode(fileName);
 }
-
-``` csharp
+```
 
 There are currently the following IChartHandler implementations:
 
 -   SurfaceChartHandler
+
 -   SurfaceWaterfallChartHandler (currently waterfall is not yet implemented)
+
 -   MeshChartHandler
+
 -   MeshWaterfallChartHandler
 
-# Implementing BaseSurfaceChart
+# Implementing IChart
 
-One main purpose of implementing BaseSurfaceChart may be to visualize a math formula. Use method CalculateValues() to implement your math formula there
+One main purpose of implementing IChart may be to visualize a math formula. Use method CalculateValues() to implement your math formula there
 
-Antoher purpose of implementing BaseSurfaceChart may be to visualize real world data in a special  manner. Inject the real world data in your implementation class and process them in the method CalculateValues():
+Antoher purpose of implementing IChart may be to visualize real world data in a special  manner. Inject the real world data in your implementation class and process them in the method CalculateValues().
+
+There are the follwoing base classes for IChart implementations:
+
+-   BaseSurfaceChart
+
+-   BaseSurfaceWaterfallChart (currently waterfall is not yet implemented)
+
+-   BaseMeshChart
+
+-   BaseMeshWaterfallChart
+
+For your math formulas use DataSeries.XLimitMin, DataSeries.XSpacing and DataSeries.XNumber for datapoint generation on the x-axis and DataSeries.YLimitMin, DataSeries.YSpacing and DataSeries.YNumber.
+See SampleSurfaceChart.CalculateValues() for an example
+
+
+ DataSeries.YLimitMin
 
 ## Chart implementation
 
@@ -57,8 +75,6 @@ public class SampleSurfaceChart: BaseSurfaceChart
     /// </summary>
     public override void LoadGeneralData()
     {
-        var ds = ChartStyle.DataSeries;
-
         ChartStyle.Xmin = -3;
         ChartStyle.Xmax = 3;
         ChartStyle.Ymin = -3;
@@ -68,9 +84,8 @@ public class SampleSurfaceChart: BaseSurfaceChart
         ChartStyle.XTick = 1;
         ChartStyle.YTick = 1;
         ChartStyle.ZTick = 4;
-
-        ds.XSpacing = 0.2;
-        ds.YSpacing = 0.2;
+        ChartStyle.XSpacing = 0.2;
+        ChartStyle.YSpacing = 0.2;
             
         base.LoadGeneralData();
     }
@@ -80,15 +95,14 @@ public class SampleSurfaceChart: BaseSurfaceChart
     /// </summary>
     public override void CalculateValues()
     {
-        var ds = ChartStyle.DataSeries;
-        var pts = new Point3D[ds.XNumber, ds.YNumber];
+        var pts = new Point3D[ChartStyle.XNumber, ChartStyle.YNumber];
         
-        for (var i = 0; i < ds.XNumber; i++)
+        for (var i = 0; i < ChartStyle.XNumber; i++)
         {
-            for (var j = 0; j < ds.YNumber; j++)
+            for (var j = 0; j < ChartStyle.YNumber; j++)
             {
-                var x = ds.XLimitMin + i * ds.XSpacing;
-                var y = ds.YLimitMin + j * ds.YSpacing;
+                var x = ChartStyle.XLimitMin + i * ChartStyle.XSpacing;
+                var y = ChartStyle.YLimitMin + j * ChartStyle.YSpacing;
                 var z = 3 * Math.Pow(1 - x, 2) * Math.Exp(-x * x - (y + 1) * (y + 1)) - 10 *
                     // ReSharper disable once PossibleLossOfFraction
                     (0.2 * x - Math.Pow(x, 3) - Math.Pow(y, 5)) * Math.Exp(-x * x - y * y) - 1 / 3 *

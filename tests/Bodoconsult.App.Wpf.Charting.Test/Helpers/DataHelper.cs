@@ -2,7 +2,6 @@
 
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
-using Bodoconsult.App.Wpf.Charting.Models;
 using System.Windows.Media.Media3D;
 using Bodoconsult.App.Wpf.Charting.Styling;
 
@@ -25,7 +24,8 @@ public static class DataHelper
                 IsColormap = true,
                 XLabel = "Absatz",
                 YLabel = "Betriebskosten",
-                ZLabel = "Wahrscheinlichkeit"
+                ZLabel = "Wahrscheinlichkeit",
+                MeshLinePattern = TypoLinePatternEnum.Dash
             };
 
             SurfaceSample1(model);
@@ -54,13 +54,13 @@ public static class DataHelper
                 ZLabel = "Wahrscheinlichkeit",
                 Xmin = 2017,
                 Xmax = 2026,
-                XTick = 1,
+                XTickDistance = 1,
                 Ymin = 0,
                 Ymax = 1.5,
-                YTick = 0.1,
+                YTickDistance = 0.1,
                 Zmin = 0,
                 Zmax = 45,
-                ZTick = 5,
+                ZTickDistance = 5,
                 XAxisNumberformat = "0",
                 YAxisNumberformat = "0",
                 ZAxisNumberformat = "0"
@@ -89,32 +89,30 @@ public static class DataHelper
 
     public static void SurfaceSample1(ChartStyle3D cs)
     {
-        var ds = cs.DataSeries;
-
         cs.Xmin = -3;
         cs.Xmax = 3;
         cs.Ymin = -3;
         cs.Ymax = 3;
         cs.Zmin = -8;
         cs.Zmax = 8;
-        cs.XTick = 1;
-        cs.YTick = 1;
-        cs.ZTick = 4;
+        cs.XTickDistance = 1;
+        cs.YTickDistance = 1;
+        cs.ZTickDistance = 4;
 
-        ds.XLimitMin = cs.Xmin;
-        ds.YLimitMin = cs.Ymin;
-        ds.XSpacing = 0.1;
-        ds.YSpacing = 0.1;
-        ds.XNumber = Convert.ToInt16((cs.Xmax - cs.Xmin) / ds.XSpacing) + 1;
-        ds.YNumber = Convert.ToInt16((cs.Ymax - cs.Ymin) / ds.YSpacing) + 1;
+        cs.XLimitMin = cs.Xmin;
+        cs.YLimitMin = cs.Ymin;
+        cs.XSpacing = 0.1;
+        cs.YSpacing = 0.1;
+        cs.XNumber = Convert.ToInt16((cs.Xmax - cs.Xmin) / cs.XSpacing) + 1;
+        cs.YNumber = Convert.ToInt16((cs.Ymax - cs.Ymin) / cs.YSpacing) + 1;
 
-        var pts = new Point3D[ds.XNumber, ds.YNumber];
-        for (var i = 0; i < ds.XNumber; i++)
+        var pts = new Point3D[cs.XNumber, cs.YNumber];
+        for (var i = 0; i < cs.XNumber; i++)
         {
-            for (var j = 0; j < ds.YNumber; j++)
+            for (var j = 0; j < cs.YNumber; j++)
             {
-                var x = ds.XLimitMin + i * ds.XSpacing;
-                var y = ds.YLimitMin + j * ds.YSpacing;
+                var x = cs.XLimitMin + i * cs.XSpacing;
+                var y = cs.YLimitMin + j * cs.YSpacing;
                 var z = 3 * Math.Pow(1 - x, 2) * Math.Exp(-x * x - (y + 1) * (y + 1)) - 10 *
                     // ReSharper disable once PossibleLossOfFraction
                     (0.2 * x - Math.Pow(x, 3) - Math.Pow(y, 5)) * Math.Exp(-x * x - y * y) - 1 / 3 *
@@ -122,13 +120,11 @@ public static class DataHelper
                 pts[i, j] = new Point3D(x, y, z);
             }
         }
-        ds.PointArray = pts;
+        cs.PointArray = pts;
     }
 
     public static void Histogram(ChartStyle3D cs)
     {
-        var ds = cs.DataSeries;
-
         //cs.Xmin = 0;
         //cs.Xmax = 9;
         //cs.Ymin = -0.19;
@@ -139,12 +135,12 @@ public static class DataHelper
         //cs.YTick = 0.1;
         //cs.ZTick = 1;
 
-        ds.XLimitMin = cs.Xmin;
-        ds.YLimitMin = cs.Ymin;
-        ds.XSpacing = 0.2;
-        ds.YSpacing = 0.2;
-        ds.XNumber = Convert.ToInt16((cs.Xmax - cs.Xmin) / ds.XSpacing) + 1;
-        ds.YNumber = Convert.ToInt16((cs.Ymax - cs.Ymin) / ds.YSpacing) + 1;
+        cs.XLimitMin = cs.Xmin;
+        cs.YLimitMin = cs.Ymin;
+        cs.XSpacing = 0.2;
+        cs.YSpacing = 0.2;
+        cs.XNumber = Convert.ToInt16((cs.Xmax - cs.Xmin) / cs.XSpacing) + 1;
+        cs.YNumber = Convert.ToInt16((cs.Ymax - cs.Ymin) / cs.YSpacing) + 1;
 
         var pts = new Point3D[90, 100];
 
@@ -9249,7 +9245,6 @@ public static class DataHelper
         pts[89, 98] = new Point3D(2026, 0.579759254548674, 0.19793038596874);
         pts[89, 99] = new Point3D(2026, 0.581671055922293, 0.166220527039966);
 
-
-        ds.PointArray = pts;
+        cs.PointArray = pts;
     }
 }

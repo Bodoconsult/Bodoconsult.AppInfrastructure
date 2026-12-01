@@ -25,7 +25,7 @@ public class MeshChartHandler : BaseChartHandler
     public override Canvas? DrawChart(Canvas canvas)
     {
         // No data points
-        if (ChartStyle.DataSeries.PointArray.Length == 0)
+        if (ChartStyle.PointArray.Length == 0)
         {
             return null;
         }

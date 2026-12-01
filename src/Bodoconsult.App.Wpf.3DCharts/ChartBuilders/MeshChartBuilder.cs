@@ -27,8 +27,6 @@ public class MeshChartBuilder : BaseChartBuilder
     /// </summary>
     public override void AddChartCore()
     {
-        var ds = ChartStyle.DataSeries;
-
         ArgumentNullException.ThrowIfNull(Points);
 
         var pts = Points;
@@ -79,7 +77,7 @@ public class MeshChartBuilder : BaseChartBuilder
                 plg.Points.Add(new Point(pts[ii + 1, jj].X, pts[ii + 1, jj].Y));
 
                 plg.Stroke = Brushes.Black;
-                plg.StrokeThickness = ds.LineThickness;
+                plg.StrokeThickness = ChartStyle.MeshLineWidth;
                 plg.Fill = Brushes.White;
                 if (!ChartStyle.IsHiddenLine)
                 {

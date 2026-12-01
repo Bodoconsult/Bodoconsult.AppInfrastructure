@@ -2,7 +2,6 @@
 
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
-using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 using Bodoconsult.App.Wpf.Services;
 using System.Diagnostics;

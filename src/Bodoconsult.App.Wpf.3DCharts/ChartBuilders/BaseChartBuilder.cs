@@ -71,7 +71,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         {
             AdjustChartDataToRequestedSize();
 
-            Points = (Point3D[,])ChartStyle.DataSeries.PointArray.Clone();
+            Points = (Point3D[,])ChartStyle.PointArray.Clone();
             ChartCanvas.Children.Clear();
 
             if (double.IsNaN(ChartCanvas.Width))
@@ -606,7 +606,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
 
         var pta = new Point3D[2];
-        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTick)
+        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
             pta[0] = new Point3D(_chartBoxCoordinate[2].X, _chartBoxCoordinate[2].Y, z);
             pta[1] = new Point3D(_chartBoxCoordinate[2].X - xticklength, _chartBoxCoordinate[2].Y - yticklength, z);
@@ -639,7 +639,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
 
         var pta = new Point3D[2];
-        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTick)
+        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTickDistance)
         {
             pta[0] = new Point3D(_chartBoxCoordinate[1].X + ticklength, y, _chartBoxCoordinate[1].Z);
             pta[1] = new Point3D(_chartBoxCoordinate[1].X, y, _chartBoxCoordinate[1].Z);
@@ -674,7 +674,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             }
         }
 
-        for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTick)
+        for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTickDistance)
         {
             pta[0] = new Point3D(x, _chartBoxCoordinate[1].Y + ticklength, _chartBoxCoordinate[1].Z);
             pta[1] = new Point3D(x, _chartBoxCoordinate[1].Y, _chartBoxCoordinate[1].Z);
@@ -721,7 +721,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             return;
         }
         var pta = new Point3D[3];
-        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTick)
+        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
             //_chartBoxCoordinate = CoordinatesOfChartBox();
             pta[0] = new Point3D(_chartBoxCoordinate[2].X, _chartBoxCoordinate[2].Y, z);
@@ -769,7 +769,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             return;
         }
 
-        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTick)
+        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTickDistance)
         {
             //_chartBoxCoordinate = CoordinatesOfChartBox();
             pta[0] = new Point3D(_chartBoxCoordinate[1].X, y, _chartBoxCoordinate[1].Z);
@@ -817,7 +817,7 @@ public abstract class BaseChartBuilder : IChartBuilder
 
         var pta = new Point3D[4];
 
-        for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTick)
+        for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTickDistance)
         {
             //_chartBoxCoordinate = CoordinatesOfChartBox();
             pta[0] = new Point3D(x, _chartBoxCoordinate[1].Y, _chartBoxCoordinate[1].Z);
@@ -1078,7 +1078,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         var labelSpace = 1.3f * offset;
         var offset1 = (ChartStyle.Zmax - ChartStyle.Zmin) * 0.3;
         var zc = -offset1;
-        for (var z = ChartStyle.Zmin; z < ChartStyle.Zmax; z += ChartStyle.ZTick)
+        for (var z = ChartStyle.Zmin; z < ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
             tb = new TextBlock { Text = z.ToString(CultureInfo.InvariantCulture) };
             tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -1338,7 +1338,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             }
         }
 
-        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTick)
+        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
             var pt = new Point3D(_chartBoxCoordinate[2].X - xlabelSpace, _chartBoxCoordinate[2].Y - ylabelSpace, z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
@@ -1383,7 +1383,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             }
         }
 
-        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTick)
+        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTickDistance)
         {
 
             //if (ChartStyle.Elevation >= 0)
@@ -1430,7 +1430,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         var labelSpace = offset;
 
 
-        for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTick)
+        for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTickDistance)
         {
             if (ChartStyle.Elevation >= 0)
             {
@@ -1465,6 +1465,45 @@ public abstract class BaseChartBuilder : IChartBuilder
             ChartCanvas.Children.Add(tb);
             Canvas.SetLeft(tb, pt.X);
             Canvas.SetTop(tb, pt.Y);
+        }
+    }
+
+    /// <summary>
+    /// Add the formatting for mesh elements
+    /// </summary>
+    /// <param name="polygon">The mesh polygon to apply the line pattern to</param>
+    /// <param name="currentZ">Current z value</param>
+    public void FormatMeshElement(Polygon polygon, double currentZ)
+    {
+        // Fill
+        polygon.Fill = GetBrushDependingOnValue(currentZ, ChartStyle.Zmin, ChartStyle.Zmax);
+
+        // Stroke and pattern
+        if (ChartStyle.MeshLineWidth < 0.001 || ChartStyle.MeshLinePattern == TypoLinePatternEnum.None)
+        {
+            _gridline.Stroke = TypoColors.Transparent.ToSolidBrush();
+            _gridline.StrokeThickness = 0;
+            return;
+        }
+
+        _gridline.Stroke = ChartStyle.MeshLineColor.ToSolidBrush();
+        _gridline.StrokeThickness = ChartStyle.MeshLineWidth;
+
+        switch (ChartStyle.MeshLinePattern)
+        {
+            case TypoLinePatternEnum.Dash:
+                _gridline.StrokeDashArray = [4, 3];
+                break;
+            case TypoLinePatternEnum.Dot:
+                _gridline.StrokeDashArray = [1, 2];
+                break;
+            case TypoLinePatternEnum.DashDot:
+                _gridline.StrokeDashArray = [4, 2, 1, 2];
+                break;
+            case TypoLinePatternEnum.Solid:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
         }
     }
 

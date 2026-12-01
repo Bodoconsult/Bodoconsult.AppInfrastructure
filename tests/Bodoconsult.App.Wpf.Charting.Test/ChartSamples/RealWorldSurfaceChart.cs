@@ -1,8 +1,8 @@
 // Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
 using System.Windows.Media.Media3D;
+using Bodoconsult.App.Wpf.Charting.Charts;
 using Bodoconsult.App.Wpf.Charting.Helpers;
-using Bodoconsult.App.Wpf.Charting.Models;
 using Bodoconsult.App.Wpf.Charting.Test.Data;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.ChartSamples;
@@ -26,24 +26,24 @@ public class RealWorldSurfaceChart : BaseSurfaceChart
     /// </summary>
     public IList<Point3D> Points { get;  }
     
-    /// <summary>
-    /// Load values general data needed to draw the chart
-    /// </summary>
-    public override void LoadGeneralData()
-    {
-        var ds = ChartStyle.DataSeries;
+    ///// <summary>
+    ///// Load values general data needed to draw the chart
+    ///// </summary>
+    //public override void LoadGeneralData()
+    //{
+    //    //var ds = ChartStyle.DataSeries;
 
-        //ChartStyle.NumberFormatX = InputData.NumberFormat;
-        //ChartStyle.NumberFormatZ = InputData.NumberFormatZ;
-        //ChartStyle.Xmin = InputData.Xmin;
-        //ChartStyle.Xmax = InputData.Xmax;
-        //ChartStyle.Ymin = InputData.Ymin;
-        //ChartStyle.Ymax = InputData.Ymax;
-        //ds.XSpacing = InputData.Xspacing;
-        //ds.YSpacing = InputData.Yspacing;
+    //    //ChartStyle.NumberFormatX = InputData.NumberFormat;
+    //    //ChartStyle.NumberFormatZ = InputData.NumberFormatZ;
+    //    //ChartStyle.Xmin = InputData.Xmin;
+    //    //ChartStyle.Xmax = InputData.Xmax;
+    //    //ChartStyle.Ymin = InputData.Ymin;
+    //    //ChartStyle.Ymax = InputData.Ymax;
+    //    //ds.XSpacing = InputData.Xspacing;
+    //    //ds.YSpacing = InputData.Yspacing;
 
-        base.LoadGeneralData();
-    }
+    //    base.LoadGeneralData();
+    //}
 
     /// <summary>
     /// Calculate the z-axis values for the 3D chart. May be overwritten for implementing own formulas or loading real world data

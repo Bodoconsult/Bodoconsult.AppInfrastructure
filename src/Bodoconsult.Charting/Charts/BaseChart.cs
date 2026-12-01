@@ -5,8 +5,6 @@ using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 
-//using GradientStyle = System.Web.UI.DataVisualization.Charting.GradientStyle;
-
 namespace Bodoconsult.Charting;
 
 /// <summary>

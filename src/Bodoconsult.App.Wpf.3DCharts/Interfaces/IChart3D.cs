@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using Bodoconsult.App.Wpf.Charting.Models;
 using System.IO;
 using System.Windows.Controls;
 using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.App.Wpf.Charting.Charts;
 
 namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 

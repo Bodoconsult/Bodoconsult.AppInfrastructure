@@ -3,7 +3,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Charts;
 using Bodoconsult.App.Wpf.Models;
 using Bodoconsult.App.Wpf.ViewModels;
 

@@ -1,7 +1,7 @@
 // Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
 using System.Windows.Media.Media3D;
-using Bodoconsult.App.Wpf.Charting.Models;
+using Bodoconsult.App.Wpf.Charting.Charts;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.Data;
 
@@ -52,8 +52,6 @@ public class MonteCarloTimePathSurfaceChart : BaseSurfaceChart
     /// </summary>
     public override void LoadGeneralData()
     {
-        var ds = ChartStyle.DataSeries;
-
         ChartStyle.XAxisNumberformat = "#,##0.0";
         ChartStyle.Xmin = Xmin;
         ChartStyle.Xmax = Xmax;
@@ -61,12 +59,11 @@ public class MonteCarloTimePathSurfaceChart : BaseSurfaceChart
         ChartStyle.Ymax = Ymax;
         ChartStyle.Zmin = 110;
         ChartStyle.Zmax = 150;
-        ChartStyle.XTick = 0.5;
-        ChartStyle.YTick = 0.1;
-        ChartStyle.ZTick = 10;
-
-        ds.XSpacing = Xspacing;
-        ds.YSpacing = Yspacing;
+        ChartStyle.XTickDistance = 0.5;
+        ChartStyle.YTickDistance = 0.1;
+        ChartStyle.ZTickDistance = 10;
+        ChartStyle.XSpacing = Xspacing;
+        ChartStyle.YSpacing = Yspacing;
 
         base.LoadGeneralData();
     }
@@ -82,14 +79,13 @@ public class MonteCarloTimePathSurfaceChart : BaseSurfaceChart
         var min=double.PositiveInfinity;
         var max=double.NegativeInfinity;
 
-        var ds = ChartStyle.DataSeries;
-        var pts = new Point3D[ds.XNumber, ds.YNumber];
-        for (var i = 0; i < ds.XNumber; i++)
+        var pts = new Point3D[ChartStyle.XNumber, ChartStyle.YNumber];
+        for (var i = 0; i < ChartStyle.XNumber; i++)
         {
-            for (var j = 0; j < ds.YNumber; j++)
+            for (var j = 0; j < ChartStyle.YNumber; j++)
             {
-                var x = ds.XLimitMin + i * ds.XSpacing;
-                var y = ds.YLimitMin + j * ds.YSpacing;
+                var x = ChartStyle.XLimitMin + i * ChartStyle.XSpacing;
+                var y = ChartStyle.YLimitMin + j * ChartStyle.YSpacing;
 
                 var z = StartValue;
 
@@ -105,6 +101,6 @@ public class MonteCarloTimePathSurfaceChart : BaseSurfaceChart
                 pts[i, j] = new Point3D(x, y, z);
             }
         }
-        ds.PointArray = pts;
+        ChartStyle.PointArray = pts;
     }
 }

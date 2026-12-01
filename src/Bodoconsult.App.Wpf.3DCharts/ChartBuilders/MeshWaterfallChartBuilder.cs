@@ -28,7 +28,6 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
     /// </summary>
     public override void AddChartCore()
     {
-        var ds = ChartStyle.DataSeries;
         Polygon plg;
         var pts = Points;
         var pts1 = new Point3D[pts.GetLength(0), pts.GetLength(1)];
@@ -80,7 +79,7 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
                 plg.Points.Add(new Point(pts[ii + 1, jj].X, pts[ii + 1, jj].Y));
 
                 plg.Stroke = Brushes.Black;
-                plg.StrokeThickness = ds.LineThickness;
+                plg.StrokeThickness = ChartStyle.MeshLineWidth;
                 plg.Fill = Brushes.White;
                 if (!ChartStyle.IsHiddenLine)
                 {
@@ -131,7 +130,7 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
             plg = new Polygon
             {
                 Stroke = Brushes.Black,
-                StrokeThickness = ds.LineThickness,
+                StrokeThickness = ChartStyle.MeshLineWidth,
                 Fill = Brushes.White
             };
             plg.Points.Add(new Point(pta[0].X, pta[0].Y));
@@ -182,7 +181,7 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
             plg = new Polygon
             {
                 Stroke = Brushes.Black,
-                StrokeThickness = ds.LineThickness,
+                StrokeThickness = ChartStyle.MeshLineWidth,
                 Fill = Brushes.White
             };
             plg.Points.Add(new Point(pta[0].X, pta[0].Y));

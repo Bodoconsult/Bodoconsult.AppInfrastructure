@@ -1,13 +1,12 @@
-﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
+﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
 using System.IO;
 using System.Windows.Controls;
 using Bodoconsult.App.Abstractions.Helpers;
-using Bodoconsult.App.Wpf.Charting.ChartHandlers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Styling;
 
-namespace Bodoconsult.App.Wpf.Charting.Models;
+namespace Bodoconsult.App.Wpf.Charting.Charts;
 
 /// <summary>
 /// Base class for surface charts
@@ -45,11 +44,10 @@ public abstract class BaseChart : IChart3D
     /// </summary>
     public virtual void LoadGeneralData()
     {
-        var ds = ChartStyle.DataSeries;
-        ds.XLimitMin = ChartStyle.Xmin;
-        ds.YLimitMin = ChartStyle.Ymin;
-        ds.XNumber = Convert.ToInt16(Math.Abs((ChartStyle.Xmax - ChartStyle.Xmin) / ds.XSpacing) + 1);
-        ds.YNumber = Convert.ToInt16(Math.Abs((ChartStyle.Ymax - ChartStyle.Ymin) / ds.YSpacing) + 1);
+        ChartStyle.XLimitMin = ChartStyle.Xmin;
+        ChartStyle.YLimitMin = ChartStyle.Ymin;
+        ChartStyle.XNumber = Convert.ToInt16(Math.Abs((ChartStyle.Xmax - ChartStyle.Xmin) / ChartStyle.XSpacing) + 1);
+        ChartStyle.YNumber = Convert.ToInt16(Math.Abs((ChartStyle.Ymax - ChartStyle.Ymin) / ChartStyle.YSpacing) + 1);
     }
 
     /// <summary>
@@ -113,31 +111,5 @@ public abstract class BaseChart : IChart3D
 
         var chart = CreateChartHandler();
         chart.DrawChart(canvas);
-    }
-}
-
-/// <summary>
-/// Base class for surface charts
-/// </summary>
-public abstract class BaseSurfaceChart : BaseChart
-{
-    ///// <summary>
-    ///// Default ctor
-    ///// </summary>
-    //protected BaseSurfaceChart()
-    //{
-    //    System.Windows.Application.Current.Dispatcher.Invoke(() =>
-    //    {
-    //        ChartStyle = new ChartStyle();
-    //    });
-    //}
-
-    /// <summary>
-    /// Create the chart handler
-    /// </summary>
-    /// <returns>Chart handler instance</returns>
-    protected override IChartHandler CreateChartHandler()
-    {
-        return new SurfaceChartHandler(ChartStyle);
     }
 }

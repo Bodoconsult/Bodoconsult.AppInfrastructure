@@ -3,12 +3,11 @@
 using System.IO;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Wpf.Charting.Test.ChartSamples;
-using Bodoconsult.App.Wpf.Charting.Test.Data;
 using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 
 // ReSharper disable InconsistentNaming
 
-namespace Bodoconsult.App.Wpf.Charting.Test;
+namespace Bodoconsult.App.Wpf.Charting.Test.Charts;
 
 [Apartment(ApartmentState.STA)]
 [TestFixture]
