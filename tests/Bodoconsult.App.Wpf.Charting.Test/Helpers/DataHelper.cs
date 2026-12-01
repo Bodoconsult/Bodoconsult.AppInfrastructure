@@ -61,9 +61,9 @@ public static class DataHelper
                 Zmin = 0,
                 Zmax = 45,
                 ZTickDistance = 5,
-                XAxisNumberformat = "0",
-                YAxisNumberformat = "0",
-                ZAxisNumberformat = "0"
+                XNumberFormat = "0",
+                YNumberFormat = "0",
+                ZNumberFormat = "0"
             };
 
             Histogram(model);
@@ -84,7 +84,7 @@ public static class DataHelper
         model.XLabel = "Nutzungsentgelte [%]";
         model.YLabel = "Betriebskosten [%]";
         model.ZLabel = "Ertrag [%]";
-        model.XAxisNumberformat = "#,##0%";
+        model.XNumberFormat = "#,##0%";
     }
 
     public static void SurfaceSample1(ChartStyle3D cs)
@@ -142,6 +142,11 @@ public static class DataHelper
         cs.XNumber = Convert.ToInt16((cs.Xmax - cs.Xmin) / cs.XSpacing) + 1;
         cs.YNumber = Convert.ToInt16((cs.Ymax - cs.Ymin) / cs.YSpacing) + 1;
 
+        cs.PointArray = GetHistoPointArray();
+    }
+
+    public static Point3D[,] GetHistoPointArray()
+    {
         var pts = new Point3D[90, 100];
 
         pts[0, 0] = new Point3D(2017, 0.0189449990216548, 0.446339455694814);
@@ -9245,6 +9250,6 @@ public static class DataHelper
         pts[89, 98] = new Point3D(2026, 0.579759254548674, 0.19793038596874);
         pts[89, 99] = new Point3D(2026, 0.581671055922293, 0.166220527039966);
 
-        cs.PointArray = pts;
+        return pts;
     }
 }

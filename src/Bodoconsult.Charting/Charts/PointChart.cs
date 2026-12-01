@@ -23,8 +23,8 @@ public class PointChart<T> : BaseChart<T> where T : IChartItemData
 
         var style = ChartData.ChartStyle;
 
-        var formatX = string.IsNullOrEmpty(style.XAxisNumberformat) ? "0" : style.XAxisNumberformat;
-        var formatY = string.IsNullOrEmpty(style.YAxisNumberformat) ? "0" : style.YAxisNumberformat;
+        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
 
         var markerSize = 15;
 
@@ -87,7 +87,7 @@ public class PointChart<T> : BaseChart<T> where T : IChartItemData
         }
 
         // X axis
-        formatX = string.IsNullOrEmpty(style.XAxisNumberformat) ? "0" : style.XAxisNumberformat;
+        formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;

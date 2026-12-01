@@ -62,7 +62,7 @@ public class ChartHandler_NoDatabase_LowRes_Tests : BaseChartHandlerTests
 
         TestDataHelper.BarChartSample(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "0%";
+        data.ChartStyle.XNumberFormat = "0%";
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 

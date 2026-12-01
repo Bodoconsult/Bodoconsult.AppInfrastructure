@@ -275,14 +275,11 @@ internal static class TestDataHelper
             data.LabelsForSeries.Add("Liquidität");
         }
 
-        data.ChartStyle.XAxisNumberformat = "dd.MM.yyyy";
+        data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
     }
-
-
 
     public static IList<IChartItemData> ChartSampleStockChart()
     {
-
         var erg = new List<IChartItemData>();
 
         // 

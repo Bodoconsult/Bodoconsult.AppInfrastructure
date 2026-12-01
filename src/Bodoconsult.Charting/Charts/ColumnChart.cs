@@ -115,7 +115,7 @@ public class ColumnChart<T> : BaseChart<T> where T : IChartItemData
 
         // X axis
         string label;
-        var formatY = string.IsNullOrEmpty(style.YAxisNumberformat) ? "0" : style.YAxisNumberformat;
+        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;

@@ -17,7 +17,7 @@ public abstract class BaseChartHandlerTests
     protected bool HighResolution;
 
     protected bool UseDatabase;
-    
+
     [Test]
     public void StackedBarChart_AsPng()
     {
@@ -186,8 +186,8 @@ public abstract class BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.PointChartSample(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "0";
-        data.ChartStyle.YAxisNumberformat = "0";
+        data.ChartStyle.XNumberFormat = "0";
+        data.ChartStyle.YNumberFormat = "0";
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -223,8 +223,8 @@ public abstract class BaseChartHandlerTests
 
         TestDataHelper.PointChartSamplePercent(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "P0";
-        data.ChartStyle.YAxisNumberformat = "P0";
+        data.ChartStyle.XNumberFormat = "P0";
+        data.ChartStyle.YNumberFormat = "P0";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue");
@@ -263,7 +263,7 @@ public abstract class BaseChartHandlerTests
 
         TestDataHelper.BarChartSample(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "0%";
+        data.ChartStyle.XNumberFormat = "0%";
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -298,7 +298,7 @@ public abstract class BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.BarChartSample(UseDatabase, data);
 
-        data.ChartStyle.YAxisNumberformat = "0.00";
+        data.ChartStyle.YNumberFormat = "0.00";
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -334,7 +334,7 @@ public abstract class BaseChartHandlerTests
 
         TestDataHelper.ChartSample(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "dd.MM.yyyy";
+        data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -378,8 +378,8 @@ public abstract class BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.ChartSampleSmallValues(UseDatabase, data);
 
-        data.ChartStyle.XAxisNumberformat = "0.0";
-        data.ChartStyle.YAxisNumberformat = "0.0";
+        data.ChartStyle.XNumberFormat = "0.0";
+        data.ChartStyle.YNumberFormat = "0.0";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -418,15 +418,13 @@ public abstract class BaseChartHandlerTests
                 Copyright = "Testfirma",
                 XLabel = "Klasse",
                 YLabel = "Anzahl",
-                XAxisNumberformat = "0.0%",
-                YAxisNumberformat = "0.0%"
+                XNumberFormat = "0.0%",
+                YNumberFormat = "0.0%"
             }
         };
 
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.ChartSampleHistogram(UseDatabase, data);
-
-
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -462,8 +460,8 @@ public abstract class BaseChartHandlerTests
                 Copyright = "Testfirma",
                 XLabel = "Anlageklassen",
                 YLabel = "Anteil in %",
-                XAxisNumberformat = "0.0%",
-                YAxisNumberformat = "0.0%"
+                XNumberFormat = "0.0%",
+                YNumberFormat = "0.0%"
             }
         };
 

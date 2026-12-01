@@ -192,12 +192,12 @@ public class ChartStyle: ICloneable
     /// <summary>
     /// Numberformat used to format values of YAxis (based on en-US culture)
     /// </summary>
-    public string YAxisNumberformat { get; set; } = "#,##0";
+    public string YNumberFormat { get; set; } = "#,##0";
 
     /// <summary>
     /// Numberformat used to format values of XAxis (based on en-US culture)
     /// </summary>
-    public string XAxisNumberformat { get; set; } = "#,##0";
+    public string XNumberFormat { get; set; } = "#,##0";
 
     /// <summary>
     /// Chart title

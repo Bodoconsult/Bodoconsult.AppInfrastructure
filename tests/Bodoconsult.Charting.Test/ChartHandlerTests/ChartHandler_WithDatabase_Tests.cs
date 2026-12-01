@@ -54,7 +54,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         var dt = TestHelper.GetDataTable("chart3.xml");
         ChartUtility.DataTableToChartItemData(dt, "", data);
 
-        data.ChartStyle.XAxisNumberformat = "dd.MM.yyyy";
+        data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");

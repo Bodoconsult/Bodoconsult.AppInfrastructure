@@ -146,7 +146,7 @@ public class StackedColumn100Chart<T> : BaseChart<T> where T : IChartItemData
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(_style.XAxisNumberformat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : _style.XAxisNumberformat;
+                    format = string.IsNullOrEmpty(_style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : _style.XNumberFormat;
                 }
                 label = DateTime.FromOADate(item.XValue).ToString(format);
             }
@@ -154,7 +154,7 @@ public class StackedColumn100Chart<T> : BaseChart<T> where T : IChartItemData
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(_style.XAxisNumberformat) ? "0" : _style.XAxisNumberformat;
+                    format = string.IsNullOrEmpty(_style.XNumberFormat) ? "0" : _style.XNumberFormat;
                 }
                 label = Convert.ToDouble(item.XValue).ToString(format);
             }

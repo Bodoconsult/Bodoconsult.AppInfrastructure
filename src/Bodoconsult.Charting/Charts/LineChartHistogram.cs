@@ -58,14 +58,14 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
         }
 
         string formatX;
-        var formatY = string.IsNullOrEmpty(style.YAxisNumberformat) ? "0" : style.YAxisNumberformat;
+        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
 
-        OffsetX = (int)Math.Round(0.012 *ChartData.ChartStyle.Width,0);
+        OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);
 
         // Formatting axis ticks
         if (isDate)
         {
-            formatX = string.IsNullOrEmpty(style.XAxisNumberformat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XAxisNumberformat;
+            formatX = string.IsNullOrEmpty(style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XNumberFormat;
 
             Chart.Axes.DateTimeTicksBottom();
 
@@ -118,11 +118,9 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
         else
         {
             // X axis
-            formatX = string.IsNullOrEmpty(style.XAxisNumberformat) ? "0" : style.XAxisNumberformat;
+            formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
             Chart.RenderManager.RenderStarting += (_, _) =>
             {
-
-
                 TickGen = Chart.Axes.Bottom.TickGenerator;
                 TickGen.MaxTickCount = 10;
                 Ticks = TickGen.Ticks;
@@ -160,7 +158,7 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
                 }
 
                 //  - 2 * style.ChartBorderCornerRadius
-                Chart.Axes.Left.Label.OffsetX = - OffsetX;
+                Chart.Axes.Left.Label.OffsetX = -OffsetX;
 
                 // use a fixed amount of pixel padding on each side
                 PixelPadding padding = new((MaxLength + 3) * OffsetX, OffsetX, 50, 50);

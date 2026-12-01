@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Windows.Controls;
+using Bodoconsult.App.Wpf.Charting.Helpers;
 using Bodoconsult.App.Abstractions.Helpers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Styling;
@@ -44,10 +45,21 @@ public abstract class BaseChart : IChart3D
     /// </summary>
     public virtual void LoadGeneralData()
     {
-        ChartStyle.XLimitMin = ChartStyle.Xmin;
-        ChartStyle.YLimitMin = ChartStyle.Ymin;
-        ChartStyle.XNumber = Convert.ToInt16(Math.Abs((ChartStyle.Xmax - ChartStyle.Xmin) / ChartStyle.XSpacing) + 1);
-        ChartStyle.YNumber = Convert.ToInt16(Math.Abs((ChartStyle.Ymax - ChartStyle.Ymin) / ChartStyle.YSpacing) + 1);
+        // Real world data already loaded?
+        if (ChartStyle.PointArray != null && ChartStyle.PointArray.Length > 0)
+        {
+            ChartStyle.Xmin = ChartHelper.XDataMin(ChartStyle.PointArray);
+            ChartStyle.Xmax = ChartHelper.XDataMax(ChartStyle.PointArray);
+            ChartStyle.Ymin = ChartHelper.YDataMin(ChartStyle.PointArray);
+            ChartStyle.Ymax = ChartHelper.YDataMax(ChartStyle.PointArray);
+        }
+        else // no real world data
+        {
+            ChartStyle.XLimitMin = ChartStyle.Xmin;
+            ChartStyle.YLimitMin = ChartStyle.Ymin;
+            ChartStyle.XNumber = Convert.ToInt16(Math.Abs((ChartStyle.Xmax - ChartStyle.Xmin) / ChartStyle.XSpacing) + 1);
+            ChartStyle.YNumber = Convert.ToInt16(Math.Abs((ChartStyle.Ymax - ChartStyle.Ymin) / ChartStyle.YSpacing) + 1);
+        }
     }
 
     /// <summary>

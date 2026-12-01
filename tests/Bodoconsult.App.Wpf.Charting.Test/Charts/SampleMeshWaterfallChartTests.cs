@@ -44,7 +44,7 @@ public class SampleMeshWaterfallChartTests
 
         DataHelper.SetModel(c.ChartStyle);
 
-        c.ChartStyle.XAxisNumberformat = "#,##0%";
+        c.ChartStyle.XNumberFormat = "#,##0%";
         c.LoadGeneralData();
         c.CalculateValues();
 

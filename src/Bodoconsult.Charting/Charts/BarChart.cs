@@ -139,7 +139,7 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
         labelStyle.Text = label;
 
         // X axis
-        var formatX = string.IsNullOrEmpty(style.XAxisNumberformat) ? "0" : style.XAxisNumberformat;
+        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;

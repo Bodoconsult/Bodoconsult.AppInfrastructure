@@ -57,9 +57,9 @@ public class ChartStyle3D: ChartStyle
     public TypoLinePatternEnum MeshLinePattern { get; set; } = TypoLinePatternEnum.Solid;
 
     /// <summary>
-    /// Numberformat to use for z-axis labels only: default is value of <see cref="ChartStyle.XAxisNumberformat"/>
+    /// Numberformat to use for z-axis labels only: default is value of <see cref="ChartStyle.XNumberFormat"/>
     /// </summary>
-    public string ZAxisNumberformat { get; set; } = "#,##0.00";
+    public string ZNumberFormat { get; set; } = "#,##0.00";
 
     /// <summary>
     /// Z axis grid visible

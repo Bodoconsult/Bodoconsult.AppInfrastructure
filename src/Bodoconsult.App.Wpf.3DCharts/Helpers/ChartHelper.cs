@@ -11,6 +11,78 @@ namespace Bodoconsult.App.Wpf.Charting.Helpers;
 public static class ChartHelper
 {
     /// <summary>
+    /// Get minimum value for x-axis
+    /// </summary>
+    /// <param name="pointArray">Array of 3D points</param>
+    /// <returns>X-axis minimum value</returns>
+    public static double XDataMin(Point3D[,] pointArray)
+    {
+        var xmin = double.PositiveInfinity;
+        for (var i = 0; i < pointArray.GetLength(0); i++)
+        {
+            for (var j = 0; j < pointArray.GetLength(1); j++)
+            {
+                xmin = Math.Min(xmin, pointArray[i, j].X);
+            }
+        }
+        return xmin;
+    }
+
+    /// <summary>
+    /// Get maximum value for x axis
+    /// </summary>
+    /// <param name="pointArray">Array of 3D points</param>
+    /// <returns>X-axis maximum value</returns>
+    public static double XDataMax(Point3D[,] pointArray)
+    {
+        var xmax = double.NegativeInfinity;
+        for (var i = 0; i < pointArray.GetLength(0); i++)
+        {
+            for (var j = 0; j < pointArray.GetLength(1); j++)
+            {
+                xmax = Math.Max(xmax, pointArray[i, j].X);
+            }
+        }
+        return xmax;
+    }
+
+    /// <summary>
+    /// Get minimum value for y-axis
+    /// </summary>
+    /// <param name="pointArray">Array of 3D points</param>
+    /// <returns>Y-axis minimum value</returns>
+    public static double YDataMin(Point3D[,] pointArray)
+    {
+        var ymin = double.PositiveInfinity;
+        for (var i = 0; i < pointArray.GetLength(0); i++)
+        {
+            for (var j = 0; j < pointArray.GetLength(1); j++)
+            {
+                ymin = Math.Min(ymin, pointArray[i, j].Y);
+            }
+        }
+        return ymin;
+    }
+
+    /// <summary>
+    /// Get maximum value for y axis
+    /// </summary>
+    /// <param name="pointArray">Array of 3D points</param>
+    /// <returns>Y-axis maximum value</returns>
+    public static double YDataMax(Point3D[,] pointArray)
+    {
+        var ymax = double.NegativeInfinity;
+        for (var i = 0; i < pointArray.GetLength(0); i++)
+        {
+            for (var j = 0; j < pointArray.GetLength(1); j++)
+            {
+                ymax = Math.Max(ymax, pointArray[i, j].Y);
+            }
+        }
+        return ymax;
+    }
+
+    /// <summary>
     /// Get minimum value for z-axis
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>

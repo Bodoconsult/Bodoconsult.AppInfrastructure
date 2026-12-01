@@ -104,8 +104,8 @@ public class LineChart<T> : BaseChart<T> where T : IChartItemData
         if (values10.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values10], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(9));
 
         // Formatting axis ticks
-        var formatX = string.IsNullOrEmpty(style.XAxisNumberformat) || style.XAxisNumberformat.Contains("0", StringComparison.OrdinalIgnoreCase) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XAxisNumberformat;
-        var formatY = string.IsNullOrEmpty(style.YAxisNumberformat) ? "0" : style.YAxisNumberformat;
+        var formatX = string.IsNullOrEmpty(style.XNumberFormat) || style.XNumberFormat.Contains("0", StringComparison.OrdinalIgnoreCase) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
 
 
         OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);
@@ -221,8 +221,8 @@ public class LineChart<T> : BaseChart<T> where T : IChartItemData
         if (values9.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values9], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(8));
         if (values10.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values10], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(9));
 
-        var formatX = string.IsNullOrEmpty(style.XAxisNumberformat) ? "0" : style.XAxisNumberformat;
-        var formatY = string.IsNullOrEmpty(style.YAxisNumberformat) ? "0" : style.YAxisNumberformat;
+        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
 
 
         OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);

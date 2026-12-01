@@ -84,9 +84,9 @@ public abstract class BaseChartBuilder : IChartBuilder
                 ChartCanvas.Height = ChartStyle.Height;
             }
 
-            if (!string.IsNullOrEmpty(ChartStyle.XAxisNumberformat) && string.IsNullOrEmpty(ChartStyle.ZAxisNumberformat))
+            if (!string.IsNullOrEmpty(ChartStyle.XNumberFormat) && string.IsNullOrEmpty(ChartStyle.ZNumberFormat))
             {
-                ChartStyle.ZAxisNumberformat = ChartStyle.XAxisNumberformat;
+                ChartStyle.ZNumberFormat = ChartStyle.XNumberFormat;
             }
 
 
@@ -1343,8 +1343,8 @@ public abstract class BaseChartBuilder : IChartBuilder
             var pt = new Point3D(_chartBoxCoordinate[2].X - xlabelSpace, _chartBoxCoordinate[2].Y - ylabelSpace, z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
-            var labelText = !string.IsNullOrEmpty(ChartStyle.ZAxisNumberformat)
-                ? z.ToString(ChartStyle.ZAxisNumberformat)
+            var labelText = !string.IsNullOrEmpty(ChartStyle.ZNumberFormat)
+                ? z.ToString(ChartStyle.ZNumberFormat)
                 : z.ToString(CultureInfo.InvariantCulture);
 
             tb = new TextBlock
@@ -1404,8 +1404,8 @@ public abstract class BaseChartBuilder : IChartBuilder
             var pt = new Point3D(_chartBoxCoordinate[1].X + labelSpace, y, _chartBoxCoordinate[1].Z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
-            var labelText = !string.IsNullOrEmpty(ChartStyle.YAxisNumberformat)
-                ? y.ToString(ChartStyle.YAxisNumberformat)
+            var labelText = !string.IsNullOrEmpty(ChartStyle.YNumberFormat)
+                ? y.ToString(ChartStyle.YNumberFormat)
                 : y.ToString(CultureInfo.InvariantCulture);
 
             var tb = new TextBlock
@@ -1449,8 +1449,8 @@ public abstract class BaseChartBuilder : IChartBuilder
             var pt = new Point3D(x, _chartBoxCoordinate[1].Y + labelSpace, _chartBoxCoordinate[1].Z);
             pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
-            var labelText = !string.IsNullOrEmpty(ChartStyle.XAxisNumberformat)
-                ? x.ToString(ChartStyle.XAxisNumberformat)
+            var labelText = !string.IsNullOrEmpty(ChartStyle.XNumberFormat)
+                ? x.ToString(ChartStyle.XNumberFormat)
                 : x.ToString(CultureInfo.InvariantCulture);
 
             var tb = new TextBlock
