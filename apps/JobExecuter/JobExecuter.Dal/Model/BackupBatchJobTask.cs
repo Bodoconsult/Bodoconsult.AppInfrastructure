@@ -39,7 +39,7 @@ public sealed class BackupBatchJobTask : BaseJobTask, IBackupConfig
     public int Weeks { get; set; } = 5;
 
     /// <summary>
-    /// A folder path called to get the storage media alive before starting backup
+    /// A folder path called to get the storage media alive before starting backup. If you needed multiple folders, use a pipe (|) as separator
     /// </summary>
     public string GetAliveFolder { get; set; }
 

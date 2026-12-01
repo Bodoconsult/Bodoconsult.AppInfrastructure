@@ -169,10 +169,8 @@ internal static class TestDataHelper
     /// </summary>
     /// <param name="useDatabase"></param>
     /// <param name="data"></param>
-    /// <returns></returns>
     public static void BarChartSample(bool useDatabase, ChartData data)
     {
-
         var erg = data.DataSource;
 
         if (useDatabase)
@@ -185,7 +183,7 @@ internal static class TestDataHelper
             // shares
             var item = new ChartItemData
             {
-                Label= "Aktien",
+                Label = "Aktien",
                 YValue1 = 0.5
             };
 
@@ -213,11 +211,10 @@ internal static class TestDataHelper
             data.PropertiesToUseForChart.Add("YValue");
         }
     }
+
     public static void ChartSample(bool useDatabase, ChartData data)
     {
-
         var erg = data.DataSource;
-
 
         if (useDatabase)
         {
@@ -390,7 +387,7 @@ internal static class TestDataHelper
 
         item = new ChartItemData
         {
-            XValue = 10, 
+            XValue = 10,
             Label = "2009",
             YValue1 = 109,
             YValue2 = 102,
