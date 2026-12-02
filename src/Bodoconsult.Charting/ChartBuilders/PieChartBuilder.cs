@@ -3,14 +3,14 @@
 using Bodoconsult.Charting.Base.Interfaces;
 using ScottPlot;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Creates a pie chart
 /// </summary>
 /// <typeparam name="T">input data type</typeparam>
 
-public class PieChart<T> : BaseChart<T> where T : PieChartItemData
+public class PieChartBuilder<T> : BaseChart2DBuilder<T> where T : PieChartItemData
 {
     /// <summary>
     /// Creates the chart

@@ -5,9 +5,8 @@ namespace Bodoconsult.Charting.Base.Interfaces;
 /// <summary>
 /// Interface for basic chart functionality
 /// </summary>
-public interface IChart
+public interface IChart2DBuilder
 {
-
     /// <summary>
     /// Current <see cref="ChartData"/>
     /// </summary>

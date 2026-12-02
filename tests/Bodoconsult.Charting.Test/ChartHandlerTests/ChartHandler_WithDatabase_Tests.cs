@@ -3,6 +3,7 @@
 
 using System.IO;
 using Bodoconsult.Charting.Base.Interfaces;
+using Bodoconsult.Charting.ChartHandlers;
 using Bodoconsult.Charting.Test.Helpers;
 using Bodoconsult.Charting.Util;
 using Bodoconsult.Drawing.SkiaSharp.Factories;

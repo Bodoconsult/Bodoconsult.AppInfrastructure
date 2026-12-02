@@ -2,7 +2,9 @@
 
 using Bodoconsult.App.Abstractions.DependencyInjection;
 using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.ChartHandlers;
 using Bodoconsult.Charting.Factories;
+using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Factories;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 

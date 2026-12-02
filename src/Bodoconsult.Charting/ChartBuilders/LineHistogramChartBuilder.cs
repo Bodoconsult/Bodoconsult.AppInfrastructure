@@ -5,19 +5,16 @@ using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Create a histogram
 /// </summary>
 /// <typeparam name="T"></typeparam>
 
-public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
+public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
-
     //private bool _isContinousXAxis;
-
-
 
     /// <summary>
     /// Creates the chart
@@ -27,8 +24,8 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
 
         var style = ChartData.ChartStyle;
 
-        IList<double> xvalues = new List<double>();
-        IList<double> values1 = new List<double>();
+        List<double> xvalues = [];
+        List<double> values1 = [];
         //IList<double> values2 = new List<double>();
         //IList<double> values3 = new List<double>();
         //IList<double> values4 = new List<double>();
@@ -54,7 +51,7 @@ public class LineChartHistogram<T> : BaseChart<T> where T : IChartItemData
 
         if (values1.Any(x => Math.Abs(x) > 0.0000001))
         {
-            PlotBar(xData, values1.ToArray());
+            PlotBar(xData, [.. values1]);
         }
 
         string formatX;

@@ -1,22 +1,19 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using System.Globalization;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
-using ScottPlot.Colormaps;
 using ScottPlot.TickGenerators;
-using System.Diagnostics;
-using System.Globalization;
-using System.Reflection.Emit;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Creates a line chart
 /// </summary>
 /// <typeparam name="T">input data type</typeparam>
 
-public class LineChart<T> : BaseChart<T> where T : IChartItemData
+public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
 
     //private bool _isContinousXAxis;
@@ -104,7 +101,7 @@ public class LineChart<T> : BaseChart<T> where T : IChartItemData
         if (values10.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values10], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(9));
 
         // Formatting axis ticks
-        var formatX = string.IsNullOrEmpty(style.XNumberFormat) || style.XNumberFormat.Contains("0", StringComparison.OrdinalIgnoreCase) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XNumberFormat;
+        var formatX = string.IsNullOrEmpty(style.XNumberFormat) || style.XNumberFormat.Contains('0', StringComparison.OrdinalIgnoreCase) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XNumberFormat;
         var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
 
 
@@ -273,7 +270,7 @@ public class LineChart<T> : BaseChart<T> where T : IChartItemData
             Chart.Layout.Fixed(padding);
         };
 
-        if (labels.Any())
+        if (labels.Count != 0)
         {
             Chart.Axes.Bottom.SetTicks([.. indexers], [.. labels]);
         }

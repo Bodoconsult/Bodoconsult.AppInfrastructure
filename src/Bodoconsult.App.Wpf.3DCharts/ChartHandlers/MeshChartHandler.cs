@@ -9,7 +9,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation of a 3D mesh chart
 /// </summary>
-public class MeshChartHandler : BaseChartHandler
+public class MeshChartHandler : BaseChart3DHandler
 {
     /// <summary>
     /// Default ctor

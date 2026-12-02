@@ -1,5 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using System.Globalization;
+
 namespace Bodoconsult.App.Abstractions.Interfaces;
 
 /// <summary>
@@ -32,6 +34,11 @@ public class ChartStyle: ICloneable
         BackgroundColor = color2;
         BackgroundSecondColor = color2;
     }
+
+    /// <summary>
+    /// Culture to use for formattings
+    /// </summary>
+    public CultureInfo CultureInfo { get; set; } = CultureInfo.CurrentCulture;
 
     /// <summary>
     /// Color for axis lines

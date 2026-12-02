@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
+using ScottPlot.Colormaps;
+using ScottPlot.PlotStyles;
 using SkiaSharp;
 using System;
 using System.Collections.Generic;
@@ -73,6 +75,21 @@ public class BitmapService : IBitmapService
         CurrentCanvas.Clear(color);
     }
 
+    /// <summary>
+    /// Create a new bitmap with vertical gradient background
+    /// </summary>
+    /// <param name="width">Width in pixels</param>
+    /// <param name="height">Height in pixels</param>
+    /// <param name="color">Background color</param>
+    /// <param name="color2">Second background color for the gradient</param>
+    public void NewBitmap(int width, int height, SKColor color, SKColor color2)
+    {
+        CurrentBitmap = new SKBitmap(width, height);
+        CurrentCanvas = new SKCanvas(CurrentBitmap);
+        CurrentCanvas.Clear(color);
+        DrawRectangleWithVerticalGradient(0, 0, width, height, color, color2, SKColors.Transparent);
+    }
+
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
@@ -128,6 +145,25 @@ public class BitmapService : IBitmapService
         CurrentCanvas.Clear(color);
     }
 
+    /// <summary>
+    /// Draw a line
+    /// </summary>
+    /// <param name="pt1X">Point 1 X</param>
+    /// <param name="pt1Y">Point 1 Y</param>
+    /// <param name="pt2X">Point 2 X</param>
+    /// <param name="pt2Y">Point 2 Y</param>
+    /// <param name="color">Line color</param>
+    /// <param name="width">Line width</param>
+    public void DrawLine(int pt1X, int pt1Y, int pt2X, int pt2Y, SKColor color, double width)
+    {
+        using var paint = new SKPaint();
+        paint.Style = SKPaintStyle.Stroke;
+        paint.Color = color;
+        paint.StrokeWidth = (float)width;
+        paint.IsAntialias = true;
+
+        CurrentCanvas.DrawLine(pt1X, pt1Y, pt2X, pt2Y, paint);
+    }
 
     /// <summary>
     /// Draw a rectangle
@@ -148,6 +184,48 @@ public class BitmapService : IBitmapService
         var rect = new SKRect(left, top, right, bottom);
 
         CurrentCanvas.DrawRect(rect, paint);
+
+        using var paint2 = new SKPaint();
+        paint2.Color = borderColor;
+        paint2.StrokeWidth = borderWidth;
+        paint2.Style = SKPaintStyle.Stroke;
+
+        CurrentCanvas.DrawRect(rect, paint2);
+    }
+
+    /// <summary>
+    /// Draw a rectangle
+    /// </summary>
+    /// <param name="rect">Rectangle bounds</param>
+    /// <param name="fillColor">Fill color</param>
+    /// <param name="borderColor">Border color</param>
+    /// <param name="borderWidth">Border width. Default = 2</param>
+    public void DrawRectangle(SKRect rect, SKColor fillColor, SKColor borderColor, int borderWidth = 2)
+    {
+        using var paint = new SKPaint();
+        paint.Color = fillColor;
+        paint.Style = SKPaintStyle.Fill;
+
+        CurrentCanvas.DrawRect(rect, paint);
+
+        using var paint2 = new SKPaint();
+        paint2.Color = borderColor;
+        paint2.StrokeWidth = borderWidth;
+        paint2.Style = SKPaintStyle.Stroke;
+
+        CurrentCanvas.DrawRect(rect, paint2);
+    }
+
+    /// <summary>
+    /// Draw a rectangle
+    /// </summary>
+    /// <param name="rect">Rectangle bounds</param>
+    /// <param name="fillPaint">Fill paint</param>
+    /// <param name="borderColor">Border color</param>
+    /// <param name="borderWidth">Border width. Default = 2</param>
+    public void DrawRectangle(SKRect rect, SKPaint fillPaint, SKColor borderColor, int borderWidth = 2)
+    {
+        CurrentCanvas.DrawRect(rect, fillPaint);
 
         using var paint2 = new SKPaint();
         paint2.Color = borderColor;
@@ -202,6 +280,27 @@ public class BitmapService : IBitmapService
             [0, 1],
             SKShaderTileMode.Repeat);
         DrawRectangle(left, top, right, bottom, paint, borderColor, borderWidth);
+    }
+
+    /// <summary>
+    /// Draw a rectangle filled with a vertical gradient
+    /// </summary>
+    /// <param name="rect">Rectangle bounds</param>
+    /// <param name="topColor">Top color pf the vertical gradient</param>
+    /// <param name="bottomColor">Bottom color pf the vertical gradient</param>
+    /// <param name="borderColor">Border color</param>
+    /// <param name="borderWidth">Border width. Default = 2</param>
+    public void DrawRectangleWithVerticalGradient(SKRect rect, SKColor topColor, SKColor bottomColor, SKColor borderColor,
+        int borderWidth = 2)
+    {
+        using var paint = new SKPaint();
+        paint.Shader = SKShader.CreateLinearGradient(
+            new SKPoint(rect.Left, rect.Top),
+            new SKPoint(rect.Left, rect.Bottom),
+            [topColor, bottomColor],
+            [0, 1],
+            SKShaderTileMode.Repeat);
+        DrawRectangle(rect, paint, borderColor, borderWidth);
     }
 
     /// <summary>
@@ -378,6 +477,20 @@ public class BitmapService : IBitmapService
         paint.Color = color;
         paint.IsStroke = false;
 
+        return DrawText(text, rect, font, paint, alignment);
+    }
+
+    /// <summary>
+    /// Draw a text in a rectangle
+    /// </summary>
+    /// <param name="text">Text to print</param>
+    /// <param name="rect">Rectangle to print the text in</param>
+    /// <param name="font">Font to use for printing</param>
+    /// <param name="paint">Paint to use for the text</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    /// <returns>Y position of the bottom of the last text line in the rectangle</returns>
+    public float DrawText(string text, SKRect rect, SKFont font, SKPaint paint, SKTextAlign alignment)
+    {
         var cleanText = text.Replace("\r\n", "\n", StringComparison.OrdinalIgnoreCase)
             .Replace("\r", "\n", StringComparison.OrdinalIgnoreCase)
             .Replace("\n", " \n ");
@@ -461,7 +574,7 @@ public class BitmapService : IBitmapService
             default:
                 throw new NotImplementedException();
         }
-        
+
         return wordY;
     }
 
@@ -480,6 +593,30 @@ public class BitmapService : IBitmapService
         var font = GetSkFont(fontName, fontSize);
         return DrawText(text, rect, font, color, alignment);
     }
+
+    /// <summary>
+    /// Draw a polygon path
+    /// </summary>
+    /// <param name="path">Polygon path</param>
+    /// <param name="paint">Fill paint</param>
+    public void DrawPath(SKPath path, SKPaint paint)
+    {
+        CurrentCanvas.DrawPath(path, paint);
+    }
+
+    /// <summary>
+    /// Draw a polygon path
+    /// </summary>
+    /// <param name="path">Polygon path</param>
+    /// <param name="color">Fill color</param>
+    public void DrawPath(SKPath path, SKColor color)
+    {
+        using var paint = new SKPaint();
+        paint.Color = color; 
+        paint.Style = SKPaintStyle.Fill;
+        CurrentCanvas.DrawPath(path, paint);
+    }
+
 
     /// <summary>
     /// Get a <see cref="SKFont"/>

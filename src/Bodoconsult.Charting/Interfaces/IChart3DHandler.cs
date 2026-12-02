@@ -1,15 +1,13 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using System.IO;
-using System.Windows.Controls;
-using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
-namespace Bodoconsult.App.Wpf.Charting.Interfaces;
+namespace Bodoconsult.Charting.Interfaces;
 
 /// <summary>
-/// Interface for chart handlers calling internally the real chart builder instances
+/// Interface for chart handlers calling internally the real 3D chart builder instances
 /// </summary>
-public interface IChartHandler
+public interface IChart3DHandler
 {
     /// <summary>
     /// Styling information and series data for the surface chart
@@ -20,14 +18,14 @@ public interface IChartHandler
     /// Draws the chart in a new canvas
     /// </summary>
     /// <returns>Canvas with the drawn chart or null</returns>
-    Canvas? DrawChart();
+    IBitmapService? DrawChart();
 
     /// <summary>
     /// Draws a chart in an existing canvas
     /// </summary>
     /// <param name="canvas">Canvas to draw the chart on</param>
     /// <returns>Canvas with the drawn chart or null</returns>
-    Canvas? DrawChart(Canvas canvas);
+    IBitmapService? DrawChart(IBitmapService canvas);
 
     /// <summary>
     /// Draw chart to PNG file

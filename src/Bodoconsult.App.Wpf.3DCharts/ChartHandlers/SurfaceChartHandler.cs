@@ -9,7 +9,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation of a 3D surface chart
 /// </summary>
-public class SurfaceChartHandler : BaseChartHandler
+public class SurfaceChartHandler : BaseChart3DHandler
 {
     /// <summary>
     /// Default ctor

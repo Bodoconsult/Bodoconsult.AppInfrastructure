@@ -17,7 +17,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 /// <summary>
 /// Base class for creating a 3D chart in a WPF canvas
 /// </summary>
-public abstract class BaseChartBuilder : IChartBuilder
+public abstract class BaseChart3DBuilder : IChart3DBuilder
 {
     private SolidColorBrush[]? _colormapBrushes;
     private Line _gridline = new();
@@ -45,7 +45,7 @@ public abstract class BaseChartBuilder : IChartBuilder
     /// </summary>
     /// <param name="chartStyle">Current chart style</param>
     /// <param name="canvas">Current canvas</param>
-    protected BaseChartBuilder(ChartStyle3D chartStyle, Canvas canvas)
+    protected BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
     {
         //ChartCanvas = new Canvas();
         ChartStyle = chartStyle;
@@ -122,10 +122,10 @@ public abstract class BaseChartBuilder : IChartBuilder
             }
 
             // Get the transformation matrix for 3D to 2D
-            TransformationMatrix = ChartHelper.AzimuthElevation(ChartStyle.Elevation, ChartStyle.Azimuth);
+            TransformationMatrix = Chart3DHelper.AzimuthElevation(ChartStyle.Elevation, ChartStyle.Azimuth);
 
             // Now gte the chart box coordinates
-            _chartBoxCoordinate = ChartHelper.GetCoordinatesOfChartBox(ChartStyle);
+            _chartBoxCoordinate = Chart3DHelper.GetCoordinatesOfChartBox(ChartStyle);
 
             // Now build the chart
             AddChartArea();
@@ -417,7 +417,7 @@ public abstract class BaseChartBuilder : IChartBuilder
                 var c = (y1 - y) * ((x1 - x) * c00 + (x - x0) * c10) / (x1 - x0) / (y1 - y0) + (y - y0) * ((x1 - x) * c01 + (x - x0) * c11) / (x1 - x0) / (y1 - y0);
                 pts[i, j] = new Point3D(x, y, c);
                 pts1[i, j] = new Point3D(x, y, c);
-                pts[i, j] = ChartHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
+                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
             }
         }
 
@@ -513,10 +513,10 @@ public abstract class BaseChartBuilder : IChartBuilder
 
     private void AddAxes()
     {
-        var pts = ChartHelper.GetCoordinatesOfChartBox(ChartStyle);
+        var pts = Chart3DHelper.GetCoordinatesOfChartBox(ChartStyle);
         for (var i = 0; i < pts.Length; i++)
         {
-            pts[i] = ChartHelper.Normalize3D(pts[i], ChartStyle, TransformationMatrix);
+            pts[i] = Chart3DHelper.Normalize3D(pts[i], ChartStyle, TransformationMatrix);
         }
         DrawAxisLine(pts[0], pts[1]);
         DrawAxisLine(pts[1], pts[2]);
@@ -612,7 +612,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             pta[1] = new Point3D(_chartBoxCoordinate[2].X - xticklength, _chartBoxCoordinate[2].Y - yticklength, z);
             for (var i = 0; i < pta.Length; i++)
             {
-                pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+                pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
             }
             AddTickLine(pta[0], pta[1]);
         }
@@ -645,7 +645,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             pta[1] = new Point3D(_chartBoxCoordinate[1].X, y, _chartBoxCoordinate[1].Z);
             for (var i = 0; i < pta.Length; i++)
             {
-                pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+                pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
             }
             AddTickLine(pta[0], pta[1]);
         }
@@ -680,7 +680,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             pta[1] = new Point3D(x, _chartBoxCoordinate[1].Y, _chartBoxCoordinate[1].Z);
             for (var i = 0; i < pta.Length; i++)
             {
-                pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+                pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
             }
             AddTickLine(pta[0], pta[1]);
         }
@@ -753,7 +753,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             }
             for (var i = 0; i < pta.Length; i++)
             {
-                pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+                pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
             }
             DrawGridline(pta[0], pta[1]);
             DrawGridline(pta[1], pta[2]);
@@ -801,7 +801,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             }
             for (var i = 0; i < pta.Length; i++)
             {
-                pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+                pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
             }
             DrawGridline(pta[0], pta[1]);
             DrawGridline(pta[1], pta[2]);
@@ -854,7 +854,7 @@ public abstract class BaseChartBuilder : IChartBuilder
 
             for (var i = 0; i < pta.Length; i++)
             {
-                pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+                pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
             }
 
             //_chartStyle.GridlineColor = Brushes.Red;
@@ -909,7 +909,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
         for (var i = 0; i < pta.Length; i++)
         {
-            pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+            pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
         }
 
         DrawBackgroundForGridLines(pta[0], pta[1], pta[2], pta[3]);
@@ -960,7 +960,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
         for (var i = 0; i < pta.Length; i++)
         {
-            pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+            pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
         }
 
         DrawBackgroundForGridLines(pta[0], pta[1], pta[2], pta[3]);
@@ -1011,7 +1011,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
         for (var i = 0; i < pta.Length; i++)
         {
-            pta[i] = ChartHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
+            pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
         }
 
         DrawBackgroundForGridLines(pta[0], pta[1], pta[2], pta[3]);
@@ -1144,7 +1144,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         }
         pta[0] = new Point3D(_chartBoxCoordinate[2].X - labelSpace, _chartBoxCoordinate[2].Y, (ChartStyle.Zmin + ChartStyle.Zmax) / 2 + zc);
 
-        pta[0] = ChartHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
+        pta[0] = Chart3DHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
         tb = new TextBlock
         {
             Text = ChartStyle.ZLabel,
@@ -1202,8 +1202,8 @@ public abstract class BaseChartBuilder : IChartBuilder
 
 
         pta[1] = new Point3D(_chartBoxCoordinate[1].X + labelSpace, ChartStyle.Ymin + (ChartStyle.Ymax - ChartStyle.Ymin) / 2, _chartBoxCoordinate[1].Z);
-        pta[0] = ChartHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
-        pta[1] = ChartHelper.Normalize3D(pta[1], ChartStyle, TransformationMatrix);
+        pta[0] = Chart3DHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
+        pta[1] = Chart3DHelper.Normalize3D(pta[1], ChartStyle, TransformationMatrix);
 
         var theta = Math.Atan((pta[1].Y - pta[0].Y) / (pta[1].X - pta[0].X));
         theta = theta * 180 / Math.PI;
@@ -1259,8 +1259,8 @@ public abstract class BaseChartBuilder : IChartBuilder
         var pta = new Point3D[2];
         pta[0] = new Point3D(ChartStyle.Xmin, _chartBoxCoordinate[1].Y + labelSpace, _chartBoxCoordinate[1].Z);
         pta[1] = new Point3D((ChartStyle.Xmin + ChartStyle.Xmax) / 2 - xc, _chartBoxCoordinate[1].Y + labelSpace, _chartBoxCoordinate[1].Z);
-        pta[0] = ChartHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
-        pta[1] = ChartHelper.Normalize3D(pta[1], ChartStyle, TransformationMatrix);
+        pta[0] = Chart3DHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
+        pta[1] = Chart3DHelper.Normalize3D(pta[1], ChartStyle, TransformationMatrix);
         var theta = Math.Atan((pta[1].Y - pta[0].Y) / (pta[1].X - pta[0].X));
         theta = theta * 180 / Math.PI;
         var tb = new TextBlock
@@ -1341,7 +1341,7 @@ public abstract class BaseChartBuilder : IChartBuilder
         for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
             var pt = new Point3D(_chartBoxCoordinate[2].X - xlabelSpace, _chartBoxCoordinate[2].Y - ylabelSpace, z);
-            pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+            pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.ZNumberFormat)
                 ? z.ToString(ChartStyle.ZNumberFormat)
@@ -1402,7 +1402,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             //}
 
             var pt = new Point3D(_chartBoxCoordinate[1].X + labelSpace, y, _chartBoxCoordinate[1].Z);
-            pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+            pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.YNumberFormat)
                 ? y.ToString(ChartStyle.YNumberFormat)
@@ -1447,7 +1447,7 @@ public abstract class BaseChartBuilder : IChartBuilder
                 }
             }
             var pt = new Point3D(x, _chartBoxCoordinate[1].Y + labelSpace, _chartBoxCoordinate[1].Z);
-            pt = ChartHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+            pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.XNumberFormat)
                 ? x.ToString(ChartStyle.XNumberFormat)
@@ -1503,7 +1503,7 @@ public abstract class BaseChartBuilder : IChartBuilder
             case TypoLinePatternEnum.Solid:
                 break;
             default:
-                throw new ArgumentOutOfRangeException();
+                throw new ArgumentOutOfRangeException(nameof(ChartStyle.MeshLinePattern), ChartStyle.MeshLinePattern, null);
         }
     }
 

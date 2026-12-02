@@ -1,14 +1,13 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
-using System.Windows.Media.Media3D;
-using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.Charting.Interfaces;
 
-namespace Bodoconsult.App.Wpf.Charting.Helpers;
+namespace Bodoconsult.Charting.Helpers;
 
 /// <summary>
-/// Helper class for charting
+/// Helper class for 3D charting
 /// </summary>
-public static class ChartHelper
+public static class Chart3DHelper
 {
     /// <summary>
     /// Get minimum value for x-axis
@@ -195,24 +194,25 @@ public static class ChartHelper
         var z1 = (pt.Z - chartStyle.Zmin) / (chartStyle.Zmax - chartStyle.Zmin) - 0.5;
 
         // Perform transformation on the point using matrix m
-        result.X = transformationMatrix.Transform(new Point3D(x1, y1, z1)).X;
-        result.Y = transformationMatrix.Transform(new Point3D(x1, y1, z1)).Y;
-
+        var transFormResult = transformationMatrix.Transform(new Point3D(x1, y1, z1));
+        result.X = transFormResult.X;
+        result.Y = transFormResult.Y;
+        
         // Coordinate transformation from World to Device system
         var xShift = 1.05;
         double xScale = 1;
         var yShift = 1.05;
         var yScale = 0.9;
-        if (chartStyle.Title == "No Title")
-        {
-            yShift = 0.95;
-            yScale = 1;
-        }
-        if (chartStyle.IsColormap)
-        {
-            xShift = 0.95;
-            xScale = 0.9;
-        }
+        //if (chartStyle.Title == "No Title")
+        //{
+        //    yShift = 0.95;
+        //    yScale = 1;
+        //}
+        //if (chartStyle.IsColormap)
+        //{
+        //    xShift = 0.95;
+        //    xScale = 0.9;
+        //}
         result.X = (xShift + xScale * result.X) * chartStyle.Width / 2 + chartStyle.Width * 0.03;
         result.Y = (yShift - yScale * result.Y) * chartStyle.Height / 2 - chartStyle.Height * 0.03;
 

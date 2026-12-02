@@ -29,7 +29,7 @@ public abstract class BaseChart : IChart3D
     /// Create the chart handler
     /// </summary>
     /// <exception cref="NotSupportedException">Override in derived classes</exception>
-    protected virtual IChartHandler CreateChartHandler()
+    protected virtual IChart3DHandler CreateChartHandler()
     {
         throw new NotSupportedException("Override in derived classes");
     }
@@ -48,10 +48,10 @@ public abstract class BaseChart : IChart3D
         // Real world data already loaded?
         if (ChartStyle.PointArray != null && ChartStyle.PointArray.Length > 0)
         {
-            ChartStyle.Xmin = ChartHelper.XDataMin(ChartStyle.PointArray);
-            ChartStyle.Xmax = ChartHelper.XDataMax(ChartStyle.PointArray);
-            ChartStyle.Ymin = ChartHelper.YDataMin(ChartStyle.PointArray);
-            ChartStyle.Ymax = ChartHelper.YDataMax(ChartStyle.PointArray);
+            ChartStyle.Xmin = Chart3DHelper.XDataMin(ChartStyle.PointArray);
+            ChartStyle.Xmax = Chart3DHelper.XDataMax(ChartStyle.PointArray);
+            ChartStyle.Ymin = Chart3DHelper.YDataMin(ChartStyle.PointArray);
+            ChartStyle.Ymax = Chart3DHelper.YDataMax(ChartStyle.PointArray);
         }
         else // no real world data
         {

@@ -146,7 +146,6 @@ public abstract class BaseBackupManager : IBackupManager
                 var f = new DirectoryInfo(folder);
                 Status($"Storage media checked: {f.GetDirectories().GetLength(0)} subdirectories found");
             }
-
         }
         catch (Exception ex)
         {

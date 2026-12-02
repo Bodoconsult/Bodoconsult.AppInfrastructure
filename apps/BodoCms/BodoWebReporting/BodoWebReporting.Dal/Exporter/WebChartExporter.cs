@@ -13,6 +13,7 @@ using System.Data;
 using System.Globalization;
 using System.Runtime.Versioning;
 using Bodoconsult.App.Helpers;
+using Bodoconsult.Charting.ChartHandlers;
 
 namespace BodoWebReporting.Dal.Exporter;
 
@@ -243,7 +244,7 @@ public class WebChartExporter
 
         var errors = CopyTaskHelper.RunAllTasks(ct);
 
-        if (!errors.Any())
+        if (errors.Count == 0)
         {
             return;
         }

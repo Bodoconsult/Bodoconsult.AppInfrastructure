@@ -11,8 +11,6 @@ namespace Bodoconsult.Charting.Extensions;
 /// </summary>
 public static class DataTableExtensions
 {
-
-
     /// <summary>
     /// Convert a <see cref="DataTable"/> to a list of <see cref="PieChartItemData"/> object
     /// </summary>

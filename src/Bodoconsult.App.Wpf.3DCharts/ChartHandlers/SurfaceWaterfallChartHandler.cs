@@ -9,7 +9,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation of a 3D surface chart with waterfall effect
 /// </summary>
-public class SurfaceWaterfallChartHandler : BaseChartHandler
+public class SurfaceWaterfallChartHandler : BaseChart3DHandler
 {
     /// <summary>
     /// Default ctor

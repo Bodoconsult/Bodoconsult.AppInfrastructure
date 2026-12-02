@@ -2727,7 +2727,7 @@
         </member>
         <member name="P:JobExecuter.Dal.Model.BackupBatchJobTask.GetAliveFolder">
             <summary>
-            A folder path called to get the storage media alive before starting backup
+            A folder path called to get the storage media alive before starting backup. If you needed multiple folders, use a pipe (|) as separator
             </summary>
         </member>
         <member name="P:JobExecuter.Dal.Model.BackupBatchJobTask.Days">

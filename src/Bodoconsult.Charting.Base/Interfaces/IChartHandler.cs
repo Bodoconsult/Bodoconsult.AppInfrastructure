@@ -5,7 +5,7 @@ using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
-/// Interface for chart handler instances creating charts from basic input <see cref="ChartData"/>
+/// Interface for chart handler instances creating 2D charts from basic input <see cref="ChartData"/>
 /// </summary>
 public interface IChartHandler
 {

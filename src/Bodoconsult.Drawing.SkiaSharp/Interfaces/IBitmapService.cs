@@ -49,6 +49,15 @@ public interface IBitmapService : IDisposable
     public void NewBitmap(int width, int height, SKColor color);
 
     /// <summary>
+    /// Create a new bitmap with vertical gradient background
+    /// </summary>
+    /// <param name="width">Width in pixels</param>
+    /// <param name="height">Height in pixels</param>
+    /// <param name="color">Background color</param>
+    /// <param name="color2">Second background color for the gradient</param>
+    public void NewBitmap(int width, int height, SKColor color, SKColor color2);
+
+    /// <summary>
     /// Save the bitmap as PNG file
     /// </summary>
     /// <param name="fullPath">full file name of the target file</param>
@@ -74,6 +83,17 @@ public interface IBitmapService : IDisposable
     void Clear(SKColor color);
 
     /// <summary>
+    /// Draw a line
+    /// </summary>
+    /// <param name="pt1X">Point 1 X</param>
+    /// <param name="pt1Y">Point 1 Y</param>
+    /// <param name="pt2X">Point 2 X</param>
+    /// <param name="pt2Y">Point 2 Y</param>
+    /// <param name="color">Line color</param>
+    /// <param name="width">Line width</param>
+    void DrawLine(int pt1X, int pt1Y, int pt2X, int pt2Y, SKColor color, double width);
+
+    /// <summary>
     /// Draw a rectangle
     /// </summary>
     /// <param name="left">Left position</param>
@@ -84,6 +104,24 @@ public interface IBitmapService : IDisposable
     /// <param name="borderColor">Border color</param>
     /// <param name="borderWidth">Border width. Default = 2</param>
     void DrawRectangle(int left, int top, int right, int bottom, SKColor fillColor, SKColor borderColor, int borderWidth = 2);
+
+    /// <summary>
+    /// Draw a rectangle
+    /// </summary>
+    /// <param name="rect">Rectangle bounds</param>
+    /// <param name="fillColor">Fill color</param>
+    /// <param name="borderColor">Border color</param>
+    /// <param name="borderWidth">Border width. Default = 2</param>
+    void DrawRectangle(SKRect rect, SKColor fillColor, SKColor borderColor, int borderWidth = 2);
+
+    /// <summary>
+    /// Draw a rectangle
+    /// </summary>
+    /// <param name="rect">Rectangle bounds</param>
+    /// <param name="fillPaint">Fill paint</param>
+    /// <param name="borderColor">Border color</param>
+    /// <param name="borderWidth">Border width. Default = 2</param>
+    void DrawRectangle(SKRect rect, SKPaint fillPaint, SKColor borderColor, int borderWidth = 2);
 
     /// <summary>
     /// Draw a rectangle
@@ -109,6 +147,16 @@ public interface IBitmapService : IDisposable
     /// <param name="borderColor">Border color</param>
     /// <param name="borderWidth">Border width. Default = 2</param>
     void DrawRectangleWithVerticalGradient(int left, int top, int right, int bottom, SKColor topColor, SKColor bottomColor, SKColor borderColor, int borderWidth = 2);
+
+    /// <summary>
+    /// Draw a rectangle filled with a vertical gradient
+    /// </summary>
+    /// <param name="rect">Rectangle bounds</param>
+    /// <param name="topColor">Top color pf the vertical gradient</param>
+    /// <param name="bottomColor">Bottom color pf the vertical gradient</param>
+    /// <param name="borderColor">Border color</param>
+    /// <param name="borderWidth">Border width. Default = 2</param>
+    void DrawRectangleWithVerticalGradient(SKRect rect, SKColor topColor, SKColor bottomColor, SKColor borderColor, int borderWidth = 2);
 
     /// <summary>
     /// Draw a runded rectangle
@@ -223,12 +271,37 @@ public interface IBitmapService : IDisposable
     /// </summary>
     /// <param name="text">Text to print</param>
     /// <param name="rect">Rectangle to print the text in</param>
+    /// <param name="font">Font to use for printing</param>
+    /// <param name="paint">Paint to use for the text</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    /// <returns>Y position of the bottom of the last text line in the rectangle</returns>
+    float DrawText(string text, SKRect rect, SKFont font, SKPaint paint, SKTextAlign alignment);
+
+    /// <summary>
+    /// Draw a text in a rectangle
+    /// </summary>
+    /// <param name="text">Text to print</param>
+    /// <param name="rect">Rectangle to print the text in</param>
     /// <param name="fontName">Current font name</param>
     /// <param name="fontSize">Current font size in pt</param>
     /// <param name="color">Current foreground color</param>
     /// <param name="alignment">Alignment relative to x and y position</param>
     /// <returns>Y position of the bottom of the last text line in the rectangle</returns>
     float DrawText(string text, SKRect rect, string fontName, float fontSize, SKColor color, SKTextAlign alignment);
+
+    /// <summary>
+    /// Draw a polygon path
+    /// </summary>
+    /// <param name="path">Polygon path</param>
+    /// <param name="paint">Fill paint</param>
+    void DrawPath(SKPath path, SKPaint paint);
+
+    /// <summary>
+    /// Draw a polygon path
+    /// </summary>
+    /// <param name="path">Polygon path</param>
+    /// <param name="color">Fill color</param>
+    void DrawPath(SKPath path, SKColor color);
 
     #region Resize image
 

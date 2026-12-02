@@ -13,7 +13,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 /// <summary>
 /// Builder for surface charts
 /// </summary>
-public class SurfaceChartBuilder : BaseChartBuilder
+public class SurfaceChartBuilder : BaseChart3DBuilder
 {
     /// <summary>
     /// Default ctor
@@ -34,8 +34,8 @@ public class SurfaceChartBuilder : BaseChartBuilder
 
         var pts1 = new Point3D[length0, length1];
         //double[,] zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
-        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
+        ChartStyle.Zmin = Chart3DHelper.ZDataMin(pts);
+        ChartStyle.Zmax = Chart3DHelper.ZDataMax(pts);
 
         for (var i = 0; i < length0; i++)
         {
@@ -43,7 +43,7 @@ public class SurfaceChartBuilder : BaseChartBuilder
             {
                 //zValues[i, j] = pts[i, j].Z;
                 pts1[i, j] = pts[i, j];
-                pts[i, j] = ChartHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
+                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
             }
         }
 

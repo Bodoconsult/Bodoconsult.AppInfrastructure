@@ -7,9 +7,9 @@ using Bodoconsult.App.Wpf.Charting.Styling;
 namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
 /// <summary>
-/// Interface for chart builders containing the logic for chart creation
+/// Interface for chart builders containing the logic for 3D chart creation
 /// </summary>
-public interface IChartBuilder
+public interface IChart3DBuilder
 {
     /// <summary>
     /// Brush used for color map

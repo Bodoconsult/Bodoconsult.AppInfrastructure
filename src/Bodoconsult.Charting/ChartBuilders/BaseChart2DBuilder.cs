@@ -5,13 +5,13 @@ using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Contains basic functionality for all types of charts in the current library
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class BaseChart<T> : IChart where T : IChartItemData
+public class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartItemData
 {
     /// <summary>
     /// Maximum length of a label for one axis

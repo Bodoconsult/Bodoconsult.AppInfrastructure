@@ -25,7 +25,7 @@ public abstract class BaseSurfaceChart : BaseChart
     /// Create the chart handler
     /// </summary>
     /// <returns>Chart handler instance</returns>
-    protected override IChartHandler CreateChartHandler()
+    protected override IChart3DHandler CreateChartHandler()
     {
         return new SurfaceChartHandler(ChartStyle);
     }

@@ -2,19 +2,20 @@
 
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Base.Interfaces;
+using Bodoconsult.Charting.ChartBuilders;
 using Bodoconsult.Charting.Extensions;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Services;
 using SkiaSharp;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartHandlers;
 
 // https://stackoverflow.com/questions/61044246/how-to-draw-complex-round-border-with-skiasharp
 
 // https://swharden.com/csdv/skiasharp/skiasharp/
 
 /// <summary>
-/// Handles the creation process of a chart
+/// Handles the creation process of a 2D chart
 /// </summary>
 
 public class ChartHandler : IChartHandler
@@ -211,7 +212,7 @@ public class ChartHandler : IChartHandler
     /// Create the chart
     /// </summary>
     /// <returns></returns>
-    private IChart CreateBaseChart()
+    private IChart2DBuilder CreateBaseChart()
     {
         AdjustChartDataToRequestedSize();
 
@@ -240,18 +241,18 @@ public class ChartHandler : IChartHandler
             ChartData.LabelsForSeries = [.. ChartData.PropertiesToUseForChart.Skip(1)];
         }
 
-        IChart chart = ChartData.ChartType switch
+        IChart2DBuilder chart = ChartData.ChartType switch
         {
-            ChartType.ColumnChart => new ColumnChart<ChartItemData>(),
-            ChartType.BarChart => new BarChart<ChartItemData>(),
-            ChartType.StackedBarChart => new StackedBarChart<ChartItemData>(),
-            ChartType.PointChart => new PointChart<PointChartItemData>(),
-            ChartType.StackedColumnChart => new StackedColumnChart<ChartItemData>(),
-            ChartType.StackedColumn100Chart => new StackedColumn100Chart<ChartItemData>(),
-            ChartType.PieChart => new PieChart<PieChartItemData>(),
-            ChartType.LineChart => new LineChart<ChartItemData>(),
-            ChartType.Histogram => new LineChartHistogram<ChartItemData>(),
-            ChartType.StockChart => new StockChart<ChartItemData>(),
+            ChartType.ColumnChart => new ColumnChartBuilder<ChartItemData>(),
+            ChartType.BarChart => new BarChartBuilder<ChartItemData>(),
+            ChartType.StackedBarChart => new StackedBarChartBuilder<ChartItemData>(),
+            ChartType.PointChart => new PointChartBuilder<PointChartItemData>(),
+            ChartType.StackedColumnChart => new StackedColumnChartBuilder<ChartItemData>(),
+            ChartType.StackedColumn100Chart => new StackedColumn100ChartBuilder<ChartItemData>(),
+            ChartType.PieChart => new PieChartBuilder<PieChartItemData>(),
+            ChartType.LineChart => new LineChartBuilder<ChartItemData>(),
+            ChartType.Histogram => new LineHistogramChartBuilder<ChartItemData>(),
+            ChartType.StockChart => new StockChartBuilder<ChartItemData>(),
             _ => throw new NotImplementedException($"No such chart type: {ChartData.ChartType}")
         };
 

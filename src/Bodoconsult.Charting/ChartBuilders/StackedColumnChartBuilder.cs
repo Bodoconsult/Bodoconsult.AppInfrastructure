@@ -1,6 +1,5 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
-
 using System.Diagnostics;
 using System.Globalization;
 using Bodoconsult.App.Abstractions.Interfaces;
@@ -9,23 +8,19 @@ using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 using ScottPlot.TickGenerators;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
-/// Creates a stacked bar chart
+/// Create a stacked column chart
 /// </summary>
 /// <typeparam name="T">input data type</typeparam>
 
-public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
+public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: ChartItemData
 {
     private bool _isDate;
-
     private ChartStyle _style;
-
-    private readonly Dictionary<double, string> _labels = new();
-
+    private readonly Dictionary<double, string> _labels = [];
     private readonly List<double> _existingsTicks = [];
-
     private readonly List<LegendItem> _legends = [];
 
     /// <summary>
@@ -33,15 +28,13 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
     /// </summary>
     public override void CreateChart()
     {
-
-        if (!ChartData.DataSource.Any())
+        if (ChartData.DataSource.Count == 0)
         {
             return;
         }
 
         _style = ChartData.ChartStyle;
         var count = ChartData.DataSource.Count;
-
 
         _isDate = ((ChartItemData)ChartData.DataSource[0]).IsDate;
 
@@ -74,7 +67,7 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
             PlottBar(barData, d, countCol);
         }
 
-        _existingsTicks.AddRange(_labels.Keys.OrderBy(x => x).ToArray());
+        _existingsTicks.AddRange([.. _labels.Keys.OrderBy(x => x)]);
 
         var bars = Chart.Add.Bars(barData);
         //bars.ValueLabelStyle.Bold = true;
@@ -85,7 +78,6 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
         foreach (var bar in bars.Bars)
         {
             bar.Size = pos;
-            bar.Orientation = Orientation.Horizontal;
             bar.LineWidth = 0;
             bar.LabelOnTop = false;
             bar.CenterLabel = true;
@@ -98,7 +90,7 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
             //MaxTickCount = 10
         };
 
-        Chart.Axes.Left.TickGenerator = myTickGenerator;
+        Chart.Axes.Bottom.TickGenerator = myTickGenerator;
 
         // Add legend 
         PlottLegend(barData, countCol);
@@ -106,10 +98,12 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
         base.CreateChart();
         return;
 
+
         // create a static function containing the string formatting logic
         string CustomFormatter(double position)
         {
-            var position1 = _existingsTicks.MaxBy(x => x >= position);
+            var position1 = _existingsTicks.FirstOrDefault(x => x >= position);
+
             if (position1 < 0.00001)
             {
                 position1 = _existingsTicks[^1];
@@ -123,7 +117,7 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
 
     private void PlottBar(List<Bar> barData, ChartItemData item, int colCount)
     {
-        var format = "";
+        var format = string.Empty;
         string label;
 
         if (string.IsNullOrEmpty(item.Label))
@@ -535,10 +529,22 @@ public class StackedBarChart<T> : BaseChart<T> where T : IChartItemData
 
         var legend = Chart.Legend;
         legend.IsVisible = true;
-        legend.BackgroundColor= Colors.WhiteSmoke;
+        legend.BackgroundColor = Colors.WhiteSmoke;
         legend.OutlineColor = Colors.Transparent;
         legend.FontSize = style.FontSize * style.LegendFontSizeDelta;
         legend.FontColor = style.FontColor.ToScottPlotColor();
+        legend.Orientation = Orientation.Horizontal;
+
+        Chart.Grid.IsVisible = true;
+        Chart.Grid.IsBeneathPlottables = false;
+
+        Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = false;
+
+        Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = true;
+        Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
     }
+
 
 }

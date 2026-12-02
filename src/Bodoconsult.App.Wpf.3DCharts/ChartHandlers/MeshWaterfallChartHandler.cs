@@ -9,7 +9,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation of a 3D mesh chart with waterfall effect
 /// </summary>
-public class MeshWaterfallChartHandler : BaseChartHandler
+public class MeshWaterfallChartHandler : BaseChart3DHandler
 {
     /// <summary>
     /// Default ctor

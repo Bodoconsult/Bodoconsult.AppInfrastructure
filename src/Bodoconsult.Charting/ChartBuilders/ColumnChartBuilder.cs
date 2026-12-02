@@ -1,20 +1,20 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+
 using System.Globalization;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
-/// Create a bar chart
+/// Creates a column chart
 /// </summary>
 /// <typeparam name="T">input data type</typeparam>
 
-public class BarChart<T> : BaseChart<T> where T : IChartItemData
+public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
-
     private string[] _labels;
 
     /// <summary>
@@ -22,7 +22,6 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
     /// </summary>
     public override void CreateChart()
     {
-
         //var style = ChartData.ChartStyle;
 
         _labels = new string[ChartData.DataSource.Count];
@@ -75,9 +74,8 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
         if (values8.Any(x => Math.Abs(x) > 0.0000001)) PlotBar(indexers, values8);
         if (values9.Any(x => Math.Abs(x) > 0.0000001)) PlotBar(indexers, values9);
         if (values10.Any(x => Math.Abs(x) > 0.0000001)) PlotBar(indexers, values10);
-        
-        base.CreateChart();
 
+        base.CreateChart();
     }
 
     private void PlotBar(double[] xValues, double[] yValues)
@@ -87,10 +85,10 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
         bars.ValueLabelStyle.FontSize = ChartData.ChartStyle.FontSize;
 
         var i = 0;
-        
+
         foreach (var bar in bars.Bars)
         {
-            bar.Orientation = Orientation.Horizontal;
+            bar.Orientation = Orientation.Vertical;
             bar.LabelOnTop = false;
             bar.CenterLabel = true;
             bar.FillColor = GetColor(i);
@@ -109,55 +107,18 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
 
         var style = ChartData.ChartStyle;
 
-        //Chart.Grid(enable: true, lineStyle: LineStyle.Dash, color: style.GridLineColor);
-        Chart.Grid.XAxisStyle.MajorLineStyle.Width = 0;
+        Chart.Grid.YAxisStyle.MajorLineStyle.Width = 0;
 
-        Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
-        Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
-
-
-        // Titels for axis
-
-        // X axis: write y value as x title
-        var label = string.IsNullOrEmpty(ChartData.ChartStyle.YLabel)
-            ? ChartData.PropertiesToUseForChart[1]
-            : ChartData.ChartStyle.YLabel;
-
-        var labelStyle = Chart.Axes.Bottom.Label;
-        labelStyle.Text = label;
-        labelStyle.FontName = style.FontName;
-        labelStyle.Bold = true;
-        labelStyle.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
-
-        // Y axis: write x value as x title
-        label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
-            ? ChartData.PropertiesToUseForChart[0]
-            : ChartData.ChartStyle.XLabel;
-
-        labelStyle = Chart.Axes.Left.Label;
-        labelStyle.Text = label;
+        Chart.Grid.XAxisStyle.MajorLineStyle.Width = 1;
+        Chart.Grid.XAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.XAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
         // X axis
-        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
+        string label;
+        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;
-            TickGen.MaxTickCount = 10;
-            Ticks = TickGen.Ticks;
-            for (var i = 0; i < Ticks.Length; i++)
-            {
-                if (!Ticks[i].IsMajor)
-                {
-                    continue;
-                }
-                var value = Ticks[i].Position;
-                label = value.ToString(formatX, CultureInfo.InvariantCulture);
-                Ticks[i] = new Tick(Ticks[i].Position, label);
-            }
-
-            // Y axis
-            TickGen = Chart.Axes.Left.TickGenerator;
             TickGen.MaxTickCount = 10;
             Ticks = TickGen.Ticks;
             for (var i = 0; i < Ticks.Length; i++)
@@ -175,9 +136,27 @@ public class BarChart<T> : BaseChart<T> where T : IChartItemData
                 }
             }
 
-            Chart.Axes.Left.TickLabelStyle.IsVisible = false;
-            Chart.Axes.Left.MajorTickStyle.Length = 0;
-            Chart.Axes.Left.MinorTickStyle.Length = 0;
+            // Y axis
+            TickGen = Chart.Axes.Left.TickGenerator;
+            TickGen.MaxTickCount = 10;
+            Ticks = TickGen.Ticks;
+            for (var i = 0; i < Ticks.Length; i++)
+            {
+                if (!Ticks[i].IsMajor)
+                {
+                    continue;
+                }
+                var value = Ticks[i].Position;
+                label = value.ToString(formatY, CultureInfo.InvariantCulture);
+                Ticks[i] = new Tick(Ticks[i].Position, label);
+            }
+
+            var tickStyle = Chart.Axes.Bottom.TickLabelStyle;
+            tickStyle.IsVisible = false;
+            tickStyle.FontName = style.FontName;
+            tickStyle.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
+
+            Chart.Axes.Bottom.MajorTickStyle.Length = 0;
         };
     }
 }

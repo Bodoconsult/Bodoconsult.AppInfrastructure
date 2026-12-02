@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Bodoconsult.App\Bodoconsult.App.csproj" />
     <ProjectReference Include="..\..\src\Bodoconsult.Charting.Base\Bodoconsult.Charting.Base.csproj" />
     <ProjectReference Include="..\..\src\Bodoconsult.Charting\Bodoconsult.Charting.csproj" />
     <ProjectReference Include="..\..\src\Bodoconsult.Drawing.SkiaSharp\Bodoconsult.Drawing.SkiaSharp.csproj" />

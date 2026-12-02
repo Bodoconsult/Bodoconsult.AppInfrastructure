@@ -12,7 +12,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 /// <summary>
 /// Builder for mesh 3D chart
 /// </summary>
-public class MeshChartBuilder : BaseChartBuilder
+public class MeshChartBuilder : BaseChart3DBuilder
 {
     /// <summary>
     /// Default ctor
@@ -31,15 +31,15 @@ public class MeshChartBuilder : BaseChartBuilder
 
         var pts = Points;
         var zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
-        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
+        ChartStyle.Zmin = Chart3DHelper.ZDataMin(pts);
+        ChartStyle.Zmax = Chart3DHelper.ZDataMax(pts);
 
         for (var i = 0; i < pts.GetLength(0); i++)
         {
             for (var j = 0; j < pts.GetLength(1); j++)
             {
                 zValues[i, j] = pts[i, j].Z;
-                pts[i, j] = ChartHelper. Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
+                pts[i, j] = Chart3DHelper. Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
             }
         }
 

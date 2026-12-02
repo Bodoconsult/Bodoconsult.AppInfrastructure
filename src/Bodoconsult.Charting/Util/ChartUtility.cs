@@ -2,6 +2,7 @@
 
 
 using System.Data;
+using System.Globalization;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Base.Interfaces;
 
@@ -21,7 +22,6 @@ public class ChartUtility
     /// <param name="chartData">Current <see cref="IChartData"/> instance</param>
     public static void DataTableToPieChartItemData(DataTable dataTable, string columns, IChartData chartData)
     {
-
         if (string.IsNullOrEmpty(columns))
         {
             columns = "1;2";
@@ -51,14 +51,13 @@ public class ChartUtility
             var item = new PieChartItemData
             {
                 XValue = label,
-                YValue = GetDouble(row[colValue].ToString())
+                YValue = GetDouble(row[colValue].ToString(), chartData.ChartStyle.CultureInfo)
             };
 
             chartData.DataSource.Add(item);
         }
 
         chartData.PropertiesToUseForChart.Add(dataTable.Columns[colValue].ColumnName);
-
     }
 
     /// <summary>
@@ -69,14 +68,12 @@ public class ChartUtility
     /// <param name="chartData">Current <see cref="IChartData"/> instance</param>
     public static void DataTableToPointChartItemData(DataTable dataTable, string columns, IChartData chartData)
     {
-
         if (string.IsNullOrEmpty(columns))
         {
             columns = "1;2;3;4";
         }
 
         columns = columns.Replace("(", "").Replace(")", "");
-
 
         var s = columns.Split(';');
 
@@ -103,8 +100,8 @@ public class ChartUtility
             var item = new PointChartItemData
             {
                 Label = label,
-                XValue = GetDouble(row[colXValue].ToString()),
-                YValue = GetDouble(row[colYValue].ToString()),
+                XValue = GetDouble(row[colXValue].ToString(), chartData.ChartStyle.CultureInfo),
+                YValue = GetDouble(row[colYValue].ToString(), chartData.ChartStyle.CultureInfo),
                 Color = TypoColor.FromUInt32(Convert.ToUInt32(row[colColor].ToString())),
             };
 
@@ -113,7 +110,6 @@ public class ChartUtility
 
         chartData.PropertiesToUseForChart.Add(dataTable.Columns[colXValue].ColumnName);
         chartData.PropertiesToUseForChart.Add(dataTable.Columns[colYValue].ColumnName);
-
     }
 
     /// <summary>
@@ -127,6 +123,7 @@ public class ChartUtility
         int length;
         int[] columnArray;
         int colLabel;
+        var ci = chartData.ChartStyle.CultureInfo;
 
         if (string.IsNullOrEmpty(columns))
         {
@@ -182,7 +179,7 @@ public class ChartUtility
                 }
                 else
                 {
-                    var success = double.TryParse(data.ToString(), out var x);
+                    var success = double.TryParse(data.ToString(), ci, out var x);
 
                     if (success)
                     {
@@ -202,79 +199,79 @@ public class ChartUtility
             switch (length)
             {
                 case 1:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
                     break;
                 case 2:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
                     break;
                 case 3:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
                     break;
                 case 4:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
                     break;
                 case 5:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
-                    item.YValue5 = GetDouble(row[columnArray[4]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
+                    item.YValue5 = GetDouble(row[columnArray[4]].ToString(), ci);
                     break;
                 case 6:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
-                    item.YValue5 = GetDouble(row[columnArray[4]].ToString());
-                    item.YValue6 = GetDouble(row[columnArray[5]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
+                    item.YValue5 = GetDouble(row[columnArray[4]].ToString(), ci);
+                    item.YValue6 = GetDouble(row[columnArray[5]].ToString(), ci);
                     break;
                 case 7:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
-                    item.YValue5 = GetDouble(row[columnArray[4]].ToString());
-                    item.YValue6 = GetDouble(row[columnArray[5]].ToString());
-                    item.YValue7 = GetDouble(row[columnArray[6]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
+                    item.YValue5 = GetDouble(row[columnArray[4]].ToString(), ci);
+                    item.YValue6 = GetDouble(row[columnArray[5]].ToString(), ci);
+                    item.YValue7 = GetDouble(row[columnArray[6]].ToString(), ci);
                     break;
                 case 8:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
-                    item.YValue5 = GetDouble(row[columnArray[4]].ToString());
-                    item.YValue6 = GetDouble(row[columnArray[5]].ToString());
-                    item.YValue7 = GetDouble(row[columnArray[6]].ToString());
-                    item.YValue8 = GetDouble(row[columnArray[7]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
+                    item.YValue5 = GetDouble(row[columnArray[4]].ToString(), ci);
+                    item.YValue6 = GetDouble(row[columnArray[5]].ToString(), ci);
+                    item.YValue7 = GetDouble(row[columnArray[6]].ToString(), ci);
+                    item.YValue8 = GetDouble(row[columnArray[7]].ToString(), ci);
                     break;
                 case 9:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
-                    item.YValue5 = GetDouble(row[columnArray[4]].ToString());
-                    item.YValue6 = GetDouble(row[columnArray[5]].ToString());
-                    item.YValue7 = GetDouble(row[columnArray[6]].ToString());
-                    item.YValue8 = GetDouble(row[columnArray[7]].ToString());
-                    item.YValue9 = GetDouble(row[columnArray[8]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
+                    item.YValue5 = GetDouble(row[columnArray[4]].ToString(), ci);
+                    item.YValue6 = GetDouble(row[columnArray[5]].ToString(), ci);
+                    item.YValue7 = GetDouble(row[columnArray[6]].ToString(), ci);
+                    item.YValue8 = GetDouble(row[columnArray[7]].ToString(), ci);
+                    item.YValue9 = GetDouble(row[columnArray[8]].ToString(), ci);
                     break;
                 case 10:
-                    item.YValue1 = GetDouble(row[columnArray[0]].ToString());
-                    item.YValue2 = GetDouble(row[columnArray[1]].ToString());
-                    item.YValue3 = GetDouble(row[columnArray[2]].ToString());
-                    item.YValue4 = GetDouble(row[columnArray[3]].ToString());
-                    item.YValue5 = GetDouble(row[columnArray[4]].ToString());
-                    item.YValue6 = GetDouble(row[columnArray[5]].ToString());
-                    item.YValue7 = GetDouble(row[columnArray[6]].ToString());
-                    item.YValue8 = GetDouble(row[columnArray[7]].ToString());
-                    item.YValue9 = GetDouble(row[columnArray[8]].ToString());
-                    item.YValue10 = GetDouble(row[columnArray[9]].ToString());
+                    item.YValue1 = GetDouble(row[columnArray[0]].ToString(), ci);
+                    item.YValue2 = GetDouble(row[columnArray[1]].ToString(), ci);
+                    item.YValue3 = GetDouble(row[columnArray[2]].ToString(), ci);
+                    item.YValue4 = GetDouble(row[columnArray[3]].ToString(), ci);
+                    item.YValue5 = GetDouble(row[columnArray[4]].ToString(), ci);
+                    item.YValue6 = GetDouble(row[columnArray[5]].ToString(), ci);
+                    item.YValue7 = GetDouble(row[columnArray[6]].ToString(), ci);
+                    item.YValue8 = GetDouble(row[columnArray[7]].ToString(), ci);
+                    item.YValue9 = GetDouble(row[columnArray[8]].ToString(), ci);
+                    item.YValue10 = GetDouble(row[columnArray[9]].ToString(), ci);
                     break;
                 default:
                     throw new NotImplementedException("No valid number of columns!");
@@ -299,20 +296,19 @@ public class ChartUtility
     /// Get a double from a string or 0 if no valid string
     /// </summary>
     /// <param name="value">Double value as string</param>
+    /// <param name="cultureInfo"></param>
     /// <returns>Double value</returns>
-    public static double GetDouble(string value)
+    public static double GetDouble(string value, CultureInfo cultureInfo)
     {
         if (string.IsNullOrEmpty(value))
         {
             return 0;
         }
 
-        var success = double.TryParse(value, out var x);
+        var success = double.TryParse(value, cultureInfo, out var x);
 
         return success ? x : 0;
     }
-
-
 
     /// <summary>
     /// Get the minimum and maximum for y-axis of a line Chart
@@ -322,7 +318,6 @@ public class ChartUtility
     /// <returns>Interval for grid on y-axis</returns>
     public static double GetMinMaxForLineChart(ref double minimum, ref double maximum)
     {
-
         var delta = Math.Abs(maximum - minimum);
 
         var length = 0;

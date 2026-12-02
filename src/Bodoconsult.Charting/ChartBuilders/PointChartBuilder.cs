@@ -6,14 +6,14 @@ using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Creates a point chart
 /// </summary>
 /// <typeparam name="T">data input type</typeparam>
 
-public class PointChart<T> : BaseChart<T> where T : IChartItemData
+public class PointChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
     /// <summary>
     /// Creates the chart
@@ -43,7 +43,7 @@ public class PointChart<T> : BaseChart<T> where T : IChartItemData
         var deltaX = (maxX - minX) / 35;
         var deltaY = (maxY - minY) / 30;
 
-        if (formatX.Contains("P") || formatX.Contains("%"))
+        if (formatX.Contains('p') || formatX.Contains('%'))
         {
             maxX = Math.Ceiling(maxX / 10) * 10 / 100;
         }
@@ -55,7 +55,7 @@ public class PointChart<T> : BaseChart<T> where T : IChartItemData
         maxY = Math.Ceiling(maxY / 10) * 10;
 
 
-        if (formatY.Contains("P") || formatY.Contains("%"))
+        if (formatY.Contains('P') || formatY.Contains('%'))
         {
             maxY = Math.Ceiling(maxY / 10) * 10 / 100;
         }

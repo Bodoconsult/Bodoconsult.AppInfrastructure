@@ -4,13 +4,13 @@ using Bodoconsult.Charting.Base.Interfaces;
 using ScottPlot;
 using ScottPlot.TickGenerators;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Creates a stock chart
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class StockChart<T> : BaseChart<T> where T: IChartItemData
+public class StockChartBuilder<T> : BaseChart2DBuilder<T> where T: IChartItemData
 {
     private readonly List<ChartItemData> _data = [];
 

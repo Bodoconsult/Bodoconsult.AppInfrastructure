@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
 using Bodoconsult.Charting.Base.Interfaces;
+using Bodoconsult.Charting.ChartHandlers;
+using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
 namespace Bodoconsult.Charting.Factories;

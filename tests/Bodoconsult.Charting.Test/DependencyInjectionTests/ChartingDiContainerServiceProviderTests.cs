@@ -4,7 +4,7 @@ using System.IO;
 using Bodoconsult.App.Abstractions.DependencyInjection;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.DependencyInjection;
-using Bodoconsult.Charting.Factories;
+using Bodoconsult.Charting.Interfaces;
 using NUnit.Framework;
 
 namespace Bodoconsult.Charting.Test.DependencyInjectionTests;

@@ -13,7 +13,7 @@ namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 /// <summary>
 /// Builder for mesh charts with waterfall effect
 /// </summary>
-public class MeshWaterfallChartBuilder : BaseChartBuilder
+public class MeshWaterfallChartBuilder : BaseChart3DBuilder
 {
     /// <summary>
     /// Default ctor
@@ -32,8 +32,8 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
         var pts = Points;
         var pts1 = new Point3D[pts.GetLength(0), pts.GetLength(1)];
         var zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = ChartHelper.ZDataMin(pts);
-        ChartStyle.Zmax = ChartHelper.ZDataMax(pts);
+        ChartStyle.Zmin = Chart3DHelper.ZDataMin(pts);
+        ChartStyle.Zmax = Chart3DHelper.ZDataMax(pts);
 
         for (var i = 0; i < pts.GetLength(0); i++)
         {
@@ -41,7 +41,7 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
             {
                 zValues[i, j] = pts[i, j].Z;
                 pts1[i, j] = new Point3D(pts[i, j].X, pts[i, j].Y, pts[i, j].Z);
-                pts[i, j] = ChartHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
+                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
             }
         }
 
@@ -125,7 +125,7 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
             pta[3] = new Point3D(pts1[i, jj].X, pts1[i, jj].Y, ChartStyle.Zmin);
             for (var k = 0; k < 4; k++)
             {
-                pta[k] = ChartHelper.Normalize3D(pta[k], ChartStyle, TransformationMatrix);
+                pta[k] = Chart3DHelper.Normalize3D(pta[k], ChartStyle, TransformationMatrix);
             }
             plg = new Polygon
             {
@@ -175,7 +175,7 @@ public class MeshWaterfallChartBuilder : BaseChartBuilder
 
             for (var k = 0; k < 4; k++)
             {
-                pta[k] = ChartHelper.Normalize3D(pta[k], ChartStyle, TransformationMatrix);
+                pta[k] = Chart3DHelper.Normalize3D(pta[k], ChartStyle, TransformationMatrix);
             }
 
             plg = new Polygon

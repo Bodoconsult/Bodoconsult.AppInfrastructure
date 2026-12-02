@@ -8,23 +8,19 @@ using Bodoconsult.Charting.Extensions;
 using ScottPlot;
 using ScottPlot.TickGenerators;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.ChartBuilders;
 
 /// <summary>
 /// Creates a stacked column chart with columns adding always to 100%
 /// </summary>
 /// <typeparam name="T"></typeparam>
 
-public class StackedColumn100Chart<T> : BaseChart<T> where T : IChartItemData
+public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
     private bool _isDate;
-
     private ChartStyle _style;
-
-    private readonly Dictionary<double, string> _labels = new();
-
+    private readonly Dictionary<double, string> _labels = [];
     private readonly List<double> _existingsTicks = [];
-
     private readonly List<LegendItem> _legends = [];
 
     /// <summary>
@@ -32,15 +28,13 @@ public class StackedColumn100Chart<T> : BaseChart<T> where T : IChartItemData
     /// </summary>
     public override void CreateChart()
     {
-
-        if (!ChartData.DataSource.Any())
+        if (ChartData.DataSource.Count == 0)
         {
             return;
         }
 
         _style = ChartData.ChartStyle;
         var count = ChartData.DataSource.Count;
-
 
         _isDate = ((ChartItemData)ChartData.DataSource[0]).IsDate;
 
@@ -73,7 +67,7 @@ public class StackedColumn100Chart<T> : BaseChart<T> where T : IChartItemData
             PlottBar(barData, d, countCol);
         }
 
-        _existingsTicks.AddRange(_labels.Keys.OrderBy(x => x).ToArray());
+        _existingsTicks.AddRange([.. _labels.Keys.OrderBy(x => x)]);
 
         var bars = Chart.Add.Bars(barData);
         //bars.ValueLabelStyle.Bold = true;
@@ -137,7 +131,7 @@ public class StackedColumn100Chart<T> : BaseChart<T> where T : IChartItemData
 
     private void PlottBar(List<Bar> barData, ChartItemData item, int colCount)
     {
-        var format = "";
+        var format = string.Empty;
         string label;
 
         if (string.IsNullOrEmpty(item.Label))
