@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
+using System.Diagnostics;
 using System.Windows.Media.Media3D;
 using Bodoconsult.App.Wpf.Charting.Styling;
 

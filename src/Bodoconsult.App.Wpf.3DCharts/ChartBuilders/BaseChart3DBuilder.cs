@@ -1073,9 +1073,9 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         TextBlock tb;
         double zticklength = 10;
 
-        var offset = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.4;
+        var offsetX = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.4;
+        var labelSpaceX = 1.3f * offsetX;
 
-        var labelSpace = 1.3f * offset;
         var offset1 = (ChartStyle.Zmax - ChartStyle.Zmin) * 0.3;
         var zc = -offset1;
         for (var z = ChartStyle.Zmin; z < ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
@@ -1096,22 +1096,22 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             {
                 case >= -180 and < -90:
                     zlength = -zticklength;
-                    labelSpace = -1.3f * offset;
+                    labelSpaceX = -1.3f * offsetX;
                     zc = -offset1;
                     break;
                 case >= -90 and < 0:
                     zlength = zticklength;
-                    labelSpace = 2 * offset / 3f;
+                    labelSpaceX = 2 * offsetX / 3f;
                     zc = offset1;
                     break;
                 case >= 0 and < 90:
                     zlength = zticklength;
-                    labelSpace = 2 * offset / 3f;
+                    labelSpaceX = 2 * offsetX / 3f;
                     zc = -offset1;
                     break;
                 case >= 90 and <= 180:
                     zlength = -zticklength;
-                    labelSpace = -1.3f * offset;
+                    labelSpaceX = -1.3f * offsetX;
                     zc = offset1;
                     break;
             }
@@ -1122,29 +1122,30 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             {
                 case >= -180 and < -90:
                     zlength = -zticklength;
-                    labelSpace = -1.3f * offset;
+                    labelSpaceX = -1.3f * offsetX;
                     zc = offset1;
                     break;
                 case >= -90 and < 0:
                     zlength = zticklength;
-                    labelSpace = 2 * offset / 3f;
+                    labelSpaceX = 2 * offsetX / 3f;
                     zc = -offset1;
                     break;
                 case >= 0 and < 90:
                     zlength = zticklength;
-                    labelSpace = 2 * offset / 3f;
+                    labelSpaceX = 2 * offsetX / 3f;
                     zc = offset1;
                     break;
                 case >= 90 and <= 180:
                     zlength = -zticklength;
-                    labelSpace = -1.3f * offset;
+                    labelSpaceX = -1.3f * offsetX;
                     zc = -offset1;
                     break;
             }
         }
-        pta[0] = new Point3D(_chartBoxCoordinate[2].X - labelSpace, _chartBoxCoordinate[2].Y, (ChartStyle.Zmin + ChartStyle.Zmax) / 2 + zc);
 
+        pta[0] = new Point3D(_chartBoxCoordinate[2].X - labelSpaceX, _chartBoxCoordinate[2].Y, (ChartStyle.Zmin + ChartStyle.Zmax) / 2 + zc);
         pta[0] = Chart3DHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
+        
         tb = new TextBlock
         {
             Text = ChartStyle.ZLabel,

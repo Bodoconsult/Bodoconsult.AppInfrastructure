@@ -334,7 +334,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "<<Error:File not found: D:\\Daten\\Projekte\\OwnProjects\\JobExecuter\\JobExecuter\\Samples\\SqlBackupSingleDatabaseJobTask.json>>",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to local file only\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": null
 		},
 		{
@@ -951,7 +951,7 @@
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "GetAliveFolder",
-			"Content2": "            A folder path called to get the storage media alive before starting backup\r\n            ",
+			"Content2": "            A folder path called to get the storage media alive before starting backup. If you needed multiple folders, use a pipe (|) as separator\r\n            ",
 			"ClassName": null
 		},
 		{
@@ -3117,7 +3117,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Date this documentation was created: 01.11.2026 11:26",
+			"Content": "Date this documentation was created: 03.12.2026 09:23",
 			"ClassName": null
 		},
 		{

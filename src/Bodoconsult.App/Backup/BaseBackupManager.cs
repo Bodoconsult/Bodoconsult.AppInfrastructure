@@ -244,6 +244,8 @@ public abstract class BaseBackupManager : IBackupManager
         var backup = _backupTargetFactory.CreateInstance(backupSettings);
         backup.StartBackupProcess();
 
+        backupSettings.StatusChanged = null;
+
         Status($"Backup {backupSettings.Target} done!");
     }
 

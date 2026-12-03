@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
+using System.Diagnostics;
 using Bodoconsult.Charting.Interfaces;
 
 namespace Bodoconsult.Charting.Helpers;
@@ -199,10 +200,10 @@ public static class Chart3DHelper
         result.Y = transFormResult.Y;
         
         // Coordinate transformation from World to Device system
-        var xShift = 1.05;
-        double xScale = 1;
-        var yShift = 1.05;
-        var yScale = 0.9;
+        var xShift = 1.05d;
+        var xScale = 1.0d;
+        var yShift = 1.05d;
+        var yScale = 0.9d;
         //if (chartStyle.Title == "No Title")
         //{
         //    yShift = 0.95;
@@ -213,10 +214,10 @@ public static class Chart3DHelper
         //    xShift = 0.95;
         //    xScale = 0.9;
         //}
-        result.X = (xShift + xScale * result.X) * chartStyle.Width / 2 + chartStyle.Width * 0.03;
-        result.Y = (yShift - yScale * result.Y) * chartStyle.Height / 2 - chartStyle.Height * 0.03;
+        result.X = (xShift + xScale * result.X) * chartStyle.Width / 2; //+ chartStyle.Width * 0.03;
+        result.Y = (yShift - yScale * result.Y) * chartStyle.Height / 2; //- chartStyle.Height * 0.03;
 
-        //Debug.Print("{0}/{1}/{2}  ---> {3}/{4}/{5}", pt.X, pt.Y, pt.Z, result.X, result.Y, result.Z);
+        Debug.Print("{0}/{1}/{2}  ---> {3}/{4}/{5}", pt.X, pt.Y, pt.Z, result.X, result.Y, result.Z);
         return result;
     }
 

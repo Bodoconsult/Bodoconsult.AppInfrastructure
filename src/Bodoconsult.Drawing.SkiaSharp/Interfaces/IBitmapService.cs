@@ -249,6 +249,41 @@ public interface IBitmapService : IDisposable
     /// <param name="text">Text to draw</param>
     /// <param name="x">x position</param>
     /// <param name="y">y position</param>
+    /// <param name="font">Current font</param>
+    /// <param name="paint">Current foreground paint</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    void DrawText(string text, int x, int y, SKFont font, SKPaint paint, SKTextAlign alignment);
+
+    /// <summary>
+    /// Draw a text
+    /// </summary>
+    /// <param name="text">Text to draw</param>
+    /// <param name="x">x position</param>
+    /// <param name="y">y position</param>
+    /// <param name="font">Current font</param>
+    /// <param name="color">Current foreground color</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    /// <param name="angle">Rotation angle in degrees</param>
+    void DrawTextRotated(string text, int x, int y, SKFont font, SKColor color, SKTextAlign alignment, double angle);
+
+    /// <summary>
+    /// Draw a text
+    /// </summary>
+    /// <param name="text">Text to draw</param>
+    /// <param name="x">x position</param>
+    /// <param name="y">y position</param>
+    /// <param name="font">Current font</param>
+    /// <param name="paint">Current foreground paint</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    /// <param name="angle">Rotation angle in degrees</param>
+    void DrawTextRotated(string text, int x, int y, SKFont font, SKPaint paint, SKTextAlign alignment, double angle);
+
+    /// <summary>
+    /// Draw a text
+    /// </summary>
+    /// <param name="text">Text to draw</param>
+    /// <param name="x">x position</param>
+    /// <param name="y">y position</param>
     /// <param name="fontName">Current font name</param>
     /// <param name="fontSize">Current font size in pt</param>
     /// <param name="color">Current foreground color</param>
@@ -372,4 +407,6 @@ public interface IBitmapService : IDisposable
     /// </summary>
     /// <returns>Open <see cref="MemoryStream"/> instance</returns>
     MemoryStream SaveAsMemoryStream();
+
+    
 }

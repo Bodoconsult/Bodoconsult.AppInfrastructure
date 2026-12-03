@@ -2,10 +2,10 @@
 
 using System.Collections.Generic;
 using JobExecuter.Base.Interfaces;
-using JobExecuter.Dal.Interfaces;
 using JobExecuter.Dal.Model;
+using Newtonsoft.Json;
 
-namespace JobExecuter.Dal;
+namespace JobExecuter.Dal.Interfaces;
 
 /// <summary>
 /// Interface for jonhandling implementations
@@ -15,11 +15,13 @@ public interface IJobHandler
     /// <summary>
     /// All <see cref="IJobMailer"/> objects to send error messages and summary to
     /// </summary>
+    [JsonIgnore]
     IList<IJobMailer> Mailers { get; set; }
 
     /// <summary>
     /// All error items that happened in the current job
     /// </summary>
+    [JsonIgnore]
     IList<ErrorItem> ErrorItems { get; set; }
 
     /// <summary>

@@ -63,7 +63,7 @@ public class WinShellProcessManager : IShellProcessManager
             return;
         }
 
-        RunInShellWait($"robocopy.exe {parameters.Args}", parameters);
+        RunInShellWait($"robocopy.exe {parameters.Args}", parameters, 10);
     }
 
     /// <summary>
@@ -121,7 +121,6 @@ public class WinShellProcessManager : IShellProcessManager
 
         if (isRunning)
         {
-
             parameters.DoNotCheckExitCode = true;
             var cmd = $"taskkill /PID {processId} /F";
             RunInShellWait(cmd, parameters);
@@ -133,7 +132,8 @@ public class WinShellProcessManager : IShellProcessManager
     /// </summary>
     /// <param name="strShellCmd">Shell command to run</param>
     /// <param name="parameters">Parameters to use for state and exception handling</param>
-    private static void RunInShellWait(string strShellCmd, BaseShellProcessParameters parameters)
+    /// <param name="maximumExpectedExitCode">The maximum expected exit code. Defaults to 0</param>
+    private static void RunInShellWait(string strShellCmd, BaseShellProcessParameters parameters, int maximumExpectedExitCode = 0)
     {
         if (string.IsNullOrEmpty(strShellCmd))
         {
@@ -176,7 +176,7 @@ public class WinShellProcessManager : IShellProcessManager
 
         process.WaitForExit();
 
-        if (process.ExitCode > 0 && !parameters.DoNotCheckExitCode)
+        if (process.ExitCode > maximumExpectedExitCode && !parameters.DoNotCheckExitCode)
         {
             var msg = $"WinShellProcessManager:Error>>cmd.exe /C {strShellCmd}>>ExitCode {process.ExitCode}";
             parameters.HandleExceptionDelegate?.Invoke(new Exception(msg));

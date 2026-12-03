@@ -16,6 +16,7 @@ using JobExecuter.Dal.Helpers;
 using JobExecuter.Dal.Interfaces;
 using JobExecuter.Dal.JobMailer;
 using JobExecuter.Dal.Model;
+using Newtonsoft.Json;
 
 namespace JobExecuter.Dal;
 
@@ -36,6 +37,7 @@ public class JobHandler : IJobHandler
     /// <summary>
     /// All error items that happened in the current job
     /// </summary>
+    [JsonIgnore]
     public IList<ErrorItem> ErrorItems { get; set; } = [];
 
     ///// <summary>
@@ -49,6 +51,7 @@ public class JobHandler : IJobHandler
     /// <summary>
     /// Current job to handle
     /// </summary>
+    [JsonIgnore]
     public IJob CurrentJob
     {
         get;

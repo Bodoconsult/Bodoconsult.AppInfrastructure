@@ -569,7 +569,7 @@ public class CreateSamplesAndDocumentationTests
 
         var rt = new StructuredText();
         rt.AppendUtf8PlainTextFile(readMeTxt);
-        FileHelper.SaveAsHtml(readMeHtm, rt, "");
+        FileHelper.SaveAsHtml(readMeHtm, rt, string.Empty);
 
         var sr = new StructuredText();
 

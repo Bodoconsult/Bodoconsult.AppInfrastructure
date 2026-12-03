@@ -2,6 +2,7 @@
 
 using Bodoconsult.App.Abstractions.Delegates;
 using Bodoconsult.App.Abstractions.Interfaces;
+using System.Text.Json.Serialization;
 
 namespace Bodoconsult.App.Backup;
 
@@ -19,7 +20,7 @@ public class BackupTargetSettings : IBackupTargetSettings
     /// ??log??     Placeholder for logfile path
     /// ??xd??      Placeholder for excluded subdirectories
     /// </summary>
-    public string? Command { get; set; } = "robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /B /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy";
+    public string? Command { get; set; } = "robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy";
 
     /// <summary>
     /// Source folder to back up
@@ -85,10 +86,12 @@ public class BackupTargetSettings : IBackupTargetSettings
     /// <summary>
     /// Current list of errors
     /// </summary>
+    [JsonIgnore]
     public IList<Exception>? Errors { get; set; }
 
     /// <summary>
     /// Status changed event
     /// </summary>
+    [JsonIgnore]
     public StatusMessageDelegate? StatusChanged { get; set; }
 }

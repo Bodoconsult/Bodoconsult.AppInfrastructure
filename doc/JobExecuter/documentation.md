@@ -3,7 +3,7 @@
 
 JobExecuter documentation
 
-**********Date created: 01.11.2026 11:26:09
+**********Date created: 03.12.2026 09:23:02
 
 
 # Table of content
@@ -246,7 +246,43 @@ JSON is common plain text data format to transfer or store data. It is lightweig
 
 
 ```
-<<Error:File not found: D:\Daten\Projekte\OwnProjects\JobExecuter\JobExecuter\Samples\SqlBackupSingleDatabaseJobTask.json>>
+{
+	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
+	"Name": "Sample job for SqlBackupSingleDatabaseJobTask",
+	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask",
+	"ErrorMailReceiver": "errorreceiver1@test.xxx;errorreceiver2@test.xxx",
+	"SummaryMailReceiver": "summaryreceiver1@test.xxx;summaryreceiver2@test.xxx",
+	"JobTasks": [
+		{
+			"$type": "JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal",
+			"DatabaseName": "master",
+			"LocalTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter",
+			"NetworkTarget": null,
+			"FileName": "testbackup.bak",
+			"RemoveLocalBackup": false,
+			"Server": "(localdb)\\MSSQLLocalDB",
+			"Name": "Backup database to local file only",
+			"Description": null,
+			"ErrorMailReceiver": null,
+			"Timeout": 60
+		},
+		{
+			"$type": "JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal",
+			"DatabaseName": "master",
+			"LocalTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter",
+			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
+			"FileName": "testbackup.bak",
+			"RemoveLocalBackup": true,
+			"Server": "(localdb)\\MSSQLLocalDB",
+			"Name": "Backup database to a network path",
+			"Description": null,
+			"ErrorMailReceiver": null,
+			"Timeout": 60
+		}
+	],
+	"Timeout": 500,
+	"WriteToEventLog": true
+}
 ```
 
 To edit JSON files you generally need only a good text editor. We recommend Notepad++. Copy and paste is a favourable way for creating new job files for JobExecuter.
@@ -598,7 +634,7 @@ Work only for single domain networks. Domain forest are not supported. Delivers 
             
 
 **GetAliveFolder**
-:             A folder path called to get the storage media alive before starting backup  
+:             A folder path called to get the storage media alive before starting backup. If you needed multiple folders, use a pipe (|) as separator  
             
 
 **Name**
@@ -2544,7 +2580,7 @@ The HTML result of processing such a Readme.txt you can find in the file Readme.
 
 # Legal notes
 
-Date this documentation was created: 01.11.2026 11:26
+Date this documentation was created: 03.12.2026 09:23
 
 
 ## Registered and unregistered trademarks

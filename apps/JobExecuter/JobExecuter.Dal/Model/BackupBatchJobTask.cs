@@ -7,6 +7,7 @@ using JobExecuter.Base.Interfaces;
 using JobExecuter.Dal.Factories;
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace JobExecuter.Dal.Model;
 
@@ -66,11 +67,13 @@ public sealed class BackupBatchJobTask : BaseJobTask, IBackupConfig
     /// <summary>
     /// Current list of errors
     /// </summary>
+    [JsonIgnore]
     public IList<Exception> Errors { get; set; }
 
     /// <summary>
     /// Status changed event
     /// </summary>
+    [JsonIgnore]
     public StatusMessageDelegate StatusChanged { get; set; }
 
     /// <inheritdoc />

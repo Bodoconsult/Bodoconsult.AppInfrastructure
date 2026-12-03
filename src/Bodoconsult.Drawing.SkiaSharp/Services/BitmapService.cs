@@ -462,6 +462,93 @@ public class BitmapService : IBitmapService
     }
 
     /// <summary>
+    /// Draw a text
+    /// </summary>
+    /// <param name="text">Text to draw</param>
+    /// <param name="x">x position</param>
+    /// <param name="y">y position</param>
+    /// <param name="font">Current font</param>
+    /// <param name="paint">Current foreground paint</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    public void DrawText(string text, int x, int y, SKFont font, SKPaint paint, SKTextAlign alignment)
+    {
+        var yKorr = y - font.Size / 2;
+        var xKorr = x;
+
+        xKorr = alignment switch
+        {
+            SKTextAlign.Center => x - (int)(font.MeasureText(text, paint) / 2),
+            SKTextAlign.Right => x - (int)font.MeasureText(text, paint),
+            _ => xKorr
+        };
+
+        CurrentCanvas.DrawText(text, xKorr, yKorr, font, paint);
+    }
+
+    /// <summary>
+    /// Draw a text
+    /// </summary>
+    /// <param name="text">Text to draw</param>
+    /// <param name="x">x position</param>
+    /// <param name="y">y position</param>
+    /// <param name="font">Current font</param>
+    /// <param name="color">Current foreground color</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    /// <param name="angle">Rotation angle in degrees</param>
+    public void DrawTextRotated(string text, int x, int y, SKFont font, SKColor color, SKTextAlign alignment, double angle)
+    {
+        using var paint = new SKPaint();
+        paint.IsAntialias = true;
+        paint.Color = color;
+        paint.IsStroke = false;
+
+        DrawTextRotated(text, x, y, font, paint, alignment, angle);
+    }
+
+    /// <summary>
+    /// Draw a text
+    /// </summary>
+    /// <param name="text">Text to draw</param>
+    /// <param name="x">x position</param>
+    /// <param name="y">y position</param>
+    /// <param name="font">Current font</param>
+    /// <param name="paint">Current foreground paint</param>
+    /// <param name="alignment">Alignment relative to x and y position</param>
+    /// <param name="angle">Rotation angle in degrees</param>
+    public void DrawTextRotated(string text, int x, int y, SKFont font, SKPaint paint, SKTextAlign alignment, double angle)
+    {
+        //CurrentCanvas.Save(); // remember the original state
+        //CurrentCanvas.Translate(200, 200);
+        //CurrentCanvas.RotateDegrees(angle);
+        //CurrentCanvas.DrawText(text, xKorr, yKorr, font, paint);
+        //CurrentCanvas.RotateDegrees(-angle);
+        //CurrentCanvas.Restore(); // revert to the original state
+
+        font.MeasureText(text, out var rect);
+
+        var yKorr = y - (int)(rect.Height / 2);
+        var xKorr = x;
+
+        xKorr = alignment switch
+        {
+            SKTextAlign.Center => x - (int)(rect.Width / 2),
+            SKTextAlign.Right => x - (int)rect.Width,
+            _ => xKorr
+        };
+
+        var angleRad = angle * Math.PI / 180;
+
+        var point1 = new SKPoint(xKorr, yKorr);
+        var point2 = new SKPoint((int)(xKorr + rect.Width * Math.Cos(angleRad)), (int)(yKorr + rect.Width * Math.Sin(angleRad)));
+
+        var path = new SKPath();
+        path.AddPoly(new[] { point1, point2 }, false);
+
+        CurrentCanvas.DrawTextOnPath(text, path, 0, 0, alignment, font, paint);
+        path.Dispose();
+    }
+
+    /// <summary>
     /// Draw a text in a rectangle
     /// </summary>
     /// <param name="text">Text to print</param>
@@ -612,7 +699,7 @@ public class BitmapService : IBitmapService
     public void DrawPath(SKPath path, SKColor color)
     {
         using var paint = new SKPaint();
-        paint.Color = color; 
+        paint.Color = color;
         paint.Style = SKPaintStyle.Fill;
         CurrentCanvas.DrawPath(path, paint);
     }
@@ -668,7 +755,7 @@ public class BitmapService : IBitmapService
 
             wordItem.Content = word;
             wordItem.Width = font.MeasureText(word);
-            
+
             if (wordItem.Width <= rect.Right - wordX)
             {
                 line.Words.Add(wordItem);

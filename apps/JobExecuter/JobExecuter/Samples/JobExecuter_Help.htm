@@ -12,7 +12,7 @@
 <div id="MiddleColumn">
 <div class="page">
 
-<p class="Title">JobExecuter documentation</p><p>Date created: 01.11.2026 11:26:09</p><h1 id="H0">Table of content</h1>
+<p class="Title">JobExecuter documentation</p><p>Date created: 03.12.2026 09:23:02</p><h1 id="H0">Table of content</h1>
 <p class="Toc1"><a href="#H47">About JobExecuter</a></p>
 <p class="Toc2"><a href="#H50">What is JobExecuter</a></p>
 <p class="Toc2"><a href="#H58">Security related issues with JobExecuter</a></p>
@@ -118,7 +118,7 @@
 <h1 id="H97">Setting up a JobExecuter job</h1>
 <h2 id="H98">What is JSON and how to edit JSON files for JobExecuter jobs</h2>
 <p>JSON is common plain text data format to transfer or store data. It is lightweight and relatively easy understandable compared to the alternative XML. JSON makes it easily possible to store object data outside a software and load it from a file in a software. Here a sample of a JobExecuter&#39;s Job object stored a JSON:</p>
-<div class="code"><code  class="prettyprint linenums">&lt;&lt;Error:File not found: D:\Daten\Projekte\OwnProjects\JobExecuter\JobExecuter\Samples\SqlBackupSingleDatabaseJobTask.json&gt;&gt;</code></div>
+<div class="code"><code  class="prettyprint linenums">{<br />&nbsp;&nbsp;&nbsp;&quot;$type&quot;: &quot;JobExecuter.Dal.Model.Job, JobExecuter.Dal&quot;,<br />&nbsp;&nbsp;&nbsp;&quot;Name&quot;: &quot;Sample job for SqlBackupSingleDatabaseJobTask&quot;,<br />&nbsp;&nbsp;&nbsp;&quot;Description&quot;: &quot;This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask&quot;,<br />&nbsp;&nbsp;&nbsp;&quot;ErrorMailReceiver&quot;: &quot;errorreceiver1@test.xxx;errorreceiver2@test.xxx&quot;,<br />&nbsp;&nbsp;&nbsp;&quot;SummaryMailReceiver&quot;: &quot;summaryreceiver1@test.xxx;summaryreceiver2@test.xxx&quot;,<br />&nbsp;&nbsp;&nbsp;&quot;JobTasks&quot;: [<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;$type&quot;: &quot;JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;DatabaseName&quot;: &quot;master&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;LocalTarget&quot;: &quot;C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;NetworkTarget&quot;: null,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;FileName&quot;: &quot;testbackup.bak&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;RemoveLocalBackup&quot;: false,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Server&quot;: &quot;(localdb)\\MSSQLLocalDB&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Name&quot;: &quot;Backup database to local file only&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Description&quot;: null,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ErrorMailReceiver&quot;: null,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Timeout&quot;: 60<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;$type&quot;: &quot;JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;DatabaseName&quot;: &quot;master&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;LocalTarget&quot;: &quot;C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;NetworkTarget&quot;: &quot;C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;FileName&quot;: &quot;testbackup.bak&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;RemoveLocalBackup&quot;: true,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Server&quot;: &quot;(localdb)\\MSSQLLocalDB&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Name&quot;: &quot;Backup database to a network path&quot;,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Description&quot;: null,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ErrorMailReceiver&quot;: null,<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Timeout&quot;: 60<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br />&nbsp;&nbsp;&nbsp;],<br />&nbsp;&nbsp;&nbsp;&quot;Timeout&quot;: 500,<br />&nbsp;&nbsp;&nbsp;&quot;WriteToEventLog&quot;: true<br />}</code></div>
 <p>To edit JSON files you generally need only a good text editor. We recommend Notepad++. Copy and paste is a favourable way for creating new job files for JobExecuter.</p>
 <p>JSON itself is formatted plain text with UTF8 encoding in case of JobExecuter. If you edit JSON files you will have to escape certain characters in the text. Please see the list of critical chararcters to escape in JSON:</p>
 <dl>
@@ -221,7 +221,7 @@
 <dt>Description</dt><dd><p>            Description of the job used for documentation<br />            </p></dd>
 <dt>ErrorMailReceiver</dt><dd><p>            Mail addresses separarted with semicolon to send an error mail to<br />            </p></dd>
 <dt>Errors</dt><dd><p>            Current list of errors<br />            </p></dd>
-<dt>GetAliveFolder</dt><dd><p>            A folder path called to get the storage media alive before starting backup<br />            </p></dd>
+<dt>GetAliveFolder</dt><dd><p>            A folder path called to get the storage media alive before starting backup. If you needed multiple folders, use a pipe (|) as separator<br />            </p></dd>
 <dt>Name</dt><dd><p>            Name of the job<br />            </p></dd>
 <dt>ShadowingSourceDrive</dt><dd><p>            The source drive used for disk shadowing or null. I.e.: C:<br />            </p></dd>
 <dt>ShadowingTargetDrive</dt><dd><p>            The target drive used for disk shadowing or null. I.e.: H:<br />            </p></dd>
@@ -594,7 +594,7 @@
 <h3 >Sample</h3>
 <p>The HTML result of processing such a Readme.txt you can find in the file Readme.htm</p>
 <h1 id="H519">Legal notes</h1>
-<p>Date this documentation was created: 01.11.2026 11:26</p>
+<p>Date this documentation was created: 03.12.2026 09:23</p>
 <h2 id="H521">Registered and unregistered trademarks</h2>
 <p>All other registered and unregistered trademarks are the property of their respective owners.</p>
 <h2 id="H523">Licence information</h2>

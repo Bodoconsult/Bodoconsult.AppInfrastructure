@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
 using Bodoconsult.App.Abstractions.Delegates;
+using System.Text.Json.Serialization;
 
 namespace Bodoconsult.App.Abstractions.Interfaces;
 
@@ -61,10 +62,12 @@ public interface IBackupTargetSettings
     /// <summary>
     /// Current list of errors
     /// </summary>
+    [JsonIgnore]
     public IList<Exception>? Errors { get; set; }
 
     /// <summary>
     /// Status changed event
     /// </summary>
+    [JsonIgnore]
     public StatusMessageDelegate? StatusChanged { get; set; }
 }

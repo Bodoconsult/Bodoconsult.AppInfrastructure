@@ -18,7 +18,7 @@ public interface IChart3DHandler
     /// Draws the chart in a new canvas
     /// </summary>
     /// <returns>Canvas with the drawn chart or null</returns>
-    IBitmapService? DrawChart();
+    IBitmapService DrawChart();
 
     /// <summary>
     /// Draws a chart in an existing canvas
@@ -37,11 +37,5 @@ public interface IChart3DHandler
     /// Draw chart to a MemoryStream
     /// </summary>
     /// <returns></returns>
-    MemoryStream? DrawChartToStream();
-
-    /// <summary>
-    /// Save 3D-Chart as XAML file
-    /// </summary>
-    /// <param name="path">File path</param>
-    void DrawChartToXamlFile(string path);
+    MemoryStream DrawChartToStream();
 }

@@ -2192,60 +2192,6 @@
             Total size of the drive
             </summary>
         </member>
-        <member name="T:JobExecuter.Dal.IJobHandler">
-            <summary>
-            Interface for jonhandling implementations
-            </summary>
-        </member>
-        <member name="P:JobExecuter.Dal.IJobHandler.Mailers">
-            <summary>
-            All <see cref="T:JobExecuter.Dal.Interfaces.IJobMailer"/> objects to send error messages and summary to
-            </summary>
-        </member>
-        <member name="P:JobExecuter.Dal.IJobHandler.ErrorItems">
-            <summary>
-            All error items that happened in the current job
-            </summary>
-        </member>
-        <member name="P:JobExecuter.Dal.IJobHandler.CurrentJob">
-            <summary>
-            Current job to handle
-            </summary>
-        </member>
-        <member name="M:JobExecuter.Dal.IJobHandler.RunTask(JobExecuter.Base.Interfaces.IJobTask)">
-            <summary>
-            Run a single <see cref="T:JobExecuter.Base.Interfaces.IJobTask"/>
-            </summary>
-            <param name="jobTask"></param>
-            <returns>true on success</returns>
-        </member>
-        <member name="M:JobExecuter.Dal.IJobHandler.SaveJob(System.String)">
-            <summary>
-            Save current job as JSON to a file 
-            </summary>
-            <param name="fileName">Path for the JSON file to save</param>
-            <returns>true on success</returns>
-        </member>
-        <member name="M:JobExecuter.Dal.IJobHandler.LoadJob(JobExecuter.Base.Interfaces.IJob,System.String)">
-            <summary>
-            Load current job from JSON file 
-            </summary>
-            <param name="job">Job to run</param>
-            <param name="jsonJobFile">Filename of the CJSON file</param>
-            <returns>true on success</returns>
-        </member>
-        <member name="M:JobExecuter.Dal.IJobHandler.RunJob">
-            <summary>
-            Run the current job
-            </summary>
-            <returns>true if no job task caused an error</returns>
-        </member>
-        <member name="M:JobExecuter.Dal.IJobHandler.SetJobJsonFileName(System.String)">
-            <summary>
-            Only for testing purposes: set JobJson file name (without loading the file)
-            </summary>
-            <param name="jobJson"></param>
-        </member>
         <member name="T:JobExecuter.Dal.Interfaces.IBackupTarget">
             <summary>
             Interface for backup targets. A backup target is a system of backups of a source keeping backups of the source from different timepoints
@@ -2291,6 +2237,60 @@
             <summary>
             Title for documentation
             </summary>
+        </member>
+        <member name="T:JobExecuter.Dal.Interfaces.IJobHandler">
+            <summary>
+            Interface for jonhandling implementations
+            </summary>
+        </member>
+        <member name="P:JobExecuter.Dal.Interfaces.IJobHandler.Mailers">
+            <summary>
+            All <see cref="T:JobExecuter.Dal.Interfaces.IJobMailer"/> objects to send error messages and summary to
+            </summary>
+        </member>
+        <member name="P:JobExecuter.Dal.Interfaces.IJobHandler.ErrorItems">
+            <summary>
+            All error items that happened in the current job
+            </summary>
+        </member>
+        <member name="P:JobExecuter.Dal.Interfaces.IJobHandler.CurrentJob">
+            <summary>
+            Current job to handle
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Interfaces.IJobHandler.RunTask(JobExecuter.Base.Interfaces.IJobTask)">
+            <summary>
+            Run a single <see cref="T:JobExecuter.Base.Interfaces.IJobTask"/>
+            </summary>
+            <param name="jobTask"></param>
+            <returns>true on success</returns>
+        </member>
+        <member name="M:JobExecuter.Dal.Interfaces.IJobHandler.SaveJob(System.String)">
+            <summary>
+            Save current job as JSON to a file 
+            </summary>
+            <param name="fileName">Path for the JSON file to save</param>
+            <returns>true on success</returns>
+        </member>
+        <member name="M:JobExecuter.Dal.Interfaces.IJobHandler.LoadJob(JobExecuter.Base.Interfaces.IJob,System.String)">
+            <summary>
+            Load current job from JSON file 
+            </summary>
+            <param name="job">Job to run</param>
+            <param name="jsonJobFile">Filename of the CJSON file</param>
+            <returns>true on success</returns>
+        </member>
+        <member name="M:JobExecuter.Dal.Interfaces.IJobHandler.RunJob">
+            <summary>
+            Run the current job
+            </summary>
+            <returns>true if no job task caused an error</returns>
+        </member>
+        <member name="M:JobExecuter.Dal.Interfaces.IJobHandler.SetJobJsonFileName(System.String)">
+            <summary>
+            Only for testing purposes: set JobJson file name (without loading the file)
+            </summary>
+            <param name="jobJson"></param>
         </member>
         <member name="T:JobExecuter.Dal.Interfaces.IJobMailer">
             <summary>

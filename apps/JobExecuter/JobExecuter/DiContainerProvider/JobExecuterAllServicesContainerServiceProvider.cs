@@ -11,6 +11,7 @@ using System.IO;
 using System.Runtime.Versioning;
 using JobExecuter.Dal.App;
 using DiContainer = Bodoconsult.App.Abstractions.DependencyInjection.DiContainer;
+using JobExecuter.Dal.Interfaces;
 
 namespace JobExecuter.DiContainerProvider;
 

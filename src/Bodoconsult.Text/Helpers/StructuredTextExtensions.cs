@@ -136,17 +136,17 @@ public static class StructuredTextExtensions
     {
         try
         {
-            var i = text.ToLower().IndexOf("??include:", StringComparison.Ordinal);
+            var i = text.ToLowerInvariant().IndexOf("??include:", StringComparison.Ordinal);
 
             if (i < 0) return text.Trim();
 
             while (i >= 0)
             {
-                var j = text.ToLower().IndexOf("??", i + 2, StringComparison.Ordinal);
+                var j = text.ToLowerInvariant().IndexOf("??", i + 2, StringComparison.Ordinal);
 
                 var fileName = text.Substring(i + 10, j - i - 10);
 
-                if (fileName.Contains('\\'))
+                if (!fileName.Contains('\\'))
                 {
                     fileName = Path.Combine(dirPath, fileName);
                 }
@@ -175,7 +175,7 @@ public static class StructuredTextExtensions
 
                 if (j + s.Length < text.Length)
                 {
-                    i = text.ToLower().IndexOf("??include:", j + s.Length, StringComparison.Ordinal);
+                    i = text.ToLowerInvariant().IndexOf("??include:", j + s.Length, StringComparison.Ordinal);
                 }
                 else
                 {

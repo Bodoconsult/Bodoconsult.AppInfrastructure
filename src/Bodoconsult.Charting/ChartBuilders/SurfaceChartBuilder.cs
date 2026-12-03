@@ -101,17 +101,6 @@ public class SurfaceChartBuilder : BaseChart3DBuilder
                 var paint = FormatMeshElement(pts1[ii, j].Z);
 
                 ChartCanvas.DrawPath(path, paint);
-
-
-                //var plg = new Polygon();
-                //plg.Points.Add(new Point(pts[ii, j].X, pts[ii, j].Y));
-                //plg.Points.Add(new Point(pts[ii, j + 1].X, pts[ii, j + 1].Y));
-                //plg.Points.Add(new Point(pts[ii + 1, j + 1].X, pts[ii + 1, j + 1].Y));
-                //plg.Points.Add(new Point(pts[ii + 1, j].X, pts[ii + 1, j].Y));
-
-                //FormatMeshElement(plg, pts1[ii, j].Z);
-
-                //ChartCanvas.Children.Add(plg);
             }
         }
     }

@@ -46,7 +46,7 @@ public abstract class BaseChart : IChart3D
     public virtual void LoadGeneralData()
     {
         // Real world data already loaded?
-        if (ChartStyle.PointArray != null && ChartStyle.PointArray.Length > 0)
+        if (ChartStyle.PointArray is { Length: > 0 })
         {
             ChartStyle.Xmin = Chart3DHelper.XDataMin(ChartStyle.PointArray);
             ChartStyle.Xmax = Chart3DHelper.XDataMax(ChartStyle.PointArray);

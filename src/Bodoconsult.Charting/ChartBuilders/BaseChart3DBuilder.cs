@@ -19,7 +19,7 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// </summary>
 public abstract class BaseChart3DBuilder : IChart3DBuilder
 {
-    //private SolidColorBrush[]? _colormapBrushes;
+    private SKPaint[] _colormapBrushes;
     //private Line _gridline = new();
     //private Line _axisLine = new();
 
@@ -54,10 +54,10 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         ChartCanvas = canvas;
     }
 
-    ///// <summary>
-    ///// Brush used for color map
-    ///// </summary>
-    //public ColormapBrush Colormap { get; set; } = new();
+    /// <summary>
+    /// Brush used for color map
+    /// </summary>
+    public ColormapPaint Colormap { get; set; } = new();
 
     /// <summary>
     /// The current canvas to draw in
@@ -152,57 +152,42 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         var realMarginX = (int)(marginX * ChartStyle.Width);
         var realMarginY = (int)(marginY * ChartStyle.Height);
 
-        // Add Title
-        var titleFontSize = Math.Round((double)ChartStyle.FontSize * ChartStyle.TitleFontSizeDelta, 0);
+        // Add Title if requested
+        var top = realMarginX;
 
-        var font = new SKFont()
-        {
-            Size = (float)titleFontSize,
-            Typeface = SKTypeface.FromFamilyName(ChartStyle.TitleFontName),
-            Embolden = true
-        };
-
-        using SKPaint paint = new()
-        {
-            Color = ChartStyle.TitleColor.ToSKColor(),
-            IsAntialias = true,
-        };
-
-        font.MeasureText(ChartStyle.Copyright, out var rectTitle, paint);
-
-        var top = (int)(realMarginY + rectTitle.Height / 2);
-
-        ChartCanvas.DrawText(ChartStyle.Title, ChartStyle.Width / 2, top, font, ChartStyle.TitleColor.ToSKColor(), SKTextAlign.Center);
-
-        // Shadow
+        // Shadow first if requested
         if (!ChartStyle.Title.Equals("No Title", StringComparison.OrdinalIgnoreCase))
         {
+            var titleFontSize = Math.Round((double)ChartStyle.FontSize * ChartStyle.TitleFontSizeDelta, 0);
+
+            var font = new SKFont
+            {
+                Size = (float)titleFontSize,
+                Typeface = SKTypeface.FromFamilyName(ChartStyle.TitleFontName),
+                Embolden = true
+            };
+
+            using SKPaint paint = new();
+            paint.Color = ChartStyle.TitleColor.ToSKColor();
+            paint.IsAntialias = true;
+
+            font.MeasureText(ChartStyle.Copyright, out var rectTitle, paint);
+
+            top = (int)(realMarginY + rectTitle.Height / 2);
+
             if (ChartStyle.TitleShadow)
             {
-                //var shadow = new TextBlock
-                //{
-                //    Text = ChartStyle.Title,
-                //    Foreground = new SolidColorBrush(Colors.Gray),
-                //    FontSize = Math.Round((double)ChartStyle.FontSize * ChartStyle.TitleFontSizeDelta, 0),
-                //    FontFamily = new FontFamily(ChartStyle.TitleFontName),
-                //    FontWeight = FontWeights.Bold
-                //};
-                //shadow.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-
-                //ChartCanvas.Children.Add(shadow);
-                //Canvas.SetLeft(shadow, ChartStyle.Width / 2.0 - titleSize.Width / 2 + 0.1 * titleFontSize);
-                //Canvas.SetTop(shadow, height + 0.1 * titleFontSize);
+                var offset = (int)(0.1 * titleFontSize);
+                ChartCanvas.DrawText(ChartStyle.Title, ChartStyle.Width / 2 + offset, top + offset, font, SKColors.Gray, SKTextAlign.Center);
             }
 
-            //ChartCanvas.Children.Add(tb);
-            //Canvas.SetLeft(tb, ChartStyle.Width / 2.0 - titleSize.Width / 2);
-            //Canvas.SetTop(tb, height);re
+            // Now write the title
+            ChartCanvas.DrawText(ChartStyle.Title, ChartStyle.Width / 2, top, font, ChartStyle.TitleColor.ToSKColor(), SKTextAlign.Center);
+
+            top = (int)(realMarginY + rectTitle.Height);
         }
 
-
         // Chart area
-        top = (int)(realMarginY + rectTitle.Height );
-
         var bottom = ChartStyle.Height - realMarginY;
         var right = ChartStyle.Width - realMarginX;
 
@@ -240,11 +225,11 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         using SKPaint paint = new();
         paint.Color = ChartStyle.TitleColor.ToSKColor();
         paint.IsAntialias = true;
-        
+
         font.MeasureText(ChartStyle.Copyright, out var rect, paint);
 
         var left = right - rect.Width * 1.05;
-        var top = bottom - rect.Height * 1.1;
+        var top = bottom - rect.Height * 1.5;
 
         ChartCanvas.DrawText(ChartStyle.Copyright, new SKRect((float)left, (float)top, (float)right, (float)bottom), font, paint, SKTextAlign.Left);
     }
@@ -345,35 +330,37 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         //ChartCanvas.Children.Add(line);
     }
 
-    ///// <summary>
-    ///// Get the brush depending on the color map
-    ///// </summary>
-    ///// <param name="z">Current z value</param>
-    ///// <param name="zmin">Minimum z value</param>
-    ///// <param name="zmax">Maximum z value</param>
-    ///// <returns>Solid color brush</returns>
-    //public SolidColorBrush GetBrushDependingOnValue(double z, double zmin, double zmax)
-    //{
-    //    Colormap.Ydivisions = (int)((zmax - zmin) / (Colormap.ColormapLength - 1));
-    //    Colormap.Ymin = zmin;
-    //    Colormap.Ymax = zmax;
-    //    Colormap.Ydivisions = 64;
+    /// <summary>
+    /// Get the paint depending on the color map
+    /// </summary>
+    /// <param name="z">Current z value</param>
+    /// <param name="zmin">Minimum z value</param>
+    /// <param name="zmax">Maximum z value</param>
+    /// <returns>Colormap paint</returns>
+    public SKPaint GetBrushDependingOnValue(double z, double zmin, double zmax)
+    {
+        Colormap.Ydivisions = (int)((zmax - zmin) / (Colormap.ColormapLength - 1));
+        Colormap.Ymin = zmin;
+        Colormap.Ymax = zmax;
+        Colormap.Ydivisions = 64;
 
-    //    _colormapBrushes ??= Colormap.ColormapBrushes();
+        _colormapBrushes ??= Colormap.ColormapPaints();
 
-    //    var colorIndex = (int)(((Colormap.ColormapLength - 1) * (z - zmin) + zmax - z) / (zmax - zmin));
-    //    if (colorIndex < 0)
-    //    {
-    //        colorIndex = 0;
-    //    }
-    //    if (colorIndex >= Colormap.ColormapLength)
-    //    {
-    //        colorIndex = Colormap.ColormapLength - 1;
-    //    }
+        ArgumentNullException.ThrowIfNull(_colormapBrushes);
 
-    //    var brush = _colormapBrushes[colorIndex];
-    //    return brush;
-    //}
+        var colorIndex = (int)(((Colormap.ColormapLength - 1) * (z - zmin) + zmax - z) / (zmax - zmin));
+        if (colorIndex < 0)
+        {
+            colorIndex = 0;
+        }
+        if (colorIndex >= Colormap.ColormapLength)
+        {
+            colorIndex = Colormap.ColormapLength - 1;
+        }
+
+        var brush = _colormapBrushes[colorIndex];
+        return brush;
+    }
 
     /// <summary>
     /// 
@@ -514,7 +501,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
     private void DrawAxisLine(Point3D pt1, Point3D pt2)
     {
-        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.AxisLineColor.ToSKColor(), 2 *ChartStyle.AxisWidth);
+        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.AxisLineColor.ToSKColor(), 2 * ChartStyle.AxisWidth);
 
         //_axisLine = new Line
         //{
@@ -599,8 +586,9 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         var pta = new Point3D[2];
         for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
-            pta[0] = new Point3D(_chartBoxCoordinate[2].X, _chartBoxCoordinate[2].Y, z);
-            pta[1] = new Point3D(_chartBoxCoordinate[2].X - xticklength, _chartBoxCoordinate[2].Y - yticklength, z);
+            var coord = _chartBoxCoordinate[2];
+            pta[0] = new Point3D(coord.X, coord.Y, z);
+            pta[1] = new Point3D(coord.X - xticklength, coord.Y - yticklength, z);
             for (var i = 0; i < pta.Length; i++)
             {
                 pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
@@ -611,7 +599,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
     private void AddYAxisTicks()
     {
-        var offset = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.05;
+        var offset = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.05;
         var ticklength = offset;
 
         if (ChartStyle.Elevation >= 0)
@@ -632,8 +620,10 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         var pta = new Point3D[2];
         for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTickDistance)
         {
-            pta[0] = new Point3D(_chartBoxCoordinate[1].X + ticklength, y, _chartBoxCoordinate[1].Z);
-            pta[1] = new Point3D(_chartBoxCoordinate[1].X, y, _chartBoxCoordinate[1].Z);
+            var coord = _chartBoxCoordinate[1];
+
+            pta[0] = new Point3D(coord.X + ticklength, y, coord.Z);
+            pta[1] = new Point3D(coord.X, y, coord.Z);
             for (var i = 0; i < pta.Length; i++)
             {
                 pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
@@ -667,8 +657,9 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
         for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTickDistance)
         {
-            pta[0] = new Point3D(x, _chartBoxCoordinate[1].Y + ticklength, _chartBoxCoordinate[1].Z);
-            pta[1] = new Point3D(x, _chartBoxCoordinate[1].Y, _chartBoxCoordinate[1].Z);
+            var coord = _chartBoxCoordinate[1];
+            pta[0] = new Point3D(x, coord.Y + ticklength, coord.Z);
+            pta[1] = new Point3D(x, coord.Y, coord.Z);
             for (var i = 0; i < pta.Length; i++)
             {
                 pta[i] = Chart3DHelper.Normalize3D(pta[i], ChartStyle, TransformationMatrix);
@@ -679,17 +670,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
     private void AddTickLine(Point3D pt1, Point3D pt2)
     {
-        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.AxisLineColor.ToSKColor(), 2 * ChartStyle.AxisWidth);
-
-        //var line = new Line
-        //{
-        //    Stroke = ChartStyle.AxisLineColor.ToSolidBrush(),
-        //    X1 = pt1.X,
-        //    Y1 = pt1.Y,
-        //    X2 = pt2.X,
-        //    Y2 = pt2.Y
-        //};
-        //ChartCanvas.Children.Add(line);
+        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.AxisLineColor.ToSKColor(), ChartStyle.AxisWidth);
     }
 
     #endregion
@@ -1042,7 +1023,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
     private void DrawGridline(Point3D pt1, Point3D pt2)
     {
-        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.GridLineColor.ToSKColor(), 2 * ChartStyle.GridlineWidth);
+        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.GridLineColor.ToSKColor(), ChartStyle.GridlineWidth);
 
 
         //_gridline = new Line
@@ -1066,8 +1047,8 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
     {
         // Axis labels
         AddXAxisLabel();
-        var pta = AddYAxisLabel();
-        AddZAxisLabel(pta);
+        AddYAxisLabel();
+        AddZAxisLabel();
 
         // Tick labels
         AddXAxisTickLabels();
@@ -1075,105 +1056,101 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         AddZAxisTickLabels();
     }
 
-    private void AddZAxisLabel(Point3D[] pta)
+    private void AddZAxisLabel()
     {
-        //TextBlock tb;
-        //double zticklength = 10;
+        double zticklength = 10;
 
-        //var offset = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.4;
+        var offsetX = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.4;
+        var labelSpaceX = 1.3f * offsetX;
 
-        //var labelSpace = 1.3f * offset;
-        //var offset1 = (ChartStyle.Zmax - ChartStyle.Zmin) * 0.3;
-        //var zc = -offset1;
-        //for (var z = ChartStyle.Zmin; z < ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
-        //{
-        //    tb = new TextBlock { Text = z.ToString(CultureInfo.InvariantCulture) };
-        //    tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        //    var size1 = tb.DesiredSize;
-        //    if (zticklength < size1.Width)
-        //    {
-        //        zticklength = size1.Width;
-        //    }
-        //}
+        var offsetY = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.3;
+        var labelSpaceY = -offsetY;
 
-        //var zlength = -zticklength;
-        //if (ChartStyle.Elevation >= 0)
-        //{
-        //    switch (ChartStyle.Azimuth)
-        //    {
-        //        case >= -180 and < -90:
-        //            zlength = -zticklength;
-        //            labelSpace = -1.3f * offset;
-        //            zc = -offset1;
-        //            break;
-        //        case >= -90 and < 0:
-        //            zlength = zticklength;
-        //            labelSpace = 2 * offset / 3f;
-        //            zc = offset1;
-        //            break;
-        //        case >= 0 and < 90:
-        //            zlength = zticklength;
-        //            labelSpace = 2 * offset / 3f;
-        //            zc = -offset1;
-        //            break;
-        //        case >= 90 and <= 180:
-        //            zlength = -zticklength;
-        //            labelSpace = -1.3f * offset;
-        //            zc = offset1;
-        //            break;
-        //    }
-        //}
-        //else
-        //{
-        //    switch (ChartStyle.Azimuth)
-        //    {
-        //        case >= -180 and < -90:
-        //            zlength = -zticklength;
-        //            labelSpace = -1.3f * offset;
-        //            zc = offset1;
-        //            break;
-        //        case >= -90 and < 0:
-        //            zlength = zticklength;
-        //            labelSpace = 2 * offset / 3f;
-        //            zc = -offset1;
-        //            break;
-        //        case >= 0 and < 90:
-        //            zlength = zticklength;
-        //            labelSpace = 2 * offset / 3f;
-        //            zc = offset1;
-        //            break;
-        //        case >= 90 and <= 180:
-        //            zlength = -zticklength;
-        //            labelSpace = -1.3f * offset;
-        //            zc = -offset1;
-        //            break;
-        //    }
-        //}
-        //pta[0] = new Point3D(_chartBoxCoordinate[2].X - labelSpace, _chartBoxCoordinate[2].Y, (ChartStyle.Zmin + ChartStyle.Zmax) / 2 + zc);
+        var font = new SKFont
+        {
+            Size = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
+            Typeface = SKTypeface.FromFamilyName(ChartStyle.FontName),
+            Embolden = true
+        };
 
-        //pta[0] = Chart3DHelper.Normalize3D(pta[0], ChartStyle, TransformationMatrix);
-        //tb = new TextBlock
-        //{
-        //    Text = ChartStyle.ZLabel,
-        //    Foreground = ChartStyle.LabelColor.ToSolidBrush(),
-        //    FontFamily = new FontFamily(ChartStyle.FontName),
-        //    FontSize = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
-        //    FontWeight = FontWeights.Bold
-        //};
+        using SKPaint paint = new();
+        paint.Color = ChartStyle.TitleColor.ToSKColor();
+        paint.IsAntialias = true;
 
-        //tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        //var zLabelSize = tb.DesiredSize;
+        // Find the longest label
+        for (var z = ChartStyle.Zmin; z < ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
+        {
+            font.MeasureText(z.ToString(ChartStyle.ZNumberFormat, ChartStyle.CultureInfo), out var bounds);
+            if (zticklength < bounds.Width)
+            {
+                zticklength = bounds.Width;
+            }
+        }
 
-        //var tg = new TransformGroup();
-        //var tt = new TranslateTransform(pta[0].X - zlength * 2F, pta[0].Y + zLabelSize.Width);
-        //var rt = new RotateTransform(270, 0.5, 0.5);
-        //tg.Children.Add(rt);
-        //tg.Children.Add(tt);
-        //tb.RenderTransform = tg;
-        //ChartCanvas.Children.Add(tb);
+        var zlength = -zticklength;
+        if (ChartStyle.Elevation >= 0)
+        {
+            switch (ChartStyle.Azimuth)
+            {
+                case >= -180 and < -90:
+                    zlength = -zticklength;
+                    labelSpaceX = -1.3f * offsetX;
+                    labelSpaceY = -offsetY;
+                    break;
+                case >= -90 and < 0:
+                    zlength = zticklength;
+                    labelSpaceX = 2 * offsetX / 3f;
+                    labelSpaceY = offsetY;
+                    break;
+                case >= 0 and < 90:
+                    zlength = zticklength;
+                    labelSpaceX = 2 * offsetX / 3f;
+                    labelSpaceY = -offsetY;
+                    break;
+                case >= 90 and <= 180:
+                    zlength = -zticklength;
+                    labelSpaceX = -1.3f * offsetX;
+                    labelSpaceY = offsetY;
+                    break;
+            }
+        }
+        else
+        {
+            switch (ChartStyle.Azimuth)
+            {
+                case >= -180 and < -90:
+                    zlength = -zticklength;
+                    labelSpaceX = -1.3f * offsetX;
+                    labelSpaceY = offsetY;
+                    break;
+                case >= -90 and < 0:
+                    zlength = zticklength;
+                    labelSpaceX = 2 * offsetX / 3f;
+                    labelSpaceY = -offsetY;
+                    break;
+                case >= 0 and < 90:
+                    zlength = zticklength;
+                    labelSpaceX = 2 * offsetX / 3f;
+                    labelSpaceY = offsetY;
+                    break;
+                case >= 90 and <= 180:
+                    zlength = -zticklength;
+                    labelSpaceX = -1.3f * offsetX;
+                    labelSpaceY = -offsetY;
+                    break;
+            }
+        }
+
+        var pt = new Point3D(_chartBoxCoordinate[2].X, _chartBoxCoordinate[2].Y, (ChartStyle.Zmin + ChartStyle.Zmax) / 2 + labelSpaceY);
+        pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+
+        var x = (int)(pt.X- zlength * 2);
+        var y = (int)(pt.Y);
+
+        ChartCanvas.DrawTextRotated(ChartStyle.ZLabel, x, y, font, paint, SKTextAlign.Center, 270);
     }
 
-    private Point3D[] AddYAxisLabel()
+    private void AddYAxisLabel()
     {
         var pta = AddXAxisLabel();
 
@@ -1214,25 +1191,24 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
         var theta = Math.Atan((pta[1].Y - pta[0].Y) / (pta[1].X - pta[0].X));
         theta = theta * 180 / Math.PI;
-        //var tb = new TextBlock
-        //{
-        //    Text = ChartStyle.YLabel,
-        //    Foreground = ChartStyle.LabelColor.ToSolidBrush(),
-        //    FontFamily = new FontFamily(ChartStyle.FontName),
-        //    FontSize = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
-        //    FontWeight = FontWeights.Bold
-        //};
-        //tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        //var yLabelSize = tb.DesiredSize;
 
-        //var tg = new TransformGroup();
-        //var tt = new TranslateTransform(pta[1].X - yLabelSize.Width * Math.Sin(theta), pta[1].Y - yLabelSize.Height * Math.Cos(theta));
-        //var rt = new RotateTransform(theta, 0.5, 0.5);
-        //tg.Children.Add(rt);
-        //tg.Children.Add(tt);
-        //tb.RenderTransform = tg;
-        //ChartCanvas.Children.Add(tb);
-        return pta;
+        var font = new SKFont
+        {
+            Size = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
+            Typeface = SKTypeface.FromFamilyName(ChartStyle.FontName),
+            Embolden = true
+        };
+
+        using SKPaint paint = new();
+        paint.Color = ChartStyle.TitleColor.ToSKColor();
+        paint.IsAntialias = true;
+
+        font.MeasureText(ChartStyle.Copyright, out var rectLabel, paint);
+
+        var x = (int)(pta[1].X); //  - rectLabel.Width * Math.Cos(theta)
+        var y = (int)(pta[1].Y); //  - rectLabel.Height * Math.Sin(theta)
+
+        ChartCanvas.DrawTextRotated(ChartStyle.YLabel, x, y, font, paint, SKTextAlign.Center, theta);
     }
 
     private Point3D[] AddXAxisLabel()
@@ -1270,208 +1246,187 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         pta[1] = Chart3DHelper.Normalize3D(pta[1], ChartStyle, TransformationMatrix);
         var theta = Math.Atan((pta[1].Y - pta[0].Y) / (pta[1].X - pta[0].X));
         theta = theta * 180 / Math.PI;
-        //var tb = new TextBlock
-        //{
-        //    Text = ChartStyle.XLabel,
-        //    Foreground = ChartStyle.LabelColor.ToSolidBrush(),
-        //    FontFamily = new FontFamily(ChartStyle.FontName),
-        //    FontSize = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
-        //    FontWeight = FontWeights.Bold
-        //};
-        //tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        //var xLabelSize = tb.DesiredSize;
 
-        //var tg = new TransformGroup();
-        //var rt = new RotateTransform(theta, 0.5, 0.5);
-        //var tt = new TranslateTransform(pta[1].X - xLabelSize.Width * Math.Cos(theta), pta[1].Y - xLabelSize.Height * Math.Sin(theta));
-        //tg.Children.Add(rt);
-        //tg.Children.Add(tt);
-        //tb.RenderTransform = tg;
-        //ChartCanvas.Children.Add(tb);
+        var font = new SKFont
+        {
+            Size = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
+            Typeface = SKTypeface.FromFamilyName(ChartStyle.FontName),
+            Embolden = true
+        };
+
+        using SKPaint paint = new();
+        paint.Color = ChartStyle.TitleColor.ToSKColor();
+        paint.IsAntialias = true;
+
+        font.MeasureText(ChartStyle.Copyright, out var rectLabel, paint);
+
+        var x = (int)(pta[1].X); //  - rectLabel.Width * Math.Cos(theta)
+        var y = (int)(pta[1].Y); //  - rectLabel.Height * Math.Sin(theta)
+
+        ChartCanvas.DrawTextRotated(ChartStyle.XLabel, x, y, font, paint, SKTextAlign.Center, theta);
+
         return pta;
     }
 
     private void AddZAxisTickLabels()
     {
-        //var xoffset = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.1;
-        //var yoffset = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.1;
-        //var xlabelSpace = xoffset;
-        //var ylabelSpace = yoffset;
-        //var tb = new TextBlock { Text = "A" };
-        //tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        var offsetX = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.11;
+        var offsetY = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.05;
+        var labelSpaceX = offsetX;
+        var labelSpaceY = offsetY;
 
-        //if (ChartStyle.Elevation >= 0)
-        //{
-        //    switch (ChartStyle.Azimuth)
-        //    {
-        //        case >= -180 and < -90:
-        //            xlabelSpace = 0;
-        //            ylabelSpace = yoffset;
-        //            break;
-        //        case >= -90 and < 0:
-        //            xlabelSpace = xoffset;
-        //            ylabelSpace = 0;
-        //            break;
-        //        case >= 0 and < 90:
-        //            xlabelSpace = 0;
-        //            ylabelSpace = -yoffset;
-        //            break;
-        //        case >= 90 and <= 180:
-        //            xlabelSpace = -xoffset;
-        //            ylabelSpace = 0;
-        //            break;
-        //    }
-        //}
-        //else
-        //{
-        //    switch (ChartStyle.Azimuth)
-        //    {
-        //        case >= -180 and < -90:
-        //            ylabelSpace = 0;
-        //            xlabelSpace = xoffset;
-        //            break;
-        //        case >= -90 and < 0:
-        //            ylabelSpace = -yoffset;
-        //            xlabelSpace = 0;
-        //            break;
-        //        case >= 0 and < 90:
-        //            ylabelSpace = 0;
-        //            xlabelSpace = -xoffset;
-        //            break;
-        //        case >= 90 and <= 180:
-        //            ylabelSpace = yoffset;
-        //            xlabelSpace = 0;
-        //            break;
-        //    }
-        //}
+        var font = new SKFont
+        {
+            Size = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
+            Typeface = SKTypeface.FromFamilyName(ChartStyle.FontName),
+            Embolden = true
+        };
 
-        //for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
-        //{
-        //    var pt = new Point3D(_chartBoxCoordinate[2].X - xlabelSpace, _chartBoxCoordinate[2].Y - ylabelSpace, z);
-        //    pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+        using SKPaint paint = new();
+        paint.Color = ChartStyle.TitleColor.ToSKColor();
+        paint.IsAntialias = true;
 
-        //    var labelText = !string.IsNullOrEmpty(ChartStyle.ZNumberFormat)
-        //        ? z.ToString(ChartStyle.ZNumberFormat)
-        //        : z.ToString(CultureInfo.InvariantCulture);
+        if (ChartStyle.Elevation >= 0)
+        {
+            switch (ChartStyle.Azimuth)
+            {
+                case >= -180 and < -90:
+                    labelSpaceX = 0;
+                    labelSpaceY = offsetY;
+                    break;
+                case >= -90 and < 0:
+                    labelSpaceX = offsetX;
+                    labelSpaceY = -offsetY;
+                    break;
+                case >= 0 and < 90:
+                    labelSpaceX = 0;
+                    labelSpaceY = -offsetY;
+                    break;
+                case >= 90 and <= 180:
+                    labelSpaceX = -offsetX;
+                    labelSpaceY = 0;
+                    break;
+            }
+        }
+        else
+        {
+            switch (ChartStyle.Azimuth)
+            {
+                case >= -180 and < -90:
+                    labelSpaceY = 0;
+                    labelSpaceX = offsetX;
+                    break;
+                case >= -90 and < 0:
+                    labelSpaceY = -offsetY;
+                    labelSpaceX = 0;
+                    break;
+                case >= 0 and < 90:
+                    labelSpaceY = 0;
+                    labelSpaceX = -offsetX;
+                    break;
+                case >= 90 and <= 180:
+                    labelSpaceY = offsetY;
+                    labelSpaceX = 0;
+                    break;
+            }
+        }
 
-        //    tb = new TextBlock
-        //    {
-        //        Text = labelText,
-        //        Foreground = ChartStyle.TickColor.ToSolidBrush(),
-        //        FontFamily = new FontFamily(ChartStyle.FontName),
-        //        FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta,
-        //        TextAlignment = TextAlignment.Center
-        //    };
-        //    tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        //    var ztickSize = tb.DesiredSize;
-        //    ChartCanvas.Children.Add(tb);
-        //    Canvas.SetLeft(tb, pt.X - ztickSize.Width * 2 / 3 - 1);
-        //    Canvas.SetTop(tb, pt.Y - ztickSize.Height * 0.8);
-        //}
+        for (var z = ChartStyle.Zmin; z <= ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
+        {
+            var pt = new Point3D(_chartBoxCoordinate[2].X - labelSpaceX, _chartBoxCoordinate[2].Y + labelSpaceY, z);
+            pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+
+            var labelText = !string.IsNullOrEmpty(ChartStyle.ZNumberFormat)
+                ? z.ToString(ChartStyle.ZNumberFormat, ChartStyle.CultureInfo)
+                : z.ToString(ChartStyle.CultureInfo);
+
+            var x = (int)(pt.X); 
+            var y = (int)(pt.Y);
+
+            ChartCanvas.DrawText(labelText, x, y, font, paint, SKTextAlign.Right);
+        }
     }
 
     private void AddYAxisTickLabels()
     {
         // Add y tick labels:
-        var offset = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.15;
-        var labelSpace = offset;
+        var offsetX = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.16;
+        var offsetY = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.16;
+        var labelSpaceX = offsetX;
+        var labelSpaceY = offsetY;
+
+        var font = new SKFont
+        {
+            Size = ChartStyle.FontSize * ChartStyle.AxisTitleFontSizeDelta,
+            Typeface = SKTypeface.FromFamilyName(ChartStyle.FontName),
+            Embolden = true
+        };
+
+        using SKPaint paint = new();
+        paint.Color = ChartStyle.TitleColor.ToSKColor();
+        paint.IsAntialias = true;
+
         if (ChartStyle.Elevation >= 0)
         {
             if (ChartStyle.Azimuth is >= -180 and < 0)
             {
-                labelSpace = -offset;
+                labelSpaceX = -offsetX;
             }
         }
         else
         {
             if (ChartStyle is { Azimuth: >= 0 and < 180 })
             {
-                labelSpace = -offset;
+                labelSpaceX = -offsetX;
             }
         }
 
-        //for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTickDistance)
-        //{
+        for (var y = ChartStyle.Ymin; y <= ChartStyle.Ymax; y += ChartStyle.YTickDistance)
+        {
 
-        //    //if (ChartStyle.Elevation >= 0)
-        //    //{
-        //    //    if (ChartStyle.Azimuth is >= -180 and < 0)
-        //    //    {
-        //    //        labelSpace = -offset;
-        //    //    }
-        //    //}
-        //    //else
-        //    //{
-        //    //    if (ChartStyle is { Azimuth: >= 0 and < 180 })
-        //    //    {
-        //    //        labelSpace = -offset;
-        //    //    }
-        //    //}
 
-        //    var pt = new Point3D(_chartBoxCoordinate[1].X + labelSpace, y, _chartBoxCoordinate[1].Z);
-        //    pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+            var labelText = !string.IsNullOrEmpty(ChartStyle.YNumberFormat)
+                ? y.ToString(ChartStyle.YNumberFormat, ChartStyle.CultureInfo)
+                : y.ToString(ChartStyle.CultureInfo);
 
-        //    var labelText = !string.IsNullOrEmpty(ChartStyle.YNumberFormat)
-        //        ? y.ToString(ChartStyle.YNumberFormat)
-        //        : y.ToString(CultureInfo.InvariantCulture);
+            //font.MeasureText(ChartStyle.Copyright, out var rectLabel, paint);
 
-        //    var tb = new TextBlock
-        //    {
-        //        Text = labelText,
-        //        Foreground = ChartStyle.TickColor.ToSolidBrush(),
-        //        FontFamily = new FontFamily(ChartStyle.FontName),
-        //        FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta,
-        //        TextAlignment = TextAlignment.Center
-        //    };
-        //    tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        //    var ytickSize = tb.DesiredSize;
-        //    ChartCanvas.Children.Add(tb);
-        //    Canvas.SetLeft(tb, pt.X - ytickSize.Width / 2);
-        //    Canvas.SetTop(tb, pt.Y);
-        //}
+            var pt = new Point3D(_chartBoxCoordinate[1].X + labelSpaceX, y - labelSpaceY, _chartBoxCoordinate[1].Z);
+            pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
+
+            var x = (int)(pt.X ); // 
+            var y1 = (int)(pt.Y); //  
+
+            ChartCanvas.DrawText(labelText, x, y1, font, paint, SKTextAlign.Right);
+        }
     }
 
     private void AddXAxisTickLabels()
     {
-        var offset = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.1;
-        var labelSpace = offset;
+        var offsetY = (ChartStyle.Ymax - ChartStyle.Ymin) * 0.2;
+        var offsetX = (ChartStyle.Xmax - ChartStyle.Xmin) * 0.1;
 
+        var font = new SKFont
+        {
+            Size = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta,
+            Typeface = SKTypeface.FromFamilyName(ChartStyle.FontName),
+            Embolden = true
+        };
+
+        using SKPaint paint = new();
+        paint.Color = ChartStyle.TitleColor.ToSKColor();
+        paint.IsAntialias = true;
 
         for (var x = ChartStyle.Xmin; x <= ChartStyle.Xmax; x += ChartStyle.XTickDistance)
         {
-            if (ChartStyle.Elevation >= 0)
-            {
-                if (ChartStyle.Azimuth is >= -90 and < 90)
-                {
-                    labelSpace = -offset;
-                }
-            }
-            else
-            {
-                if (ChartStyle.Azimuth is >= -180 and < -90 or >= 90 and <= 180)
-                {
-                    labelSpace = -offset;
-                }
-            }
-            var pt = new Point3D(x, _chartBoxCoordinate[1].Y + labelSpace, _chartBoxCoordinate[1].Z);
+            var pt = new Point3D(x - offsetX, _chartBoxCoordinate[1].Y - offsetY, _chartBoxCoordinate[1].Z);
             pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.XNumberFormat)
-                ? x.ToString(ChartStyle.XNumberFormat)
-                : x.ToString(CultureInfo.InvariantCulture);
+                ? x.ToString(ChartStyle.XNumberFormat, ChartStyle.CultureInfo)
+                : x.ToString(ChartStyle.CultureInfo);
 
-            //var tb = new TextBlock
-            //{
-            //    Text = labelText,
-            //    Foreground = ChartStyle.TickColor.ToSolidBrush(),
-            //    FontFamily = new FontFamily(ChartStyle.FontName),
-            //    FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta,
-            //    TextAlignment = TextAlignment.Center
-            //};
-
-            //ChartCanvas.Children.Add(tb);
-            //Canvas.SetLeft(tb, pt.X);
-            //Canvas.SetTop(tb, pt.Y);
+            ChartCanvas.DrawText(labelText, (int)pt.X, (int)pt.Y, font, paint, SKTextAlign.Left);
         }
     }
 
@@ -1479,16 +1434,15 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
     /// Add the formatting for mesh elements
     /// </summary>
     /// <param name="currentZ">Current z value</param>
-    public SKPaint FormatMeshElement( double currentZ)
+    public SKPaint FormatMeshElement(double currentZ)
     {
         // Fill
-        var paint = new SKPaint();
-        
+        var paint = GetBrushDependingOnValue(currentZ, ChartStyle.Zmin, ChartStyle.Zmax);
+
         //paint.Color = ChartStyle.BackgroundColor.ToSKColor();
 
-        paint.Color = SKColors.Blue;
-        paint.IsAntialias = true;
-        paint.Style = SKPaintStyle.StrokeAndFill;
+        //paint.Color = GetBrushDependingOnValue(currentZ, ChartStyle.Zmin, ChartStyle.Zmax);
+
 
         return paint;
 

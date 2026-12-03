@@ -18,7 +18,7 @@ public class FileJobMailer : IJobMailer
     private string _logFileName;
     private IAppLoggerProxy _logger;
 
-    private IAppGlobals _appGlobals;
+    private readonly IAppGlobals _appGlobals;
 
     /// <summary>
     /// Default ctor
