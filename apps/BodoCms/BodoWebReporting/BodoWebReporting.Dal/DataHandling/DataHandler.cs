@@ -19,7 +19,6 @@ public class DataHandler : IDataHandler
     private readonly IConnManager _db;
     private readonly string _errorMailer;
 
-
     /// <summary>
     /// Default ctor
     /// </summary>
@@ -195,7 +194,6 @@ public class DataHandler : IDataHandler
                     : Convert.ToInt16(r["WR_C_LegendLength"].ToString())
             };
 
-
             rf.ReportingFileParts.Add(rfp);
         }
 
@@ -269,7 +267,7 @@ public class DataHandler : IDataHandler
                 Title = row["WC_Title"].ToString(),
                 Sql = row["WC_Sql"].ToString(),
                 YUnit = row["WC_YUnit"].ToString(),
-                Columns = row["WC_Columns"].ToString(),
+                Columns = row["WC_Columns"].ToString() ?? string.Empty,
                 ColumnsDataTable = row["WC_ColumnsDataTable"].ToString(),
                 ChartType = Enum.Parse<ChartType>($"{row["WC_ChartType"]}chart", true),
                 Copyright = row["WC_Copyright"].ToString(),

@@ -2,9 +2,8 @@
 
 using Bodoconsult.Charting.Helpers;
 using Bodoconsult.Charting.Interfaces;
-using SkiaSharp;
-using System.Windows;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
+using SkiaSharp;
 
 namespace Bodoconsult.Charting.ChartBuilders;
 
@@ -90,7 +89,7 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
                 points[1] = pts1[ii, j + 1];
                 points[2] = pts1[ii + 1, j + 1];
                 points[3] = pts1[ii + 1, j];
-                Interpolate(points, ChartStyle.Zmin, ChartStyle.Zmax);
+                Interpolate(points);
 
                 var path = new SKPath();
                 path.AddPoly(new[] { new SKPoint((float)pts[ii, j].X, (float)pts[ii, j].Y),
@@ -98,7 +97,7 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
                     new SKPoint((float)pts[ii + 1, j + 1].X, (float)pts[ii + 1, j + 1].Y),
                     new SKPoint((float)pts[ii + 1, j].X, (float)pts[ii + 1, j].Y) });
 
-                var paint = FormatMeshElement(pts1[ii, j].Z);
+                var paint = FillMeshElement(pts1[ii, j].Z);
 
                 ChartCanvas.DrawPath(path, paint);
             }
@@ -140,19 +139,9 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
                     new SKPoint((float)pts[ii + 1, jj + 1].X, (float)pts[ii + 1, jj + 1].Y),
                     new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) });
 
-                var paint = FormatMeshElement(pts1[ii, jj].Z);
+                var paint = FillMeshElement(pts1[ii, jj].Z);
 
                 ChartCanvas.DrawPath(path, paint);
-
-                //var plg = new Polygon();
-                //plg.Points.Add(new Point(pts[ii, jj].X, pts[ii, jj].Y));
-                //plg.Points.Add(new Point(pts[ii, jj + 1].X, pts[ii, jj + 1].Y));
-                //plg.Points.Add(new Point(pts[ii + 1, jj + 1].X, pts[ii + 1, jj + 1].Y));
-                //plg.Points.Add(new Point(pts[ii + 1, jj].X, pts[ii + 1, jj].Y));
-
-                //FormatMeshElement(plg, pts1[ii, jj].Z);
-
-                //ChartCanvas.Children.Add(plg);
             }
         }
     }

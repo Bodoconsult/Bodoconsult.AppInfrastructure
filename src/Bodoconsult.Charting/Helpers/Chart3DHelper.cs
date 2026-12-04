@@ -29,7 +29,7 @@ public static class Chart3DHelper
     }
 
     /// <summary>
-    /// Get maximum value for x axis
+    /// Get maximum value for x-axis
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>X-axis maximum value</returns>
@@ -65,7 +65,7 @@ public static class Chart3DHelper
     }
 
     /// <summary>
-    /// Get maximum value for y axis
+    /// Get maximum value for y-axis
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>Y-axis maximum value</returns>
@@ -101,7 +101,7 @@ public static class Chart3DHelper
     }
 
     /// <summary>
-    /// Get maximum value for z axis
+    /// Get maximum value for z-axis
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>Z-axis maximum value</returns>
@@ -202,18 +202,18 @@ public static class Chart3DHelper
         // Coordinate transformation from World to Device system
         var xShift = 1.05d;
         var xScale = 1.0d;
-        var yShift = 1.05d;
-        var yScale = 0.9d;
-        //if (chartStyle.Title == "No Title")
-        //{
-        //    yShift = 0.95;
-        //    yScale = 1;
-        //}
-        //if (chartStyle.IsColormap)
-        //{
-        //    xShift = 0.95;
-        //    xScale = 0.9;
-        //}
+        var yShift = 1.0d;
+        var yScale = 1.0d;
+        if (chartStyle.Title == "No Title")
+        {
+            yShift = 0.95;
+            yScale = 1.0;
+        }
+        if (chartStyle.IsColormap)
+        {
+            xShift = 0.97;
+            xScale = 0.98;
+        }
         result.X = (xShift + xScale * result.X) * chartStyle.Width / 2; //+ chartStyle.Width * 0.03;
         result.Y = (yShift - yScale * result.Y) * chartStyle.Height / 2; //- chartStyle.Height * 0.03;
 

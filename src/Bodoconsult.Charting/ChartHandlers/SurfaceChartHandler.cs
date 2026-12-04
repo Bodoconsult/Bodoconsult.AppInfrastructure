@@ -14,7 +14,7 @@ public class SurfaceChartHandler : BaseChart3DHandler
     /// <summary>
     /// Default ctor
     /// </summary>
-    public SurfaceChartHandler(ChartStyle3D chartStyle) : base(chartStyle)
+    public SurfaceChartHandler(ChartStyle3D chartStyle, IBitmapServiceFactory bitmapServiceFactory) : base(chartStyle, bitmapServiceFactory)
     { }
 
     /// <summary>
@@ -29,15 +29,27 @@ public class SurfaceChartHandler : BaseChart3DHandler
         {
             return null;
         }
-        
-        ChartStyle.IsHiddenLine = true;
 
         var dsc = new SurfaceChartBuilder(ChartStyle, canvas)
         {
-            Colormap = { ColormapPaintType = ColormapPaint.ColormapPaintEnum.Jet }
+            Colormap = { ColormapPaintType = ChartStyle.ColormapPaintType }
         };
         dsc.CreateChart();
 
         return canvas;
+    }
+
+    /// <summary>
+    /// Get a default chart style for a surface waterfall chart
+    /// </summary>
+    /// <returns>ChartStyle3D instance</returns>
+    public static ChartStyle3D GetDefaultChartStyle3D()
+    {
+        var chartStyle = new ChartStyle3D
+        {
+            IsColormap = false,
+            IsHiddenLine = true,
+        };
+        return chartStyle;
     }
 }

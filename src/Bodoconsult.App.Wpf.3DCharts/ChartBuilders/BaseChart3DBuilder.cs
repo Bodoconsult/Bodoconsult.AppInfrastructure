@@ -3,7 +3,6 @@
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Charting.Helpers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
-using Bodoconsult.App.Wpf.Charting.Styling;
 using Bodoconsult.App.Wpf.Extensions;
 using System.Globalization;
 using System.Windows;

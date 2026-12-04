@@ -4,13 +4,13 @@ using System;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Interfaces;
 
-namespace Bodoconsult.App.Wpf.Charting.Test.Helpers;
+namespace Bodoconsult.Charting.Test.Helpers;
 
 public static class DataHelper
 {
     public static ChartStyle3D GetModel()
     {
-        ChartStyle3D? model = new ChartStyle3D
+        ChartStyle3D model = new ChartStyle3D
         {
             GridlinePattern = TypoLinePatternEnum.Dot,
             Elevation = 30,
@@ -29,7 +29,7 @@ public static class DataHelper
 
     public static ChartStyle3D GetModelHisto()
     {
-        ChartStyle3D? model = new ChartStyle3D
+        ChartStyle3D model = new ChartStyle3D
         {
             GridlinePattern = TypoLinePatternEnum.Solid,
             Elevation = 30,

@@ -3,7 +3,7 @@
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Charting.ChartBuilders;
 using System.Windows.Media.Media3D;
-using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.App.Wpf.Charting.Interfaces;
 
 namespace Bodoconsult.App.Wpf.Charting.Test.Helpers;
 

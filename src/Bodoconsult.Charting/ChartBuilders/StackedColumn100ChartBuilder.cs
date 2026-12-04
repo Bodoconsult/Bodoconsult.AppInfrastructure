@@ -18,10 +18,18 @@ namespace Bodoconsult.Charting.ChartBuilders;
 public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
     private bool _isDate;
-    private ChartStyle _style;
+    private ChartStyle? _style;
     private readonly Dictionary<double, string> _labels = [];
     private readonly List<double> _existingsTicks = [];
     private readonly List<LegendItem> _legends = [];
+
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public StackedColumn100ChartBuilder(IChartData chartData) : base(chartData)
+    {
+    }
 
     /// <summary>
     /// Creates the chart
@@ -125,12 +133,15 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
 
         string CustomFormatterY(double position)
         {
-            return position.ToString("0%");
+            ArgumentNullException.ThrowIfNull(_style);
+            return position.ToString("0%", _style.CultureInfo);
         }
     }
 
     private void PlottBar(List<Bar> barData, ChartItemData item, int colCount)
     {
+        ArgumentNullException.ThrowIfNull(_style);
+
         var format = string.Empty;
         string label;
 
@@ -142,7 +153,7 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
                 {
                     format = string.IsNullOrEmpty(_style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : _style.XNumberFormat;
                 }
-                label = DateTime.FromOADate(item.XValue).ToString(format);
+                label = DateTime.FromOADate(item.XValue).ToString(format,_style.CultureInfo);
             }
             else
             {
@@ -150,7 +161,7 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
                 {
                     format = string.IsNullOrEmpty(_style.XNumberFormat) ? "0" : _style.XNumberFormat;
                 }
-                label = Convert.ToDouble(item.XValue).ToString(format);
+                label = Convert.ToDouble(item.XValue).ToString(format,_style.CultureInfo);
             }
         }
         else

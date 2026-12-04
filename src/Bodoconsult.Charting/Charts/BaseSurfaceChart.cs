@@ -2,24 +2,21 @@
 
 using Bodoconsult.Charting.ChartHandlers;
 using Bodoconsult.Charting.Interfaces;
+using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
 namespace Bodoconsult.Charting;
 
 /// <summary>
 /// Base class for surface charts
 /// </summary>
-public abstract class BaseSurfaceChart : BaseChart
+public abstract class BaseSurfaceChart : Base3DChart
 {
-    ///// <summary>
-    ///// Default ctor
-    ///// </summary>
-    //protected BaseSurfaceChart()
-    //{
-    //    System.Windows.Application.Current.Dispatcher.Invoke(() =>
-    //    {
-    //        ChartStyle = new ChartStyle();
-    //    });
-    //}
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="bitmapServiceFactory">Current bitmap service factory</param>
+    protected BaseSurfaceChart(IBitmapServiceFactory bitmapServiceFactory) : base(SurfaceChartHandler.GetDefaultChartStyle3D(), bitmapServiceFactory)
+    { }
 
     /// <summary>
     /// Create the chart handler
@@ -27,6 +24,6 @@ public abstract class BaseSurfaceChart : BaseChart
     /// <returns>Chart handler instance</returns>
     protected override IChart3DHandler CreateChartHandler()
     {
-        return new SurfaceChartHandler(ChartStyle);
+        return new SurfaceChartHandler(ChartStyle, BitmapServiceFactory);
     }
 }

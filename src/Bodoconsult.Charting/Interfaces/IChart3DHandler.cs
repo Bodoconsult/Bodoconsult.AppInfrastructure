@@ -18,14 +18,7 @@ public interface IChart3DHandler
     /// Draws the chart in a new canvas
     /// </summary>
     /// <returns>Canvas with the drawn chart or null</returns>
-    IBitmapService DrawChart();
-
-    /// <summary>
-    /// Draws a chart in an existing canvas
-    /// </summary>
-    /// <param name="canvas">Canvas to draw the chart on</param>
-    /// <returns>Canvas with the drawn chart or null</returns>
-    IBitmapService? DrawChart(IBitmapService canvas);
+    IBitmapService? DrawChart();
 
     /// <summary>
     /// Draw chart to PNG file
@@ -36,6 +29,6 @@ public interface IChart3DHandler
     /// <summary>
     /// Draw chart to a MemoryStream
     /// </summary>
-    /// <returns></returns>
-    MemoryStream DrawChartToStream();
+    /// <returns>Memory stream or null</returns>
+    MemoryStream? DrawChartToStream();
 }

@@ -3,7 +3,7 @@
 using Bodoconsult.App.Abstractions.Interfaces;
 using System.Windows.Media.Media3D;
 
-namespace Bodoconsult.App.Wpf.Charting.Styling;
+namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
 /// <summary>
 /// Chartstyle enhancements for 3D charts like surface and mesh charts

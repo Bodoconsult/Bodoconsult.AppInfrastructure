@@ -14,7 +14,12 @@ namespace Bodoconsult.Charting.ChartBuilders;
 
 public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
-    //private bool _isContinousXAxis;
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public LineHistogramChartBuilder(IChartData chartData) : base(chartData)
+    { }
 
     /// <summary>
     /// Creates the chart

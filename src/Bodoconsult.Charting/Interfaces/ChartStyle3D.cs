@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
 using Bodoconsult.App.Abstractions.Interfaces;
-using System.Numerics;
 
 namespace Bodoconsult.Charting.Interfaces;
 
@@ -112,9 +111,9 @@ public class ChartStyle3D: ChartStyle
     public bool UseInterpolation { get; set; }
 
     /// <summary>
-    /// Number of interpolation steps between to values. Default 2
+    /// Number of interpolation steps between to values. Default 5
     /// </summary>
-    public int NumberOfInterpolations { get; set; } = 2;
+    public int NumberOfInterpolations { get; set; } = 5;
 
     /// <summary>
     /// Show color map: true/false. Default: false
@@ -125,6 +124,11 @@ public class ChartStyle3D: ChartStyle
     /// Line hidden?
     /// </summary>
     public bool IsHiddenLine { get; set; }
+
+    /// <summary>
+    /// Type of colormap paint. Defaults to ColormapPaintEnum.Jet
+    /// </summary>
+    public ColormapPaintEnum ColormapPaintType { get; set; } = ColormapPaintEnum.Jet;
 
     #endregion
 

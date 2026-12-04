@@ -1,6 +1,5 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using Bodoconsult.App.Abstractions.Helpers;
 using Bodoconsult.Charting.Helpers;
 using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
@@ -8,16 +7,24 @@ using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 namespace Bodoconsult.Charting;
 
 /// <summary>
-/// Base class for surface charts
+/// Base class for 3D charts
 /// </summary>
-public abstract class BaseChart : IChart3D
+public abstract class Base3DChart : IChart3D
 {
+    /// <summary>
+    /// The factory for creating bitmap services
+    /// </summary>
+    protected readonly IBitmapServiceFactory BitmapServiceFactory;
+
     /// <summary>
     /// Default ctor
     /// </summary>
-    protected BaseChart()
+    /// <param name="chartStyle">The chart style to use</param>
+    /// <param name="bitmapServiceFactory">The factory for creating bitmap services</param>
+    protected Base3DChart(ChartStyle3D chartStyle, IBitmapServiceFactory bitmapServiceFactory)
     {
-            ChartStyle = new ChartStyle3D();
+        ChartStyle = chartStyle;
+        BitmapServiceFactory = bitmapServiceFactory;
     }
 
     /// <summary>
@@ -78,32 +85,19 @@ public abstract class BaseChart : IChart3D
     /// <summary>
     /// Export the chart as PNG file
     /// </summary>
-    public virtual MemoryStream ExportChartAsStream()
+    public virtual MemoryStream? ExportChartAsStream()
     {
         var chart = CreateChartHandler();
-        return chart.DrawChartToStream();
+        return chart?.DrawChartToStream();
     }
 
     /// <summary>
     /// Draw chart in a canvas
     /// </summary>
     /// <returns></returns>
-    public IBitmapService ExportAsCanvas()
+    public IBitmapService? ExportAsCanvas()
     {
         var chart = CreateChartHandler();
         return chart.DrawChart();
-    }
-
-    /// <summary>
-    /// Draw surface chart directly into a canvas to show in WPF UI
-    /// </summary>
-    /// <param name="canvas">Canvas to draw the chart in</param>
-    public void DrawToCanvas(IBitmapService canvas)
-    {
-        //ChartStyle.Width = MeasurementHelper.GetPxFromDiu(canvas.ActualWidth);
-        //ChartStyle.Height = MeasurementHelper.GetPxFromDiu(canvas.ActualHeight);
-
-        var chart = CreateChartHandler();
-        chart.DrawChart(canvas);
     }
 }

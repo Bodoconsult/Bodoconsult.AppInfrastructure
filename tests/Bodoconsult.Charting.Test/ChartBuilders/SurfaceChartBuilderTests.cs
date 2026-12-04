@@ -1,17 +1,13 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
-using Bodoconsult.App.Wpf.Charting.Test.Helpers;
 using Bodoconsult.Charting.ChartBuilders;
 using Bodoconsult.Charting.Helpers;
 using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Services;
 using NUnit.Framework;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
+using Bodoconsult.Charting.Test.Helpers;
 
 namespace Bodoconsult.Charting.Test.ChartBuilders;
 

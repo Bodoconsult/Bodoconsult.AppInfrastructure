@@ -15,8 +15,12 @@ namespace Bodoconsult.Charting.ChartBuilders;
 
 public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
-
-    //private bool _isContinousXAxis;
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public LineChartBuilder(IChartData chartData) : base(chartData)
+    { }
 
     /// <summary>
     /// Creates the chart

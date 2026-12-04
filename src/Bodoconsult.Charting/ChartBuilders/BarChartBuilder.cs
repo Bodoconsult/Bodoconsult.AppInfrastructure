@@ -14,7 +14,15 @@ namespace Bodoconsult.Charting.ChartBuilders;
 
 public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
-    private string[] _labels;
+    private string[] _labels = [];
+
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public BarChartBuilder(IChartData chartData) : base(chartData)
+    {
+    }
 
     /// <summary>
     /// Creates the chart
@@ -22,6 +30,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
     public override void CreateChart()
     {
         //var style = ChartData.ChartStyle;
+        ArgumentNullException.ThrowIfNull(ChartData);
 
         _labels = new string[ChartData.DataSource.Count];
         var indexers = new double[ChartData.DataSource.Count];
@@ -47,7 +56,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
             }
             else
             {
-                _labels[index] = item.XValue.ToString(CultureInfo.CurrentCulture);
+                _labels[index] = item.XValue.ToString(ChartData.ChartStyle.CultureInfo);
             }
 
             indexers[index] = index;
@@ -80,6 +89,9 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 
     private void PlotBar(double[] xValues, double[] yValues)
     {
+        ArgumentNullException.ThrowIfNull(Chart);
+        ArgumentNullException.ThrowIfNull(ChartData);
+
         var bars = Chart.Add.Bars(xValues, yValues);
         bars.ValueLabelStyle.Bold = true;
         bars.ValueLabelStyle.FontSize = ChartData.ChartStyle.FontSize;
@@ -105,6 +117,9 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
     {
         base.Formatting();
 
+        ArgumentNullException.ThrowIfNull(Chart);
+        ArgumentNullException.ThrowIfNull(ChartData);
+
         var style = ChartData.ChartStyle;
 
         //Chart.Grid(enable: true, lineStyle: LineStyle.Dash, color: style.GridLineColor);
@@ -117,7 +132,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 
         // Titels for axis
 
-        // X axis: write y value as x title
+        // X-axis: write y value as x title
         var label = string.IsNullOrEmpty(ChartData.ChartStyle.YLabel)
             ? ChartData.PropertiesToUseForChart[1]
             : ChartData.ChartStyle.YLabel;
@@ -128,7 +143,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
         labelStyle.Bold = true;
         labelStyle.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
 
-        // Y axis: write x value as x title
+        // Y-axis: write x value as x title
         label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
             ? ChartData.PropertiesToUseForChart[0]
             : ChartData.ChartStyle.XLabel;
@@ -136,7 +151,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
         labelStyle = Chart.Axes.Left.Label;
         labelStyle.Text = label;
 
-        // X axis
+        // X-axis
         var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
@@ -154,7 +169,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
                 Ticks[i] = new Tick(Ticks[i].Position, label);
             }
 
-            // Y axis
+            // Y-axis
             TickGen = Chart.Axes.Left.TickGenerator;
             TickGen.MaxTickCount = 10;
             Ticks = TickGen.Ticks;

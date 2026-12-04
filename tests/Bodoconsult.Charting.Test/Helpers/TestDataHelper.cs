@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Base.Interfaces;
-using Bodoconsult.Charting.Util;
+using Bodoconsult.Charting.Helpers;
 
 namespace Bodoconsult.Charting.Test.Helpers;
 
@@ -24,7 +24,7 @@ internal static class TestDataHelper
         if (useDatabase)
         {
             var dt = TestHelper.GetDataTable("PieChart.xml");
-            ChartUtility.DataTableToPieChartItemData(dt, "1;2", data);
+            ChartHelper.DataTableToPieChartItemData(dt, "1;2", data);
         }
         else
         {
@@ -75,7 +75,7 @@ internal static class TestDataHelper
         if (useDatabase)
         {
             var dt = TestHelper.GetDataTable("PointChart.xml");
-            ChartUtility.DataTableToPointChartItemData(dt, "", data);
+            ChartHelper.DataTableToPointChartItemData(dt, "", data);
         }
         else
         {
@@ -176,7 +176,7 @@ internal static class TestDataHelper
         if (useDatabase)
         {
             var dt = TestHelper.GetDataTable("BarChart.xml");
-            ChartUtility.DataTableToChartItemData(dt, "1;3", data);
+            ChartHelper.DataTableToChartItemData(dt, "1;3", data);
         }
         else
         {
@@ -219,7 +219,7 @@ internal static class TestDataHelper
         if (useDatabase)
         {
             var dt = TestHelper.GetDataTable("LineChart.xml");
-            ChartUtility.DataTableToChartItemData(dt, "", data);
+            ChartHelper.DataTableToChartItemData(dt, "", data);
         }
         else
         {

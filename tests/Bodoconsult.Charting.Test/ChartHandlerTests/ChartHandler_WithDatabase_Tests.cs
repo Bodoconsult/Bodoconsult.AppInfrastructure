@@ -4,8 +4,8 @@
 using System.IO;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.ChartHandlers;
+using Bodoconsult.Charting.Helpers;
 using Bodoconsult.Charting.Test.Helpers;
-using Bodoconsult.Charting.Util;
 using Bodoconsult.Drawing.SkiaSharp.Factories;
 using NUnit.Framework;
 
@@ -53,7 +53,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart3.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
 
@@ -102,7 +102,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart22.xml");
-        ChartUtility.DataTableToChartItemData(dt, "1;5;6;7", data);
+        ChartHelper.DataTableToChartItemData(dt, "1;5;6;7", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -141,7 +141,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart20003.xml");
-        ChartUtility.DataTableToChartItemData(dt, "1;2", data);
+        ChartHelper.DataTableToChartItemData(dt, "1;2", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -180,7 +180,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60012.xml");
-        ChartUtility.DataTableToPointChartItemData(dt, "1;2;3;4", data);
+        ChartHelper.DataTableToPointChartItemData(dt, "1;2;3;4", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -218,7 +218,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60001.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -257,7 +257,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60002.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -295,7 +295,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60002.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -334,7 +334,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60002.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -373,7 +373,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart40001.xml");
-        ChartUtility.DataTableToPieChartItemData(dt, "1;2", data);
+        ChartHelper.DataTableToPieChartItemData(dt, "1;2", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -446,7 +446,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart190003.xml");
-        ChartUtility.DataTableToChartItemData(dt, "1;5;6", data);
+        ChartHelper.DataTableToChartItemData(dt, "1;5;6", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 

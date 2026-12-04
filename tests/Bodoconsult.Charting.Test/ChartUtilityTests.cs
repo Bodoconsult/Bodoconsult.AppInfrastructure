@@ -3,7 +3,7 @@
 using System;
 using System.Diagnostics;
 using Bodoconsult.Charting.Base.Interfaces;
-using Bodoconsult.Charting.Util;
+using Bodoconsult.Charting.Helpers;
 using NUnit.Framework;
 
 // ReSharper disable InconsistentNaming
@@ -71,7 +71,7 @@ public class ChartUtilityTests
         var min = 0.0;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -91,7 +91,7 @@ public class ChartUtilityTests
         var min = 0.76;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -112,7 +112,7 @@ public class ChartUtilityTests
         var min = 0.000003;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -136,7 +136,7 @@ public class ChartUtilityTests
         var min = -0.000003;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -159,7 +159,7 @@ public class ChartUtilityTests
         var min = 0.00000;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -181,7 +181,7 @@ public class ChartUtilityTests
         var min = -0.00004556;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -205,7 +205,7 @@ public class ChartUtilityTests
         var min = 101.96;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);
@@ -228,7 +228,7 @@ public class ChartUtilityTests
         var min = 0.0;
 
         // Act
-        var interval = ChartUtility.GetMinMaxForLineChart(ref min, ref max);
+        var interval = ChartHelper.GetMinMaxForLineChart(ref min, ref max);
 
         //Assert
         Debug.Print("{0:#,##0.000000}", min);

@@ -13,6 +13,14 @@ namespace Bodoconsult.Charting.ChartBuilders;
 public class PieChartBuilder<T> : BaseChart2DBuilder<T> where T : PieChartItemData
 {
     /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public PieChartBuilder(IChartData chartData) : base(chartData)
+    {
+    }
+
+    /// <summary>
     /// Creates the chart
     /// </summary>
     public override void CreateChart()

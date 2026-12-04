@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using Bodoconsult.App.Wpf.Charting.Helpers;
 using Bodoconsult.App.Abstractions.Helpers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
-using Bodoconsult.App.Wpf.Charting.Styling;
 
 namespace Bodoconsult.App.Wpf.Charting.Charts;
 

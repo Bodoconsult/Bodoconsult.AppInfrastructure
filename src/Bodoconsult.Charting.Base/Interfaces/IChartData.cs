@@ -8,7 +8,7 @@ namespace Bodoconsult.Charting.Base.Interfaces;
 /// <summary>
 /// Interface for all data needed for a chart to be created
 /// </summary>
-public interface IChartData: ICloneable
+public interface IChartData : ICloneable
 {
     /// <summary>
     /// Data source to be shown in the chart
@@ -40,23 +40,6 @@ public interface IChartData: ICloneable
     /// Contains all the labels used for legends in a chart
     /// </summary>
     IList<string> LabelsForSeries { get; set; }
-
-    ///// <summary>
-    ///// Title to print on the chart
-    ///// </summary>
-    //string Title { get; set; }
-
-
-    ///// <summary>
-    ///// Text for Y-axis label
-    ///// </summary>
-    //string YLabelText { get; set; }
-
-
-    ///// <summary>
-    ///// Text for X-axis label
-    ///// </summary>
-    //string XLabelText { get; set; }
 
     /// <summary>
     /// Name of the property representing the X-Axis values

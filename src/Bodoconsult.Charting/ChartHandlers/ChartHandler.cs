@@ -24,7 +24,7 @@ public class ChartHandler : IChartHandler
     /// Default ctor
     /// </summary>
     /// <param name="chartData">Current <see cref="ChartData"/> instance to use for chart drawing containing all data to use in the chart</param>
-    /// <param name="bitmapServiceFactory">Current <see cref="IBitmapService"/> instance to use for chart creation</param>
+    /// <param name="bitmapServiceFactory">Current factory for <see cref="IBitmapService"/> instance to use for chart creation</param>
     public ChartHandler(IChartData chartData, IBitmapServiceFactory bitmapServiceFactory)
     {
         ChartData = chartData;
@@ -241,22 +241,23 @@ public class ChartHandler : IChartHandler
             ChartData.LabelsForSeries = [.. ChartData.PropertiesToUseForChart.Skip(1)];
         }
 
+        var chartData = (ChartData)ChartData.Clone();
+
         IChart2DBuilder chart = ChartData.ChartType switch
         {
-            ChartType.ColumnChart => new ColumnChartBuilder<ChartItemData>(),
-            ChartType.BarChart => new BarChartBuilder<ChartItemData>(),
-            ChartType.StackedBarChart => new StackedBarChartBuilder<ChartItemData>(),
-            ChartType.PointChart => new PointChartBuilder<PointChartItemData>(),
-            ChartType.StackedColumnChart => new StackedColumnChartBuilder<ChartItemData>(),
-            ChartType.StackedColumn100Chart => new StackedColumn100ChartBuilder<ChartItemData>(),
-            ChartType.PieChart => new PieChartBuilder<PieChartItemData>(),
-            ChartType.LineChart => new LineChartBuilder<ChartItemData>(),
-            ChartType.Histogram => new LineHistogramChartBuilder<ChartItemData>(),
-            ChartType.StockChart => new StockChartBuilder<ChartItemData>(),
+            ChartType.ColumnChart => new ColumnChartBuilder<ChartItemData>(chartData),
+            ChartType.BarChart => new BarChartBuilder<ChartItemData>(chartData),
+            ChartType.StackedBarChart => new StackedBarChartBuilder<ChartItemData>(chartData),
+            ChartType.PointChart => new PointChartBuilder<PointChartItemData>(chartData),
+            ChartType.StackedColumnChart => new StackedColumnChartBuilder<ChartItemData>(chartData),
+            ChartType.StackedColumn100Chart => new StackedColumn100ChartBuilder<ChartItemData>(chartData),
+            ChartType.PieChart => new PieChartBuilder<PieChartItemData>(chartData),
+            ChartType.LineChart => new LineChartBuilder<ChartItemData>(chartData),
+            ChartType.Histogram => new LineHistogramChartBuilder<ChartItemData>(chartData),
+            ChartType.StockChart => new StockChartBuilder<ChartItemData>(chartData),
             _ => throw new NotImplementedException($"No such chart type: {ChartData.ChartType}")
         };
 
-        chart.ChartData = (ChartData)ChartData.Clone();
         chart.InitChart();
         chart.CreateChart();
         chart.Formatting();

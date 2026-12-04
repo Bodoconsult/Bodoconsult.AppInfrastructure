@@ -11,12 +11,16 @@ namespace Bodoconsult.Charting.ChartHandlers;
 /// </summary>
 public abstract class BaseChart3DHandler : IChart3DHandler
 {
+
+    private IBitmapServiceFactory _bitmapServiceFactory;
+
     /// <summary>
     /// Default ctor
     /// </summary>
-    protected BaseChart3DHandler(ChartStyle3D chartStyle)
+    protected BaseChart3DHandler(ChartStyle3D chartStyle, IBitmapServiceFactory bitmapServiceFactory)
     {
         ChartStyle = chartStyle;
+        _bitmapServiceFactory = bitmapServiceFactory;
     }
 
     /// <summary>
@@ -28,12 +32,9 @@ public abstract class BaseChart3DHandler : IChart3DHandler
     /// Draws the chart in a new canvas
     /// </summary>
     /// <returns>Canvas with the drawn chart or null</returns>
-    public IBitmapService DrawChart()
+    public IBitmapService? DrawChart()
     {
-        IBitmapService? canvas = null;
-
-        canvas = new BitmapService();
-
+        var canvas = _bitmapServiceFactory.CreateInstance();
         ArgumentNullException.ThrowIfNull(canvas);
         return DrawChart(canvas);
     }
@@ -54,9 +55,6 @@ public abstract class BaseChart3DHandler : IChart3DHandler
     /// <param name="path">File path</param>
     public void DrawChartToPng(string path)
     {
-        //var canvas = DrawChart();
-        //WpfUtility.RenderCanvasToFile(canvas, (int)Width, (int)Height, path, WpfUtility.ImageFormat.Png);
-
         ArgumentException.ThrowIfNullOrEmpty(path);
 
         var stream = DrawChartToStream();
@@ -82,146 +80,10 @@ public abstract class BaseChart3DHandler : IChart3DHandler
     /// <summary>
     /// Draw chart to a MemoryStream
     /// </summary>
-    /// <returns></returns>
-    public MemoryStream DrawChartToStream()
+    /// <returns>Memory stream or null</returns>
+    public MemoryStream? DrawChartToStream()
     {
         var canvas = DrawChart();
-        return canvas.SaveAsMemoryStream();
+        return canvas?.SaveAsMemoryStream();
     }
-
-    //private System.Drawing.Image RoundCorners(System.Drawing.Image image, int cornerRadius)
-    //{
-    //    cornerRadius *= 2;
-    //    var roundedImage = new Heatmap.RenderStrategies.Bitmap(image.Width, image.Height);
-
-    //    var gp = new GraphicsPath();
-    //    gp.AddArc(0, 0, cornerRadius, cornerRadius, 180, 90);
-    //    gp.AddArc(0 + roundedImage.Width - cornerRadius, 0, cornerRadius, cornerRadius, 270, 90);
-    //    gp.AddArc(0 + roundedImage.Width - cornerRadius, 0 + roundedImage.Height - cornerRadius, cornerRadius, cornerRadius, 0, 90);
-    //    gp.AddArc(0, 0 + roundedImage.Height - cornerRadius, cornerRadius, cornerRadius, 90, 90);
-    //    gp.CloseFigure();
-
-    //    using (var g = Graphics.FromImage(roundedImage))
-    //    {
-    //        g.SmoothingMode = SmoothingMode.HighQuality;
-
-    //        // Fill Background
-    //        if (ChartStyle.PaperColor != TypoColors.Transparent)
-    //        {
-    //            g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor.ToColor())), 0, 0, image.Width, image.Height);
-    //        }
-
-    //        // Rounded corners
-    //        g.SetClip(gp);
-    //        g.DrawImage(image, new Rectangle(0, 0, image.Width, image.Height), new Rectangle(0, 0, image.Width, image.Height), GraphicsUnit.Pixel);
-
-    //        if (ChartStyle.ChartBorderWidth > 0)
-    //        {
-
-    //            var gp1 = new GraphicsPath();
-    //            gp1.AddArc(1, 1, cornerRadius, cornerRadius, 180, 90);
-    //            gp1.AddArc(1 + roundedImage.Width - cornerRadius - 2, 1, cornerRadius, cornerRadius, 270, 90);
-    //            gp1.AddArc(1 + roundedImage.Width - cornerRadius - 2, 1 + roundedImage.Height - cornerRadius - 2, cornerRadius, cornerRadius, 0, 90);
-    //            gp1.AddArc(1, 1 + roundedImage.Height - cornerRadius - 2, cornerRadius, cornerRadius, 90, 90);
-    //            gp1.CloseFigure();
-
-    //            g.DrawPath(new System.Drawing.Pen(ConvertToDrawingColor(ChartStyle.ChartBorderColor.ToColor()), ChartStyle.ChartBorderWidth), gp1);
-    //        }
-    //    }
-
-    //    //var roundedImageEnd = new Bitmap(image.Width, image.Height - ChartData.CorrectiveFactor);
-    //    //using (var g = Graphics.FromImage(roundedImageEnd))
-    //    //{
-    //    //    g.SmoothingMode = SmoothingMode.HighQuality;
-    //    //    g.DrawImage(roundedImage, new Rectangle(0, 0, image.Width, image.Height - ChartData.CorrectiveFactor), new Rectangle(0, 0, image.Width, image.Height - ChartData.CorrectiveFactor), GraphicsUnit.Pixel);
-    //    //}
-
-
-    //    if (ChartStyle.ChartShadow < 0.0001)
-    //    {
-    //        return roundedImage;
-    //    }
-
-    //    var shadowedImageEnd = new Heatmap.RenderStrategies.Bitmap((int)(image.Width * (1 + ChartStyle.ChartShadow)),
-    //        (int)(image.Height * (1 + 1.5 * ChartStyle.ChartShadow)));
-    //    using (var g = Graphics.FromImage(shadowedImageEnd))
-    //    {
-    //        g.SmoothingMode = SmoothingMode.HighQuality;
-
-    //        // Fill Background
-    //        if (ChartStyle.PaperColor != TypoColors.Transparent)
-    //        {
-    //            g.FillRectangle(new SolidBrush(ConvertToDrawingColor(ChartStyle.PaperColor.ToColor())), 0, 0, shadowedImageEnd.Width, shadowedImageEnd.Height);
-    //        }
-
-    //        var left = (int)(image.Width * ChartStyle.ChartShadow);
-    //        var top = (int)(1.5 * image.Height * ChartStyle.ChartShadow);
-
-    //        var gp1 = new GraphicsPath();
-    //        gp1.AddArc(left, top, cornerRadius, cornerRadius, 180, 90);
-    //        gp1.AddArc(left + roundedImage.Width - cornerRadius, top, cornerRadius, cornerRadius, 270, 90);
-    //        gp1.AddArc(left + roundedImage.Width - cornerRadius, top + roundedImage.Height - cornerRadius, cornerRadius, cornerRadius, 0, 90);
-    //        gp1.AddArc(left, top + roundedImage.Height - cornerRadius, cornerRadius, cornerRadius, 90, 90);
-    //        gp1.CloseFigure();
-
-
-    //        //var brush = new PathGradientBrush(gp1)
-    //        //{
-    //        //    CenterPoint = new PointF(left + roundedImage.Width/2, top+roundedImage.Height/2),
-    //        //    CenterColor = Color.Black,
-    //        //    SurroundColors = new[] {Color.White}
-    //        //};
-
-
-    //        //g.FillPath(brush, gp1);
-    //        //g.SetClip(gp);
-
-
-
-    //        using (var brush = new PathGradientBrush(gp1))
-    //        {
-    //            brush.WrapMode = WrapMode.Clamp;
-
-    //            var colorBlend = new ColorBlend(3)
-    //            {
-    //                Colors =
-    //                [
-    //                    System.Drawing.Color.Transparent,
-    //                    System.Drawing.Color.FromArgb(180, ChartStyle.ChartShadowColor.R, ChartStyle.ChartShadowColor.G, ChartStyle.ChartShadowColor.B),
-    //                    System.Drawing.Color.FromArgb(180, ChartStyle.ChartShadowColor.R, ChartStyle.ChartShadowColor.G, ChartStyle.ChartShadowColor.B)
-    //                ],
-    //                Positions = [0f, .1f, 1f]
-    //            };
-
-    //            brush.InterpolationColors = colorBlend;
-
-    //            g.FillPath(brush, gp1);
-    //        }
-
-    //        g.SetClip(gp);
-    //        g.DrawImage(roundedImage, new Rectangle(0, 0, image.Width, image.Height), new Rectangle(0, 0, image.Width, image.Height), GraphicsUnit.Pixel);
-    //    }
-
-    //    return shadowedImageEnd;
-    //}
-
-    ///// <summary>
-    ///// Convert a WPF color to System.Drawing.Color
-    ///// </summary>
-    ///// <param name="wpfColor">WPF color</param>
-    ///// <returns>System.Drawing.Color</returns>
-    //private static System.Drawing.Color ConvertToDrawingColor(Color wpfColor)
-    //{
-    //    return System.Drawing.Color.FromArgb(wpfColor.A, wpfColor.R, wpfColor.G, wpfColor.B);
-    //}
-
-    ///// <summary>
-    ///// Convert a WPF color to System.Drawing.Color
-    ///// </summary>
-    ///// <param name="wpfColor"></param>
-    ///// <returns></returns>
-    //private Color ConvertToWpfColor(System.Drawing.Color wpfColor)
-    //{
-    //    return Color.FromArgb(wpfColor.A, wpfColor.R, wpfColor.G, wpfColor.B);
-    //}
 }

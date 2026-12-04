@@ -32,7 +32,7 @@ public class WebChart
     /// <summary>
     /// Semicolon separated list of columns to use for chart or null
     /// </summary>
-    public string? Columns { get; set; }
+    public string Columns { get; set; } = string.Empty;
 
     /// <summary>
     /// Semicolon separated list of columns to use for data table or null

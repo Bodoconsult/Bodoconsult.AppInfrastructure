@@ -1,6 +1,6 @@
 ﻿using System.Windows.Media;
 
-namespace Bodoconsult.App.Wpf.Charting.Styling;
+namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 
 /// <summary>
 /// Brush used for color map

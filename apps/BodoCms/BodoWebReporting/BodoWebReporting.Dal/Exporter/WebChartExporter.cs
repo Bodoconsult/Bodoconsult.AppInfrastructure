@@ -3,7 +3,6 @@
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting;
 using Bodoconsult.Charting.Base.Interfaces;
-using Bodoconsult.Charting.Util;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 using Bodoconsult.Web.Html.Html;
 using BodoWebReporting.Dal.Helpers;
@@ -14,6 +13,7 @@ using System.Globalization;
 using System.Runtime.Versioning;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.Charting.ChartHandlers;
+using Bodoconsult.Charting.Helpers;
 
 namespace BodoWebReporting.Dal.Exporter;
 
@@ -147,7 +147,7 @@ public class WebChartExporter
                     chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
                     chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
-                    ChartUtility.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
+                    ChartHelper.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
                     break;
                 case ChartType.StackedBarChart:
@@ -165,7 +165,7 @@ public class WebChartExporter
                     chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
                     chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
-                    ChartUtility.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
+                    ChartHelper.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
                     break;
                 case ChartType.PieChart:
@@ -180,7 +180,7 @@ public class WebChartExporter
                     chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
                     chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
-                    ChartUtility.DataTableToPieChartItemData(_dt.Copy(), WebChart.Columns, chartData);
+                    ChartHelper.DataTableToPieChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
                     break;
                 case ChartType.PointChart:
@@ -195,7 +195,7 @@ public class WebChartExporter
                     chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
                     chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
-                    ChartUtility.DataTableToPointChartItemData(_dt.Copy(), WebChart.Columns, chartData);
+                    ChartHelper.DataTableToPointChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
                     break;
 

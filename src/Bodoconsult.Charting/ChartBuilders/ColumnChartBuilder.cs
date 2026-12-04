@@ -15,7 +15,14 @@ namespace Bodoconsult.Charting.ChartBuilders;
 
 public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
-    private string[] _labels;
+    private string[] _labels = [];
+
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public ColumnChartBuilder(IChartData chartData) : base(chartData)
+    { }
 
     /// <summary>
     /// Creates the chart

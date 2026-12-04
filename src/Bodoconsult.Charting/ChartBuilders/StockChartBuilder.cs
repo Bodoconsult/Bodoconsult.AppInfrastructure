@@ -15,6 +15,13 @@ public class StockChartBuilder<T> : BaseChart2DBuilder<T> where T: IChartItemDat
     private readonly List<ChartItemData> _data = [];
 
     /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public StockChartBuilder(IChartData chartData) : base(chartData)
+    { }
+
+    /// <summary>
     /// Creates the chart
     /// </summary>
     public override void CreateChart()

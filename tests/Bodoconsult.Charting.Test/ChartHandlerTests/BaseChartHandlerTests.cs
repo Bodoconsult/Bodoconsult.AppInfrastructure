@@ -3,8 +3,8 @@
 using System.IO;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.ChartHandlers;
+using Bodoconsult.Charting.Helpers;
 using Bodoconsult.Charting.Test.Helpers;
-using Bodoconsult.Charting.Util;
 using Bodoconsult.Drawing.SkiaSharp.Factories;
 using NUnit.Framework;
 
@@ -43,7 +43,7 @@ public abstract class BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data);
 
         var dt = TestHelper.GetDataTable("StackedBarChart.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -80,7 +80,7 @@ public abstract class BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data);
 
         var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
@@ -118,7 +118,7 @@ public abstract class BaseChartHandlerTests
         TestHelper.LoadDefaultChartStyle(data);
 
         var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
-        ChartUtility.DataTableToChartItemData(dt, "", data);
+        ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 

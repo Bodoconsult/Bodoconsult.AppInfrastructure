@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using Bodoconsult.App.Wpf.Charting.Helpers;
-using Bodoconsult.App.Wpf.Charting.Styling;
+using Bodoconsult.App.Wpf.Charting.Interfaces;
 
 namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 

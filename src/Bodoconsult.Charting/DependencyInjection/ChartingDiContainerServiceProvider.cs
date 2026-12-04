@@ -23,6 +23,7 @@ public class ChartingDiContainerServiceProvider : IDiContainerServiceProvider
     {
         diContainer.AddSingleton<IBitmapServiceFactory, BitmapServiceFactory>();
         diContainer.AddSingleton<IChartHandlerFactory, ChartHandlerFactory>();
+        diContainer.AddSingleton<IChartHandler3DFactory, ChartHandler3DFactory>();
     }
 
     /// <summary>

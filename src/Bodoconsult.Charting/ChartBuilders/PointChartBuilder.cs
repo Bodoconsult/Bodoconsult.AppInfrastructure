@@ -16,11 +16,17 @@ namespace Bodoconsult.Charting.ChartBuilders;
 public class PointChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
     /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="chartData">Current chart data</param>
+    public PointChartBuilder(IChartData chartData) : base(chartData)
+    { }
+
+    /// <summary>
     /// Creates the chart
     /// </summary>
     public override void CreateChart()
     {
-
         var style = ChartData.ChartStyle;
 
         var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;

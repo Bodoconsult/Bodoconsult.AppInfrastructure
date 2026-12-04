@@ -2,7 +2,7 @@
 
 using System.Data;
 using Bodoconsult.Charting.Base.Interfaces;
-using Bodoconsult.Charting.Util;
+using Bodoconsult.Charting.Helpers;
 
 namespace Bodoconsult.Charting.Extensions;
 
@@ -19,7 +19,7 @@ public static class DataTableExtensions
     /// <param name="chartData">Current chart data</param>
     public static void ToPieChartItemData(this DataTable dataTable, string columns, ChartData chartData)
     {
-        ChartUtility.DataTableToPieChartItemData(dataTable, columns, chartData);
+        ChartHelper.DataTableToPieChartItemData(dataTable, columns, chartData);
     }
 
     /// <summary>
@@ -30,7 +30,7 @@ public static class DataTableExtensions
     /// <param name="chartData">Current chart data</param>
     public static void ToChartItemData(this DataTable dataTable, string columns, ChartData chartData)
     {
-        ChartUtility.DataTableToChartItemData(dataTable, columns, chartData);
+        ChartHelper.DataTableToChartItemData(dataTable, columns, chartData);
     }
 
     /// <summary>
@@ -41,7 +41,6 @@ public static class DataTableExtensions
     /// <param name="chartData">Current chart data</param>
     public static void ToPointChartItemData(this DataTable dataTable, string columns, ChartData chartData)
     {
-        ChartUtility.DataTableToPointChartItemData(dataTable, columns, chartData);
+        ChartHelper.DataTableToPointChartItemData(dataTable, columns, chartData);
     }
-
 }

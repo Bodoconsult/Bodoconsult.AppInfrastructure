@@ -115,7 +115,6 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
 
         var md = renderer.Document.DocumentMetaData;
         var sb = new StringBuilder();
-        string s;
 
         var isHeader = false;
 
@@ -310,7 +309,7 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
         }
 
         // Logo
-        if (section == ITypography.LogoIndicator && !string.IsNullOrEmpty(documentMetaData?.LogoPath))
+        if (section == ITypography.LogoIndicator && !string.IsNullOrEmpty(documentMetaData.LogoPath))
         {
             // Get the content of all inlines as string
             var sb = new StringBuilder();

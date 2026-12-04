@@ -8,7 +8,6 @@ using System.Windows.Controls;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Wpf.Charting.Interfaces;
-using Bodoconsult.App.Wpf.Charting.Styling;
 using Bodoconsult.App.Wpf.Extensions;
 using Bodoconsult.App.Wpf.Helpers;
 using Color = System.Windows.Media.Color;

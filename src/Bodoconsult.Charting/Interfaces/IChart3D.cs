@@ -5,7 +5,7 @@ using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 namespace Bodoconsult.Charting.Interfaces;
 
 /// <summary>
-/// Interface for 3D chart generation. Use <see cref="BaseChart"/> for implementations if possible
+/// Interface for 3D chart generation. Use <see cref="Base3DChart"/> for implementations if possible
 /// </summary>
 public interface IChart3D
 {
@@ -34,17 +34,11 @@ public interface IChart3D
     /// <summary>
     /// Export the chart as PNG file
     /// </summary>
-    MemoryStream ExportChartAsStream();
+    MemoryStream? ExportChartAsStream();
 
     /// <summary>
     /// Draw chart in a canvas
     /// </summary>
     /// <returns></returns>
-    IBitmapService ExportAsCanvas();
-
-    /// <summary>
-    /// Draw surface chart directly into a canvas to show in WPF UI
-    /// </summary>
-    /// <param name="canvas">Canvas to draw the chart in</param>
-    void DrawToCanvas(IBitmapService canvas);
+    IBitmapService? ExportAsCanvas();
 }
