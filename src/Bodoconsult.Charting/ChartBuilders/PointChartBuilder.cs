@@ -27,10 +27,8 @@ public class PointChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDa
     /// </summary>
     public override void CreateChart()
     {
-        var style = ChartData.ChartStyle;
-
-        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
-        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
+        var formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
 
         var markerSize = 15;
 
@@ -88,12 +86,12 @@ public class PointChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDa
 
             var text = Chart.Add.Text(item.Label, item.XValue + deltaX, item.YValue);
             text.LabelFontColor = item.Color.ToScottPlotColor();
-            text.LabelFontName = style.FontName;
-            text.LabelFontSize = style.FontSize;
+            text.LabelFontName = Style.FontName;
+            text.LabelFontSize = Style.FontSize;
         }
 
         // X axis
-        formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
+        formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;

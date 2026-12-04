@@ -327,7 +327,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             AddTickLine(new Point(x + width, yy), new Point(x + width - tickLength, yy));
             tb = new TextBlock
             {
-                Text = Math.Round(z, 2).ToString(CultureInfo.InvariantCulture),
+                Text = Math.Round(z, 2).ToString(ChartStyle.CultureInfo),
                 FontFamily = new FontFamily(ChartStyle.FontName),
                 FontSize = ChartStyle.FontSize * ChartStyle.AxisLabelFontSizeDelta
             };
@@ -1079,7 +1079,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         var zc = -offset1;
         for (var z = ChartStyle.Zmin; z < ChartStyle.Zmax; z += ChartStyle.ZTickDistance)
         {
-            tb = new TextBlock { Text = z.ToString(CultureInfo.InvariantCulture) };
+            tb = new TextBlock { Text = z.ToString(ChartStyle.CultureInfo) };
             tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             var size1 = tb.DesiredSize;
             if (zticklength < size1.Width)
@@ -1344,8 +1344,8 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.ZNumberFormat)
-                ? z.ToString(ChartStyle.ZNumberFormat)
-                : z.ToString(CultureInfo.InvariantCulture);
+                ? z.ToString(ChartStyle.ZNumberFormat, ChartStyle.CultureInfo)
+                : z.ToString(ChartStyle.CultureInfo);
 
             tb = new TextBlock
             {
@@ -1405,8 +1405,8 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.YNumberFormat)
-                ? y.ToString(ChartStyle.YNumberFormat)
-                : y.ToString(CultureInfo.InvariantCulture);
+                ? y.ToString(ChartStyle.YNumberFormat, ChartStyle.CultureInfo)
+                : y.ToString(ChartStyle.CultureInfo);
 
             var tb = new TextBlock
             {
@@ -1450,8 +1450,8 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             pt = Chart3DHelper.Normalize3D(pt, ChartStyle, TransformationMatrix);
 
             var labelText = !string.IsNullOrEmpty(ChartStyle.XNumberFormat)
-                ? x.ToString(ChartStyle.XNumberFormat)
-                : x.ToString(CultureInfo.InvariantCulture);
+                ? x.ToString(ChartStyle.XNumberFormat, ChartStyle.CultureInfo)
+                : x.ToString(ChartStyle.CultureInfo);
 
             var tb = new TextBlock
             {

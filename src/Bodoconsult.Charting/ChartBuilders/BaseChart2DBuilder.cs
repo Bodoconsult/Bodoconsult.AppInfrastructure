@@ -20,7 +20,13 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
     protected BaseChart2DBuilder(IChartData chartData)
     {
         ChartData = chartData;
+        Style = ChartData.ChartStyle;
     }
+
+    /// <summary>
+    /// Current chart style
+    /// </summary>
+    protected ChartStyle Style;
 
     /// <summary>
     /// Maximum length of a label for one axis

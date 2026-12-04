@@ -94,6 +94,16 @@ public interface IBitmapService : IDisposable
     void DrawLine(int pt1X, int pt1Y, int pt2X, int pt2Y, SKColor color, double width);
 
     /// <summary>
+    /// Draw a line
+    /// </summary>
+    /// <param name="pt1X">Point 1 X</param>
+    /// <param name="pt1Y">Point 1 Y</param>
+    /// <param name="pt2X">Point 2 X</param>
+    /// <param name="pt2Y">Point 2 Y</param>
+    /// <param name="paint">Line paint</param>
+    void DrawLine(int pt1X, int pt1Y, int pt2X, int pt2Y, SKPaint paint);
+
+    /// <summary>
     /// Draw a rectangle
     /// </summary>
     /// <param name="left">Left position</param>

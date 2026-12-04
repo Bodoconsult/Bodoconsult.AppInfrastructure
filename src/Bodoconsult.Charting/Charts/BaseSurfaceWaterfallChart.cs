@@ -4,7 +4,7 @@ using Bodoconsult.Charting.ChartHandlers;
 using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.Charts;
 
 /// <summary>
 /// Base class for surface waterfall charts

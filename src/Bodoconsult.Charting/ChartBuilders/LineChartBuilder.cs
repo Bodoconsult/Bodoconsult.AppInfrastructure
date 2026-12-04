@@ -1,6 +1,5 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
-using System.Globalization;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
@@ -57,7 +56,6 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
 
     private void CreateLineChartWithDate()
     {
-        var style = ChartData.ChartStyle;
         var count = ChartData.DataSource.Count;
 
         var xvalues = new List<DateTime>(count);
@@ -105,8 +103,8 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
         if (values10.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values10], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(9));
 
         // Formatting axis ticks
-        var formatX = string.IsNullOrEmpty(style.XNumberFormat) || style.XNumberFormat.Contains('0', StringComparison.OrdinalIgnoreCase) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XNumberFormat;
-        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
+        var formatX = string.IsNullOrEmpty(Style.XNumberFormat) || Style.XNumberFormat.Contains('0', StringComparison.OrdinalIgnoreCase) ? ChartData.ChartStyle.CultureInfo.DateTimeFormat.ShortDatePattern : Style.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
 
 
         OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);
@@ -141,13 +139,13 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
 
         string CustomFormatterY(double position)
         {
-            var result = position.ToString(formatY);
+            var result = position.ToString(formatY, Style.CultureInfo);
             return result;
         }
 
         string CustomFormatterX(DateTime position)
         {
-            var result = position.ToString(formatX);
+            var result = position.ToString(formatX, Style.CultureInfo);
             //Debug.Print(result);
             return result;
         }
@@ -155,9 +153,7 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
 
     private void CreateLineChart()
     {
-        var style = ChartData.ChartStyle;
         var count = ChartData.DataSource.Count;
-
 
         var xvalues = new List<double>(count);
         var values1 = new List<double>(count);
@@ -222,8 +218,8 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
         if (values9.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values9], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(8));
         if (values10.Any(x => Math.Abs(x) > 0.0000001)) PlotScatter(xData, [.. values10], markerShape: MarkerShape.None, lineWidth: 2D, label: GetLabelForSeries(9));
 
-        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
-        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
+        var formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
 
 
         OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);
@@ -242,7 +238,7 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
                     continue;
                 }
                 var value = Ticks[i].Position;
-                var label = value.ToString(formatX, CultureInfo.InvariantCulture);
+                var label = value.ToString(formatX, Style.CultureInfo);
                 Ticks[i] = new Tick(Ticks[i].Position, label);
             }
 
@@ -257,7 +253,7 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
                     continue;
                 }
                 var value = Ticks[i].Position;
-                var label = value.ToString(formatY, CultureInfo.InvariantCulture);
+                var label = value.ToString(formatY, Style.CultureInfo);
 
                 if (label.Length > MaxLength)
                 {
@@ -306,8 +302,6 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
     {
         base.Formatting();
 
-        var style = ChartData.ChartStyle;
-
         ////Chart.Legend(enableLegend: true, location: legendLocation.upperCenter, backColor: Color.WhiteSmoke, frameColor: Color.Transparent,
         ////    fontSize: style.FontSize * style.LegendFontSizeDelta, bold: false, fontColor: style.FontColor);
 
@@ -328,7 +322,7 @@ public class LineChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDat
 
         Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = true;
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
 

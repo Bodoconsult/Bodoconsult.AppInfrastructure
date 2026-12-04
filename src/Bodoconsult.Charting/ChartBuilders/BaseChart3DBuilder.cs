@@ -15,8 +15,6 @@ namespace Bodoconsult.Charting.ChartBuilders;
 public abstract class BaseChart3DBuilder : IChart3DBuilder
 {
     private SKPaint[]? _colormapBrushes;
-    //private Line _gridline = new();
-    //private Line _axisLine = new();
 
     /// <summary>
     /// Current transformation matrix
@@ -248,10 +246,10 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             var y2 = y + height - (pts[i + 1].Z - zmin) * height / (zmax - zmin);
 
             var path = new SKPath();
-            path.AddPoly(new[] { new SKPoint(x, (float)y2),
+            path.AddPoly([ new SKPoint(x, (float)y2),
                 new SKPoint((float)x + width, (float)y2),
                 new SKPoint((float)x + width, (float)y1),
-                new SKPoint(x, (float)y1) });
+                new SKPoint(x, (float)y1) ]);
 
             var paint = FillMeshElement(pts[i].Z);
             ChartCanvas.DrawPath(path, paint);
@@ -262,16 +260,6 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         rectPaint.Color = SKColors.Transparent;
 
         ChartCanvas.DrawRectangle(new SKRect((float)x - 1, (float)y - 1, (float)x + width, (float)y + height), rectPaint, SKColors.Black, (int)ChartStyle.AxisWidth);
-
-        //var rect = new Rectangle
-        //{
-        //    Width = width + 2,
-        //    Height = height + 2,
-        //    Stroke = Brushes.Black
-        //};
-        //Canvas.SetLeft(rect, x - 1);
-        //Canvas.SetTop(rect, y - 1);
-        //ChartCanvas.Children.Add(rect);
 
         var font = new SKFont
         {
@@ -378,10 +366,10 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             for (var j = 0; j < npoints; j++)
             {
                 var path = new SKPath();
-                path.AddPoly(new[] { new SKPoint((float)pts[i, j].X, (float)pts[i, j].Y),
+                path.AddPoly([ new SKPoint((float)pts[i, j].X, (float)pts[i, j].Y),
                     new SKPoint((float)pts[i + 1, j].X, (float)pts[i + 1, j].Y),
                     new SKPoint((float)pts[i + 1, j + 1].X, (float)pts[i + 1, j + 1].Y),
-                    new SKPoint((float)pts[i, j + 1].X, (float)pts[i, j + 1].Y) });
+                    new SKPoint((float)pts[i, j + 1].X, (float)pts[i, j + 1].Y) ]);
 
                 var paint = FillMeshElement(pts1[i, j].Z);
                 ChartCanvas.DrawPath(path, paint);
@@ -394,67 +382,39 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
     /// <summary>
     /// Add the pattern to a gridline
     /// </summary>
-    protected void AddGridlinePattern()
+    /// <param name="paint"></param>
+    /// <param name="lineWidth"></param>
+    /// <param name="linePattern"></param>
+    protected void AddLinePattern(SKPaint paint, double lineWidth, TypoLinePatternEnum linePattern)
     {
-        //if (ChartStyle.GridlineWidth < 0.001 || ChartStyle.GridlinePattern == TypoLinePatternEnum.None)
-        //{
-        //    _gridline.Stroke = TypoColors.Transparent.ToSolidBrush();
-        //    _gridline.StrokeThickness = 0;
-        //    return;
-        //}
+        paint.IsAntialias = true;
+        
+        if (lineWidth < 0.001 || linePattern == TypoLinePatternEnum.None)
+        {
+            paint.StrokeWidth=0;
+            paint.Color = TypoColors.Transparent.ToSKColor();
+            return;
+        }
 
-        //_gridline.Stroke = ChartStyle.GridLineColor.ToSolidBrush();
-        //_gridline.StrokeThickness = ChartStyle.GridlineWidth;
+        paint.StrokeWidth = (int)lineWidth;
+        paint.Color = ChartStyle.GridLineColor.ToSKColor();
 
-        //switch (ChartStyle.GridlinePattern)
-        //{
-        //    case TypoLinePatternEnum.Dash:
-        //        _gridline.StrokeDashArray = [4, 3];
-        //        break;
-        //    case TypoLinePatternEnum.Dot:
-        //        _gridline.StrokeDashArray = [1, 2];
-        //        break;
-        //    case TypoLinePatternEnum.DashDot:
-        //        _gridline.StrokeDashArray = [4, 2, 1, 2];
-        //        break;
-        //    case TypoLinePatternEnum.Solid:
-        //        break;
-        //    default:
-        //        throw new ArgumentOutOfRangeException();
-        //}
-    }
-
-    /// <summary>
-    /// Adds the pattern to an axis
-    /// </summary>
-    protected void AddAxisPattern()
-    {
-        //if (ChartStyle.AxisWidth < 0.001 || ChartStyle.AxisPattern == TypoLinePatternEnum.None)
-        //{
-        //    _axisLine.Stroke = TypoColors.Transparent.ToSolidBrush();
-        //    _axisLine.StrokeThickness = 0;
-        //    return;
-        //}
-
-        //_axisLine.Stroke = ChartStyle.AxisLineColor.ToSolidBrush();
-        //_axisLine.StrokeThickness = ChartStyle.AxisWidth;
-
-        //switch (ChartStyle.AxisPattern)
-        //{
-        //    case TypoLinePatternEnum.Dash:
-        //        _axisLine.StrokeDashArray = [4, 3];
-        //        break;
-        //    case TypoLinePatternEnum.Dot:
-        //        _axisLine.StrokeDashArray = [1, 2];
-        //        break;
-        //    case TypoLinePatternEnum.DashDot:
-        //        _axisLine.StrokeDashArray = [4, 2, 1, 2];
-        //        break;
-        //    case TypoLinePatternEnum.Solid:
-        //        break;
-        //    default:
-        //        throw new ArgumentOutOfRangeException();
-        //}
+        switch (linePattern)
+        {
+            case TypoLinePatternEnum.Dash:
+                paint.PathEffect = SKPathEffect.CreateDash([4, 3], 0);
+                break;
+            case TypoLinePatternEnum.Dot:
+                paint.PathEffect = SKPathEffect.CreateDash([1, 2], 0);
+                break;
+            case TypoLinePatternEnum.DashDot:
+                paint.PathEffect = SKPathEffect.CreateDash([4, 2, 1, 2], 0);
+                break;
+            case TypoLinePatternEnum.Solid:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
     }
 
     #endregion
@@ -475,7 +435,9 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
 
     private void DrawAxisLine(Point3D pt1, Point3D pt2)
     {
-        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.AxisLineColor.ToSKColor(), 2 * ChartStyle.AxisWidth);
+        var paint = new SKPaint();
+        AddLinePattern(paint, ChartStyle.AxisWidth, ChartStyle.AxisPattern);
+        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, paint);
     }
 
     #endregion
@@ -954,19 +916,23 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         paint.Style = SKPaintStyle.Fill;
 
         var path = new SKPath();
-        path.AddPoly(new[] {
+        path.AddPoly([
             new SKPoint((float)point1.X, (float)point1.Y),
             new SKPoint((float)point2.X, (float)point2.Y),
             new SKPoint((float)point3.X, (float)point3.Y),
             new SKPoint((float)point4.X, (float)point4.Y)
-        });
+        ]);
 
         ChartCanvas.DrawPath(path, paint);
     }
 
     private void DrawGridline(Point3D pt1, Point3D pt2)
     {
-        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, ChartStyle.GridLineColor.ToSKColor(), ChartStyle.GridlineWidth);
+        var paint = new SKPaint();
+
+        AddLinePattern(paint, ChartStyle.GridlineWidth, ChartStyle.GridlinePattern);
+
+        ChartCanvas.DrawLine((int)pt1.X, (int)pt1.Y, (int)pt2.X, (int)pt2.Y, paint);
     }
 
     #endregion
@@ -1360,37 +1326,6 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
         // Fill
         var paint = GetPaintDependingOnValue(currentZ, ChartStyle.Zmin, ChartStyle.Zmax);
         return paint;
-
-
-        //polygon.Fill = GetBrushDependingOnValue(currentZ, ChartStyle.Zmin, ChartStyle.Zmax);
-
-        //// Stroke and pattern
-        //if (ChartStyle.MeshLineWidth < 0.001 || ChartStyle.MeshLinePattern == TypoLinePatternEnum.None)
-        //{
-        //    _gridline.Stroke = TypoColors.Transparent.ToSolidBrush();
-        //    _gridline.StrokeThickness = 0;
-        //    return;
-        //}
-
-        //_gridline.Stroke = ChartStyle.MeshLineColor.ToSolidBrush();
-        //_gridline.StrokeThickness = ChartStyle.MeshLineWidth;
-
-        //switch (ChartStyle.MeshLinePattern)
-        //{
-        //    case TypoLinePatternEnum.Dash:
-        //        _gridline.StrokeDashArray = [4, 3];
-        //        break;
-        //    case TypoLinePatternEnum.Dot:
-        //        _gridline.StrokeDashArray = [1, 2];
-        //        break;
-        //    case TypoLinePatternEnum.DashDot:
-        //        _gridline.StrokeDashArray = [4, 2, 1, 2];
-        //        break;
-        //    case TypoLinePatternEnum.Solid:
-        //        break;
-        //    default:
-        //        throw new ArgumentOutOfRangeException();
-        //}
     }
 
     /// <summary>
@@ -1401,8 +1336,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
     {
         // Stroke
         var paint = new SKPaint();
-        paint.Style = SKPaintStyle.Stroke;
-        paint.Color = ChartStyle.MeshLineColor.ToSKColor();
+        AddLinePattern(paint, ChartStyle.MeshLineWidth, ChartStyle.MeshLinePattern);
         return paint;
     }
 

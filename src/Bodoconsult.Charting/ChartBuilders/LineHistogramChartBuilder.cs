@@ -26,9 +26,6 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
     /// </summary>
     public override void CreateChart()
     {
-
-        var style = ChartData.ChartStyle;
-
         List<double> xvalues = [];
         List<double> values1 = [];
         //IList<double> values2 = new List<double>();
@@ -60,14 +57,14 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
         }
 
         string formatX;
-        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
+        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
 
         OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);
 
         // Formatting axis ticks
         if (isDate)
         {
-            formatX = string.IsNullOrEmpty(style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : style.XNumberFormat;
+            formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : Style.XNumberFormat;
 
             Chart.Axes.DateTimeTicksBottom();
 
@@ -120,7 +117,7 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
         else
         {
             // X axis
-            formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
+            formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
             Chart.RenderManager.RenderStarting += (_, _) =>
             {
                 TickGen = Chart.Axes.Bottom.TickGenerator;
@@ -177,9 +174,9 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
 
         var labelStyle = Chart.Axes.Bottom.Label;
         labelStyle.Text = label;
-        labelStyle.FontName = style.FontName;
+        labelStyle.FontName = Style.FontName;
         labelStyle.Bold = true;
-        labelStyle.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
+        labelStyle.FontSize = Style.FontSize * Style.AxisTitleFontSizeDelta;
         labelStyle.Padding = 5;
 
         // Y axis
@@ -189,9 +186,9 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
 
         labelStyle = Chart.Axes.Left.Label;
         labelStyle.Text = label;
-        labelStyle.FontName = style.FontName;
+        labelStyle.FontName = Style.FontName;
         labelStyle.Bold = true;
-        labelStyle.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
+        labelStyle.FontSize = Style.FontSize * Style.AxisTitleFontSizeDelta;
         labelStyle.Padding = 50;
 
         base.CreateChart();
@@ -233,10 +230,7 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
     /// </summary>
     public override void Formatting()
     {
-
         base.Formatting();
-
-        var style = ChartData.ChartStyle;
 
         Chart.Grid.IsVisible = true;
 
@@ -244,7 +238,7 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
 
         Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = true;
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
         Chart.Axes.Right.FrameLineStyle.Width = 0;

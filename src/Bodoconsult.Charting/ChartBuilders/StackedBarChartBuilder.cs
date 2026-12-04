@@ -3,7 +3,6 @@
 
 using System.Diagnostics;
 using System.Globalization;
-using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
@@ -19,7 +18,6 @@ namespace Bodoconsult.Charting.ChartBuilders;
 public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 {
     private bool _isDate;
-    private ChartStyle? _style;
     private readonly Dictionary<double, string> _labels = [];
     private readonly List<double> _existingsTicks = [];
     private readonly List<LegendItem> _legends = [];
@@ -29,8 +27,7 @@ public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartI
     /// </summary>
     /// <param name="chartData">Current chart data</param>
     public StackedBarChartBuilder(IChartData chartData) : base(chartData)
-    {
-    }
+    { }
 
     /// <summary>
     /// Creates the chart
@@ -45,9 +42,7 @@ public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartI
             return;
         }
 
-        _style = ChartData.ChartStyle;
         var count = ChartData.DataSource.Count;
-
 
         _isDate = ((ChartItemData)ChartData.DataSource[0]).IsDate;
 
@@ -69,7 +64,6 @@ public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartI
             if (d.YValue9 > 0.0000001) countCol = 9;
             if (d.YValue10 > 0.0000001) countCol = 10;
         }
-
 
         List<Bar> barData = [];
         for (var index = 0; index < count; index++)
@@ -129,9 +123,7 @@ public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartI
 
     private void PlottBar(List<Bar> barData, ChartItemData item, int colCount)
     {
-        ArgumentNullException.ThrowIfNull(_style);
-
-        var format = "";
+        var format = string.Empty;
         string label;
 
         if (string.IsNullOrEmpty(item.Label))
@@ -140,17 +132,17 @@ public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartI
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(_style.XNumberFormat) ? _style .CultureInfo.DateTimeFormat.ShortDatePattern : _style.XNumberFormat;
+                    format = string.IsNullOrEmpty(Style.XNumberFormat) ? Style.CultureInfo.DateTimeFormat.ShortDatePattern : Style.XNumberFormat;
                 }
-                label = DateTime.FromOADate(item.XValue).ToString(format, _style.CultureInfo);
+                label = DateTime.FromOADate(item.XValue).ToString(format, Style.CultureInfo);
             }
             else
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(_style.XNumberFormat) ? "0" : _style.XNumberFormat;
+                    format = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
                 }
-                label = Convert.ToDouble(item.XValue).ToString(format, _style.CultureInfo);
+                label = Convert.ToDouble(item.XValue).ToString(format, Style.CultureInfo);
             }
         }
         else
@@ -538,17 +530,15 @@ public class StackedBarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartI
     {
         base.Formatting();
 
-        var style = ChartData.ChartStyle;
-
         Chart.Legend.IsVisible = true;
         Chart.ShowLegend(_legends);
 
         var legend = Chart.Legend;
         legend.IsVisible = true;
-        legend.BackgroundColor= Colors.WhiteSmoke;
+        legend.BackgroundColor = Colors.WhiteSmoke;
         legend.OutlineColor = Colors.Transparent;
-        legend.FontSize = style.FontSize * style.LegendFontSizeDelta;
-        legend.FontColor = style.FontColor.ToScottPlotColor();
+        legend.FontSize = Style.FontSize * Style.LegendFontSizeDelta;
+        legend.FontColor = Style.FontColor.ToScottPlotColor();
     }
 
 }

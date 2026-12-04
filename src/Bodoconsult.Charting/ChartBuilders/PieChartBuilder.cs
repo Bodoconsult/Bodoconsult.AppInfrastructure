@@ -17,17 +17,13 @@ public class PieChartBuilder<T> : BaseChart2DBuilder<T> where T : PieChartItemDa
     /// </summary>
     /// <param name="chartData">Current chart data</param>
     public PieChartBuilder(IChartData chartData) : base(chartData)
-    {
-    }
+    { }
 
     /// <summary>
     /// Creates the chart
     /// </summary>
     public override void CreateChart()
     {
-
-        //var style = ChartData.ChartStyle;
-
         List<PieSlice> slices = [];
 
         var total = 0.0;

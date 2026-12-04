@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
 
-using System.Globalization;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
@@ -29,8 +28,6 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
     /// </summary>
     public override void CreateChart()
     {
-        //var style = ChartData.ChartStyle;
-
         _labels = new string[ChartData.DataSource.Count];
         var indexers = new double[ChartData.DataSource.Count];
         var values1 = new double[ChartData.DataSource.Count];
@@ -55,7 +52,7 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
             }
             else
             {
-                _labels[index] = item.XValue.ToString(CultureInfo.CurrentCulture);
+                _labels[index] = item.XValue.ToString(ChartData.ChartStyle.CultureInfo);
             }
 
             indexers[index] = index;
@@ -112,17 +109,15 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
     {
         base.Formatting();
 
-        var style = ChartData.ChartStyle;
-
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 0;
 
         Chart.Grid.XAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.XAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.XAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
         Chart.Grid.XAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
         // X axis
         string label;
-        var formatY = string.IsNullOrEmpty(style.YNumberFormat) ? "0" : style.YNumberFormat;
+        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;
@@ -154,14 +149,14 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
                     continue;
                 }
                 var value = Ticks[i].Position;
-                label = value.ToString(formatY, CultureInfo.InvariantCulture);
+                label = value.ToString(formatY, Style.CultureInfo);
                 Ticks[i] = new Tick(Ticks[i].Position, label);
             }
 
             var tickStyle = Chart.Axes.Bottom.TickLabelStyle;
             tickStyle.IsVisible = false;
-            tickStyle.FontName = style.FontName;
-            tickStyle.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
+            tickStyle.FontName = Style.FontName;
+            tickStyle.FontSize = Style.FontSize * Style.AxisLabelFontSizeDelta;
 
             Chart.Axes.Bottom.MajorTickStyle.Length = 0;
         };

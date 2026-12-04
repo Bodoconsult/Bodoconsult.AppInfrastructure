@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Threading;
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.Charting.Test.ChartSamples;
 using Bodoconsult.Charting.Test.Helpers;
@@ -54,6 +55,7 @@ public class SampleSurfaceChartTests
 
         DataHelper.SetModel(c.ChartStyle);
         c.ChartStyle.IsColormap = false;
+        c.ChartStyle.GridlinePattern = TypoLinePatternEnum.DashDot;
 
         c.LoadGeneralData();
         c.CalculateValues();

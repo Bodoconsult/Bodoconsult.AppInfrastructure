@@ -2,7 +2,6 @@
 
 using System.Diagnostics;
 using System.Globalization;
-using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
@@ -18,7 +17,6 @@ namespace Bodoconsult.Charting.ChartBuilders;
 public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: ChartItemData
 {
     private bool _isDate;
-    private ChartStyle? _style;
     private readonly Dictionary<double, string> _labels = [];
     private readonly List<double> _existingsTicks = [];
     private readonly List<LegendItem> _legends = [];
@@ -40,7 +38,6 @@ public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: Chart
             return;
         }
 
-        _style = ChartData.ChartStyle;
         var count = ChartData.DataSource.Count;
 
         _isDate = ((ChartItemData)ChartData.DataSource[0]).IsDate;
@@ -124,8 +121,6 @@ public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: Chart
 
     private void PlottBar(List<Bar> barData, ChartItemData item, int colCount)
     {
-        ArgumentNullException.ThrowIfNull(_style);
-
         var format = string.Empty;
         string label;
 
@@ -135,17 +130,17 @@ public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: Chart
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(_style.XNumberFormat) ? _style.CultureInfo.DateTimeFormat.ShortDatePattern : _style.XNumberFormat;
+                    format = string.IsNullOrEmpty(Style.XNumberFormat) ? Style.CultureInfo.DateTimeFormat.ShortDatePattern : Style.XNumberFormat;
                 }
-                label = DateTime.FromOADate(item.XValue).ToString(format, _style.CultureInfo);
+                label = DateTime.FromOADate(item.XValue).ToString(format, Style.CultureInfo);
             }
             else
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(_style.XNumberFormat) ? "0" : _style.XNumberFormat;
+                    format = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
                 }
-                label = Convert.ToDouble(item.XValue).ToString(format, _style.CultureInfo);
+                label = Convert.ToDouble(item.XValue).ToString(format, Style.CultureInfo);
             }
         }
         else
@@ -531,8 +526,6 @@ public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: Chart
     {
         base.Formatting();
 
-        var style = ChartData.ChartStyle;
-
         Chart.Legend.IsVisible = true;
         Chart.ShowLegend(_legends);
 
@@ -540,8 +533,8 @@ public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: Chart
         legend.IsVisible = true;
         legend.BackgroundColor = Colors.WhiteSmoke;
         legend.OutlineColor = Colors.Transparent;
-        legend.FontSize = style.FontSize * style.LegendFontSizeDelta;
-        legend.FontColor = style.FontColor.ToScottPlotColor();
+        legend.FontSize = Style.FontSize * Style.LegendFontSizeDelta;
+        legend.FontColor = Style.FontColor.ToScottPlotColor();
         legend.Orientation = Orientation.Horizontal;
 
         Chart.Grid.IsVisible = true;
@@ -551,7 +544,7 @@ public class StackedColumnChartBuilder<T> : BaseChart2DBuilder<T> where T: Chart
 
         Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = true;
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
     }
 

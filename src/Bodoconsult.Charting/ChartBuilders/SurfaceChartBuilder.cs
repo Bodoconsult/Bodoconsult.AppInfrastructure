@@ -92,10 +92,10 @@ public class SurfaceChartBuilder : BaseChart3DBuilder
                 Interpolate(points);
 
                 var path = new SKPath();
-                path.AddPoly(new[] { new SKPoint((float)pts[ii, j].X, (float)pts[ii, j].Y), 
+                path.AddPoly([ new SKPoint((float)pts[ii, j].X, (float)pts[ii, j].Y), 
                     new SKPoint((float)pts[ii, j + 1].X, (float)pts[ii, j + 1].Y), 
                     new SKPoint((float)pts[ii + 1, j + 1].X, (float)pts[ii + 1, j + 1].Y), 
-                    new SKPoint((float)pts[ii + 1, j].X, (float)pts[ii + 1, j].Y) });
+                    new SKPoint((float)pts[ii + 1, j].X, (float)pts[ii + 1, j].Y) ]);
 
                 // Fill
                 var paint = FillMeshElement(pts1[ii, j].Z);
@@ -149,10 +149,10 @@ public class SurfaceChartBuilder : BaseChart3DBuilder
                 }
 
                 var path = new SKPath();
-                path.AddPoly(new[] { new SKPoint((float)pts[ii, jj].X, (float)pts[ii, jj].Y),
+                path.AddPoly([ new SKPoint((float)pts[ii, jj].X, (float)pts[ii, jj].Y),
                     new SKPoint((float)pts[ii, jj + 1].X, (float)pts[ii, jj + 1].Y),
                     new SKPoint((float)pts[ii + 1, jj + 1].X, (float)pts[ii + 1, jj + 1].Y),
-                    new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) });
+                    new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) ]);
 
                 // Fill
                 var paint = FillMeshElement(pts1[ii, jj].Z);

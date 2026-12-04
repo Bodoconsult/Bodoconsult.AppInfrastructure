@@ -1,6 +1,5 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
-using System.Globalization;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Extensions;
 using ScottPlot;
@@ -21,8 +20,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
     /// </summary>
     /// <param name="chartData">Current chart data</param>
     public BarChartBuilder(IChartData chartData) : base(chartData)
-    {
-    }
+    { }
 
     /// <summary>
     /// Creates the chart
@@ -89,9 +87,6 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 
     private void PlotBar(double[] xValues, double[] yValues)
     {
-        ArgumentNullException.ThrowIfNull(Chart);
-        ArgumentNullException.ThrowIfNull(ChartData);
-
         var bars = Chart.Add.Bars(xValues, yValues);
         bars.ValueLabelStyle.Bold = true;
         bars.ValueLabelStyle.FontSize = ChartData.ChartStyle.FontSize;
@@ -117,16 +112,11 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
     {
         base.Formatting();
 
-        ArgumentNullException.ThrowIfNull(Chart);
-        ArgumentNullException.ThrowIfNull(ChartData);
-
-        var style = ChartData.ChartStyle;
-
         //Chart.Grid(enable: true, lineStyle: LineStyle.Dash, color: style.GridLineColor);
         Chart.Grid.XAxisStyle.MajorLineStyle.Width = 0;
 
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
 
@@ -139,9 +129,9 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
 
         var labelStyle = Chart.Axes.Bottom.Label;
         labelStyle.Text = label;
-        labelStyle.FontName = style.FontName;
+        labelStyle.FontName = Style.FontName;
         labelStyle.Bold = true;
-        labelStyle.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
+        labelStyle.FontSize = Style.FontSize * Style.AxisTitleFontSizeDelta;
 
         // Y-axis: write x value as x title
         label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
@@ -152,7 +142,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
         labelStyle.Text = label;
 
         // X-axis
-        var formatX = string.IsNullOrEmpty(style.XNumberFormat) ? "0" : style.XNumberFormat;
+        var formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;
@@ -165,7 +155,7 @@ public class BarChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
                     continue;
                 }
                 var value = Ticks[i].Position;
-                label = value.ToString(formatX, CultureInfo.InvariantCulture);
+                label = value.ToString(formatX, Style.CultureInfo);
                 Ticks[i] = new Tick(Ticks[i].Position, label);
             }
 
