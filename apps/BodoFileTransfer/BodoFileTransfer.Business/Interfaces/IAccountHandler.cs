@@ -161,4 +161,21 @@ public interface IAccountHandler
     /// </summary>
     /// <param name="fileUid">UID of the file</param>
     void DeleteFile(Guid fileUid);
+
+    /// <summary>
+    /// Move files from inbound table to archive table
+    /// </summary>
+    void MoveToArchive();
+
+    /// <summary>
+    /// Set the mail send date for a document
+    /// </summary>
+    /// <param name="docId">Document ID</param>
+    void SetMailDate(Guid docId);
+
+    /// <summary>
+    /// Prepare files for resending. Only automatic accounts will be processed
+    /// </summary>
+    /// <param name="months">Number of months back</param>
+    void ResendFiles(int months);
 }

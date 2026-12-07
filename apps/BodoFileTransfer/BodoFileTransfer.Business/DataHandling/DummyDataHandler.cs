@@ -109,6 +109,11 @@ public class DummyDataHandler : IDataHandler
         Files.Remove(doc);
     }
 
+    public void ResendFiles(int accountId, int months)
+    {
+        throw new NotImplementedException();
+    }
+
     //bool IDataHandler.TransferSmtpMails()
     //{
     //    Debug.Print("Transfer to SMTP done!");
@@ -338,5 +343,14 @@ public class DummyDataHandler : IDataHandler
     {
         var list = new List<DocumentFile> { new() };
         return list;
+    }
+
+    /// <summary>
+    /// Set the mail send date for a document
+    /// </summary>
+    /// <param name="docId">Document ID</param>
+    public void SetMailDate(Guid docId)
+    {
+        throw new NotImplementedException();
     }
 }

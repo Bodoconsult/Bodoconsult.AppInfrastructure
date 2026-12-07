@@ -1,10 +1,11 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using System.Collections.Generic;
-using System.Linq;
 using Bodoconsult.App.Abstractions.Interfaces;
 using BodoFileTransfer.Business.Interfaces;
 using BodoFileTransfer.Business.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace BodoFileTransfer.Business.AccountHandling;
 
@@ -13,24 +14,23 @@ namespace BodoFileTransfer.Business.AccountHandling;
 /// </summary>
 public class AccountManagementHandler : IAccountManagementHandler
 {
-
+    private readonly IBodoFileTransferAppGlobals _appGlobals;
     private readonly IDataHandler _dataHandler;
-
-    private readonly FolderHandlerConfig _config;
-
-    private readonly IAppGlobals _appGlobals;
 
     /// <summary>
     /// Default ctor
     /// </summary>
     /// <param name="dataHandler">Data handler to use</param>
-    /// <param name="config">Current folder handler config</param>
     /// <param name="appGlobals">Current app globals</param>
-    public AccountManagementHandler(IDataHandler dataHandler, FolderHandlerConfig config, IAppGlobals appGlobals)
+    public AccountManagementHandler(IDataHandler dataHandler, IAppGlobals appGlobals)
     {
         _dataHandler = dataHandler;
-        _config=config;
-        _appGlobals = appGlobals;
+
+        if (appGlobals is not IBodoFileTransferAppGlobals globals)
+        {
+            throw new ArgumentException("AppGlobals is not IBodoFileTransferAppGlobals");
+        }
+        _appGlobals = globals;
     }
 
 
@@ -42,7 +42,7 @@ public class AccountManagementHandler : IAccountManagementHandler
         // ToDo: only accounts for a user
         var accounts = _dataHandler.GetAllAccounts();
 
-        if (!accounts.Any())
+        if (accounts.Count == 0)
         {
             return;
         }
@@ -50,7 +50,7 @@ public class AccountManagementHandler : IAccountManagementHandler
         foreach (var account in accounts)
         {
             Accounts.Add(account);
-            var ah = new AccountHandler(account, _dataHandler, _config, _appGlobals);
+            var ah = new AccountHandler(account, _dataHandler, _appGlobals);
             AccountHandlers.Add(ah);
         }
 
@@ -70,12 +70,12 @@ public class AccountManagementHandler : IAccountManagementHandler
     /// <summary>
     /// All loaded accounts
     /// </summary>
-    public IList<Account> Accounts { get; } = new List<Account>();
+    public List<Account> Accounts { get; } = [];
 
     /// <summary>
     /// All loaded account handler
     /// </summary>
-    public IList<IAccountHandler> AccountHandlers { get; } = new List<IAccountHandler>();
+    public List<IAccountHandler> AccountHandlers { get; } = [];
 
     /// <summary>
     /// Select an account

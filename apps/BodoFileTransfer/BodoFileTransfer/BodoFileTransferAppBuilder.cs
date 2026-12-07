@@ -56,5 +56,8 @@ public class BodoFileTransferAppBuilder : BaseAppBuilder
         globals.EmailSentDateWeeksBack = DefaultAppStartProvider.ReadIntProperty(section, "EmailSentDateWeeksBack", globals.EmailSentDateWeeksBack);
         globals.NumberSchema = DefaultAppStartProvider.ReadStringProperty(section, "NumberSchema", globals.NumberSchema);
         globals.SignatureFileExtensions = DefaultAppStartProvider.ReadStringProperty(section, "SignatureFileExtensions", globals.SignatureFileExtensions);
+        globals.MonthsForResending = DefaultAppStartProvider.ReadIntProperty(section, "MonthsForResending", globals.MonthsForResending);
+
+        globals.SentDateFilter = DateTime.Now.AddDays(-Convert.ToInt32(globals.EmailSentDateWeeksBack) * 7);
     }
 }

@@ -12,12 +12,12 @@ public interface IFolderHandler
     /// <summary>
     /// All loaded account handlers
     /// </summary>
-    IList<IAccountHandler> AccountHandlers { get; }
+    List<IAccountHandler> AccountHandlers { get; }
 
     /// <summary>
     /// Current config
     /// </summary>
-    IFolderHandlerConfig Config { get; }
+    IBodoFileTransferAppGlobals ConfigAppGlobals { get; }
 
     /// <summary>
     /// Load all accounts
@@ -52,4 +52,9 @@ public interface IFolderHandler
     /// Send files via email for an account manually
     /// </summary>
     bool ManuallySendOutboundMails(int accountId);
+
+    /// <summary>
+    /// Prepare files for resending
+    /// </summary>
+    void PrepareFilesForResending();
 }

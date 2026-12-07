@@ -45,6 +45,9 @@ public class BodoFileTransferConsoleStarter : BaseConsoleStarter
         switch (Args[0])
         {
             case "0":
+            case "1":
+            case "2":
+            case "3":
                 return RunMainTask(consoleStarter);
             case "/p": // Encrypt mail account data in smtp.json or o365.json to use it in settings table in the database 
             case "--p":

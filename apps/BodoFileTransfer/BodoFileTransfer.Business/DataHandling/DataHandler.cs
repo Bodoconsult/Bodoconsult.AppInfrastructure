@@ -234,8 +234,6 @@ public class DataHandler : IDataHandler
 
         lo.Parameters.Add("@DateCreated", SqlDbType.DateTime).Value = file.DateCreated;
 
-        lo.Parameters.Add("@SendDate", SqlDbType.DateTime).Value = DateTime.Now;
-
         _db.Exec(lo);
     }
 
@@ -251,6 +249,25 @@ public class DataHandler : IDataHandler
         };
 
         lo.Parameters.Add("@FileID", SqlDbType.UniqueIdentifier).Value = fileId;
+
+        _db.Exec(lo);
+    }
+
+    /// <summary>
+    /// Prepare files for resending
+    /// </summary>
+    /// <param name="accountId">Acccount ID</param>
+    /// <param name="months">Number of months back</param>
+    public void ResendFiles(int accountId, int months)
+    {
+        var lo = new SqlCommand
+        {
+            CommandType = CommandType.StoredProcedure,
+            CommandText = "[dbo].[spFilesArchive_ResendFiles]"
+        };
+
+        lo.Parameters.Add("@AccountId", SqlDbType.Int).Value = accountId;
+        lo.Parameters.Add("@Months", SqlDbType.Int).Value = months;
 
         _db.Exec(lo);
     }
@@ -761,5 +778,14 @@ public class DataHandler : IDataHandler
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Set the mail send date for a document
+    /// </summary>
+    /// <param name="docId">Document ID</param>
+    public void SetMailDate(Guid docId)
+    {
+        _db.Exec($"UPDATE dbo.T_FilesArchive SET F_Date = GETDATE() WHERE F_ID ='{docId}';");
     }
 }

@@ -49,11 +49,15 @@ public class O365MailService : BaseMailService
 
         //return;
 
+#if DEBUG
+        mailAddress = "robert.leisner@bodoconsult.de";
+#endif
+
         var content = _htmlTemplate.Replace("{0}", body);
 
         var msg = new Message();
 
-        var receips = mailAddress.Split([';']).Select(receiver => new Recipient { EmailAddress = new EmailAddress { Address = receiver } }).ToList();
+        var receips = mailAddress.Split([';']).Select(receiver => new Recipient { EmailAddress = new EmailAddress { Address = receiver, Name = receiver } }).ToList();
 
         msg.ToRecipients = receips;
         msg.Subject = subject;

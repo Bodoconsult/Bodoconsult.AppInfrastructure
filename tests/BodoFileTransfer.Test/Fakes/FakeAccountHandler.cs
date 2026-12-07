@@ -209,4 +209,30 @@ internal class FakeAccountHandler: IAccountHandler
     {
         throw new NotImplementedException();
     }
+
+    /// <summary>
+    /// Move files from inbound table to archive table
+    /// </summary>
+    public void MoveToArchive()
+    {
+        throw new NotImplementedException();
+    }
+
+    /// <summary>
+    /// Set the mail send date for a document
+    /// </summary>
+    /// <param name="docId">Document ID</param>
+    public void SetMailDate(Guid docId)
+    {
+        throw new NotImplementedException();
+    }
+
+    /// <summary>
+    /// Prepare files for resending. Only automatic accounts will be processed
+    /// </summary>
+    /// <param name="months">Number of months back</param>
+    public void ResendFiles(int months)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -17,31 +17,34 @@ public class FolderHandler : IFolderHandler
 {
     private readonly IDataHandler _dataHandler;
     private readonly IAppLoggerProxy _appLogger;
-    private readonly IAppGlobals _appGlobals;
 
     /// <summary>
     /// Default ctor
     /// </summary>
     /// <param name="dataHandler">Database layer</param>
-    /// <param name="config">Current config settings</param>
+
     /// <param name="appGlobals">Current app globals</param>
-    public FolderHandler(IDataHandler dataHandler, IFolderHandlerConfig config, IAppGlobals appGlobals)
+    public FolderHandler(IDataHandler dataHandler, IAppGlobals appGlobals)
     {
         _dataHandler = dataHandler;
         _appLogger = appGlobals.Logger;
-        _appGlobals = appGlobals;
-        Config = config;
+
+        if (appGlobals is not IBodoFileTransferAppGlobals globals)
+        {
+            throw new ArgumentException("AppGlobals is not IBodoFileTransferAppGlobals");
+        }
+        ConfigAppGlobals = globals;
     }
 
     /// <summary>
     /// All loaded account handlers
     /// </summary>
-    public IList<IAccountHandler> AccountHandlers { get; } = new List<IAccountHandler>();
+    public List<IAccountHandler> AccountHandlers { get; } = [];
 
     /// <summary>
-    /// Current config
+    /// Current app globals
     /// </summary>
-    public IFolderHandlerConfig Config { get; private set; }
+    public IBodoFileTransferAppGlobals ConfigAppGlobals { get; }
 
     /// <summary>
     /// Load all accounts
@@ -51,7 +54,7 @@ public class FolderHandler : IFolderHandler
         var data = _dataHandler.GetAllAccounts();
         foreach (var account in data)
         {
-            var ah = new AccountHandler(account, _dataHandler, Config, _appGlobals);
+            var ah = new AccountHandler(account, _dataHandler, ConfigAppGlobals);
             AccountHandlers.Add(ah);
         }
     }
@@ -66,6 +69,7 @@ public class FolderHandler : IFolderHandler
         {
             Status($"Process account ID{ah.Account.Id} ...");
             ah.ProcessInbox();
+            ah.MoveToArchive();
             Status($"Process account ID{ah.Account.Id} done!");
         }
 
@@ -88,7 +92,7 @@ public class FolderHandler : IFolderHandler
             {
                 Status($"Process O365 account ID{account.Id} ...");
 
-                account.SentDateFilter = Config.SentDateFilter;
+                account.SentDateFilter = ConfigAppGlobals.SentDateFilter;
 
                 ProcessO365Account(account);
                 Status($"Process O365 account ID{account.Id} done!");
@@ -113,7 +117,7 @@ public class FolderHandler : IFolderHandler
         }
 
         account.FileExtensionFilter = exts;
-        account.SignatureFileExtensions = Config.SignatureFileExtensions;
+        account.SignatureFileExtensions = ConfigAppGlobals.SignatureFileExtensions;
 
         var oh = new O365MailHandler(account, _appLogger);
         oh.Login();
@@ -137,7 +141,7 @@ public class FolderHandler : IFolderHandler
             {
                 Status($"Process IMAP account ID{account.Id} ...");
 
-                account.SentDateFilter = Config.SentDateFilter;
+                account.SentDateFilter = ConfigAppGlobals.SentDateFilter;
 
                 ProcessImapAccount(account);
                 Status($"Process IMAP account ID{account.Id} done!");
@@ -165,7 +169,7 @@ public class FolderHandler : IFolderHandler
         }
 
         account.FileExtensionFilter = exts;
-        account.SignatureFileExtensions = Config.SignatureFileExtensions;
+        account.SignatureFileExtensions = ConfigAppGlobals.SignatureFileExtensions;
 
         //var mh = new ImapMailHandler(account)
         //{
@@ -213,7 +217,7 @@ public class FolderHandler : IFolderHandler
 
         var ah = AccountHandlers.FirstOrDefault(x => x.Account.Id == accountId);
 
-        if (ah == null)
+        if (ah == null || !ah.Account.ManualTransfer)
         {
             return false;
         }
@@ -224,15 +228,35 @@ public class FolderHandler : IFolderHandler
         return result;
     }
 
+    /// <summary>
+    /// Prepare files for resending
+    /// </summary>
+    public void PrepareFilesForResending()
+    {
+        Status("Prepare files for resending...");
+
+        foreach (var ah in AccountHandlers)
+        {
+            if (ah.Account.ManualTransfer)
+            {
+                continue;
+            }
+
+            ah.ResendFiles(ConfigAppGlobals.MonthsForResending);
+        }
+
+        Status("Preparing files for resending done!");
+    }
+
     private void Status(string msg)
     {
         _appLogger.LogInformation(msg);
-        _appGlobals.StatusMessageDelegate?.Invoke(msg);
+        ConfigAppGlobals.StatusMessageDelegate?.Invoke(msg);
     }
 
     private void Error(string msg)
     {
         _appLogger.LogError(msg);
-        _appGlobals.StatusMessageDelegate?.Invoke(msg);
+        ConfigAppGlobals.StatusMessageDelegate?.Invoke(msg);
     }
 }

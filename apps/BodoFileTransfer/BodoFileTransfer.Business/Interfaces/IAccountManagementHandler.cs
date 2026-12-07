@@ -10,18 +10,15 @@ namespace BodoFileTransfer.Business.Interfaces;
 /// </summary>
 public interface IAccountManagementHandler
 {
-
     /// <summary>
     /// Load all accounts
     /// </summary>
     void LoadAccounts();
 
-
     /// <summary>
     /// Current account
     /// </summary>
     Account CurrentAccount { get;  }
-
 
     /// <summary>
     /// Current account handler
@@ -31,13 +28,12 @@ public interface IAccountManagementHandler
     /// <summary>
     /// All loaded accounts
     /// </summary>
-    IList<Account> Accounts { get;  }
+    List<Account> Accounts { get;  }
 
     /// <summary>
     /// All loaded account handler
     /// </summary>
-    IList<IAccountHandler> AccountHandlers { get;  }
-
+    List<IAccountHandler> AccountHandlers { get;  }
 
     /// <summary>
     /// Select an account

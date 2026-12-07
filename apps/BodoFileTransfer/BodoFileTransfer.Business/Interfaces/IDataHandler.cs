@@ -22,8 +22,7 @@ public interface IDataHandler
     /// </summary>
     /// <param name="accountId"></param>
     void UpdateDocCounter(int accountId);
-
-
+    
     /// <summary>
     /// Send a email to the error mail receiver
     /// </summary>
@@ -32,7 +31,7 @@ public interface IDataHandler
     void SendMail(string subject, string message);
 
     /// <summary>
-    /// Send a email to the error mail receiver
+    /// Send an email to the error mail receiver
     /// </summary>
     /// <param name="mailTo">Mail to address</param>
     /// <param name="subject">Subject for the mail to send</param>
@@ -42,37 +41,34 @@ public interface IDataHandler
     /// <param name="zipPassword">Password for the ZIP file with the attachments</param>
 
     void SendMail(string mailTo, string subject, string message, string attachments, bool zip = false, string zipPassword = null);
-
-
-
+    
     /// <summary>
     /// Add a file to the files table for transfer
     /// </summary>
     void AddFile(DocumentFile file);
-
-
+    
     /// <summary>
     /// Add a file to the files archive table for archiving
     /// </summary>
     void AddFileToArchive(DocumentFile file);
-
-
 
     /// <summary>
     /// Delete a file from the files table
     /// </summary>
     void DeleteFile(Guid fileId);
 
-
-
+    /// <summary>
+    /// Prepare files for resending
+    /// </summary>
+    /// <param name="accountId">Acccount ID</param>
+    /// <param name="months">Number of months back</param>
+    void ResendFiles(int accountId, int months);
+    
     ///// <summary>
     ///// Transfer files to send via SMTP
     ///// </summary>
     ///// <returns>true if error</returns>
     //bool TransferSmtpMails();
-
-
-
 
     /// <summary>
     /// Get all IMAP accounts to process
@@ -88,13 +84,11 @@ public interface IDataHandler
     /// <returns>true if file already exists</returns>
     bool CheckIfFileExists(string originalFileName, int accountId);
 
-
     /// <summary>
     /// Add a trace entry
     /// </summary>
     /// <param name="entry">Trace log entry</param>
     void AddTrace(TraceEntry entry);
-
 
     /// <summary>
     /// Get document files for an account
@@ -206,4 +200,10 @@ public interface IDataHandler
     /// </summary>
     /// <returns>List with documents</returns>
     IList<DocumentFile> GetFilesForAnAccountForDelivery(int accountId);
+
+    /// <summary>
+    /// Set the mail send date for a document
+    /// </summary>
+    /// <param name="docId">Document ID</param>
+    void SetMailDate(Guid docId);
 }

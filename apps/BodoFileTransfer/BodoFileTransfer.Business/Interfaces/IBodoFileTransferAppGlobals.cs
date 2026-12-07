@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
 using Bodoconsult.App.Abstractions.Interfaces;
+using System;
 
 namespace BodoFileTransfer.Business.Interfaces;
 
@@ -22,5 +23,15 @@ public interface IBodoFileTransferAppGlobals : IAppGlobals
     /// <summary>
     /// File extensions for signature files
     /// </summary>
-    string SignatureFileExtensions { get; set; } 
+    string SignatureFileExtensions { get; set; }
+
+    /// <summary>
+    /// Filter date for sent date: all amils sent since
+    /// </summary>
+    DateTime SentDateFilter { get; set; }
+
+    /// <summary>
+    /// The number of months back for resending files
+    /// </summary>
+    int MonthsForResending { get; set; }
 }

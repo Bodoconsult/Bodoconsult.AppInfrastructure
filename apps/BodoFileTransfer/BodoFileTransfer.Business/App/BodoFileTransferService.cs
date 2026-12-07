@@ -99,6 +99,10 @@ public class BodoFileTransferService : IApplicationService
         {
             switch (args[0])
             {
+                case "3":
+                    Status("Mode 3");
+                    mode = 3;
+                    break;
                 case "2":
                     Status("Mode 2");
                     mode = 2;
@@ -142,6 +146,10 @@ public class BodoFileTransferService : IApplicationService
 
         switch (mode)
         {
+            case 3:
+                fh.PrepareFilesForResending();
+                fh.SendOutboundMails();
+                break;
             case 2: // Manual start for all manually sending accounts
                 fh.ManuallySendOutboundMails(accountId);
                 break;

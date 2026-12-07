@@ -4,6 +4,7 @@ using System;
 using System.Threading;
 using Bodoconsult.App;
 using Bodoconsult.App.Abstractions.Delegates;
+using Bodoconsult.App.Abstractions.DependencyInjection;
 using Bodoconsult.App.Abstractions.Interfaces;
 using BodoFileTransfer.Business.Interfaces;
 using Microsoft.Extensions.Configuration;
@@ -46,7 +47,19 @@ public class Globals : IBodoFileTransferAppGlobals
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
-        //throw new NotImplementedException();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing)
+        {
+            return;
+        }
+
+        EventWaitHandle?.Dispose();
+        Logger?.Dispose();
     }
 
     /// <summary>
@@ -77,7 +90,7 @@ public class Globals : IBodoFileTransferAppGlobals
     /// <summary>
     /// Current dependency injection (DI) container
     /// </summary>
-    public Bodoconsult.App.Abstractions.DependencyInjection.DiContainer DiContainer { get; set; } = new();
+    public DiContainer DiContainer { get; set; } = new();
 
     /// <summary>
     /// Delegate called if a fatale app exception has been raised and a message to the UI has to be sent before app terminates
@@ -92,7 +105,7 @@ public class Globals : IBodoFileTransferAppGlobals
     /// <summary>
     /// Current status message delegate
     /// </summary>
-    public Bodoconsult.App.Abstractions.Delegates.StatusMessageDelegate StatusMessageDelegate { get; set; }
+    public StatusMessageDelegate StatusMessageDelegate { get; set; }
 
     /// <summary>
     /// Current license management delegate
@@ -138,4 +151,14 @@ public class Globals : IBodoFileTransferAppGlobals
     /// File extensions for signature files
     /// </summary>
     public string SignatureFileExtensions { get; set; } = ".ads;.cms";
+
+    /// <summary>
+    /// Filter date for sent date: all amils sent since
+    /// </summary>
+    public DateTime SentDateFilter { get; set; }
+
+    /// <summary>
+    /// The number of months back for resending files
+    /// </summary>
+    public int MonthsForResending { get; set; } = 2;
 }

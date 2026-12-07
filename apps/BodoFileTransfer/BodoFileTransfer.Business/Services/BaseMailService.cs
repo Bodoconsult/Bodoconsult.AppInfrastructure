@@ -15,7 +15,6 @@ namespace BodoFileTransfer.Business.Services;
 /// </summary>
 public class BaseMailService : ISmtpMailService
 {
-
     /// <summary>
     /// The maximum number of attachments to be added to the email
     /// </summary>
@@ -123,7 +122,9 @@ public class BaseMailService : ISmtpMailService
 
                 foreach (var doc in mailData.DocumentFiles)
                 {
-                    AccountHandler.AddFileArchive(doc);
+                    //AccountHandler.AddFileArchive(doc);
+
+                    AccountHandler.SetMailDate(doc.Id);
 
                     var te = new TraceEntry
                     {

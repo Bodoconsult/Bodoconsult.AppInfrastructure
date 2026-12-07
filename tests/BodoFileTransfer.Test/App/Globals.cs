@@ -57,7 +57,19 @@ public class Globals : IBodoFileTransferAppGlobals
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
-        //throw new NotImplementedException();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing)
+        {
+            return;
+        }
+
+        EventWaitHandle?.Dispose();
+        Logger?.Dispose();
     }
 
     /// <summary>
@@ -104,18 +116,6 @@ public class Globals : IBodoFileTransferAppGlobals
     /// Folder to store log files. Normally the folder <see cref="DataPath"/> to make log dump creation easier
     /// </summary>
     public string LogfilePath { get; set; }
-
-    /// <summary>
-    /// Folder to store migration log files and SQL scripts in. Normally a subfolder of the folder <see cref="DataPath"/> 
-    /// </summary>
-    public string MigrationLogfilePath { get; set; }
-
-    /// <summary>
-    /// Folder to store backups in. Normally a subfolder of the folder <see cref="DataPath"/>
-    /// </summary>
-    public string BackupPath { get; set; }
-
-    public int NumberOfBackupsToKeep { get; set; }
 
     /// <summary>
     /// Delegate called if a fatale app exception has been raised and a message to the UI has to be sent before app terminates
@@ -176,4 +176,14 @@ public class Globals : IBodoFileTransferAppGlobals
     /// File extensions for signature files
     /// </summary>
     public string SignatureFileExtensions { get; set; } = ".ads;.cms";
+
+    /// <summary>
+    /// Filter date for sent date: all amils sent since
+    /// </summary>
+    public DateTime SentDateFilter { get; set; }
+
+    /// <summary>
+    /// The number of months back for resending files
+    /// </summary>
+    public int MonthsForResending { get; set; } = 2;
 }
