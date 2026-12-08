@@ -6,7 +6,7 @@ using JobExecuter.Dal.Factories;
 namespace JobExecuter.Dal.Model;
 
 /// <summary>
-/// Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008.
+/// Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008
 /// </summary>
 /// <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
 /// <example>

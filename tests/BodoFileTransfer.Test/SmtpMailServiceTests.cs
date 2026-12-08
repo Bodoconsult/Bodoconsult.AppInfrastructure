@@ -14,19 +14,15 @@ namespace BodoFileTransfer.Test;
 [TestFixture]
 public class SmtpMailServiceTests
 {
+    private readonly IBodoFileTransferAppGlobals _appGlobals = Globals.Instance;
     private IDataHandler _dataHandler;
-
     private ISmtpMailService _mailservice;
-
     private const int AccountId = 1;
-
     private IAccountHandler _accountHandler;
 
     [SetUp]
     public void Setup()
     {
-        var config = TestHelper.GetDefaultConfig();
-
         var dummyHandler = TestHelper.GetDummyDataHandler();
 
         var file = new DocumentFile
@@ -41,7 +37,7 @@ public class SmtpMailServiceTests
 
         _dataHandler = dummyHandler;
 
-        _accountHandler = new AccountHandler(AccountId, _dataHandler, config, Globals.Instance);
+        _accountHandler = new AccountHandler(AccountId, _dataHandler, _appGlobals);
 
 
         _mailservice = new SmtpMailService(_accountHandler);

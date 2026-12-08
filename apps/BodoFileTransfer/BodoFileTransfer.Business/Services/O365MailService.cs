@@ -30,12 +30,12 @@ public class O365MailService : BaseMailService
         ArgumentNullException.ThrowIfNull(path);
         path = Path.Combine(path, "Templates", "HtmlMail.txt");
 
-        _htmlTemplate = Encoding.UTF8.GetString(System.IO.File.ReadAllBytes(path));
+        _htmlTemplate = Encoding.UTF8.GetString(File.ReadAllBytes(path));
         _logger = globals.Logger;
     }
 
     /// <summary>
-    /// Send an email to an error mail receiver
+    /// Email to an error mail receiver
     /// </summary>
     /// <param name="mailAddress">Mail to address</param>
     /// <param name="subject">Subject for the mail to send</param>
@@ -46,9 +46,6 @@ public class O365MailService : BaseMailService
     public override void SendMail(string mailAddress, string subject, string body, string attachments, bool zip = false,
         string zipPassword = null)
     {
-
-        //return;
-
 #if DEBUG
         mailAddress = "robert.leisner@bodoconsult.de";
 #endif

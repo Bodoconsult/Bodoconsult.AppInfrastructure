@@ -46,7 +46,7 @@ public class BaseMailService : ISmtpMailService
     public IList<DocumentFile> DocumentFiles { get;  } = new List<DocumentFile>();
 
     /// <summary>
-    /// Send a email to the error mail receiver
+    /// Email to the error mail receiver
     /// </summary>
     /// <param name="mailAddress">Mail to address</param>
     /// <param name="subject">Subject for the mail to send</param>

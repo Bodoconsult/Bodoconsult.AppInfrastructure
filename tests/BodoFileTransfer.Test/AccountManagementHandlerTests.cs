@@ -13,18 +13,14 @@ namespace BodoFileTransfer.Test;
 [TestFixture]
 public class AccountManagementHandlerTests
 {
+    private readonly IBodoFileTransferAppGlobals _appGlobals = Globals.Instance;
     private IDataHandler _dataHandler;
-
-    private const int AccountId = 1;
-
+    //private const int AccountId = 1;
     private IAccountManagementHandler _accountManagementHandler;
 
     [SetUp]
     public void Setup()
     {
-
-        var config = TestHelper.GetDefaultConfig();
-
         var dummyHandler = TestHelper.GetDummyDataHandler();
 
         var file = new DocumentFile
@@ -39,9 +35,7 @@ public class AccountManagementHandlerTests
 
         _dataHandler = dummyHandler;
 
-        _accountManagementHandler = new AccountManagementHandler(_dataHandler, config, Globals.Instance);
-
-
+        _accountManagementHandler = new AccountManagementHandler(_dataHandler, _appGlobals);
     }
 
     [Test]
@@ -57,9 +51,7 @@ public class AccountManagementHandlerTests
         Assert.That(_accountManagementHandler.AccountHandlers, Is.Not.Null);
         Assert.That(_accountManagementHandler.Accounts.Any());
         Assert.That(_accountManagementHandler.AccountHandlers.Any());
-
     }
-
 
     [Test]
     public void TestSelectAccount()

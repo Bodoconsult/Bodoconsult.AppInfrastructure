@@ -2,6 +2,7 @@
 
 using BodoFileTransfer.Business.DataHandling;
 using BodoFileTransfer.Business.FolderHandling;
+using BodoFileTransfer.Business.Interfaces;
 using BodoFileTransfer.Test.App;
 using BodoFileTransfer.Test.Helper;
 using NUnit.Framework;
@@ -11,17 +12,17 @@ namespace BodoFileTransfer.Test;
 [TestFixture]
 public class FolderHandlerTests
 {
+    private readonly IBodoFileTransferAppGlobals _appGlobals = Globals.Instance;
+
     [Test]
     public void TestProcessAccounts()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
         TestHelper.GetDummyDataHandler();
 
-        var d = new Business.DataHandling.DataHandler(Globals.Instance);
+        var d = new Business.DataHandling.DataHandler(_appGlobals);
 
-        var fh = new FolderHandler(d, config, Globals.Instance);
+        var fh = new FolderHandler(d,  _appGlobals);
 
         // Act
         var result = fh.ProcessAccounts();
@@ -35,13 +36,11 @@ public class FolderHandlerTests
     public void TestSendSmtpMails()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
         TestHelper.GetDummyDataHandler();
 
-        var d = new DataHandler(Globals.Instance);
+        var d = new DataHandler(_appGlobals);
 
-        var fh = new FolderHandler(d, config, Globals.Instance);
+        var fh = new FolderHandler(d,  _appGlobals);
 
         // Act
         var result = fh.ProcessAccounts();

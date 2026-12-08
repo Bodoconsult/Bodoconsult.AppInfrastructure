@@ -148,5 +148,5 @@ public class Globals : IJobExecuterAppGlobals
     /// <summary>
     /// Test SQL server
     /// </summary>
-    public string SqlServerForTests { get; set; } = "(localdb)\\MSSQLLocalDB";
+    public string SqlServerForTests { get; set; } = "BCGC15PV\\SQLEXPRESS";
 }

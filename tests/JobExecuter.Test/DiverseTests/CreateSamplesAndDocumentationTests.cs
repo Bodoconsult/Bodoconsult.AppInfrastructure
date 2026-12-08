@@ -473,6 +473,16 @@ public class CreateSamplesAndDocumentationTests
 
         job.JobTasks.Add(ad);
 
+        var sds = new SqlDatabaseScriptingJobTask
+        {
+            Server = Globals.Instance.SqlServerForTests,
+            Name = "Create a SQL script for databases",
+            TargetFolder = Path.Combine(localPath, "scripts"),
+            Databases = ["Chinook"]
+        };
+
+        job.JobTasks.Add(sds);
+
         var sms = new SqlComplianceSingleDatabaseJobTask
         {
             Name = "Create compliance information for a single database",
@@ -482,6 +492,8 @@ public class CreateSamplesAndDocumentationTests
             HtmlTargetFileName = Path.Combine(localPath, "ServerXY_DatabaseXY_ComplianceReport.htm"),
             Timeout = 60
         };
+
+        job.JobTasks.Add(sms);
 
         var sma = new SqlComplianceAllDatabasesJobTask
         {
@@ -494,7 +506,7 @@ public class CreateSamplesAndDocumentationTests
 
         job.JobTasks.Add(sma);
 
-        job.JobTasks.Add(sms);
+        
 
 
         var fct = new FolderComplianceJobTask

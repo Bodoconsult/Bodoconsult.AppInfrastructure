@@ -70,14 +70,10 @@ public class BodoFileTransferAllServicesContainerServiceProvider : IDiContainerS
         // Services
         diContainer.AddSingleton<IMailer, O365Mailer>();
         diContainer.AddSingleton<IDataHandler, DataHandler>();
-        diContainer.AddSingleton<IFolderHandlerConfig, FolderHandlerConfig>();
         diContainer.AddSingleton<IFolderHandler, FolderHandler>();
         
         // Load all other services required for the app now
         diContainer.AddSingleton<IApplicationService, BodoFileTransferService>();
-
-        // ...
-
     }
 
     /// <summary>

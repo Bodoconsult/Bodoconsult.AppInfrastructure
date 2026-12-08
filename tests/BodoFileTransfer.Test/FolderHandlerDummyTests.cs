@@ -2,6 +2,7 @@
 
 using Bodoconsult.App.Logging;
 using BodoFileTransfer.Business.FolderHandling;
+using BodoFileTransfer.Business.Interfaces;
 using BodoFileTransfer.Test.App;
 using BodoFileTransfer.Test.Helper;
 using NUnit.Framework;
@@ -11,17 +12,17 @@ namespace BodoFileTransfer.Test;
 [TestFixture]
 public class FolderHandlerDummyTests
 {
+    private readonly IBodoFileTransferAppGlobals _appGlobals = Globals.Instance;
+
     [Test]
     public void TestProcessAccounts()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
         var d = TestHelper.GetDummyDataHandler();
 
         var logger = AppLoggerExtensions.GetFakeAppLoggerProxy();
 
-        var fh = new FolderHandler(d, config, Globals.Instance);
+        var fh = new FolderHandler(d,  _appGlobals);
 
         // Act
         var result = fh.ProcessAccounts();
@@ -35,13 +36,11 @@ public class FolderHandlerDummyTests
     public void TestProcessImapAccounts()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
         var d = TestHelper.GetDummyDataHandler();
 
         var logger = AppLoggerExtensions.GetFakeAppLoggerProxy();
 
-        var fh = new FolderHandler(d, config, Globals.Instance);
+        var fh = new FolderHandler(d,  _appGlobals);
 
         // Act
         var result = fh.ProcessImapAccounts();
@@ -55,13 +54,11 @@ public class FolderHandlerDummyTests
     public void TestCompleteWorkFlow()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
         var d = TestHelper.GetDummyDataHandler();
 
         var logger = AppLoggerExtensions.GetFakeAppLoggerProxy();
 
-        var fh = new FolderHandler(d, config, Globals.Instance);
+        var fh = new FolderHandler(d,  _appGlobals);
 
         // Act
         var result = fh.ProcessImapAccounts();
@@ -76,13 +73,11 @@ public class FolderHandlerDummyTests
     public void TestSendSmtpMails()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
         var d = TestHelper.GetDummyDataHandler();
 
         var logger = AppLoggerExtensions.GetFakeAppLoggerProxy();
 
-        var fh = new FolderHandler(d, config, Globals.Instance);
+        var fh = new FolderHandler(d,  _appGlobals);
 
         var result = fh.ProcessImapAccounts();
         var result1 = fh.ProcessAccounts();

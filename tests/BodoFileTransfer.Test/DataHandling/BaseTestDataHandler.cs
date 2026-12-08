@@ -10,7 +10,6 @@ using BodoFileTransfer.Business.FolderHandling;
 using BodoFileTransfer.Business.Interfaces;
 using BodoFileTransfer.Business.Model;
 using BodoFileTransfer.Test.App;
-using BodoFileTransfer.Test.Helper;
 using NUnit.Framework;
 
 namespace BodoFileTransfer.Test.DataHandling;
@@ -20,6 +19,7 @@ namespace BodoFileTransfer.Test.DataHandling;
 /// </summary>
 public abstract class BaseTestDataHandler
 {
+    private readonly IBodoFileTransferAppGlobals _appGlobals = Globals.Instance;
     protected IDataHandler DataHandler;
     protected string TestFilePath = Path.Combine(Path.GetTempPath(),  @"test.pdf");
 
@@ -101,9 +101,7 @@ public abstract class BaseTestDataHandler
     public void TestProcessImapAccounts()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
-        var fh = new FolderHandler(DataHandler, config, Globals.Instance);
+        var fh = new FolderHandler(DataHandler,  _appGlobals);
 
         // Act
         var result = fh.ProcessImapAccounts();
@@ -116,11 +114,7 @@ public abstract class BaseTestDataHandler
     public void TestCompleteWorkFlow()
     {
         // Arrange
-        var config = TestHelper.GetDefaultConfig();
-
-        var logger = AppLoggerExtensions.GetFakeAppLoggerProxy();
-
-        var fh = new FolderHandler(DataHandler, config, Globals.Instance);
+        var fh = new FolderHandler(DataHandler,  _appGlobals);
 
         // Act
         var result = fh.ProcessImapAccounts();
@@ -149,7 +143,6 @@ public abstract class BaseTestDataHandler
 
         // Assert
         Assert.That(result.Count > 0, Is.Not.Null);
-
     }
 
     [Test]

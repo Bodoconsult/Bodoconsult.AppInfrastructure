@@ -773,6 +773,23 @@
             </summary>
             <param name="jobTask">job task to run</param>
         </member>
+        <member name="T:JobExecuter.Dal.Executer.SqlDatabaseScriptingExecuter">
+            <summary>
+            Run a SQL batch from a file or from a string
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlDatabaseScriptingExecuter.Run">
+            <summary>
+            Run job task
+            </summary>
+            <returns>true in case of success</returns>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlDatabaseScriptingExecuter.#ctor(JobExecuter.Base.Interfaces.IJobTask)">
+            <summary>
+            ctor to initialize task with job data
+            </summary>
+            <param name="jobTask">job task to run</param>
+        </member>
         <member name="T:JobExecuter.Dal.Executer.SqlDocuAllDatabasesExecuter">
             <summary>
             Executer for taking a documentation of a all Sql databases on Ms SqlServer with exception of databases Master, Msdb, Model and TempDb
@@ -1132,6 +1149,17 @@
             </summary>
         </member>
         <member name="M:JobExecuter.Dal.Factories.SqlComplianceSingleDatabaseExecuterFactory.New(JobExecuter.Base.Interfaces.IJobTask)">
+            <summary>
+            Create new executer
+            </summary>
+            <returns>New job task executer</returns>
+        </member>
+        <member name="T:JobExecuter.Dal.Factories.SqlDatabaseScriptingExecuterFactory">
+            <summary>
+            Factory for <see cref="T:JobExecuter.Dal.Executer.SqlDocuAllDatabasesExecuter"/>
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Factories.SqlDatabaseScriptingExecuterFactory.New(JobExecuter.Base.Interfaces.IJobTask)">
             <summary>
             Create new executer
             </summary>
@@ -3743,7 +3771,7 @@
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask">
             <summary>
-            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008.
+            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008
             </summary>
             <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
             <example>
@@ -3980,6 +4008,31 @@
         <member name="M:JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask.GetFactory">
             <inheritdoc />
         </member>
+        <member name="T:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask">
+            <summary>
+            Task to take a full script of the requested databases on a Microsoft® SqlServer
+            </summary>
+            <remarks>Uses SMO to script the requested databases</remarks>
+            <example>
+            <!-- Der enthaltene XML-Abschnitt konnte nur teilweise oder gar nicht eingefügt werden. --><include file="..\Samples\SqlDatabaseScriptingJobTask.xml" path="*" />
+             </example>
+        </member>
+        <member name="P:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask.Databases">
+            <summary>
+            List with all databases to script
+            </summary>
+        </member>
+        <member name="P:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask.TargetFolder">
+            <summary>
+            Target folder to store the SQL script of the databases in
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask.GetFactory">
+            <summary>
+            Get the factory for the task's executer class
+            </summary>
+            <returns>Task executer factory</returns>
+        </member>
         <member name="T:JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask">
              <summary>
             Task to take a documentation for all SQL databases on a Microsoft® SqlServer with exception of databases Master, Msdb, Model and TempDb. 
@@ -4179,7 +4232,10 @@
             </summary>
         </member>
         <member name="M:JobExecuter.Dal.Model.SqlMaintenanceJobTask.GetFactory">
-            <inheritdoc />
+            <summary>
+            Get the factory for the task's executer class
+            </summary>
+            <returns>Task executer factory</returns>
         </member>
         <member name="T:JobExecuter.Dal.Model.TaskSchedulerDocuJobTask">
             <summary>

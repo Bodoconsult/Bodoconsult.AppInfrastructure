@@ -15,7 +15,7 @@ using JobExecuter.Test.Helpers;
 namespace JobExecuter.Test.ExecuterTests;
 
 [TestFixture]
-public class BackupBatchExecuterTests
+internal class BackupBatchExecuterTests
 {
     private readonly string _sourcePath = Path.Combine(TestDataHelper.TempPath, "SourcePath");
     private readonly string _targetPath = Path.Combine(TestDataHelper.TempPath, "BackupPath");
@@ -82,5 +82,4 @@ public class BackupBatchExecuterTests
         Assert.That(result);
         Assert.That(jh.ErrorItems.Count == 0);
     }
-
 }

@@ -2,6 +2,11 @@
 
 This is the predecessor project of Bodoconsult.Core.Database.SqlClient
 
+## Testing
+
+The test project is based on [Chinook sample database](https://chinook.demodb.dev/downloads/).
+
+
 ## What does the library
 
 Bodoconsult.Database.SqlClient library simplifies the access to Microsoft SqlServer, Microsoft SqlServer Express or LocalDb based databases. 

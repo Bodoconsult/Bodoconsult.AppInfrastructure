@@ -30,6 +30,6 @@ public interface IJobTask
     /// <summary>
     /// Get the factory for the task's executer class
     /// </summary>
-    /// <returns></returns>
+    /// <returns>Task executer factory</returns>
     ITaskExecuterFactory GetFactory();
 }

@@ -222,7 +222,7 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
         //sb.Append("}\\pard\\s13\\ql\\sb0\\sa0\\widctlpar\\fi0\\li0\\lin0\\ri0\\rin0\\slmult1\\f1\\fs20\\b0\\ulnone\\i0\\cf0\\brdrbtw HeaderText\\par}");
 
 #if DEBUG
-        s = sb.ToString();
+        var s = sb.ToString();
         Debug.Print(s);
 #endif
 

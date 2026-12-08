@@ -95,11 +95,6 @@
             Task to be done in a <see cref="T:JobExecuter.Base.Interfaces.IJob"/>
             </summary>
         </member>
-        <member name="M:JobExecuter.Base.BaseJobTask.#ctor">
-            <summary>
-            default ctor
-            </summary>
-        </member>
         <member name="P:JobExecuter.Base.BaseJobTask.Name">
             <summary>
             Name of the job
@@ -121,7 +116,10 @@
             </summary>
         </member>
         <member name="M:JobExecuter.Base.BaseJobTask.GetFactory">
-            <inheritdoc />
+            <summary>
+            Get the factory for the task's executer class
+            </summary>
+            <returns>Task executer factory</returns>
         </member>
         <member name="T:JobExecuter.Base.JobHandlerMailDelegate">
             <summary>
@@ -229,7 +227,7 @@
             <summary>
             Get the factory for the task's executer class
             </summary>
-            <returns></returns>
+            <returns>Task executer factory</returns>
         </member>
         <member name="T:JobExecuter.Base.Interfaces.ITaskExecuter">
             <summary>

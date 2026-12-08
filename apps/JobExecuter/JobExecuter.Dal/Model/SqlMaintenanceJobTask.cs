@@ -65,11 +65,12 @@ public sealed class SqlMaintenanceJobTask : SqlBaseJobTask, IDocuBaseJobTask
     /// </summary>
     public int FragmentationLevel2 { get; set; }
 
-
-    /// <inheritdoc />
+    /// <summary>
+    /// Get the factory for the task's executer class
+    /// </summary>
+    /// <returns>Task executer factory</returns>
     public override ITaskExecuterFactory GetFactory()
     {
         return new SqlMaintenanceExecuterFactory();
     }
-
 }

@@ -7,17 +7,8 @@ namespace JobExecuter.Base;
 /// <summary>
 /// Task to be done in a <see cref="IJob"/>
 /// </summary>
-public class BaseJobTask : IJobTask
+public abstract class BaseJobTask : IJobTask
 {
-    /// <summary>
-    /// default ctor
-    /// </summary>
-    public BaseJobTask()
-    {
-        Timeout = 30;
-    }
-
-
     /// <summary>
     /// Name of the job
     /// </summary>
@@ -36,9 +27,12 @@ public class BaseJobTask : IJobTask
     /// <summary>
     /// Timeout in seconds the job will be terminated after start
     /// </summary>
-    public int Timeout { get; set; }
+    public int Timeout { get; set; } = 30;
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Get the factory for the task's executer class
+    /// </summary>
+    /// <returns>Task executer factory</returns>
     public virtual ITaskExecuterFactory GetFactory()
     {
         throw new System.NotImplementedException();

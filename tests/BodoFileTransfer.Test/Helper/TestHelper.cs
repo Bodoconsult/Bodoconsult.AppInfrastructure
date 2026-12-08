@@ -161,16 +161,6 @@ internal class TestHelper
         Debug.Print(msg);
     }
 
-    public static FolderHandlerConfig GetDefaultConfig()
-    {
-        return new(Globals.Instance)
-        {
-            NumberSchema = "000000",
-            SignatureFileExtensions = ".ads;.cms",
-            SentDateFilter = DateTime.Now.AddDays(-70)
-        };
-    }
-
     /// <summary>
     /// Get a new document with a near-random name
     /// </summary>
