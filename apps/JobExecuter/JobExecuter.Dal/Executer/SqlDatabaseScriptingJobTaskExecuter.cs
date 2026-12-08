@@ -1,10 +1,16 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using DocumentFormat.OpenXml.Wordprocessing;
 using JobExecuter.Base;
 using JobExecuter.Base.Interfaces;
 using JobExecuter.Dal.Model;
+using Microsoft.Data.SqlClient;
+using Microsoft.SqlServer.Management.Common;
 using Microsoft.SqlServer.Management.Smo;
 using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text;
 
 namespace JobExecuter.Dal.Executer;
 
@@ -27,31 +33,35 @@ internal class SqlDatabaseScriptingExecuter : BaseExecuter
 
         //try
         //{
-            var server = new Server(_jobTask.Server)
-            {
-                ConnectionContext =
+        var server = new Server(_jobTask.Server)
+        {
+            ConnectionContext =
                 {
                     LoginSecure = true
                 }
-            };
-            server.ConnectionContext.Connect();
+        };
+        server.ConnectionContext.Connect();
 
-            foreach (var database in _jobTask.Databases)
-            {
-                SetStatus("Start scripting run for database {1} on server '{0}'...", _jobTask.Server, database);
+        foreach (var database in _jobTask.Databases)
+        {
+            SetStatus("Start scripting run for database {1} on server '{0}'...", _jobTask.Server, database);
 
-                var scripter = new Scripter(server);
-                var urn = server.Databases[database];
-                var scriptCollection = scripter.Script(new[] { urn.Urn });
-                foreach (var script in scriptCollection)
-                {
-                    Debug.Print(script);
-                }
+            var outputFile = Path.Combine(_jobTask.TargetFolder, $"{database}.sql");
 
-                SetStatus("Scripting run for database {1} on server '{0}' done with {2} error(s)!", _jobTask.Server, database, Errors.Count);
-            }
 
-            server.ConnectionContext.Disconnect();
+            var scripter = new SqlScripter(server.Databases[database], outputFile);
+            scripter.CreateServerScript(server);
+            scripter.CreateDatabaseScript();
+            scripter.CreateTablesScript();
+            scripter.CreateViewsScript();
+            scripter.CreateStoredProceduresScript();
+            scripter.Dispose();
+
+            SetStatus("Scripting run for database {1} on server '{0}' done with {2} error(s)!", _jobTask.Server,
+                database, Errors.Count);
+        }
+
+        server.ConnectionContext.Disconnect();
         //}
         //catch (Exception ex)
         //{
