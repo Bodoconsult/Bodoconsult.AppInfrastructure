@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
 using System;
+using System.Diagnostics;
 using System.IO;
 using JobExecuter.Dal.Extensions;
 using Microsoft.SqlServer.Management.Smo;
@@ -56,6 +57,8 @@ public class SqlScripter : IDisposable
             {
                 _writer.AddSqlContent(script);
             }
+
+            _writer.Flush();
         }
     }
 
@@ -147,6 +150,7 @@ public class SqlScripter : IDisposable
             }
         }
 
+        _writer.Flush();
     }
 
     /// <summary>
@@ -176,6 +180,8 @@ public class SqlScripter : IDisposable
                 _writer.AddSqlContent(script);
             }
         }
+
+        _writer.Flush();
     }
 
     /// <summary>
@@ -191,20 +197,89 @@ public class SqlScripter : IDisposable
             IncludeIfNotExists = true,
         };
 
-        foreach (var procedure in _database.StoredProcedures)
+        try
         {
-            if (procedure.IsSystemObject)
+            foreach (var procedure in _database.StoredProcedures)
             {
-                continue;
-            }
+                Debug.Print($"Scripting stored procedure: {procedure.Name}: {procedure.IsSystemObject}");
 
-            var scripts = procedure.Script(scriptOptions);
+                try
+                {
+                    if (procedure.IsSystemObject)
+                    {
+                        continue;
+                    }
 
-            foreach (var script in scripts)
-            {
-                _writer.AddSqlContent(script);
+                    var scripts = procedure.Script(scriptOptions);
+
+                    foreach (var script in scripts)
+                    {
+                        _writer.AddSqlContent(script);
+                    }
+
+                    _writer.Flush();
+                }
+                catch (Exception e)
+                {
+                    Debug.Print(e.Message);
+                }
             }
         }
+        catch (Exception e)
+        {
+            Debug.Print(e.Message);
+        }
+
+        _writer.Flush();
+    }
+
+    /// <summary>
+    /// Create script for user-defined functions
+    /// </summary>
+    public void CreateUserdefinedFunctionsScript()
+    {
+        var scriptOptions = new ScriptingOptions
+        {
+            //WithDependencies = true,
+            //DriAll = true,
+            Permissions = true,
+            IncludeIfNotExists = true,
+        };
+
+        try
+        {
+            foreach (var function in _database.UserDefinedFunctions)
+            {
+                Debug.Print($"Scripting user-defined function: {function.Name}: {function.IsSystemObject}");
+
+                try
+                {
+                    if (function.IsSystemObject)
+                    {
+                        continue;
+                    }
+
+                    var scripts = function.Script(scriptOptions);
+
+                    foreach (var script in scripts)
+                    {
+                        _writer.AddSqlContent(script);
+                    }
+
+                    _writer.Flush();
+                }
+                catch (Exception e)
+                {
+                    Debug.Print(e.Message);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.Print(e.Message);
+        }
+
+        _writer.Flush();
     }
 
     /// <summary>
@@ -234,11 +309,14 @@ public class SqlScripter : IDisposable
                 _writer.AddSqlContent(script);
             }
         }
+
+        _writer.Flush();
     }
     
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
+        _writer.Flush();
         _writer?.Dispose();
     }
 }

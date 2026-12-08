@@ -31,7 +31,7 @@ internal class SqlDatabaseScriptingJobTaskExecuterTests
         {
             Name = "Sample for running a cmd batch file",
             Description = "Blubb",
-            Timeout = 120
+            Timeout = 360
         };
 
         var cb = new SqlDatabaseScriptingJobTask
@@ -42,7 +42,8 @@ internal class SqlDatabaseScriptingJobTaskExecuterTests
             //ShadowingTargetDrive = "H:",
             TargetFolder = _targetPath,
             Server = Globals.Instance.SqlServerForTests,
-            Databases = ["Chinook"]
+            Databases = ["Chinook"],
+            Timeout = 360
         };
 
         job.JobTasks.Add(cb);

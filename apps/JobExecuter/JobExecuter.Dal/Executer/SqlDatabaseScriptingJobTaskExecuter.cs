@@ -48,13 +48,13 @@ internal class SqlDatabaseScriptingExecuter : BaseExecuter
 
             var outputFile = Path.Combine(_jobTask.TargetFolder, $"{database}.sql");
 
-
             var scripter = new SqlScripter(server.Databases[database], outputFile);
             scripter.CreateServerScript(server);
             scripter.CreateDatabaseScript();
             scripter.CreateTablesScript();
             scripter.CreateViewsScript();
             scripter.CreateStoredProceduresScript();
+            scripter.CreateUserdefinedFunctionsScript();
             scripter.Dispose();
 
             SetStatus("Scripting run for database {1} on server '{0}' done with {2} error(s)!", _jobTask.Server,

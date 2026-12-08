@@ -865,6 +865,47 @@
             </summary>
             <param name="jobTask">job task to run</param>
         </member>
+        <member name="T:JobExecuter.Dal.Executer.SqlScripter">
+            <summary>
+            Scripts a database, its tables, views, stored procedures, roles and users   
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.#ctor(Microsoft.SqlServer.Management.Smo.Database,System.String)">
+            <summary>
+            Default ctor
+            </summary>
+            <param name="database">Current database</param>
+            <param name="outputFile">Current output filename</param>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateServerScript(Microsoft.SqlServer.Management.Smo.Server)">
+            <summary>
+            Create server logins
+            </summary>
+            <param name="server">Current server instance</param>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateDatabaseScript">
+            <summary>
+            Create script for database, roles and users
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateTablesScript">
+            <summary>
+            Create script for tables and their dependencies
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateStoredProceduresScript">
+            <summary>
+            Create script for stored procedures
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateViewsScript">
+            <summary>
+            Create scripts for views
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.Dispose">
+            <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+        </member>
         <member name="T:JobExecuter.Dal.Executer.TaskSchedulerDocuExecuter">
             <inheritdoc />
             <summary>
