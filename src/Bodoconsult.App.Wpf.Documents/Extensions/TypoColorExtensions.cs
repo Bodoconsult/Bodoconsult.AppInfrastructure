@@ -10,13 +10,16 @@ namespace Bodoconsult.App.Wpf.Documents.Extensions;
 /// </summary>
 public static class TypoColorExtensions
 {
-    /// <summary>
-    /// Convert <see cref="TypoColor"/> to <see cref="Color"/>
-    /// </summary>
     /// <param name="color">Typo color</param>
-    /// <returns>Returns WPF color</returns>
-    public static Color ToWpfColor(this TypoColor color)
+    extension(TypoColor color)
     {
-        return Color.FromArgb(color.A, color.R, color.G, color.B);
+        /// <summary>
+        /// Convert <see cref="TypoColor"/> to <see cref="Color"/>
+        /// </summary>
+        /// <returns>Returns WPF color</returns>
+        public Color ToWpfColor()
+        {
+            return Color.FromArgb(color.A, color.R, color.G, color.B);
+        }
     }
 }

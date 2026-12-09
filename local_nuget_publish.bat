@@ -36,9 +36,16 @@ dotnet nuget push packages\Bodoconsult.Drawing.%version%.nupkg --source \\BCGS03
 
 dotnet nuget push packages\Bodoconsult.Drawing.SkiaSharp.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
 
-dotnet nuget push packages\Bodoconsult.App.Wpf.Charting.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
+dotnet nuget push packages\Bodoconsult.Charting.Base.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
 
+dotnet nuget push packages\Bodoconsult.Charting.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
 
+dotnet nuget push packages\Bodoconsult.Test.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
 
+dotnet nuget push packages\Bodoconsult.App.Wpf.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
+
+dotnet nuget push packages\Bodoconsult.App.Wpf.Documents.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
+
+REM dotnet nuget push packages\Bodoconsult.App.Wpf.Charting.%version%.nupkg --source \\BCGS03DS\Data$\Projekte\Packages
 
 pause

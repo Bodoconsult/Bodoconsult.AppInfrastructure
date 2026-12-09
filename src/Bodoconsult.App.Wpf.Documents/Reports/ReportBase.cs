@@ -7,6 +7,7 @@ using System.Windows.Documents;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Delegates;
 using Bodoconsult.App.Wpf.Documents.General;
+using Bodoconsult.App.Wpf.Documents.Interfaces;
 using Bodoconsult.App.Wpf.Documents.Services;
 using PropertyChanged;
 

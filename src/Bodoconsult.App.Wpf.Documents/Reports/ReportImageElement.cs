@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
 using System.IO;
+using Bodoconsult.App.Wpf.Documents.Interfaces;
 using Bodoconsult.App.Wpf.Documents.Services;
 using PropertyChanged;
 // Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.

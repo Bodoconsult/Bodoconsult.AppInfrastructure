@@ -2,7 +2,7 @@
 
 using Bodoconsult.App.Wpf.Documents.Services;
 
-namespace Bodoconsult.App.Wpf.Documents.Reports;
+namespace Bodoconsult.App.Wpf.Documents.Interfaces;
 
 /// <summary>
 /// Interface for WPF report elements, which must have a RenderIt() method at least
