@@ -334,7 +334,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to local file only\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Backup database to local file only\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": null
 		},
 		{
@@ -729,7 +729,7 @@
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlBackupSingleDatabaseJobTask",
-			"Content2": "            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008.\r\n            ",
+			"Content2": "            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008\r\n            ",
 			"ClassName": null
 		},
 		{
@@ -751,6 +751,13 @@
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlComplianceSingleDatabaseJobTask",
 			"Content2": "            Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer \r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "SqlDatabaseScriptingJobTask",
+			"Content2": "            Task to take a full script of the requested databases on a Microsoft® SqlServer\r\n            ",
 			"ClassName": null
 		},
 		{
@@ -1006,7 +1013,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for BackupBatchJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.BackupBatchJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.BackupBatchJobTask, JobExecuter.Dal\",\r\n\t\t\t\"ShadowingSourceDrive\": \"C:\",\r\n\t\t\t\"ShadowingTargetDrive\": \"H:\",\r\n\t\t\t\"Command\": null,\r\n\t\t\t\"Weeks\": 5,\r\n\t\t\t\"GetAliveFolder\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\\",\r\n\t\t\t\"Days\": 14,\r\n\t\t\t\"DaysOffset\": 0,\r\n\t\t\t\"BackupTargets\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"$type\": \"Bodoconsult.App.Backup.BackupTargetSettings, Bodoconsult.App\",\r\n\t\t\t\t\t\"Command\": \"robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /B /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy\",\r\n\t\t\t\t\t\"Source\": \"d:\\\\tmp\\\\FolderBackup1\",\r\n\t\t\t\t\t\"Target\": \"d:\\\\tmp\\\\FolderBackup2\\\\\",\r\n\t\t\t\t\t\"Logfile\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\logfile.log\",\r\n\t\t\t\t\t\"ExcludeDirs\": null,\r\n\t\t\t\t\t\"BackupMode\": \"Simple\",\r\n\t\t\t\t\t\"Thread\": 1,\r\n\t\t\t\t\t\"Count\": 5,\r\n\t\t\t\t\t\"DaysOffset\": 0,\r\n\t\t\t\t\t\"Errors\": null,\r\n\t\t\t\t\t\"StatusChanged\": null\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"SummaryFile\": null,\r\n\t\t\t\"Errors\": null,\r\n\t\t\t\"StatusChanged\": null,\r\n\t\t\t\"Name\": \"Backup file system\",\r\n\t\t\t\"Description\": \"Take a backup of a filesystem folder using diskshadowing if needed and keeping old backups for a certain amount of time depending on the backup mode\",\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 30\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for BackupBatchJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.BackupBatchJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.BackupBatchJobTask, JobExecuter.Dal\",\r\n\t\t\t\"ShadowingSourceDrive\": \"C:\",\r\n\t\t\t\"ShadowingTargetDrive\": \"H:\",\r\n\t\t\t\"Command\": null,\r\n\t\t\t\"Weeks\": 5,\r\n\t\t\t\"GetAliveFolder\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\\",\r\n\t\t\t\"Days\": 14,\r\n\t\t\t\"DaysOffset\": 0,\r\n\t\t\t\"BackupTargets\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"$type\": \"Bodoconsult.App.Backup.BackupTargetSettings, Bodoconsult.App\",\r\n\t\t\t\t\t\"Command\": \"robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy\",\r\n\t\t\t\t\t\"Source\": \"d:\\\\tmp\\\\FolderBackup1\",\r\n\t\t\t\t\t\"Target\": \"d:\\\\tmp\\\\FolderBackup2\\\\\",\r\n\t\t\t\t\t\"Logfile\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\logfile.log\",\r\n\t\t\t\t\t\"ExcludeDirs\": null,\r\n\t\t\t\t\t\"BackupMode\": \"Simple\",\r\n\t\t\t\t\t\"Thread\": 1,\r\n\t\t\t\t\t\"Count\": 5,\r\n\t\t\t\t\t\"DaysOffset\": 0,\r\n\t\t\t\t\t\"Errors\": null,\r\n\t\t\t\t\t\"StatusChanged\": null\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"SummaryFile\": null,\r\n\t\t\t\"Name\": \"Backup file system\",\r\n\t\t\t\"Description\": \"Take a backup of a filesystem folder using diskshadowing if needed and keeping old backups for a certain amount of time depending on the backup mode\",\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 30\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2082,7 +2089,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupAllDatabasesJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"??server??_??database??.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Local backup of all databases on a SqlServer instance\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Network share backup of all databases on a SqlServer instance\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupAllDatabasesJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"??server??_??database??.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Local backup of all databases on a SqlServer instance\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Network share backup of all databases on a SqlServer instance\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2182,7 +2189,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupLogSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupLogSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2194,7 +2201,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008.\r\n            ",
+			"Content": "\r\n            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008\r\n            ",
 			"ClassName": null
 		},
 		{
@@ -2282,7 +2289,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to local file only\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBackupSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": null,\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": false,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Backup database to local file only\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"LocalTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\",\r\n\t\t\t\"NetworkTarget\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\network\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"RemoveLocalBackup\": true,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Backup database to a network path\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2368,7 +2375,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBatchJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBatchJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBatchJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"BatchContent\": null,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Run a SQL batch file\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBatchJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"FileName\": null,\r\n\t\t\t\"BatchContent\": \"exec spTest 1\\r\\nGO\\r\\nexec spTest 2\\r\\nGO\\r\\nexec spTest 3\",\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Run SQL batch directly from string\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlBatchJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBatchJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBatchJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"FileName\": \"testbackup.bak\",\r\n\t\t\t\"BatchContent\": null,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Run a SQL batch file\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlBatchJobTask, JobExecuter.Dal\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"FileName\": null,\r\n\t\t\t\"BatchContent\": \"exec spTest 1\\r\\nGO\\r\\nexec spTest 2\\r\\nGO\\r\\nexec spTest 3\",\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Run SQL batch directly from string\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2468,7 +2475,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlComplianceAllDatabasesJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": \"info@bodoconsult.de\",\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\ServerXY_DatabaseComplianceReport.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": null,\r\n\t\t\t\"Name\": \"Create compliance information for all databases on a SqlServer with exception of databases Master, Msdb, Model and TempDb\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlComplianceAllDatabasesJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": \"info@bodoconsult.de\",\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\ServerXY_DatabaseComplianceReport.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": null,\r\n\t\t\t\"Name\": \"Create compliance information for all databases on a SqlServer with exception of databases Master, Msdb, Model and TempDb\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2569,7 +2576,86 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlComplianceSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"DatabaseName\": \"DatabaseXY\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": \"info@bodoconsult.de\",\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\ServerXY_DatabaseXY_ComplianceReport.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": null,\r\n\t\t\t\"Name\": \"Create compliance information for a single database\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlComplianceSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"DatabaseName\": \"DatabaseXY\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": \"info@bodoconsult.de\",\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\ServerXY_DatabaseXY_ComplianceReport.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": null,\r\n\t\t\t\"Name\": \"Create compliance information for a single database\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"ClassName": "prettyprint linenums lang-json"
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "H2",
+			"Content": "SqlDatabaseScriptingJobTask",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "P",
+			"Content": "\r\n            Task to take a full script of the requested databases on a Microsoft® SqlServer\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "P",
+			"Content": "Uses SMO to script the requested databases",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "H3",
+			"Content": "Properties",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "Databases",
+			"Content2": "            List with all databases to script\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "Description",
+			"Content2": "            Description of the job used for documentation\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "ErrorMailReceiver",
+			"Content2": "            Mail addresses separarted with semicolon to send an error mail to\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "Name",
+			"Content2": "            Name of the job\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "Server",
+			"Content2": "            server name or server and instance name of a database server\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "TargetFolder",
+			"Content2": "            Target folder to store the SQL script of the databases in\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
+			"LogicalType": "DefinitionListLine",
+			"Content": "Timeout",
+			"Content2": "            Timeout in seconds the job will be terminated after start\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "Code",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlDatabaseScriptingJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Databases\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"$type\": \"JobExecuter.Dal.Model.DatabaseInfo, JobExecuter.Dal\",\r\n\t\t\t\t\t\"Name\": \"Chinook\",\r\n\t\t\t\t\t\"TablesToScript\": [\r\n\t\t\t\t\t\t\"Album\",\r\n\t\t\t\t\t\t\"Artist\"\r\n\t\t\t\t\t]\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"TargetFolder\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\scripts\",\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Create a SQL script for databases\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 30\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2675,7 +2761,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlDocuAllDatabasesJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": null,\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\testbackup.bak.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\testbackup.bak.json\",\r\n\t\t\t\"Name\": \"Create a documentation for all databases on a SqlServer with exception of databases Master, Msdb, Model and TempDb\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlDocuAllDatabasesJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": null,\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\testbackup.bak.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\testbackup.bak.json\",\r\n\t\t\t\"Name\": \"Create a documentation for all databases on a SqlServer with exception of databases Master, Msdb, Model and TempDb\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2788,7 +2874,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlDocuSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": null,\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\database_docu.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\database_docu.json\",\r\n\t\t\t\"Name\": \"Create a documentation for a single database\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlDocuSingleDatabaseJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask, JobExecuter.Dal\",\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"DatabaseName\": \"master\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"MailTo\": null,\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\database_docu.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\database_docu.json\",\r\n\t\t\t\"Name\": \"Create a documentation for a single database\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 60\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -2902,7 +2988,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "Code",
-			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlMaintenanceJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlMaintenanceJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlMaintenanceJobTask, JobExecuter.Dal\",\r\n\t\t\t\"MailTo\": \"test@test123.de\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\Maintenance.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": null,\r\n\t\t\t\"FragmentationLevel1\": 5,\r\n\t\t\t\"FragmentationLevel2\": 30,\r\n\t\t\t\"Server\": \"(localdb)\\\\MSSQLLocalDB\",\r\n\t\t\t\"Name\": \"Runs a maintenance job on a SqlServer instance\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 600\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
+			"Content": "{\r\n\t\"$type\": \"JobExecuter.Dal.Model.Job, JobExecuter.Dal\",\r\n\t\"Name\": \"Sample job for SqlMaintenanceJobTask\",\r\n\t\"Description\": \"This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlMaintenanceJobTask\",\r\n\t\"ErrorMailReceiver\": \"errorreceiver1@test.xxx;errorreceiver2@test.xxx\",\r\n\t\"SummaryMailReceiver\": \"summaryreceiver1@test.xxx;summaryreceiver2@test.xxx\",\r\n\t\"JobTasks\": [\r\n\t\t{\r\n\t\t\t\"$type\": \"JobExecuter.Dal.Model.SqlMaintenanceJobTask, JobExecuter.Dal\",\r\n\t\t\t\"MailTo\": \"test@test123.de\",\r\n\t\t\t\"Title\": null,\r\n\t\t\t\"HtmlTargetFileName\": \"C:\\\\Users\\\\rleisner\\\\AppData\\\\Local\\\\Temp\\\\JobExecuter\\\\Maintenance.htm\",\r\n\t\t\t\"PdfTargetFileName\": null,\r\n\t\t\t\"JsonTargetFileName\": null,\r\n\t\t\t\"FragmentationLevel1\": 5,\r\n\t\t\t\"FragmentationLevel2\": 30,\r\n\t\t\t\"Server\": \"BCGC15PV\\\\SQLEXPRESS\",\r\n\t\t\t\"Name\": \"Runs a maintenance job on a SqlServer instance\",\r\n\t\t\t\"Description\": null,\r\n\t\t\t\"ErrorMailReceiver\": null,\r\n\t\t\t\"Timeout\": 600\r\n\t\t}\r\n\t],\r\n\t\"Timeout\": 500,\r\n\t\"WriteToEventLog\": true\r\n}",
 			"ClassName": "prettyprint linenums lang-json"
 		},
 		{
@@ -3117,7 +3203,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Date this documentation was created: 03.12.2026 09:23",
+			"Content": "Date this documentation was created: 09.12.2026 08:09",
 			"ClassName": null
 		},
 		{

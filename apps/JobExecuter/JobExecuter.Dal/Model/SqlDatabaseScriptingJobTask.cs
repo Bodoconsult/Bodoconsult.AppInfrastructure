@@ -18,7 +18,7 @@ public sealed class SqlDatabaseScriptingJobTask : SqlBaseJobTask
     /// <summary>
     /// List with all databases to script
     /// </summary>
-    public List<string> Databases { get; set; } = [];
+    public List<DatabaseInfo> Databases { get; set; } = [];
 
     /// <summary>
     /// Target folder to store the SQL script of the databases in

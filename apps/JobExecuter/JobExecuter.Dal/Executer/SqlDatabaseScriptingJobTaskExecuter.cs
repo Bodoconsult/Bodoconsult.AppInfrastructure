@@ -37,28 +37,30 @@ internal class SqlDatabaseScriptingExecuter : BaseExecuter
         {
             ConnectionContext =
                 {
-                    LoginSecure = true
+                    LoginSecure = true,
+                    
                 }
         };
+
         server.ConnectionContext.Connect();
 
         foreach (var database in _jobTask.Databases)
         {
-            SetStatus("Start scripting run for database {1} on server '{0}'...", _jobTask.Server, database);
+            SetStatus("Start scripting run for database {1} on server '{0}'...", _jobTask.Server, database.Name);
 
-            var outputFile = Path.Combine(_jobTask.TargetFolder, $"{database}.sql");
-
-            var scripter = new SqlScripter(server.Databases[database], outputFile);
-            scripter.CreateServerScript(server);
+            var scripter = new SqlScripter(server.Databases[database.Name], database.Name, _jobTask.TargetFolder);
+            scripter.SetStatusDelegate = SetStatus;
+            //scripter.CreateServerScript(server);
             scripter.CreateDatabaseScript();
             scripter.CreateTablesScript();
             scripter.CreateViewsScript();
             scripter.CreateStoredProceduresScript();
-            scripter.CreateUserdefinedFunctionsScript();
+            scripter.CreateUserDefinedFunctionsScript();
+            scripter.CreateScriptForTableContent(database.TablesToScript);
             scripter.Dispose();
 
             SetStatus("Scripting run for database {1} on server '{0}' done with {2} error(s)!", _jobTask.Server,
-                database, Errors.Count);
+                database.Name, Errors.Count);
         }
 
         server.ConnectionContext.Disconnect();

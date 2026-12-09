@@ -13,76 +13,77 @@ namespace Bodoconsult.App.Logging;
 /// </summary>
 public static class AppLoggerExtensions
 {
-    /// <summary>
-    /// Add a default logger
-    /// </summary>
     /// <param name="serviceCollection">Current service collection</param>
-    /// <param name="loggingConfig">Current logger configuration</param>
-
-    public static void AddDefaultLogger(this IServiceCollection serviceCollection, LoggingConfig loggingConfig)
+    extension(IServiceCollection serviceCollection)
     {
-        serviceCollection.AddLogging(builder =>
-            {
-                // Clear all default providers
-                builder.ClearProviders();
-
-                // Add minimum log level from config
-                builder.SetMinimumLevel(loggingConfig.MinimumLogLevel);
-
-                // Add filters from config
-                foreach (var filter in loggingConfig.Filters)
+        /// <summary>
+        /// Add a default logger
+        /// </summary>
+        /// <param name="loggingConfig">Current logger configuration</param>
+        public void AddDefaultLogger(LoggingConfig loggingConfig)
+        {
+            serviceCollection.AddLogging(builder =>
                 {
-                    var key = string.Equals(filter.Key, "DEFAULT", StringComparison.OrdinalIgnoreCase) ? null : filter.Key;
-                    builder.AddFilter(key, filter.Value);
-                }
+                    // Clear all default providers
+                    builder.ClearProviders();
 
-                // Add the providers found activated in appsettings.json
-                foreach (var c in loggingConfig.LoggerProviderConfigurators.Where(x => x.Section != null))
-                {
-                    c.AddServices(builder, loggingConfig);
-                }
-            }
-        );
-    }
+                    // Add minimum log level from config
+                    builder.SetMinimumLevel(loggingConfig.MinimumLogLevel);
 
-    /// <summary>
-    /// Add a default logger
-    /// </summary>
-    /// <param name="serviceCollection">Current service collection</param>
-    /// <param name="loggingConfig">Current logger configuration</param>
-    /// <param name="monitorLogFilename">Current monitor log filename</param>
-    public static void AddMonitorLogger(this IServiceCollection serviceCollection, LoggingConfig loggingConfig, string monitorLogFilename)
-    {
-        serviceCollection.AddLogging(builder =>
-            {
-                // Clear all default providers
-                builder.ClearProviders();
-
-                // Add minimum log level from config
-                builder.SetMinimumLevel(loggingConfig.MinimumLogLevel);
-
-                // Add filters from config
-                foreach (var filter in loggingConfig.Filters)
-                {
-                    var key = string.Equals(filter.Key, "DEFAULT", StringComparison.OrdinalIgnoreCase) ? null : filter.Key;
-                    builder.AddFilter(key, filter.Value);
-                }
-
-                // Add the providers found activated in appsettings.json without Log4Net
-                foreach (var c in loggingConfig.LoggerProviderConfigurators.Where(x => x.Section != null))
-                {
-                    if (c is Log4NetLoggingProviderConfigurator)
+                    // Add filters from config
+                    foreach (var filter in loggingConfig.Filters)
                     {
-                        continue;
+                        var key = string.Equals(filter.Key, "DEFAULT", StringComparison.OrdinalIgnoreCase) ? null : filter.Key;
+                        builder.AddFilter(key, filter.Value);
                     }
-                    c.AddServices(builder, loggingConfig);
-                }
 
-                // Now add monitor logger
-                var mon = new Log4NetMonitorProvider(monitorLogFilename);
-                builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<ILoggerProvider>(mon));
-            }
-        );
+                    // Add the providers found activated in appsettings.json
+                    foreach (var c in loggingConfig.LoggerProviderConfigurators.Where(x => x.Section != null))
+                    {
+                        c.AddServices(builder, loggingConfig);
+                    }
+                }
+            );
+        }
+
+        /// <summary>
+        /// Add a default logger
+        /// </summary>
+        /// <param name="loggingConfig">Current logger configuration</param>
+        /// <param name="monitorLogFilename">Current monitor log filename</param>
+        public void AddMonitorLogger(LoggingConfig loggingConfig, string monitorLogFilename)
+        {
+            serviceCollection.AddLogging(builder =>
+                {
+                    // Clear all default providers
+                    builder.ClearProviders();
+
+                    // Add minimum log level from config
+                    builder.SetMinimumLevel(loggingConfig.MinimumLogLevel);
+
+                    // Add filters from config
+                    foreach (var filter in loggingConfig.Filters)
+                    {
+                        var key = string.Equals(filter.Key, "DEFAULT", StringComparison.OrdinalIgnoreCase) ? null : filter.Key;
+                        builder.AddFilter(key, filter.Value);
+                    }
+
+                    // Add the providers found activated in appsettings.json without Log4Net
+                    foreach (var c in loggingConfig.LoggerProviderConfigurators.Where(x => x.Section != null))
+                    {
+                        if (c is Log4NetLoggingProviderConfigurator)
+                        {
+                            continue;
+                        }
+                        c.AddServices(builder, loggingConfig);
+                    }
+
+                    // Now add monitor logger
+                    var mon = new Log4NetMonitorProvider(monitorLogFilename);
+                    builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<ILoggerProvider>(mon));
+                }
+            );
+        }
     }
 
     /// <summary>

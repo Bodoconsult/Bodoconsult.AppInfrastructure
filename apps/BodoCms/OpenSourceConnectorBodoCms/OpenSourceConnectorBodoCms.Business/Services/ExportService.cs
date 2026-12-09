@@ -23,17 +23,17 @@ public class ExportService : IExportService
     /// <summary>
     ///  Categories. Public only for unit testing
     /// </summary>
-    public readonly List<string> Categories = new();
+    public readonly List<string> Categories = [];
 
     /// <summary>
     ///  Packages. Public only for unit testing
     /// </summary>
-    public readonly Dictionary<string, FolderData> Packages = new();
+    public readonly Dictionary<string, FolderData> Packages = [];
 
     /// <summary>
     ///  Categories with packages. Public only for unit testing
     /// </summary>
-    public readonly Dictionary<string, List<string>> CategoriePackages = new();
+    public readonly Dictionary<string, List<string>> CategoriePackages = [];
 
     /// <summary>
     /// Default ctor
@@ -73,7 +73,7 @@ public class ExportService : IExportService
     /// </summary>
     public void PrepareData()
     {
-        Categories.AddRange(_globals.Categories.OrderBy(x => x)); 
+        Categories.AddRange(_globals.Categories.OrderBy(x => x, StringComparer.Ordinal)); 
 
         foreach (var folder in Folders)
         {
@@ -163,6 +163,11 @@ public class ExportService : IExportService
 
         var fileUrl = TextHelper.GetTextResource("FileUrl");
 
+        ArgumentNullException.ThrowIfNull(flyoutItem);
+        ArgumentNullException.ThrowIfNull(html);
+        ArgumentNullException.ThrowIfNull(flyoutGroup);
+        ArgumentException.ThrowIfNullOrEmpty(fileUrl);
+
         for (var index = 0; index < Categories.Count; index++)
         {
             var category = Categories[index];
@@ -175,8 +180,7 @@ public class ExportService : IExportService
 
             foreach (var package in packages)
             {
-                content.AppendLine(fileUrl.Replace("{0}", package)
-                    .Replace("{1}", package.Replace(".", "_")));
+                content.AppendLine(fileUrl.Replace("{0}", package).Replace("{1}", package.Replace(".", "_")));
             }
 
             s.AppendLine(flyoutItem.Replace("{0}", content.ToString())

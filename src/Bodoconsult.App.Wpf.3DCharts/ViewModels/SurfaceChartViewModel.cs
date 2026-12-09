@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Bodoconsult.App.Wpf.Charting.Charts;
+using Bodoconsult.App.Wpf.Helpers;
 using Bodoconsult.App.Wpf.Models;
 using Bodoconsult.App.Wpf.ViewModels;
 
@@ -12,7 +13,7 @@ namespace Bodoconsult.App.Wpf.Charting.ViewModels;
 /// <summary>
 /// MVVM view model
 /// </summary>
-public class SurfaceChartViewModel : ViewModelBase
+public partial class SurfaceChartViewModel : ViewModelBase
 {
 
     private BaseSurfaceChart? _chart;
@@ -42,15 +43,15 @@ public class SurfaceChartViewModel : ViewModelBase
     //    }
     //}
 
-    private void SizeChanged()
-    {
-        AddChart();
-    }
+    //private void SizeChanged()
+    //{
+    //    AddChart();
+    //}
 
-    private void SizeChanged(bool notUsed)
-    {
-        AddChart();
-    }
+    //private void SizeChanged(bool notUsed)
+    //{
+    //    AddChart();
+    //}
 
     /// <summary>
     /// Viisbility changed
@@ -60,23 +61,24 @@ public class SurfaceChartViewModel : ViewModelBase
     /// <summary>
     /// The image source for the _chart
     /// </summary>
-    public ImageSource ChartImageSource { get; set; }
+    public ImageSource? ChartImageSource { get; set; }
 
     /// <summary>
     /// The canvas the surface _chart is drawn in
     /// </summary>
-    public Canvas ChartCanvas { get; set; }
+    public Canvas? ChartCanvas { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
     public void AddChart()
     {
-
         if (_chart == null)
         {
             return;
         }
+
+        ArgumentNullException.ThrowIfNull(ChartCanvas);
 
         _chart.DrawToCanvas(ChartCanvas);
 
@@ -104,7 +106,7 @@ public class SurfaceChartViewModel : ViewModelBase
     /// </summary>
     public void PrintChart(string message)
     {
-        //WpfUtility.PrintVisual(ChartCanvas, message);
+        WpfHelper.PrintVisual(ChartCanvas, message);
     }
 
     /// <summary>

@@ -478,7 +478,11 @@ public class CreateSamplesAndDocumentationTests
             Server = Globals.Instance.SqlServerForTests,
             Name = "Create a SQL script for databases",
             TargetFolder = Path.Combine(localPath, "scripts"),
-            Databases = ["Chinook"]
+            Databases = [new DatabaseInfo
+            {
+                Name = "Chinook",
+                TablesToScript = ["Album", "Artist"]
+            }],
         };
 
         job.JobTasks.Add(sds);

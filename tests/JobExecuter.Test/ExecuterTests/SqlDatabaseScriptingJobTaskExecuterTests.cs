@@ -41,10 +41,29 @@ internal class SqlDatabaseScriptingJobTaskExecuterTests
             //ShadowingSourceDrive = "C:",
             //ShadowingTargetDrive = "H:",
             TargetFolder = _targetPath,
-            Server = Globals.Instance.SqlServerForTests,
-            Databases = ["Chinook"],
+            Server = "BCGS03DS", //Globals.Instance.SqlServerForTests,
+            Databases = [
+                new DatabaseInfo
+                {
+                    Name = "Chinook",
+                    TablesToScript = ["Album", "Artist"]
+                }
+            //    ,
+            //    new DatabaseInfo
+            //{
+            //    Name = "VermoegenDb_Bodo",
+            //    TablesToScript = ["Settings"]
+            //}
+                    ],
             Timeout = 360
         };
+
+
+        //[new DatabaseInfo
+        //{
+        //    Name = "Chinook",
+        //    TablesToScript = ["Album", "Artist"]
+        //}],
 
         job.JobTasks.Add(cb);
 

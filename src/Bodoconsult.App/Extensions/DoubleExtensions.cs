@@ -10,26 +10,28 @@ namespace Bodoconsult.App.Extensions;
 /// </summary>
 public static class DoubleExtensions
 {
-    /// <summary>
-    /// Double value as SQL string
-    /// </summary>
     /// <param name="value">Bool value to format as SQL</param>
-    /// <param name="formatString">Format string. Default 0</param>
-    /// <returns>Value as SQL string formatted</returns>
-    public static string AsSqlString(this double value, string formatString = "0")
+    extension(double value)
     {
-        return value.ToString(formatString, CultureInfo.InvariantCulture);
-    }
+        /// <summary>
+        /// Double value as SQL string
+        /// </summary>
+        /// <param name="formatString">Format string. Default 0</param>
+        /// <returns>Value as SQL string formatted</returns>
+        public string AsSqlString(string formatString = "0")
+        {
+            return value.ToString(formatString, CultureInfo.InvariantCulture);
+        }
 
-    /// <summary>
-    /// Convert cm to pt
-    /// </summary>
-    /// <param name="cm">cm</param>
-    /// <returns>Point pt</returns>
-    public static string FromCmToPoint(this double cm)
-    {
-        var raw = MeasurementHelper.GetPtFromCm(cm);
-        var value = Math.Ceiling(raw);
-        return value.ToString("0");
+        /// <summary>
+        /// Convert cm to pt
+        /// </summary>
+        /// <returns>Point pt</returns>
+        public string FromCmToPoint()
+        {
+            var raw = MeasurementHelper.GetPtFromCm(value);
+            var value1 = Math.Ceiling(raw);
+            return value1.ToString("0");
+        }
     }
 }

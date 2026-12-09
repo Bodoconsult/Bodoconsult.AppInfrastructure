@@ -8,7 +8,7 @@
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "master",
 			"Title": null,
 			"MailTo": null,

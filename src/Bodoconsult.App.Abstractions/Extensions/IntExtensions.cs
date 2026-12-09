@@ -52,7 +52,7 @@ public static class IntExtensions
         try
         {
             // Convert to uppercase as Chars are case-sensitive.
-            romanNumeral = romanNumeral.Replace(" ", string.Empty).ToUpper();
+            romanNumeral = romanNumeral.Replace(" ", string.Empty).ToUpperInvariant();
 
             //if (romanNumeral.Contains(' '))
             //{
@@ -61,8 +61,8 @@ public static class IntExtensions
 
             // FIRST LOOK FOR INVALID ROMAN NUMERAL CONSTRUCTIONS.
             // THIS COULD BE DONE AS FRONT-END VALIDATION RATHER THAN IN THE CLASS.
-            var notationValue = 0;
-            var secondLetterValue = 0;
+            int notationValue;
+            int secondLetterValue;
             for (var x = 0; x < romanNumeral.Length; x++)
             {
                 // Parse the Roman numeral and compare each character to the last.
@@ -141,108 +141,109 @@ public static class IntExtensions
     }
 
 
-    /// <summary>
-    /// Convert arabic integer value to roman number string. Works between 0 and 3999
-    /// </summary>
     /// <param name="inputNumber">Arabic number to convert to Roman numeral</param>
-    /// <returns>Roman numeral</returns>
-    /// <exception cref="ArgumentOutOfRangeException">Input values must be between 1 and 3999.</exception>
-    public static string ArabicToRoman(this int inputNumber)
+    extension(int inputNumber)
     {
-        var returnValue = string.Empty;
-
-        try
+        /// <summary>
+        /// Convert arabic integer value to roman number string. Works between 0 and 3999
+        /// </summary>
+        /// <returns>Roman numeral</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Input values must be between 1 and 3999.</exception>
+        public string ArabicToRoman()
         {
-            // The class currently does not process numbers over 3999.
-            if (inputNumber > 3999 || inputNumber < 1)
-            {
-                throw new ArgumentOutOfRangeException("Input values must be between 1 and 3999.", new Exception());
-            }
+            var returnValue = string.Empty;
 
-            // Start at the end of the dictionary. Sorted dictionary orders by the key so 1000 is at the end.
-            // Get Arabic number, Roman character and the subtractive level under it.
-            var dictionaryElement = DyArabicToRoman.Count - 1;
-            var arabicNumber = DyArabicToRoman.ElementAt(dictionaryElement).Key;     // Holds arabic number and "9" place under it i.e. 1000 and 900, 10 and 9
-            var romanChar = DyArabicToRoman.ElementAt(dictionaryElement).Value;
-            var arabicSubLevel = arabicNumber - (arabicNumber.ToString()[0] == '1' ? arabicNumber / 10 : arabicNumber / 5);     // Holds arabic number and "9" place under it i.e. 1000 and 900, 10 and 9
-
-            // InputNumber will be continually reduced as the Roman numeral is built.
-            while (inputNumber is > 0 and < 4000)
+            try
             {
-                if (inputNumber >= arabicNumber) // If the number remains above the current test.
+                // The class currently does not process numbers over 3999.
+                if (inputNumber > 3999 || inputNumber < 1)
                 {
-                    // If the current Roman numeral ends with three of the current Roman character,
-                    // and the current Arabic number starts with 1, remove the three characters and
-                    // add the subtractive notation (i.e. III to IV and XXXVIII to XXXIX)
-                    if (returnValue.EndsWith(new string(romanChar, 3)) && arabicNumber.ToString()[0] == '1')
-                    {
-                        returnValue = returnValue[..^3];
-                        returnValue += romanChar;
-                        returnValue += DyArabicToRoman.ElementAt(dictionaryElement + 1).Value;
-                    }
-                    else // Otherwise, just add another character.
-                    {
-                        returnValue += DyArabicToRoman.ElementAt(dictionaryElement).Value;
-                    }
-
-                    // Subtract the amount that has been added to the Roman numeral.
-                    inputNumber -= arabicNumber;
+                    throw new ArgumentOutOfRangeException("Input values must be between 1 and 3999.", new Exception());
                 }
-                else if (inputNumber >= arabicSubLevel)
-                {
-                    // If the number is less than the current level but greater than the sublevel
-                    // (i.e. less than 1000 but 900 or greater), add the appropriate letters.
 
-                    if (arabicNumber.ToString()[0] == '1')
+                // Start at the end of the dictionary. Sorted dictionary orders by the key so 1000 is at the end.
+                // Get Arabic number, Roman character and the subtractive level under it.
+                var dictionaryElement = DyArabicToRoman.Count - 1;
+                var arabicNumber = DyArabicToRoman.ElementAt(dictionaryElement).Key;     // Holds arabic number and "9" place under it i.e. 1000 and 900, 10 and 9
+                var romanChar = DyArabicToRoman.ElementAt(dictionaryElement).Value;
+                var arabicSubLevel = arabicNumber - (arabicNumber.ToString()[0] == '1' ? arabicNumber / 10 : arabicNumber / 5);     // Holds arabic number and "9" place under it i.e. 1000 and 900, 10 and 9
+
+                // InputNumber will be continually reduced as the Roman numeral is built.
+                while (inputNumber is > 0 and < 4000)
+                {
+                    if (inputNumber >= arabicNumber) // If the number remains above the current test.
                     {
-                        returnValue += DyArabicToRoman.ElementAt(dictionaryElement - 2).Value;
+                        // If the current Roman numeral ends with three of the current Roman character,
+                        // and the current Arabic number starts with 1, remove the three characters and
+                        // add the subtractive notation (i.e. III to IV and XXXVIII to XXXIX)
+                        if (returnValue.EndsWith(new string(romanChar, 3)) && arabicNumber.ToString()[0] == '1')
+                        {
+                            returnValue = returnValue[..^3];
+                            returnValue += romanChar;
+                            returnValue += DyArabicToRoman.ElementAt(dictionaryElement + 1).Value;
+                        }
+                        else // Otherwise, just add another character.
+                        {
+                            returnValue += DyArabicToRoman.ElementAt(dictionaryElement).Value;
+                        }
+
+                        // Subtract the amount that has been added to the Roman numeral.
+                        inputNumber -= arabicNumber;
+                    }
+                    else if (inputNumber >= arabicSubLevel)
+                    {
+                        // If the number is less than the current level but greater than the sublevel
+                        // (i.e. less than 1000 but 900 or greater), add the appropriate letters.
+
+                        if (arabicNumber.ToString()[0] == '1')
+                        {
+                            returnValue += DyArabicToRoman.ElementAt(dictionaryElement - 2).Value;
+                        }
+                        else
+                        {
+                            returnValue += DyArabicToRoman.ElementAt(dictionaryElement - 1).Value;
+                        }
+
+                        returnValue += DyArabicToRoman.ElementAt(dictionaryElement).Value;
+
+                        // Subtract the amount that has been added to the Roman numeral.
+                        inputNumber -= arabicSubLevel;
                     }
                     else
                     {
-                        returnValue += DyArabicToRoman.ElementAt(dictionaryElement - 1).Value;
+                        // Otherwise, move forward in the dictionary and get the new values.
+                        dictionaryElement--;
+                        arabicNumber = DyArabicToRoman.ElementAt(dictionaryElement).Key;
+                        romanChar = DyArabicToRoman.ElementAt(dictionaryElement).Value;
+                        arabicSubLevel = arabicNumber - (arabicNumber.ToString()[0] == '1' ? arabicNumber / 10 : arabicNumber / 5);
                     }
-
-                    returnValue += DyArabicToRoman.ElementAt(dictionaryElement).Value;
-
-                    // Subtract the amount that has been added to the Roman numeral.
-                    inputNumber -= arabicSubLevel;
                 }
-                else
-                {
-                    // Otherwise, move forward in the dictionary and get the new values.
-                    dictionaryElement--;
-                    arabicNumber = DyArabicToRoman.ElementAt(dictionaryElement).Key;
-                    romanChar = DyArabicToRoman.ElementAt(dictionaryElement).Value;
-                    arabicSubLevel = arabicNumber - (arabicNumber.ToString()[0] == '1' ? arabicNumber / 10 : arabicNumber / 5);
-                }
+
+
+                return returnValue;
             }
-
-
-            return returnValue;
+            catch (Exception ex)
+            {
+                throw new ArgumentException($"Conversion of {inputNumber} to Roman numeral failed", ex);
+            }
         }
-        catch (Exception ex)
+
+        /// <summary>
+        /// To upper latin. Use this method for page number conversions
+        /// </summary>
+        /// <returns>Upper lation for the given value</returns>
+        public string ToUpperLatin()
         {
-            throw new ArgumentException($"Conversion of {inputNumber} to Roman numeral failed", ex);
+            return Convert.ToChar(64 + inputNumber).ToString();
         }
-    }
 
-    /// <summary>
-    /// To upper latin. Use this method for page number conversions
-    /// </summary>
-    /// <param name="value">Value to convert to upper latin</param>
-    /// <returns>Upper lation for the given value</returns>
-    public static string ToUpperLatin(this int value)
-    {
-        return Convert.ToChar(64 + value).ToString();
-    }
-
-    /// <summary>
-    /// To lower latin. Use this method for page number conversions
-    /// </summary>
-    /// <param name="value">Value to convert to upper latin</param>
-    /// <returns>Lower lation for the given value</returns>
-    public static string ToLowerLatin(this int value)
-    {
-        return Convert.ToChar(96 + value).ToString();
+        /// <summary>
+        /// To lower latin. Use this method for page number conversions
+        /// </summary>
+        /// <returns>Lower lation for the given value</returns>
+        public string ToLowerLatin()
+        {
+            return Convert.ToChar(96 + inputNumber).ToString();
+        }
     }
 }

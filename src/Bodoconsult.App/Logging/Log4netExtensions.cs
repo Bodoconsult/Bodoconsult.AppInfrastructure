@@ -35,46 +35,48 @@ namespace Bodoconsult.App.Logging;
 /// </summary>
 public static class Log4NetExtensions
 {
-    /// <summary>
-    /// Add Log4Net logging to logger factory
-    /// </summary>
     /// <param name="factory">Current logger factory</param>
-    /// <param name="log4NetConfigFile">Config file to use</param>
-    /// <returns>Logger factory</returns>
-    /// <exception cref="ArgumentNullException">Throws if factory is null</exception>
-    public static ILoggerFactory AddLog4Net(this ILoggerFactory factory, string log4NetConfigFile)
+    extension(ILoggerFactory factory)
     {
-        ArgumentNullException.ThrowIfNull(factory);
+        /// <summary>
+        /// Add Log4Net logging to logger factory
+        /// </summary>
+        /// <param name="log4NetConfigFile">Config file to use</param>
+        /// <returns>Logger factory</returns>
+        /// <exception cref="ArgumentNullException">Throws if factory is null</exception>
+        public ILoggerFactory AddLog4Net(string log4NetConfigFile)
+        {
+            ArgumentNullException.ThrowIfNull(factory);
 
-        using var p = new Log4NetProvider(log4NetConfigFile);
-        factory.AddProvider(p);
+            using var p = new Log4NetProvider(log4NetConfigFile);
+            factory.AddProvider(p);
 
-        return factory;
-    }
+            return factory;
+        }
 
-    /// <summary>
-    /// Add Log4Net logging to logger factory
-    /// </summary>
-    /// <param name="factory">Current logger factory</param>
-    /// <returns>Logger factory</returns>
-    /// <exception cref="ArgumentNullException">Throws if factory is null</exception>
-    public static ILoggerFactory AddLog4Net(this ILoggerFactory factory)
-    {
-        ArgumentNullException.ThrowIfNull(factory);
+        /// <summary>
+        /// Add Log4Net logging to logger factory
+        /// </summary>
+        /// <returns>Logger factory</returns>
+        /// <exception cref="ArgumentNullException">Throws if factory is null</exception>
+        public ILoggerFactory AddLog4Net()
+        {
+            ArgumentNullException.ThrowIfNull(factory);
 
-        var s = Environment.ProcessPath;
-        ArgumentNullException.ThrowIfNull(s);
+            var s = Environment.ProcessPath;
+            ArgumentNullException.ThrowIfNull(s);
 
-        var dir = new FileInfo(s).DirectoryName;
-        ArgumentNullException.ThrowIfNull(dir);
+            var dir = new FileInfo(s).DirectoryName;
+            ArgumentNullException.ThrowIfNull(dir);
 
-        // ReSharper disable once AssignNullToNotNullAttribute
-        s = Path.Combine(dir, "log4net.config");
+            // ReSharper disable once AssignNullToNotNullAttribute
+            s = Path.Combine(dir, "log4net.config");
 
-        using var p = new Log4NetProvider(s);
-        factory.AddProvider(p);
+            using var p = new Log4NetProvider(s);
+            factory.AddProvider(p);
 
-        return factory;
+            return factory;
+        }
     }
 
     /// <summary>

@@ -1,12 +1,13 @@
-﻿//// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
+﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
-//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
+namespace JobExecuter.Dal.Delegates;
 
-//namespace JobExecuter.Dal.Delegates;
+/// <summary>
+/// Send status changed message delegate
+/// </summary>
+/// <param name="message">message to show</param>
+/// <param name="data">data parameters to show in message</param>
+public delegate void SetStatusDelegate(string message, params object[] data);
 
 ///// <summary>
 ///// Delegate called if an app exception has been raised and a message to the UI has to be sent before app terminates

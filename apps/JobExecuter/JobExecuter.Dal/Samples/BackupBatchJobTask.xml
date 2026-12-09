@@ -18,7 +18,7 @@
 			"BackupTargets": [
 				{
 					"$type": "Bodoconsult.App.Backup.BackupTargetSettings, Bodoconsult.App",
-					"Command": "robocopy ??source?? ??target??	*.* /FFT /S /E /log:??log?? /COPY:DT /B /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
+					"Command": "robocopy ??source?? ??target??	*.* /FFT /S /E /log:??log?? /COPY:DT /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
 					"Source": "d:\\tmp\\FolderBackup1",
 					"Target": "d:\\tmp\\FolderBackup2\\",
 					"Logfile": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\logfile.log",
@@ -32,8 +32,6 @@
 				}
 			],
 			"SummaryFile": null,
-			"Errors": null,
-			"StatusChanged": null,
 			"Name": "Backup file system",
 			"Description": "Take a backup of a filesystem folder using diskshadowing if needed and keeping old backups for a certain amount of time depending on the backup mode",
 			"ErrorMailReceiver": null,

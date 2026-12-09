@@ -3,7 +3,7 @@
 
 JobExecuter documentation
 
-**********Date created: 03.12.2026 09:23:02
+**********Date created: 09.12.2026 08:09:59
 
 
 # Table of content
@@ -81,6 +81,8 @@ JobExecuter documentation
 >>	[SqlComplianceAllDatabasesJobTask](#sqlcompliancealldatabasesjobtask)
 
 >>	[SqlComplianceSingleDatabaseJobTask](#sqlcompliancesingledatabasejobtask)
+
+>>	[SqlDatabaseScriptingJobTask](#sqldatabasescriptingjobtask)
 
 >>	[SqlDocuAllDatabasesJobTask](#sqldocualldatabasesjobtask)
 
@@ -260,7 +262,7 @@ JSON is common plain text data format to transfer or store data. It is lightweig
 			"NetworkTarget": null,
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to local file only",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -273,7 +275,7 @@ JSON is common plain text data format to transfer or store data. It is lightweig
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -488,7 +490,7 @@ Checks if the JSON synthax of the given file is valid.
             
 
 **SqlBackupSingleDatabaseJobTask**
-:             Task to take a full backup for a single SQL database on Microsoft&#174; SqlServer starting with version 2008.  
+:             Task to take a full backup for a single SQL database on Microsoft&#174; SqlServer starting with version 2008  
             
 
 **SqlBatchJobTask**
@@ -501,6 +503,10 @@ Checks if the JSON synthax of the given file is valid.
 
 **SqlComplianceSingleDatabaseJobTask**
 :             Task to collect compliance relevante information for a single SQL database on a Microsoft&#174; SqlServer   
+            
+
+**SqlDatabaseScriptingJobTask**
+:             Task to take a full script of the requested databases on a Microsoft&#174; SqlServer  
             
 
 **SqlDocuAllDatabasesJobTask**
@@ -687,7 +693,7 @@ Work only for single domain networks. Domain forest are not supported. Delivers 
 			"BackupTargets": [
 				{
 					"$type": "Bodoconsult.App.Backup.BackupTargetSettings, Bodoconsult.App",
-					"Command": "robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /B /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
+					"Command": "robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
 					"Source": "d:\\tmp\\FolderBackup1",
 					"Target": "d:\\tmp\\FolderBackup2\\",
 					"Logfile": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\logfile.log",
@@ -701,8 +707,6 @@ Work only for single domain networks. Domain forest are not supported. Delivers 
 				}
 			],
 			"SummaryFile": null,
-			"Errors": null,
-			"StatusChanged": null,
 			"Name": "Backup file system",
 			"Description": "Take a backup of a filesystem folder using diskshadowing if needed and keeping old backups for a certain amount of time depending on the backup mode",
 			"ErrorMailReceiver": null,
@@ -1685,7 +1689,7 @@ Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N&#39;JobExecu
 			"NetworkTarget": null,
 			"FileName": "??server??_??database??.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Local backup of all databases on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -1697,7 +1701,7 @@ Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N&#39;JobExecu
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Network share backup of all databases on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -1781,7 +1785,7 @@ Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N&#39;JobExecuter d
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -1796,7 +1800,7 @@ Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N&#39;JobExecuter d
 
 ## SqlBackupSingleDatabaseJobTask
 
-<br />            Task to take a full backup for a single SQL database on Microsoft&#174; SqlServer starting with version 2008.<br />            
+<br />            Task to take a full backup for a single SQL database on Microsoft&#174; SqlServer starting with version 2008<br />            
 
 Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N&#39;JobExecuter documentation&#39; WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N&#39;{0} full backup&#39;
 
@@ -1865,7 +1869,7 @@ Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N&#39;JobExecu
 			"NetworkTarget": null,
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to local file only",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -1878,7 +1882,7 @@ Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N&#39;JobExecu
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -1947,7 +1951,7 @@ SQL statements must be separated by GO. The SQL statements must address database
 			"DatabaseName": "master",
 			"FileName": "testbackup.bak",
 			"BatchContent": null,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Run a SQL batch file",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -1958,7 +1962,7 @@ SQL statements must be separated by GO. The SQL statements must address database
 			"DatabaseName": "master",
 			"FileName": null,
 			"BatchContent": "exec spTest 1\r\nGO\r\nexec spTest 2\r\nGO\r\nexec spTest 3",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Run SQL batch directly from string",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -2033,7 +2037,7 @@ Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Title": null,
 			"MailTo": "info@bodoconsult.de",
 			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\ServerXY_DatabaseComplianceReport.htm",
@@ -2115,7 +2119,7 @@ Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "DatabaseXY",
 			"Title": null,
 			"MailTo": "info@bodoconsult.de",
@@ -2126,6 +2130,79 @@ Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the
 			"Description": null,
 			"ErrorMailReceiver": null,
 			"Timeout": 60
+		}
+	],
+	"Timeout": 500,
+	"WriteToEventLog": true
+}
+```
+
+
+## SqlDatabaseScriptingJobTask
+
+<br />            Task to take a full script of the requested databases on a Microsoft&#174; SqlServer<br />            
+
+Uses SMO to script the requested databases
+
+
+### Properties
+
+**Databases**
+:             List with all databases to script  
+            
+
+**Description**
+:             Description of the job used for documentation  
+            
+
+**ErrorMailReceiver**
+:             Mail addresses separarted with semicolon to send an error mail to  
+            
+
+**Name**
+:             Name of the job  
+            
+
+**Server**
+:             server name or server and instance name of a database server  
+            
+
+**TargetFolder**
+:             Target folder to store the SQL script of the databases in  
+            
+
+**Timeout**
+:             Timeout in seconds the job will be terminated after start  
+            
+
+
+
+```
+{
+	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
+	"Name": "Sample job for SqlDatabaseScriptingJobTask",
+	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask",
+	"ErrorMailReceiver": "errorreceiver1@test.xxx;errorreceiver2@test.xxx",
+	"SummaryMailReceiver": "summaryreceiver1@test.xxx;summaryreceiver2@test.xxx",
+	"JobTasks": [
+		{
+			"$type": "JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask, JobExecuter.Dal",
+			"Databases": [
+				{
+					"$type": "JobExecuter.Dal.Model.DatabaseInfo, JobExecuter.Dal",
+					"Name": "Chinook",
+					"TablesToScript": [
+						"Album",
+						"Artist"
+					]
+				}
+			],
+			"TargetFolder": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\scripts",
+			"Server": "BCGC15PV\\SQLEXPRESS",
+			"Name": "Create a SQL script for databases",
+			"Description": null,
+			"ErrorMailReceiver": null,
+			"Timeout": 30
 		}
 	],
 	"Timeout": 500,
@@ -2219,7 +2296,7 @@ For parts of the documentation the user running the job needs certain permission
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Title": null,
 			"MailTo": null,
 			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\testbackup.bak.htm",
@@ -2326,7 +2403,7 @@ For parts of the documentation the user running the job needs certain permission
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "master",
 			"Title": null,
 			"MailTo": null,
@@ -2422,7 +2499,7 @@ Needs sysadmin permissions to run successfully on the instance of SqlServer
 			"JsonTargetFileName": null,
 			"FragmentationLevel1": 5,
 			"FragmentationLevel2": 30,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Runs a maintenance job on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -2580,7 +2657,7 @@ The HTML result of processing such a Readme.txt you can find in the file Readme.
 
 # Legal notes
 
-Date this documentation was created: 03.12.2026 09:23
+Date this documentation was created: 09.12.2026 08:09
 
 
 ## Registered and unregistered trademarks

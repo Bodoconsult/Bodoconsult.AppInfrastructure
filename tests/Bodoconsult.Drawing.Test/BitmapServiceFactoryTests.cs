@@ -2,10 +2,12 @@
 
 using Bodoconsult.Drawing.Factories;
 using NUnit.Framework;
+using System.Runtime.Versioning;
 
 namespace Bodoconsult.Drawing.Test;
 
 [TestFixture]
+[SupportedOSPlatform("windows")]
 internal class BitmapServiceFactoryTests
 {
     [Test]

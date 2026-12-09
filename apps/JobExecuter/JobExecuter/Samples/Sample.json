@@ -29,7 +29,7 @@
 			"BackupTargets": [
 				{
 					"$type": "Bodoconsult.App.Backup.BackupTargetSettings, Bodoconsult.App",
-					"Command": "robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /B /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
+					"Command": "robocopy ??source?? ??target??  *.* /FFT /S /E /log:??log?? /COPY:DT /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
 					"Source": "d:\\tmp\\FolderBackup1",
 					"Target": "d:\\tmp\\FolderBackup2\\",
 					"Logfile": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\logfile.log",
@@ -43,8 +43,6 @@
 				}
 			],
 			"SummaryFile": null,
-			"Errors": null,
-			"StatusChanged": null,
 			"Name": "Backup file system",
 			"Description": "Take a backup of a filesystem folder using diskshadowing if needed and keeping old backups for a certain amount of time depending on the backup mode",
 			"ErrorMailReceiver": null,
@@ -82,7 +80,7 @@
 			"NetworkTarget": null,
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to local file only",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -95,7 +93,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -108,7 +106,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -120,7 +118,7 @@
 			"NetworkTarget": null,
 			"FileName": "??server??_??database??.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Local backup of all databases on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -132,7 +130,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Network share backup of all databases on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -147,7 +145,7 @@
 			"JsonTargetFileName": null,
 			"FragmentationLevel1": 5,
 			"FragmentationLevel2": 30,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Runs a maintenance job on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -167,7 +165,7 @@
 			"DatabaseName": "master",
 			"FileName": "testbackup.bak",
 			"BatchContent": null,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Run a SQL batch file",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -178,7 +176,7 @@
 			"DatabaseName": "master",
 			"FileName": null,
 			"BatchContent": "exec spTest 1\r\nGO\r\nexec spTest 2\r\nGO\r\nexec spTest 3",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Run SQL batch directly from string",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -339,7 +337,7 @@
 		},
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "master",
 			"Title": null,
 			"MailTo": null,
@@ -353,7 +351,7 @@
 		},
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Title": null,
 			"MailTo": null,
 			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\testbackup.bak.htm",
@@ -365,21 +363,27 @@
 			"Timeout": 60
 		},
 		{
-			"$type": "JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
-			"Title": null,
-			"MailTo": "info@bodoconsult.de",
-			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\ServerXY_DatabaseComplianceReport.htm",
-			"PdfTargetFileName": null,
-			"JsonTargetFileName": null,
-			"Name": "Create compliance information for all databases on a SqlServer with exception of databases Master, Msdb, Model and TempDb",
+			"$type": "JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask, JobExecuter.Dal",
+			"Databases": [
+				{
+					"$type": "JobExecuter.Dal.Model.DatabaseInfo, JobExecuter.Dal",
+					"Name": "Chinook",
+					"TablesToScript": [
+						"Album",
+						"Artist"
+					]
+				}
+			],
+			"TargetFolder": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\scripts",
+			"Server": "BCGC15PV\\SQLEXPRESS",
+			"Name": "Create a SQL script for databases",
 			"Description": null,
 			"ErrorMailReceiver": null,
-			"Timeout": 60
+			"Timeout": 30
 		},
 		{
 			"$type": "JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "DatabaseXY",
 			"Title": null,
 			"MailTo": "info@bodoconsult.de",
@@ -387,6 +391,19 @@
 			"PdfTargetFileName": null,
 			"JsonTargetFileName": null,
 			"Name": "Create compliance information for a single database",
+			"Description": null,
+			"ErrorMailReceiver": null,
+			"Timeout": 60
+		},
+		{
+			"$type": "JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask, JobExecuter.Dal",
+			"Server": "BCGC15PV\\SQLEXPRESS",
+			"Title": null,
+			"MailTo": "info@bodoconsult.de",
+			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\ServerXY_DatabaseComplianceReport.htm",
+			"PdfTargetFileName": null,
+			"JsonTargetFileName": null,
+			"Name": "Create compliance information for all databases on a SqlServer with exception of databases Master, Msdb, Model and TempDb",
 			"Description": null,
 			"ErrorMailReceiver": null,
 			"Timeout": 60

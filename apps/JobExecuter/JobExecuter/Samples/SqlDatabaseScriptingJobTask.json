@@ -1,0 +1,30 @@
+﻿{
+	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
+	"Name": "Sample job for SqlDatabaseScriptingJobTask",
+	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask",
+	"ErrorMailReceiver": "errorreceiver1@test.xxx;errorreceiver2@test.xxx",
+	"SummaryMailReceiver": "summaryreceiver1@test.xxx;summaryreceiver2@test.xxx",
+	"JobTasks": [
+		{
+			"$type": "JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask, JobExecuter.Dal",
+			"Databases": [
+				{
+					"$type": "JobExecuter.Dal.Model.DatabaseInfo, JobExecuter.Dal",
+					"Name": "Chinook",
+					"TablesToScript": [
+						"Album",
+						"Artist"
+					]
+				}
+			],
+			"TargetFolder": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\scripts",
+			"Server": "BCGC15PV\\SQLEXPRESS",
+			"Name": "Create a SQL script for databases",
+			"Description": null,
+			"ErrorMailReceiver": null,
+			"Timeout": 30
+		}
+	],
+	"Timeout": 500,
+	"WriteToEventLog": true
+}

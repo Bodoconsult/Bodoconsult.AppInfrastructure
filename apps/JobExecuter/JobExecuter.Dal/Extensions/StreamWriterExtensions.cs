@@ -1,25 +1,51 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using DocumentFormat.OpenXml.Math;
 using System.Diagnostics;
 using System.IO;
 
-namespace JobExecuter.Dal.Extensions
+namespace JobExecuter.Dal.Extensions;
+
+/// <summary>
+/// Extensions for <see cref="StreamWriter"/>
+/// </summary>
+public static class StreamWriterExtensions
 {
-    public static class StreamWriterExtensions
+    /// <param name="writer">Current writer</param>
+    extension(StreamWriter writer)
     {
-        public static void AddSqlComment(this StreamWriter writer, string comment)
+        /// <summary>
+        /// Add a SQL comment
+        /// </summary>
+        /// <param name="comment">Comment to write</param>
+        public void AddSqlComment(string comment)
         {
+            writer.WriteLine(string.Empty);
             writer.WriteLine("--");
             writer.WriteLine($"-- {comment}");
             writer.WriteLine("--");
         }
 
-        public static void AddSqlContent(this StreamWriter writer, string content)
+        /// <summary>
+        /// Add a SQL content
+        /// </summary>
+        /// <param name="content">Content to write</param>
+        public void AddSqlContent(string content)
         {
             Debug.Print(content);
             writer.WriteLine(content);
+            writer.WriteLine(string.Empty);
             writer.WriteLine("GO");
+            writer.WriteLine(string.Empty);
+        }
+
+        /// <summary>
+        /// Add a GO section to the script
+        /// </summary>
+        public void AddSqlGo()
+        {
+            writer.WriteLine(string.Empty);
+            writer.WriteLine("GO");
+            writer.WriteLine(string.Empty);
         }
     }
 }

@@ -503,6 +503,17 @@
               Dal.Executer.SqlComplianceSingleDatabaseExecuter(JobExecuter.Base.Interfaces.IJobTask)</h4><p>
             ctor to initialize task with job data
             </p><h5>Parameters</h5><dl><dt><strong>jobTask:
+      </strong></dt><dd>job task to run</dd></dl><h2>Dal.Executer.SqlDatabaseScriptingExecuter</h2>
+            <p>
+            Run a SQL batch from a file or from a string
+            </p>
+        <h3>Methods</h3><h4>Run</h4><p>
+            Run job task
+            </p><dl><dt><strong>Return Value: </strong></dt><dd>true in case of success</dd>true in case of success</dl><h4>
+              Constructor:
+              Dal.Executer.SqlDatabaseScriptingExecuter(JobExecuter.Base.Interfaces.IJobTask)</h4><p>
+            ctor to initialize task with job data
+            </p><h5>Parameters</h5><dl><dt><strong>jobTask:
       </strong></dt><dd>job task to run</dd></dl><h2>Dal.Executer.SqlDocuAllDatabasesExecuter</h2>
             <p>
             Executer for taking a documentation of a all Sql databases on Ms SqlServer with exception of databases Master, Msdb, Model and TempDb
@@ -550,7 +561,41 @@
               Dal.Executer.SqlMaintenanceExecuter(JobExecuter.Base.Interfaces.IJobTask)</h4><p>
             ctor to initialize task with job data
             </p><h5>Parameters</h5><dl><dt><strong>jobTask:
-      </strong></dt><dd>job task to run</dd></dl><h2>Dal.Executer.TaskSchedulerDocuExecuter</h2>
+      </strong></dt><dd>job task to run</dd></dl><h2>Dal.Executer.SqlScripter</h2>
+            <p>
+            Scripts a database, its tables, views, stored procedures, roles and users   
+            </p>
+        <h3>Fields</h3><h4>UseSelectForInserts</h4>
+            <p>
+            Use SELECT-Statement instead of INSERT ... VALUES to insert single data rows in a table. Defaults to false
+            </p>
+        <h3>Methods</h3><h4>
+              Constructor:
+              Dal.Executer.SqlScripter(Microsoft.SqlServer.Management.Smo.Database, System.String, System.String)</h4><p>
+            Default ctor
+            </p><h5>Parameters</h5><dl><dt><strong>database:
+      </strong></dt><dd>Current database</dd><dt><strong>databaseName:
+      </strong></dt><dd>Current database name</dd><dt><strong>outputFolder:
+      </strong></dt><dd>Output folder for the script files</dd></dl><h4>CreateServerScript(Microsoft.SqlServer.Management.Smo.Server)</h4><p>
+            Create server logins
+            </p><h5>Parameters</h5><dl><dt><strong>server:
+      </strong></dt><dd>Current server instance</dd></dl><h4>CreateDatabaseScript</h4><p>
+            Create script for database, roles and users
+            </p><h4>CreateTablesScript</h4><p>
+            Create script for tables and their dependencies
+            </p><h4>CreateStoredProceduresScript</h4><p>
+            Create script for stored procedures
+            </p><h4>CreateUserdefinedFunctionsScript</h4><p>
+            Create script for user-defined functions
+            </p><h4>CreateViewsScript</h4><p>
+            Create scripts for views
+            </p><h4>CreateScriptForTableContent(System.Collections.Generic.List{System.String})</h4><p>
+            Create script for table contents
+            </p><h5>Parameters</h5><dl><dt><strong>tablesToScript:
+      </strong></dt><dd>List with table names to script the content for</dd></dl><h4>CreateScriptForTableContent(System.String)</h4><p>
+            Create script for table content
+            </p><h5>Parameters</h5><dl><dt><strong>tableToScript:
+      </strong></dt><dd>Table name to script the content for</dd></dl><h4>Dispose</h4><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p><h4>Dispose(System.Boolean)</h4><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p><h2>Dal.Executer.TaskSchedulerDocuExecuter</h2>
             
             <p>
             Executer for saving Windows task scheduler task´s as XML and their documentation
@@ -574,7 +619,21 @@
               Dal.Executer.TaskSchedulerDocuExecuter(JobExecuter.Base.Interfaces.IJobTask)</h4><p>
             ctor to initialize task with job data
             </p><h5>Parameters</h5><dl><dt><strong>jobTask:
-      </strong></dt><dd>job task to run</dd></dl><h2>Dal.Factories.ActiveDirectoryExecuterFactory</h2>
+      </strong></dt><dd>job task to run</dd></dl><h2>Dal.Extensions.StreamWriterExtensions</h2>
+            <p>
+            Extensions for <em>
+      See: T:System.IO.StreamWriter</em>
+            </p>
+        <h3>Methods</h3><h4>AddSqlComment(System.IO.StreamWriter, System.String)</h4><h4>AddSqlContent(System.IO.StreamWriter, System.String)</h4><h4>AddSqlGo(System.IO.StreamWriter)</h4><h4>&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlComment(System.String)</h4><p>
+            Add a SQL comment
+            </p><h5>Parameters</h5><dl><dt><strong>comment:
+      </strong></dt><dd>Comment to write</dd></dl><h4>&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlContent(System.String)</h4><p>
+            Add a SQL content
+            </p><h5>Parameters</h5><dl><dt><strong>content:
+      </strong></dt><dd>Content to write</dd></dl><h4>&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlGo</h4><p>
+            Add a GO section to the script
+            </p><h2>Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.&lt;M&gt;$DFB5497563231AD19FC23CF3151D98D2</h2><h5>Parameters</h5><dl><dt><strong>writer:
+      </strong></dt><dd>Current writer</dd></dl><h2>Dal.Factories.ActiveDirectoryExecuterFactory</h2>
             <p>
             Factory for <em>
       See: T:JobExecuter.Dal.Executer.ActiveDirectoryExecuter</em>
@@ -733,6 +792,13 @@
             <p>
             Factory for <em>
       See: T:JobExecuter.Dal.Executer.SqlComplianceSingleDatabaseExecuter</em>
+            </p>
+        <h3>Methods</h3><h4>New(JobExecuter.Base.Interfaces.IJobTask)</h4><p>
+            Create new executer
+            </p><dl><dt><strong>Return Value: </strong></dt><dd>New job task executer</dd>New job task executer</dl><h2>Dal.Factories.SqlDatabaseScriptingExecuterFactory</h2>
+            <p>
+            Factory for <em>
+      See: T:JobExecuter.Dal.Executer.SqlDocuAllDatabasesExecuter</em>
             </p>
         <h3>Methods</h3><h4>New(JobExecuter.Base.Interfaces.IJobTask)</h4><p>
             Create new executer
@@ -1646,7 +1712,41 @@
             </p>
         <h3>Methods</h3><h4>GetDiskData</h4><p>
             Get disk size from remote computer
-            </p><h2>Dal.IJobHandler</h2>
+            </p><h2>Dal.Interfaces.IBackupTarget</h2>
+            <p>
+            Interface for backup targets. A backup target is a system of backups of a source keeping backups of the source from different timepoints
+            </p>
+        <h3>Methods</h3><h4>ClearBackups</h4><p>
+            Clear the existing backup target from depricated backups
+            </p><h4>StartBackupProcess</h4><p>
+            Run the backup process for the backup target now
+            </p><h2>Dal.Interfaces.IDocuBaseJobTask</h2>
+            <p>
+            Basic interface for job tasks creating reports as mail, HTML or JSON
+            </p>
+        <h3>Properties</h3><h4>HtmlTargetFileName</h4>
+            <p>
+            Export documentation to HTML
+            </p>
+        <h4>PdfTargetFileName</h4>
+            <p>
+            Export documentation to Pdf
+            </p>
+        <h4>JsonTargetFileName</h4>
+            <p>
+            Export documentation as <em>
+      See: T:Bodoconsult.Text.Model.StructuredText</em> object to JSON.
+            If empty, the file will be placed in app subfolder docu with the name "job_docu.json" 
+            </p>
+        <h4>MailTo</h4>
+            <p>
+            Mail receiver(s) separated by semicolon. Intended to use for mail compliance report to compliance process owner
+            </p>
+        <h4>Title</h4>
+            <p>
+            Title for documentation
+            </p>
+        <h2>Dal.Interfaces.IJobHandler</h2>
             <p>
             Interface for jonhandling implementations
             </p>
@@ -1683,41 +1783,7 @@
             </p><h5>Parameters</h5><dl><dt><strong>jobJson:
       </strong></dt><dd>
         -
-      </dd></dl><h2>Dal.Interfaces.IBackupTarget</h2>
-            <p>
-            Interface for backup targets. A backup target is a system of backups of a source keeping backups of the source from different timepoints
-            </p>
-        <h3>Methods</h3><h4>ClearBackups</h4><p>
-            Clear the existing backup target from depricated backups
-            </p><h4>StartBackupProcess</h4><p>
-            Run the backup process for the backup target now
-            </p><h2>Dal.Interfaces.IDocuBaseJobTask</h2>
-            <p>
-            Basic interface for job tasks creating reports as mail, HTML or JSON
-            </p>
-        <h3>Properties</h3><h4>HtmlTargetFileName</h4>
-            <p>
-            Export documentation to HTML
-            </p>
-        <h4>PdfTargetFileName</h4>
-            <p>
-            Export documentation to Pdf
-            </p>
-        <h4>JsonTargetFileName</h4>
-            <p>
-            Export documentation as <em>
-      See: T:Bodoconsult.Text.Model.StructuredText</em> object to JSON.
-            If empty, the file will be placed in app subfolder docu with the name "job_docu.json" 
-            </p>
-        <h4>MailTo</h4>
-            <p>
-            Mail receiver(s) separated by semicolon. Intended to use for mail compliance report to compliance process owner
-            </p>
-        <h4>Title</h4>
-            <p>
-            Title for documentation
-            </p>
-        <h2>Dal.Interfaces.IJobMailer</h2>
+      </dd></dl><h2>Dal.Interfaces.IJobMailer</h2>
             <p>
             Interface for mailing service
             </p>
@@ -2036,6 +2102,18 @@
         <h4>ShowPermissionsOfPredefinedAccounts</h4>
             <p>
             Show the permissions of predefined Windows accounts. Default: false
+            </p>
+        <h2>Dal.Model.DatabaseInfo</h2>
+            <p>
+            Info for scripting a database
+            </p>
+        <h3>Properties</h3><h4>Name</h4>
+            <p>
+            Name of the database
+            </p>
+        <h4>TablesToScript</h4>
+            <p>
+            A list with table names to script the content for
             </p>
         <h2>Dal.Model.DhcpJobTask</h2>
             <p>
@@ -2447,7 +2525,7 @@
             </p>
         <h3>Methods</h3><h4>GetFactory</h4><h2>Dal.Model.SqlBackupSingleDatabaseJobTask</h2>
             <p>
-            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008.
+            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008
             </p>
             <p>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</p>
             <h5>Example</h5><code class="prettyprint linenums lang-cs"><br>            {<br>&nbsp;&nbsp;&nbsp;"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",<br>&nbsp;&nbsp;&nbsp;"Name": "Sample job for SqlBackupSingleDatabaseJobTask",<br>&nbsp;&nbsp;&nbsp;"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask",<br>&nbsp;&nbsp;&nbsp;"ErrorMailReceiver": "errorreceiver1@test.xxx;errorreceiver2@test.xxx",<br>&nbsp;&nbsp;&nbsp;"SummaryMailReceiver": "summaryreceiver1@test.xxx;summaryreceiver2@test.xxx",<br>&nbsp;&nbsp;&nbsp;"JobTasks": [<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"$type": "JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"DatabaseName": "master",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"LocalTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"NetworkTarget": null,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"FileName": "testbackup.bak",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"RemoveLocalBackup": false,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Server": "(localdb)\\MSSQLLocalDB",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Name": "Backup database to local file only",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Description": null,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"ErrorMailReceiver": null,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Timeout": 60<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"$type": "JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask, JobExecuter.Dal",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"DatabaseName": "master",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"LocalTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"FileName": "testbackup.bak",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"RemoveLocalBackup": true,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Server": "(localdb)\\MSSQLLocalDB",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Name": "Backup database to a network path",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Description": null,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"ErrorMailReceiver": null,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Timeout": 60<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;],<br>&nbsp;&nbsp;&nbsp;"Timeout": 500,<br>&nbsp;&nbsp;&nbsp;"WriteToEventLog": true<br>}<br>             </code>
@@ -2532,7 +2610,23 @@
             <p>
             Name of the database to backup
             </p>
-        <h3>Methods</h3><h4>GetFactory</h4><h2>Dal.Model.SqlDocuAllDatabasesJobTask</h2>
+        <h3>Methods</h3><h4>GetFactory</h4><h2>Dal.Model.SqlDatabaseScriptingJobTask</h2>
+            <p>
+            Task to take a full script of the requested databases on a Microsoft® SqlServer
+            </p>
+            <p>Uses SMO to script the requested databases</p>
+            <h5>Example</h5><code class="prettyprint linenums lang-cs"><br>            <br>             </code>
+        <h3>Properties</h3><h4>Databases</h4>
+            <p>
+            List with all databases to script
+            </p>
+        <h4>TargetFolder</h4>
+            <p>
+            Target folder to store the SQL script of the databases in
+            </p>
+        <h3>Methods</h3><h4>GetFactory</h4><p>
+            Get the factory for the task's executer class
+            </p><dl><dt><strong>Return Value: </strong></dt><dd>Task executer factory</dd>Task executer factory</dl><h2>Dal.Model.SqlDocuAllDatabasesJobTask</h2>
              <p>
             Task to take a documentation for all SQL databases on a Microsoft® SqlServer with exception of databases Master, Msdb, Model and TempDb. 
              </p>
@@ -2633,7 +2727,9 @@
               Constructor:
               Dal.Model.SqlMaintenanceJobTask</h4><p>
             Default ctor
-            </p><h4>GetFactory</h4><h2>Dal.Model.TaskSchedulerDocuJobTask</h2>
+            </p><h4>GetFactory</h4><p>
+            Get the factory for the task's executer class
+            </p><dl><dt><strong>Return Value: </strong></dt><dd>Task executer factory</dd>Task executer factory</dl><h2>Dal.Model.TaskSchedulerDocuJobTask</h2>
             <p>
             Task to save TaskScheduler tasks as XML and document it
             </p>

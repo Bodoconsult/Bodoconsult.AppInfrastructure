@@ -13,7 +13,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,

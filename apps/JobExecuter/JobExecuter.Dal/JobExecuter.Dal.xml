@@ -210,6 +210,13 @@
             Current <see cref="P:Bodoconsult.App.Abstractions.Interfaces.IApplicationService.LicenseMissingDelegate"/>
             </summary>
         </member>
+        <member name="T:JobExecuter.Dal.Delegates.SetStatusDelegate">
+            <summary>
+            Send status changed message delegate
+            </summary>
+            <param name="message">message to show</param>
+            <param name="data">data parameters to show in message</param>
+        </member>
         <member name="T:JobExecuter.Dal.Enums.CmdBatchRunType">
             <summary>
             Type of how to run a cmd batch from a file or a string
@@ -870,12 +877,23 @@
             Scripts a database, its tables, views, stored procedures, roles and users   
             </summary>
         </member>
-        <member name="M:JobExecuter.Dal.Executer.SqlScripter.#ctor(Microsoft.SqlServer.Management.Smo.Database,System.String)">
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.#ctor(Microsoft.SqlServer.Management.Smo.Database,System.String,System.String)">
             <summary>
             Default ctor
             </summary>
             <param name="database">Current database</param>
-            <param name="outputFile">Current output filename</param>
+            <param name="databaseName">Current database name</param>
+            <param name="outputFolder">Output folder for the script files</param>
+        </member>
+        <member name="P:JobExecuter.Dal.Executer.SqlScripter.SetStatusDelegate">
+            <summary>
+            Send status changed message delegate
+            </summary>
+        </member>
+        <member name="F:JobExecuter.Dal.Executer.SqlScripter.UseSelectForInserts">
+            <summary>
+            Use SELECT-Statement instead of INSERT ... VALUES to insert single data rows in a table. Defaults to false
+            </summary>
         </member>
         <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateServerScript(Microsoft.SqlServer.Management.Smo.Server)">
             <summary>
@@ -898,12 +916,32 @@
             Create script for stored procedures
             </summary>
         </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateUserDefinedFunctionsScript">
+            <summary>
+            Create script for user-defined functions
+            </summary>
+        </member>
         <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateViewsScript">
             <summary>
             Create scripts for views
             </summary>
         </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateScriptForTableContent(System.Collections.Generic.List{System.String})">
+            <summary>
+            Create script for table contents
+            </summary>
+            <param name="tablesToScript">List with table names to script the content for</param>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.CreateScriptForTableContent(System.String)">
+            <summary>
+            Create script for table content
+            </summary>
+            <param name="tableToScript">Table name to script the content for</param>
+        </member>
         <member name="M:JobExecuter.Dal.Executer.SqlScripter.Dispose">
+            <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Executer.SqlScripter.Dispose(System.Boolean)">
             <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
         </member>
         <member name="T:JobExecuter.Dal.Executer.TaskSchedulerDocuExecuter">
@@ -942,6 +980,40 @@
             ctor to initialize task with job data
             </summary>
             <param name="jobTask">job task to run</param>
+        </member>
+        <member name="T:JobExecuter.Dal.Extensions.StreamWriterExtensions">
+            <summary>
+            Extensions for <see cref="T:System.IO.StreamWriter"/>
+            </summary>
+        </member>
+        <member name="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.AddSqlComment(System.IO.StreamWriter,System.String)">
+            <inheritdoc cref="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlComment(System.String)"/>
+        </member>
+        <member name="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.AddSqlContent(System.IO.StreamWriter,System.String)">
+            <inheritdoc cref="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlContent(System.String)"/>
+        </member>
+        <member name="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.AddSqlGo(System.IO.StreamWriter)">
+            <inheritdoc cref="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlGo"/>
+        </member>
+        <member name="T:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.&lt;M&gt;$DFB5497563231AD19FC23CF3151D98D2">
+            <param name="writer">Current writer</param>
+        </member>
+        <member name="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlComment(System.String)">
+            <summary>
+            Add a SQL comment
+            </summary>
+            <param name="comment">Comment to write</param>
+        </member>
+        <member name="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlContent(System.String)">
+            <summary>
+            Add a SQL content
+            </summary>
+            <param name="content">Content to write</param>
+        </member>
+        <member name="M:JobExecuter.Dal.Extensions.StreamWriterExtensions.&lt;G&gt;$CC35D0C9D3E143055D956870F6CB7BA2.AddSqlGo">
+            <summary>
+            Add a GO section to the script
+            </summary>
         </member>
         <member name="T:JobExecuter.Dal.Factories.ActiveDirectoryExecuterFactory">
             <summary>
@@ -2747,7 +2819,7 @@
 			"BackupTargets": [
 				{
 					"$type": "Bodoconsult.App.Backup.BackupTargetSettings, Bodoconsult.App",
-					"Command": "robocopy ??source?? ??target??	*.* /FFT /S /E /log:??log?? /COPY:DT /B /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
+					"Command": "robocopy ??source?? ??target??	*.* /FFT /S /E /log:??log?? /COPY:DT /NP /MT:48 /R:1 /W:1 /XF thumbs.db /xd ??xd?? /NoDCopy",
 					"Source": "d:\\tmp\\FolderBackup1",
 					"Target": "d:\\tmp\\FolderBackup2\\",
 					"Logfile": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\logfile.log",
@@ -2761,8 +2833,6 @@
 				}
 			],
 			"SummaryFile": null,
-			"Errors": null,
-			"StatusChanged": null,
 			"Name": "Backup file system",
 			"Description": "Take a backup of a filesystem folder using diskshadowing if needed and keeping old backups for a certain amount of time depending on the backup mode",
 			"ErrorMailReceiver": null,
@@ -2921,6 +2991,21 @@
         <member name="P:JobExecuter.Dal.Model.ComplianceFolder.ShowPermissionsOfPredefinedAccounts">
             <summary>
             Show the permissions of predefined Windows accounts. Default: false
+            </summary>
+        </member>
+        <member name="T:JobExecuter.Dal.Model.DatabaseInfo">
+            <summary>
+            Info for scripting a database
+            </summary>
+        </member>
+        <member name="P:JobExecuter.Dal.Model.DatabaseInfo.Name">
+            <summary>
+            Name of the database
+            </summary>
+        </member>
+        <member name="P:JobExecuter.Dal.Model.DatabaseInfo.TablesToScript">
+            <summary>
+            A list with table names to script the content for
             </summary>
         </member>
         <member name="T:JobExecuter.Dal.Model.DhcpJobTask">
@@ -3679,7 +3764,7 @@
 			"NetworkTarget": null,
 			"FileName": "??server??_??database??.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Local backup of all databases on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3691,7 +3776,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Network share backup of all databases on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3759,7 +3844,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3830,7 +3915,7 @@
 			"NetworkTarget": null,
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": false,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to local file only",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3843,7 +3928,7 @@
 			"NetworkTarget": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\network",
 			"FileName": "testbackup.bak",
 			"RemoveLocalBackup": true,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Backup database to a network path",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3923,7 +4008,7 @@
 			"DatabaseName": "master",
 			"FileName": "testbackup.bak",
 			"BatchContent": null,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Run a SQL batch file",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3934,7 +4019,7 @@
 			"DatabaseName": "master",
 			"FileName": null,
 			"BatchContent": "exec spTest 1\r\nGO\r\nexec spTest 2\r\nGO\r\nexec spTest 3",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Run SQL batch directly from string",
 			"Description": null,
 			"ErrorMailReceiver": null,
@@ -3979,7 +4064,7 @@
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Title": null,
 			"MailTo": "info@bodoconsult.de",
 			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\ServerXY_DatabaseComplianceReport.htm",
@@ -4018,7 +4103,7 @@
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "DatabaseXY",
 			"Title": null,
 			"MailTo": "info@bodoconsult.de",
@@ -4055,7 +4140,36 @@
             </summary>
             <remarks>Uses SMO to script the requested databases</remarks>
             <example>
-            <!-- Der enthaltene XML-Abschnitt konnte nur teilweise oder gar nicht eingefügt werden. --><include file="..\Samples\SqlDatabaseScriptingJobTask.xml" path="*" />
+            <sample>{
+	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
+	"Name": "Sample job for SqlDatabaseScriptingJobTask",
+	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask",
+	"ErrorMailReceiver": "errorreceiver1@test.xxx;errorreceiver2@test.xxx",
+	"SummaryMailReceiver": "summaryreceiver1@test.xxx;summaryreceiver2@test.xxx",
+	"JobTasks": [
+		{
+			"$type": "JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask, JobExecuter.Dal",
+			"Databases": [
+				{
+					"$type": "JobExecuter.Dal.Model.DatabaseInfo, JobExecuter.Dal",
+					"Name": "Chinook",
+					"TablesToScript": [
+						"Album",
+						"Artist"
+					]
+				}
+			],
+			"TargetFolder": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\scripts",
+			"Server": "BCGC15PV\\SQLEXPRESS",
+			"Name": "Create a SQL script for databases",
+			"Description": null,
+			"ErrorMailReceiver": null,
+			"Timeout": 30
+		}
+	],
+	"Timeout": 500,
+	"WriteToEventLog": true
+}</sample>
              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask.Databases">
@@ -4107,7 +4221,7 @@
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuAllDatabasesJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Title": null,
 			"MailTo": null,
 			"HtmlTargetFileName": "C:\\Users\\rleisner\\AppData\\Local\\Temp\\JobExecuter\\testbackup.bak.htm",
@@ -4166,7 +4280,7 @@
 	"JobTasks": [
 		{
 			"$type": "JobExecuter.Dal.Model.SqlDocuSingleDatabaseJobTask, JobExecuter.Dal",
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"DatabaseName": "master",
 			"Title": null,
 			"MailTo": null,
@@ -4219,7 +4333,7 @@
 			"JsonTargetFileName": null,
 			"FragmentationLevel1": 5,
 			"FragmentationLevel2": 30,
-			"Server": "(localdb)\\MSSQLLocalDB",
+			"Server": "BCGC15PV\\SQLEXPRESS",
 			"Name": "Runs a maintenance job on a SqlServer instance",
 			"Description": null,
 			"ErrorMailReceiver": null,

@@ -3,6 +3,7 @@
 
 using Bodoconsult.Office.Interfaces;
 using System.Data;
+using System.Globalization;
 using System.Reflection;
 using System.Runtime.Versioning;
 
@@ -94,6 +95,11 @@ public class XlsxLateBindingBuilder: IDisposable
     }
 
     /// <summary>
+    /// Current culture
+    /// </summary>
+    public CultureInfo CultureInfo { get; set; } = Thread.CurrentThread.CurrentCulture;
+
+    /// <summary>
     /// Delegate for sending status message to UI
     /// </summary>
     public StatusHandlerDelegate? Status { get; set; }
@@ -177,8 +183,7 @@ public class XlsxLateBindingBuilder: IDisposable
 
             // Turn off calculation
             _parameters[0] = -4135;
-            _typeAppLate.InvokeMember("Calculation", BindingFlags.SetProperty,
-                null, _objAppLate, _parameters);
+            _typeAppLate.InvokeMember("Calculation", BindingFlags.SetProperty, null, _objAppLate, _parameters);
 
         }
         catch (Exception ex)
@@ -806,7 +811,7 @@ public class XlsxLateBindingBuilder: IDisposable
     /// <param name="colIndex">Spaltennummer der linken oberen Eck</param>
     public void FillDataTable(DataTable dt, int rowIndex, int colIndex)
     {
-        
+        ArgumentNullException.ThrowIfNull(_typeSheetLate);
 
         try
         {
@@ -842,7 +847,7 @@ public class XlsxLateBindingBuilder: IDisposable
 
             for (var c = 0; c < colCount; c++)
             {
-                datatypes[c] = dt.Columns[c].DataType.Name.ToLower();
+                datatypes[c] = dt.Columns[c].DataType.Name.ToLower(CultureInfo);
             }
 
 
@@ -894,7 +899,7 @@ public class XlsxLateBindingBuilder: IDisposable
                     switch (datatypes[c])
                     {
                         case "datetime":
-                            SetValue(Convert.ToDateTime(value1));
+                            SetValue(Convert.ToDateTime(value1, CultureInfo));
                             break;
                         case "boolean":
                             SetValue(Convert.ToBoolean(value1));
@@ -902,7 +907,7 @@ public class XlsxLateBindingBuilder: IDisposable
                         case "single":
                         case "double":
                         case "decimal":
-                            var value = Convert.ToDouble(value1);
+                            var value = Convert.ToDouble(value1, CultureInfo);
                             SetValue(value);
                             break;
                         case "int":
@@ -919,8 +924,6 @@ public class XlsxLateBindingBuilder: IDisposable
                 }
 
                 // Background
-                ArgumentNullException.ThrowIfNull(_typeSheetLate);
-
                 _parameters2[0] = row + i;
                 _parameters2[1] = colIndex;
                 parameters[0] = _typeSheetLate.InvokeMember("Cells", BindingFlags.GetProperty, null, _objSheetLate,
