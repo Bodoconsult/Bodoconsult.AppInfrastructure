@@ -12,23 +12,20 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// Creates a point chart
 /// </summary>
 /// <typeparam name="T">data input type</typeparam>
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
 
-public class PointChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
+public class PointChartBuilder<T>(IChart2DData chartData) : BaseChart2DBuilder<T>(chartData) where T : IChartItemData
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current chart data</param>
-    public PointChartBuilder(IChartData chartData) : base(chartData)
-    { }
-
     /// <summary>
     /// Creates the chart
     /// </summary>
     public override void CreateChart()
     {
-        var formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
-        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
+        var formatX = string.IsNullOrEmpty(ChartData.XNumberFormat) ? "0" : ChartData.XNumberFormat;
+        var formatY = string.IsNullOrEmpty(ChartData.YNumberFormat) ? "0" : ChartData.YNumberFormat;
 
         var markerSize = 15;
 
@@ -86,12 +83,12 @@ public class PointChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemDa
 
             var text = Chart.Add.Text(item.Label, item.XValue + deltaX, item.YValue);
             text.LabelFontColor = item.Color.ToScottPlotColor();
-            text.LabelFontName = Style.FontName;
-            text.LabelFontSize = Style.FontSize;
+            text.LabelFontName = ChartData.FontName;
+            text.LabelFontSize = ChartData.FontSize;
         }
 
         // X axis
-        formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
+        formatX = string.IsNullOrEmpty(ChartData.XNumberFormat) ? "0" : ChartData.XNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;

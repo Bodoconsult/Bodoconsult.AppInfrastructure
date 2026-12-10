@@ -55,7 +55,12 @@ public static class WpfHelper
             throw new InvalidOperationException("The window has not yet been completely initialized");
         }
 
-        SetWindowLong(windowHandle, GwlStyle, GetWindowLong(windowHandle, GwlStyle) & ~WsMinimizebox);
+        var x = GetWindowLong(windowHandle, GwlStyle);
+
+        var y = SetWindowLong(windowHandle, GwlStyle, x & ~WsMinimizebox); if (y != 0)
+        {
+            throw new InvalidOperationException("Hiding the maximize button failed");
+        }
     }
 
     /// <summary>
@@ -72,7 +77,13 @@ public static class WpfHelper
             throw new InvalidOperationException("The window has not yet been completely initialized");
         }
 
-        SetWindowLong(windowHandle, GwlStyle, GetWindowLong(windowHandle, GwlStyle) & ~WsMaximizebox);
+        var x = GetWindowLong(windowHandle, GwlStyle);
+
+        var y = SetWindowLong(windowHandle, GwlStyle, x & ~WsMaximizebox);
+        if (y != 0)
+        {
+            throw new InvalidOperationException("Hiding the maximize button failed");
+        }
     }
 
     /// <summary>
@@ -309,7 +320,7 @@ public static class WpfHelper
                 ImageFormat.Bmp => new BmpBitmapEncoder(),
                 ImageFormat.Gif => new GifBitmapEncoder(),
                 ImageFormat.Tif => new TiffBitmapEncoder(),
-                _ => throw new ArgumentOutOfRangeException("format", format, null)
+                _ => throw new ArgumentOutOfRangeException(nameof(format), format, null)
             };
 
             var rtb = RenderVisualToBitmap(visual, width, height);
@@ -339,11 +350,9 @@ public static class WpfHelper
     /// Renders a canvas into a memory stream
     /// </summary>
     /// <param name="canvas">the canvas to render</param>
-    /// <param name="width">requested width for the bitmap</param>
-    /// <param name="height">requested height for the bitmap</param>
     /// <param name="format">image format of the bitmap file</param>
     /// <returns>memory stream of the image file</returns>
-    public static MemoryStream RenderCanvasToImageStream(Canvas canvas, int width, int height, ImageFormat format)
+    public static MemoryStream RenderCanvasToImageStream(Canvas canvas, ImageFormat format)
     {
         var stream = new MemoryStream();
 
@@ -356,7 +365,7 @@ public static class WpfHelper
                 ImageFormat.Bmp => new BmpBitmapEncoder(),
                 ImageFormat.Gif => new GifBitmapEncoder(),
                 ImageFormat.Tif => new TiffBitmapEncoder(),
-                _ => throw new ArgumentOutOfRangeException("format", format, null)
+                _ => throw new ArgumentOutOfRangeException(nameof(format), format, null)
             };
 
             // Save current canvas transform
@@ -397,21 +406,19 @@ public static class WpfHelper
     }
 
     /// <summary>
-    /// 
+    /// Render a canvas into an image file
     /// </summary>
-    /// <param name="canvas"></param>
-    /// <param name="width"></param>
-    /// <param name="height"></param>
-    /// <param name="path"></param>
-    /// <param name="format"></param>
-    public static void RenderCanvasToFile(Canvas canvas, int width, int height, string path, ImageFormat format)
+    /// <param name="canvas">Current canvas</param>
+    /// <param name="path">Filepath</param>
+    /// <param name="format">Bitmap format</param>
+    public static void RenderCanvasToFile(Canvas canvas, string path, ImageFormat format)
     {
         ArgumentNullException.ThrowIfNull(path);
 
         //Matrix transform = PresentationSource.FromVisual(canvas).CompositionTarget.TransformToDevice;
         //var stream = RenderCanvasToImageStream(canvas, (int)(width * transform.M11), (int)(height * transform.M22), format);
 
-        var stream = RenderCanvasToImageStream(canvas, width, height, format);
+        var stream = RenderCanvasToImageStream(canvas, format);
 
         if (File.Exists(path))
         {
@@ -425,12 +432,12 @@ public static class WpfHelper
     }
 
     /// <summary>
-    /// Render a canvas to a image file
+    /// Render a canvas into an image file
     /// </summary>
     /// <param name="data">Needed data for the export of a Canvas to a file</param>
     public static void RenderCanvasToFile(VisualExportData data)
     {
-        RenderCanvasToFile((Canvas)data.Visual, data.Width, data.Height, data.Path, data.ImageFormat);
+        RenderCanvasToFile((Canvas)data.Visual, data.Path, data.ImageFormat);
     }
 
     /// <summary>

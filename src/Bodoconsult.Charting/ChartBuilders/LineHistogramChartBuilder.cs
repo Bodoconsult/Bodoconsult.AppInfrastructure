@@ -11,15 +11,13 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// Create a histogram
 /// </summary>
 /// <typeparam name="T"></typeparam>
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
 
-public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
+public class LineHistogramChartBuilder<T>(IChart2DData chartData) : BaseChart2DBuilder<T>(chartData) where T : IChartItemData
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current chart data</param>
-    public LineHistogramChartBuilder(IChartData chartData) : base(chartData)
-    { }
 
     /// <summary>
     /// Creates the chart
@@ -57,14 +55,14 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
         }
 
         string formatX;
-        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
+        var formatY = string.IsNullOrEmpty(ChartData.YNumberFormat) ? "0" : ChartData.YNumberFormat;
 
-        OffsetX = (int)Math.Round(0.012 * ChartData.ChartStyle.Width, 0);
+        OffsetX = (int)Math.Round(0.012 * ChartData.Width, 0);
 
         // Formatting axis ticks
         if (isDate)
         {
-            formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : Style.XNumberFormat;
+            formatX = string.IsNullOrEmpty(ChartData.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : ChartData.XNumberFormat;
 
             Chart.Axes.DateTimeTicksBottom();
 
@@ -117,7 +115,7 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
         else
         {
             // X axis
-            formatX = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
+            formatX = string.IsNullOrEmpty(ChartData.XNumberFormat) ? "0" : ChartData.XNumberFormat;
             Chart.RenderManager.RenderStarting += (_, _) =>
             {
                 TickGen = Chart.Axes.Bottom.TickGenerator;
@@ -168,27 +166,27 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
         // Titels for axis
 
         // X axis
-        var label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
+        var label = string.IsNullOrEmpty(ChartData.XLabel)
             ? ChartData.PropertiesToUseForChart[0]
-            : ChartData.ChartStyle.XLabel;
+            : ChartData.XLabel;
 
         var labelStyle = Chart.Axes.Bottom.Label;
         labelStyle.Text = label;
-        labelStyle.FontName = Style.FontName;
+        labelStyle.FontName = ChartData.FontName;
         labelStyle.Bold = true;
-        labelStyle.FontSize = Style.FontSize * Style.AxisTitleFontSizeDelta;
+        labelStyle.FontSize = ChartData.FontSize * ChartData.AxisTitleFontSizeDelta;
         labelStyle.Padding = 5;
 
         // Y axis
-        label = string.IsNullOrEmpty(ChartData.ChartStyle.YLabel)
+        label = string.IsNullOrEmpty(ChartData.YLabel)
             ? ChartData.PropertiesToUseForChart[1]
-            : ChartData.ChartStyle.YLabel;
+            : ChartData.YLabel;
 
         labelStyle = Chart.Axes.Left.Label;
         labelStyle.Text = label;
-        labelStyle.FontName = Style.FontName;
+        labelStyle.FontName = ChartData.FontName;
         labelStyle.Bold = true;
-        labelStyle.FontSize = Style.FontSize * Style.AxisTitleFontSizeDelta;
+        labelStyle.FontSize = ChartData.FontSize * ChartData.AxisTitleFontSizeDelta;
         labelStyle.Padding = 50;
 
         base.CreateChart();
@@ -238,14 +236,13 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
 
         Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = true;
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = ChartData.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
         Chart.Axes.Right.FrameLineStyle.Width = 0;
         Chart.Axes.Top.FrameLineStyle.Width = 0;
 
         Chart.Axes.Margins(bottom: 0, top: 0, left: 0, right: 0);
-
 
         Chart.FigureBackground.Color = Colors.LightBlue;
         Chart.DataBackground.Color = Colors.White;
@@ -254,7 +251,5 @@ public class LineHistogramChartBuilder<T> : BaseChart2DBuilder<T> where T : ICha
         //Pixel offset = new(style.ChartBorderCornerRadius,  style.ChartBorderCornerRadius);
         //PixelRect rect = new(size, offset);
         //Chart.Layout.Fixed(rect);
-
-
     }
 }

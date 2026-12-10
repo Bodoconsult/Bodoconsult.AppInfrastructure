@@ -1,8 +1,9 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
 /// Interface for chart handlers calling internally the real 3D chart builder instances
@@ -10,9 +11,9 @@ namespace Bodoconsult.Charting.Interfaces;
 public interface IChart3DHandler
 {
     /// <summary>
-    /// Styling information and series data for the surface chart
+    /// Chart data and styling info for the surface chart
     /// </summary>
-    ChartStyle3D ChartStyle { get; }
+    IChart3DData ChartData { get; }
 
     /// <summary>
     /// Draws the chart in a new canvas

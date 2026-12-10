@@ -1,7 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.ChartBuilders;
-using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
 namespace Bodoconsult.Charting.ChartHandlers;
@@ -9,14 +10,11 @@ namespace Bodoconsult.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation of a 3D surface chart
 /// </summary>
-public class SurfaceChartHandler : BaseChart3DHandler
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class SurfaceChartHandler(IChart3DData chartData, IBitmapServiceFactory bitmapServiceFactory) : BaseChart3DHandler(chartData, bitmapServiceFactory)
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public SurfaceChartHandler(ChartStyle3D chartStyle, IBitmapServiceFactory bitmapServiceFactory) : base(chartStyle, bitmapServiceFactory)
-    { }
-
     /// <summary>
     /// Draws a chart in an existing canvas
     /// </summary>
@@ -25,14 +23,14 @@ public class SurfaceChartHandler : BaseChart3DHandler
     public override IBitmapService? DrawChart(IBitmapService canvas)
     {
         // No data points
-        if (ChartStyle.PointArray.Length == 0)
+        if (ChartData.PointArray.Length == 0)
         {
             return null;
         }
 
-        var dsc = new SurfaceChartBuilder(ChartStyle, canvas)
+        var dsc = new SurfaceChartBuilder(ChartData, canvas)
         {
-            Colormap = { ColormapPaintType = ChartStyle.ColormapPaintType }
+            Colormap = { ColormapPaintType = ChartData.ColormapPaintType }
         };
         dsc.CreateChart();
 
@@ -40,16 +38,16 @@ public class SurfaceChartHandler : BaseChart3DHandler
     }
 
     /// <summary>
-    /// Get a default chart style for a surface waterfall chart
+    /// Get a default chart data for a surface waterfall chart
     /// </summary>
-    /// <returns>ChartStyle3D instance</returns>
-    public static ChartStyle3D GetDefaultChartStyle3D()
+    /// <returns>Chart3DData instance</returns>
+    public static IChart3DData GetDefaultChart3DData()
     {
-        var chartStyle = new ChartStyle3D
+        var chartStyle = new Chart3DStyle
         {
             IsColormap = false,
             IsHiddenLine = true,
         };
-        return chartStyle;
+        return new Chart3DData(chartStyle);
     }
 }

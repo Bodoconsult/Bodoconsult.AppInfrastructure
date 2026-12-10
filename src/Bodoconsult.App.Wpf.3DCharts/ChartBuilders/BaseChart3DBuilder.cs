@@ -16,7 +16,12 @@ namespace Bodoconsult.App.Wpf.Charting.ChartBuilders;
 /// <summary>
 /// Base class for creating a 3D chart in a WPF canvas
 /// </summary>
-public abstract class BaseChart3DBuilder : IChart3DBuilder
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartStyle">Current chart style</param>
+/// <param name="canvas">Current canvas</param>
+public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas) : IChart3DBuilder
 {
     private SolidColorBrush[]? _colormapBrushes;
     private Line _gridline = new();
@@ -37,19 +42,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
     /// <summary>
     /// Chart style
     /// </summary>
-    protected readonly ChartStyle3D ChartStyle;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartStyle">Current chart style</param>
-    /// <param name="canvas">Current canvas</param>
-    protected BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
-    {
-        //ChartCanvas = new Canvas();
-        ChartStyle = chartStyle;
-        ChartCanvas = canvas;
-    }
+    protected readonly ChartStyle3D ChartStyle = chartStyle;
 
     /// <summary>
     /// Brush used for color map
@@ -59,7 +52,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
     /// <summary>
     /// The current canvas to draw in
     /// </summary>
-    public Canvas ChartCanvas { get; }
+    public Canvas ChartCanvas { get; } = canvas;
 
     /// <summary>
     /// Create the surface chart
@@ -1503,7 +1496,7 @@ public abstract class BaseChart3DBuilder : IChart3DBuilder
             case TypoLinePatternEnum.Solid:
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(ChartStyle.MeshLinePattern), ChartStyle.MeshLinePattern, null);
+                throw new ArgumentOutOfRangeException(nameof(ChartStyle.MeshLinePattern));
         }
     }
 

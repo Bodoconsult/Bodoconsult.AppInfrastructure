@@ -27,27 +27,20 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
-        {
-            FileName = fileName,
-            ChartType = ChartType.StackedBarChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteilswert"
-            }
-        };
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle();
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteilswert";
 
-        TestHelper.LoadDefaultChartStyle(data);
+        var data = new Chart2DData(chartStyle);
 
         var dt = TestHelper.GetDataTable("StackedBarChart.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -64,27 +57,24 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle();
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteilswert";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
-            ChartType = ChartType.StackedColumnChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteilswert"
-            }
+            ChartType = ChartType.StackedColumnChart
         };
-
-        TestHelper.LoadDefaultChartStyle(data);
 
         var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -101,28 +91,24 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
-        {
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle();
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteilswert";
 
+        var data = new Chart2DData(chartStyle)
+        {
             FileName = fileName,
             ChartType = ChartType.StackedColumn100Chart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteilswert"
-            }
         };
-
-        TestHelper.LoadDefaultChartStyle(data);
 
         var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -137,32 +123,28 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
 
             FileName = fileName,
             ChartType = ChartType.PieChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                YLabel = "Anteil in %"
-            }
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         TestDataHelper.PieChartSample(UseDatabase, data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
         TestHelper.StartFile(fileName);
     }
-
 
     [Test]
     public void PointChart_AsPng()
@@ -171,34 +153,29 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Risiko in %";
+        chartStyle.YLabel = "Rendite in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.PointChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Risiko in %",
-                YLabel = "Rendite in %"
-            }
+            XNumberFormat = "0",
+            YNumberFormat = "0"
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.PointChartSample(UseDatabase, data);
-
-        data.ChartStyle.XNumberFormat = "0";
-        data.ChartStyle.YNumberFormat = "0";
-
+        
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
         TestHelper.StartFile(fileName);
     }
-
 
     [Test]
     public void PointChartPercent_AsPng()
@@ -207,32 +184,30 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Risiko";
+        chartStyle.YLabel = "Rendite";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.PointChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Risiko",
-                YLabel = "Rendite"
-            }
+            XNumberFormat = "P0",
+            YNumberFormat = "P0"
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
-
-        TestDataHelper.PointChartSamplePercent(UseDatabase, data);
-
-        data.ChartStyle.XNumberFormat = "P0";
-        data.ChartStyle.YNumberFormat = "P0";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue");
 
+        TestDataHelper.PointChartSamplePercent(UseDatabase, data);
+
+
+
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -247,28 +222,24 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.BarChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            }
+            XNumberFormat = "0%"
         };
 
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
-
         TestDataHelper.BarChartSample(UseDatabase, data);
-
-        data.ChartStyle.XNumberFormat = "0%";
-
+        
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -283,27 +254,24 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.ColumnChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            }
+            YNumberFormat = "0.00"
         };
 
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.BarChartSample(UseDatabase, data);
-
-        data.ChartStyle.YNumberFormat = "0.00";
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -317,25 +285,19 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteilswert";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteilwert"
-            }
+            XNumberFormat = "dd.MM.yyyy"
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
-
-        TestDataHelper.ChartSample(UseDatabase, data);
-
-        data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -346,9 +308,11 @@ public abstract class BaseChartHandlerTests
         data.LabelsForSeries.Add("Renten");
         data.LabelsForSeries.Add("Liquidität");
 
+        TestDataHelper.ChartSample(UseDatabase, data);
+
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -363,24 +327,22 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            }
+            XNumberFormat = "0.0",
+            YNumberFormat = "0.0"
         };
 
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
         TestDataHelper.ChartSampleSmallValues(UseDatabase, data);
 
-        data.ChartStyle.XNumberFormat = "0.0";
-        data.ChartStyle.YNumberFormat = "0.0";
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -393,7 +355,7 @@ public abstract class BaseChartHandlerTests
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -409,33 +371,33 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Histogram";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Klassen";
+        chartStyle.YLabel = "Anzahl";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.Histogram,
-            ChartStyle =
-            {
-                Title = "Histogram",
-                Copyright = "Testfirma",
-                XLabel = "Klasse",
-                YLabel = "Anzahl",
-                XNumberFormat = "0.0%",
-                YNumberFormat = "0.0%"
-            }
+            XNumberFormat = "0.0%",
+            YNumberFormat = "0.0%"
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
-        TestDataHelper.ChartSampleHistogram(UseDatabase, data);
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
+
+        TestDataHelper.ChartSampleHistogram(UseDatabase, data);
+
+
 
         //data.LabelsForSeries.Add("Kumulierter Anteil");
 
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -451,25 +413,19 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Klassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %",
-                XNumberFormat = "0.0%",
-                YNumberFormat = "0.0%"
-            }
+            XNumberFormat = "0.0%",
+            YNumberFormat = "0.0%"
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
-        TestDataHelper.ChartSampleSmallValues(UseDatabase, data);
-
-
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -480,9 +436,11 @@ public abstract class BaseChartHandlerTests
         data.LabelsForSeries.Add("Renten");
         data.LabelsForSeries.Add("Liquidität");
 
+        TestDataHelper.ChartSampleSmallValues(UseDatabase, data);
+
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -672,23 +630,20 @@ public abstract class BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Periods";
+        chartStyle.YLabel = "Return in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             DataSource = TestDataHelper.ChartSampleStockChart(),
 
             FileName = fileName,
-            ChartType = ChartType.StockChart,
-            ChartStyle =
-            {
-                Title = "Return",
-                Copyright = "Testfirma",
-                XLabel = "Periods",
-                YLabel = "Return in %"
-            }
+            ChartType = ChartType.StockChart
             //YAxisNumberformat = "0"
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -701,7 +656,7 @@ public abstract class BaseChartHandlerTests
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 

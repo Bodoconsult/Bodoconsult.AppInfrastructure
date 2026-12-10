@@ -14,20 +14,17 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// Creates a stacked column chart with columns adding always to 100%
 /// </summary>
 /// <typeparam name="T"></typeparam>
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
 
-public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
+public class StackedColumn100ChartBuilder<T>(IChart2DData chartData) : BaseChart2DBuilder<T>(chartData) where T : IChartItemData
 {
     private bool _isDate;
     private readonly Dictionary<double, string> _labels = [];
     private readonly List<double> _existingsTicks = [];
     private readonly List<LegendItem> _legends = [];
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current chart data</param>
-    public StackedColumn100ChartBuilder(IChartData chartData) : base(chartData)
-    { }
 
     /// <summary>
     /// Creates the chart
@@ -76,7 +73,7 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
 
         var bars = Chart.Add.Bars(barData);
         //bars.ValueLabelStyle.Bold = true;
-        //bars.ValueLabelStyle.FontSize = ChartData.ChartStyle.FontSize;
+        //bars.ValueLabelStyle.FontSize = ChartData.FontSize;
 
         var pos = (bars.Bars[countCol + 1].Position - bars.Bars[0].Position) + 5;
 
@@ -130,7 +127,7 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
 
         string CustomFormatterY(double position)
         {
-            return position.ToString("0%", Style.CultureInfo);
+            return position.ToString("0%", ChartData.CultureInfo);
         }
     }
 
@@ -145,17 +142,17 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(Style.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : Style.XNumberFormat;
+                    format = string.IsNullOrEmpty(ChartData.XNumberFormat) ? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern : ChartData.XNumberFormat;
                 }
-                label = DateTime.FromOADate(item.XValue).ToString(format, Style.CultureInfo);
+                label = DateTime.FromOADate(item.XValue).ToString(format, ChartData.CultureInfo);
             }
             else
             {
                 if (string.IsNullOrEmpty(format))
                 {
-                    format = string.IsNullOrEmpty(Style.XNumberFormat) ? "0" : Style.XNumberFormat;
+                    format = string.IsNullOrEmpty(ChartData.XNumberFormat) ? "0" : ChartData.XNumberFormat;
                 }
-                label = Convert.ToDouble(item.XValue).ToString(format, Style.CultureInfo);
+                label = Convert.ToDouble(item.XValue).ToString(format, ChartData.CultureInfo);
             }
         }
         else
@@ -551,8 +548,8 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
         legend.IsVisible = true;
         legend.BackgroundColor = Colors.WhiteSmoke;
         legend.OutlineColor = Colors.Transparent;
-        legend.FontSize = Style.FontSize * Style.LegendFontSizeDelta;
-        legend.FontColor = Style.FontColor.ToScottPlotColor();
+        legend.FontSize = ChartData.FontSize * ChartData.LegendFontSizeDelta;
+        legend.FontColor = ChartData.FontColor.ToScottPlotColor();
         legend.Orientation = Orientation.Horizontal;
 
         Chart.Grid.IsVisible = true;
@@ -562,7 +559,7 @@ public class StackedColumn100ChartBuilder<T> : BaseChart2DBuilder<T> where T : I
 
         Chart.Grid.YAxisStyle.MajorLineStyle.IsVisible = true;
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.YAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.YAxisStyle.MajorLineStyle.Color = ChartData.GridLineColor.ToScottPlotColor();
         Chart.Grid.YAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
     }
 }

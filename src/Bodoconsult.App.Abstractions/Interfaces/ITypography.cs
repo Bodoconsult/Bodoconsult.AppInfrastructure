@@ -113,9 +113,14 @@ public interface ITypography: ITypoPageStyle, ITypoMetaData
     double LineHeight { get; set; }
 
     /// <summary>
-    /// Styling for charts in the document
+    /// Styling for 2D charts in the document
     /// </summary>
-    ChartStyle ChartStyle { get; set; }
+    Chart2DStyle Chart2DStyle { get; set; }
+
+    /// <summary>
+    /// Styling for 3D charts in the document
+    /// </summary>
+    Chart3DStyle Chart3DStyle { get; set; }
 
     /// <summary>
     /// Color for table header background

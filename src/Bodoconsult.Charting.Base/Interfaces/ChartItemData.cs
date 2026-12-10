@@ -9,7 +9,7 @@ namespace Bodoconsult.Charting.Base.Interfaces;
 public class ChartItemData : IChartItemData
 {
     /// <summary>
-    /// Value for the x axis
+    /// Value for the x-axis
     /// </summary>
     public double XValue { get; set; }
 
@@ -55,12 +55,12 @@ public class ChartItemData : IChartItemData
     public double YValue10 { get; set; }
 
     /// <summary>
-    /// Are x axis values dates?
+    /// Are x-axis values dates?
     /// </summary>
     public bool IsDate { get; set; }
 
     /// <summary>
     /// Label to show for the item. May be null. If null, the XValue is used as label.
     /// </summary>
-    public string Label  { get; set; }
+    public string Label { get; set; } = string.Empty;
 }

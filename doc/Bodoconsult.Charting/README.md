@@ -47,8 +47,8 @@ Here a sample chart created with Bodoconsult.Charting:
 The workflow for using the library is generally as follows:
 
 1. Getting data as DataTable from a database
-2. Create a ChartData object to make general settings for the chart and load the data from the DataTable as list of IChartItemData items 
-3. Create a ChartHandler and deliver the ChartData object to it
+2. Create a Chart2DData object to make general settings for the chart and load the data from the DataTable as list of IChartItemData items 
+3. Create a Chart2DHandler and deliver the Chart2DData object to it
 4. Export the data to a file
 
 To work properly the DataTable objects must have a certain logical structure depending on the type of chart you want to create.
@@ -75,20 +75,19 @@ See the description for each chart type below for the required type of data inpu
 
 ## Styling the charts
 
-Chart styling is based on the class ChartStyle from the library Bodoconsult.App.Abstractions you can download via Nuget. See the following code fragments for how chart styling is done in the test project.
+Chart styling is based on the class Chart2DStyle from the library Bodoconsult.App.Abstractions you can download via Nuget. See the following code fragments for how chart styling is done in the test project.
 
 
 ``` csharp
 public static class TestHelper
 {
-    ...
+ ...
     
     /// <summary>
     /// Load a default style for the charts
     /// </summary>
-    /// <param name="chartData"></param>
     /// <param name="highResolution"></param>
-    public static void LoadDefaultChartStyle(ChartData chartData, bool highResolution = false)
+    public static IChart2DStyle LoadDefaultChartStyle(bool highResolution = false)
     {
         var chartStyle = GlobalValues.DefaultTypography().ChartStyle;
 
@@ -100,12 +99,17 @@ public static class TestHelper
         }
 
         chartStyle.CopyrightFontSizeDelta = 0.6F;
-        chartStyle.BackgroundColor = Color.Transparent;
-        //_chartStyle.AxisLineColor = Color.DarkBlue;
+        chartStyle.BackgroundColor = TypoColors.Transparent;
 
-        //
-        chartData.ChartStyle  = chartStyle;
-        chartData.Copyright = "(c) Testfirma";
+        //chartStyle.AxisLineColor = Color.DarkBlue;
+        //chartStyle.BackGradientStyle = GradientStyle.TopBottom;
+        //chartStyle.BackgroundColor = Color.White;
+        //chartStyle.BackgroundSecondColor = Color.LightBlue;
+        //chartStyle.CopyrightFontSizeDelta = 0.6F;
+
+        chartStyle.Copyright = "(c) Testfirma";
+
+        return chartStyle;
     }
     
 ...
@@ -216,26 +220,23 @@ public class ChartItemData : IChartItemData
 ### Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_LineChart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_LineChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
+var chartStyle = TestHelper.LoadDefaultChartStyle(HighResolution);
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Anlageklassen";
+chartStyle.YLabel = "Anteilswert";
+
+var data = new Chart2DData(chartStyle)
 {
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteilwert",
     FileName = fileName,
     ChartType = ChartType.LineChart,
+    XNumberFormat = "dd.MM.yyyy"
     //PaperColor = Color.Red
 };
-
-TestHelper.LoadDefaultChartStyle(data, HighResolution);
-
-TestDataHelper.ChartSample(UseDatabase, data);
-
-data.ChartStyle.XAxisNumberformat = "dd.MM.yyyy";
 
 data.PropertiesToUseForChart.Add("XValue");
 data.PropertiesToUseForChart.Add("YValue1");
@@ -246,9 +247,11 @@ data.LabelsForSeries.Add("Aktien");
 data.LabelsForSeries.Add("Renten");
 data.LabelsForSeries.Add("Liquidität");
 
+TestDataHelper.ChartSample(UseDatabase, data);
+
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
 ```
@@ -330,33 +333,32 @@ public class ChartItemData : IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_BarChart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_BarChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
-{
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteil in %",
+var chartStyle = TestHelper.LoadDefaultChartStyle(HighResolution);
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Anlageklassen";
+chartStyle.YLabel = "Anteil in %";
 
+var data = new Chart2DData(chartStyle)
+{
     FileName = fileName,
     ChartType = ChartType.BarChart,
-
+    XNumberFormat = "0%"
 };
-
-TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
 TestDataHelper.BarChartSample(UseDatabase, data);
 
-data.ChartStyle.XAxisNumberformat = "0.00";
-
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
+
+TestHelper.StartFile(fileName);
 ```
 
 # Column chart
@@ -436,32 +438,28 @@ public class ChartItemData : IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_ColumnChart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_ColumnChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
+var chartStyle = TestHelper.LoadDefaultChartStyle(HighResolution);
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Anlageklassen";
+chartStyle.YLabel = "Anteil in %";
+
+var data = new Chart2DData(chartStyle)
 {
-
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteil in %",
-
-
     FileName = fileName,
     ChartType = ChartType.ColumnChart,
-
+    YNumberFormat = "0.00"
 };
 
-TestHelper.LoadDefaultChartStyle(data, HighResolution);
 TestDataHelper.BarChartSample(UseDatabase, data);
-
-data.ChartStyle.YAxisNumberformat = "0.00";
 
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
 
@@ -545,31 +543,28 @@ public class ChartItemData : IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_Db_StackedBarChart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_StackedBarChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
-{
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteilswert",
-    FileName = fileName,
-    ChartType = ChartType.StackedBarChart,
+var chartStyle = TestHelper.LoadDefaultChartStyle();
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Anlageklassen";
+chartStyle.YLabel = "Anteilswert";
 
-};
-
-TestHelper.LoadDefaultChartStyle(data);
+var data = new Chart2DData(chartStyle);
 
 var dt = TestHelper.GetDataTable("StackedBarChart.xml");
-ChartUtility.DataTableToChartItemData(dt, "", data);
+ChartHelper.DataTableToChartItemData(dt, "", data);
 
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
+
+TestHelper.StartFile(fileName);
 ```
 
 # Stacked column chart
@@ -649,31 +644,32 @@ public class ChartItemData : IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_Db_StackedColumnChart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_StackedColumnChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
-{
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteilswert",
-    FileName = fileName,
-    ChartType = ChartType.StackedColumnChart,
+var chartStyle = TestHelper.LoadDefaultChartStyle();
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Anlageklassen";
+chartStyle.YLabel = "Anteilswert";
 
+var data = new Chart2DData(chartStyle)
+{
+    FileName = fileName,
+    ChartType = ChartType.StackedColumnChart
 };
 
-TestHelper.LoadDefaultChartStyle(data);
-
 var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
-ChartUtility.DataTableToChartItemData(dt, "", data);
+ChartHelper.DataTableToChartItemData(dt, "", data);
 
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
+
+TestHelper.StartFile(fileName);
 ```
 
 # Stacked column chart 100%
@@ -753,28 +749,28 @@ public class ChartItemData : IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_Db_StackedColumn100Chart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_StackedColumn100Chart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
+var chartStyle = TestHelper.LoadDefaultChartStyle();
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Anlageklassen";
+chartStyle.YLabel = "Anteilswert";
+
+var data = new Chart2DData(chartStyle)
 {
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteilswert",
     FileName = fileName,
     ChartType = ChartType.StackedColumn100Chart,
 };
 
-TestHelper.LoadDefaultChartStyle(data);
-
 var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
-ChartUtility.DataTableToChartItemData(dt, "", data);
+ChartHelper.DataTableToChartItemData(dt, "", data);
 
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
 ```
@@ -810,26 +806,27 @@ public class PieChartItemData: IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_PieChart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_PieChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
+var chartStyle = TestHelper.LoadDefaultChartStyle(HighResolution);
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.YLabel = "Anteil in %";
+
+var data = new Chart2DData(chartStyle)
 {
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    YLabelText = "Anteil in %",
+
     FileName = fileName,
     ChartType = ChartType.PieChart,
 };
-
-TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
 TestDataHelper.PieChartSample(UseDatabase, data);
 
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
 ```
@@ -876,28 +873,28 @@ public class PointChartItemData: IChartItemData
 ## Code
 
 ``` csharp
-const string fileName = @"d:\temp\ScottPlott_Db_StackedColumn100Chart.png";
+var fileName = Path.Combine(TestHelper.TestResultPath, $"ScottPlott{FileNameExt}_PointChart.png");
 
 if (File.Exists(fileName)) File.Delete(fileName);
 
-var data = new ChartData
+var chartStyle = TestHelper.LoadDefaultChartStyle(HighResolution);
+chartStyle.Title = "Test portfolio";
+chartStyle.Copyright = "Testfirma";
+chartStyle.XLabel = "Risiko in %";
+chartStyle.YLabel = "Rendite in %";
+
+var data = new Chart2DData(chartStyle)
 {
-    Title = "Test portfolio",
-    Copyright = "Testfirma",
-    XLabelText = "Anlageklassen",
-    YLabelText = "Anteilswert",
     FileName = fileName,
-    ChartType = ChartType.StackedColumn100Chart,
+    ChartType = ChartType.PointChart,
+    XNumberFormat = "0",
+    YNumberFormat = "0"
 };
-
-TestHelper.LoadDefaultChartStyle(data);
-
-var dt = TestHelper.GetDataTable("StackedColumnChart.xml");
-ChartUtility.DataTableToChartItemData(dt, "", data);
+TestDataHelper.PointChartSample(UseDatabase, data);
 
 var bitmapServiceFactory = new BitmapServiceFactory();
 
-var x = new ChartHandler(data, bitmapServiceFactory);
+var x = new Chart2DHandler(data, bitmapServiceFactory);
 
 x.Export();
 ```
@@ -928,11 +925,11 @@ provider.AddServices(di);
 di.BuildServiceProvider();
 
 // Assert
-var result = di.Get<IChartHandlerFactory>();
+var result = di.Get<IChart3DHandlerFactory>();
 Assert.That(result, Is.Not.Null);
 
 // Use DI
-var data = new ChartData(); // configuring chartdata as required has to be added here
+var data = new Chart2DData(new Chart2DStyle()); // configuring chartdata as required has to be added here
 
 var ch = result.CreateInstance(data); // Create a chart handler instance now
 

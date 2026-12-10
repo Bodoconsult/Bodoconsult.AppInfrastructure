@@ -2,16 +2,16 @@
 
 using Bodoconsult.App.Abstractions.DependencyInjection;
 using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.ChartHandlers;
 using Bodoconsult.Charting.Factories;
-using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Factories;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
 namespace Bodoconsult.Charting.DependencyInjection;
 
 /// <summary>
-/// <see cref="IDiContainerServiceProvider"/> implementation for using <see cref="ChartHandler"/> instances to create charts from data input like data tables
+/// <see cref="IDiContainerServiceProvider"/> implementation for using <see cref="Chart2DHandler"/> instances to create charts from data input like data tables
 /// </summary>
 public class ChartingDiContainerServiceProvider : IDiContainerServiceProvider
 {
@@ -22,8 +22,8 @@ public class ChartingDiContainerServiceProvider : IDiContainerServiceProvider
     public void AddServices(DiContainer diContainer)
     {
         diContainer.AddSingleton<IBitmapServiceFactory, BitmapServiceFactory>();
-        diContainer.AddSingleton<IChartHandlerFactory, ChartHandlerFactory>();
-        diContainer.AddSingleton<IChartHandler3DFactory, ChartHandler3DFactory>();
+        diContainer.AddSingleton<IChart2DHandlerFactory, Chart2DHandlerFactory>();
+        diContainer.AddSingleton<IChart3DHandlerFactory, Chart3DHandlerFactory>();
     }
 
     /// <summary>

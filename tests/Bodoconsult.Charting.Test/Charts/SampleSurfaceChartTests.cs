@@ -29,9 +29,9 @@ public class SampleSurfaceChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleSurfaceChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
-        c.ChartStyle.IsColormap = false;
-        c.ChartStyle.IsHiddenLine = false;
+        DataHelper.SetModel(c.ChartData);
+        c.ChartData.IsColormap = false;
+        c.ChartData.IsHiddenLine = false;
 
         c.LoadGeneralData();
         c.CalculateValues();
@@ -53,9 +53,9 @@ public class SampleSurfaceChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleSurfaceChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
-        c.ChartStyle.IsColormap = false;
-        c.ChartStyle.GridlinePattern = TypoLinePatternEnum.DashDot;
+        DataHelper.SetModel(c.ChartData);
+        c.ChartData.IsColormap = false;
+        c.ChartData.GridlinePattern = TypoLinePatternEnum.DashDot;
 
         c.LoadGeneralData();
         c.CalculateValues();
@@ -77,10 +77,10 @@ public class SampleSurfaceChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleSurfaceChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
-        c.ChartStyle.IsColormap = false;
+        DataHelper.SetModel(c.ChartData);
+        c.ChartData.IsColormap = false;
 
-        c.ChartStyle.UseInterpolation = true;
+        c.ChartData.UseInterpolation = true;
 
         c.LoadGeneralData();
         c.CalculateValues();
@@ -102,8 +102,8 @@ public class SampleSurfaceChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleSurfaceChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
-        c.ChartStyle.IsColormap = true;
+        DataHelper.SetModel(c.ChartData);
+        c.ChartData.IsColormap = true;
 
         c.LoadGeneralData();
         c.CalculateValues();
@@ -125,9 +125,9 @@ public class SampleSurfaceChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleSurfaceChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
+        DataHelper.SetModel(c.ChartData);
 
-        c.ChartStyle.XNumberFormat = "#,##0%";
+        c.ChartData.XNumberFormat = "#,##0%";
         c.LoadGeneralData();
         c.CalculateValues();
 

@@ -17,7 +17,7 @@ public static class DataTableExtensions
     /// <param name="dataTable">Current data table</param>
     /// <param name="columns">String with selected columns separated with comma or null (if all columns should be used). Column count is 0-based.</param>
     /// <param name="chartData">Current chart data</param>
-    public static void ToPieChartItemData(this DataTable dataTable, string columns, ChartData chartData)
+    public static void ToPieChartItemData(this DataTable dataTable, string columns, Chart2DData chartData)
     {
         ChartHelper.DataTableToPieChartItemData(dataTable, columns, chartData);
     }
@@ -28,7 +28,7 @@ public static class DataTableExtensions
     /// <param name="dataTable">Current data table</param>
     /// <param name="columns">String with selected columns separated with comma or null (if all columns should be used). Column count is 0-based.</param>
     /// <param name="chartData">Current chart data</param>
-    public static void ToChartItemData(this DataTable dataTable, string columns, ChartData chartData)
+    public static void ToChartItemData(this DataTable dataTable, string columns, Chart2DData chartData)
     {
         ChartHelper.DataTableToChartItemData(dataTable, columns, chartData);
     }
@@ -39,7 +39,7 @@ public static class DataTableExtensions
     /// <param name="dataTable">Current data table</param>
     /// <param name="columns">String with selected columns separated with comma or null (if all columns should be used). Column count is 0-based.</param>
     /// <param name="chartData">Current chart data</param>
-    public static void ToPointChartItemData(this DataTable dataTable, string columns, ChartData chartData)
+    public static void ToPointChartItemData(this DataTable dataTable, string columns, Chart2DData chartData)
     {
         ChartHelper.DataTableToPointChartItemData(dataTable, columns, chartData);
     }

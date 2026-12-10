@@ -15,7 +15,7 @@ internal static class TestDataHelper
     /// Get data for a sample pie chart
     /// </summary>
     /// <returns></returns>
-    public static void PieChartSample(bool useDatabase, ChartData data)
+    public static void PieChartSample(bool useDatabase, Chart2DData data)
     {
 
         var erg = data.DataSource;
@@ -67,7 +67,7 @@ internal static class TestDataHelper
     /// <param name="useDatabase"></param>
     /// <param name="data"></param>
     /// <returns></returns>
-    internal static void PointChartSample(bool useDatabase, ChartData data)
+    internal static void PointChartSample(bool useDatabase, Chart2DData data)
     {
 
         var erg = data.DataSource;
@@ -124,7 +124,7 @@ internal static class TestDataHelper
     /// <param name="useDatabase"></param>
     /// <param name="data"></param>
     /// <returns></returns>
-    internal static void PointChartSamplePercent(bool useDatabase, ChartData data)
+    internal static void PointChartSamplePercent(bool useDatabase, Chart2DData data)
     {
 
         var erg = data.DataSource;
@@ -169,7 +169,7 @@ internal static class TestDataHelper
     /// </summary>
     /// <param name="useDatabase"></param>
     /// <param name="data"></param>
-    public static void BarChartSample(bool useDatabase, ChartData data)
+    public static void BarChartSample(bool useDatabase, Chart2DData data)
     {
         var erg = data.DataSource;
 
@@ -212,7 +212,7 @@ internal static class TestDataHelper
         }
     }
 
-    public static void ChartSample(bool useDatabase, ChartData data)
+    public static void ChartSample(bool useDatabase, Chart2DData data)
     {
         var erg = data.DataSource;
 
@@ -272,10 +272,10 @@ internal static class TestDataHelper
             data.LabelsForSeries.Add("Liquidität");
         }
 
-        data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
+        data.XNumberFormat = "dd.MM.yyyy";
     }
 
-    public static IList<IChartItemData> ChartSampleStockChart()
+    public static List<IChartItemData> ChartSampleStockChart()
     {
         var erg = new List<IChartItemData>();
 
@@ -443,7 +443,7 @@ internal static class TestDataHelper
 
     //}
 
-    internal static void ChartSampleSmallValues(bool useDatabase, ChartData data)
+    internal static void ChartSampleSmallValues(bool useDatabase, Chart2DData data)
     {
         var erg = data.DataSource;
 
@@ -477,7 +477,7 @@ internal static class TestDataHelper
 
     }
 
-    internal static void ChartSampleHistogram(bool useDatabase, ChartData data)
+    internal static void ChartSampleHistogram(bool useDatabase, Chart2DData data)
     {
         var erg = data.DataSource;
 

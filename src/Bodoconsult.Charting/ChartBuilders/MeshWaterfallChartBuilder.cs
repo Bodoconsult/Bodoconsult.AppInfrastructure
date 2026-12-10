@@ -1,7 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Helpers;
-using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 using SkiaSharp;
 
@@ -10,34 +11,31 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// <summary>
 /// Builder for mesh charts with waterfall effect
 /// </summary>
-public class MeshWaterfallChartBuilder : BaseChart3DBuilder
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
+/// <param name="canvas">Current canvas</param>
+public class MeshWaterfallChartBuilder(IChart3DData chartData, IBitmapService canvas) : BaseChart3DBuilder(chartData, canvas)
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartStyle">Current chart style</param>
-    /// <param name="canvas">Current canvas</param>
-    public MeshWaterfallChartBuilder(ChartStyle3D chartStyle, IBitmapService canvas) : base(chartStyle, canvas)
-    { }
-
     /// <summary>
     /// Adds the core elements to the chart
     /// </summary>
     public override void AddChartCore()
     {
         var pts = Points;
-        var pts1 = new Point3D[pts.GetLength(0), pts.GetLength(1)];
-        var zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = Chart3DHelper.ZDataMin(pts);
-        ChartStyle.Zmax = Chart3DHelper.ZDataMax(pts);
+        var pts1 = new TypoPoint3D[pts.GetLength(0), pts.GetLength(1)];
+        //var zValues = new double[pts.GetLength(0), pts.GetLength(1)];
+        ChartData.Zmin = Chart3DHelper.ZDataMin(pts);
+        ChartData.Zmax = Chart3DHelper.ZDataMax(pts);
 
         for (var i = 0; i < pts.GetLength(0); i++)
         {
             for (var j = 0; j < pts.GetLength(1); j++)
             {
-                zValues[i, j] = pts[i, j].Z;
-                pts1[i, j] = new Point3D(pts[i, j].X, pts[i, j].Y, pts[i, j].Z);
-                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
+                //zValues[i, j] = pts[i, j].Z;
+                pts1[i, j] = new TypoPoint3D(pts[i, j].X, pts[i, j].Y, pts[i, j].Z);
+                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartData, TransformationMatrix);
             }
         }
 
@@ -45,10 +43,10 @@ public class MeshWaterfallChartBuilder : BaseChart3DBuilder
         for (var i = 0; i < pts.GetLength(0) - 1; i++)
         {
             int ii;
-            if (ChartStyle.Elevation >= 0)
+            if (ChartData.Elevation >= 0)
             {
                 ii = i;
-                if (ChartStyle.Azimuth is >= -180 and < 0)
+                if (ChartData.Azimuth is >= -180 and < 0)
                 {
                     ii = pts.GetLength(0) - 2 - i;
                 }
@@ -56,7 +54,7 @@ public class MeshWaterfallChartBuilder : BaseChart3DBuilder
             else
             {
                 ii = pts.GetLength(0) - 2 - i;
-                if (ChartStyle.Azimuth is >= -180 and < 0)
+                if (ChartData.Azimuth is >= -180 and < 0)
                 {
                     ii = i;
                 }
@@ -64,18 +62,18 @@ public class MeshWaterfallChartBuilder : BaseChart3DBuilder
             for (var j = 0; j < pts.GetLength(1) - 1; j++)
             {
                 var jj = j;
-                if (ChartStyle.Elevation < 0)
+                if (ChartData.Elevation < 0)
                 {
                     jj = pts.GetLength(1) - 2 - j;
                 }
 
                 var path = new SKPath();
-                path.AddPoly(new[] { new SKPoint((float)pts[ii, jj].X, (float)pts[ii, jj].Y),
+                path.AddPoly([ new SKPoint((float)pts[ii, jj].X, (float)pts[ii, jj].Y),
                     new SKPoint((float)pts[ii, jj + 1].X, (float)pts[ii, jj + 1].Y),
                     new SKPoint((float)pts[ii + 1, jj + 1].X, (float)pts[ii + 1, jj + 1].Y),
-                    new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) });
+                    new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) ]);
 
-                var paint = StrokeMeshElement(zValues[ii, jj]);
+                var paint = StrokeMeshElement();
                 ChartCanvas.DrawPath(path, paint);
 
                 //plg = new Polygon();
@@ -100,21 +98,21 @@ public class MeshWaterfallChartBuilder : BaseChart3DBuilder
         }
 
         // Draw curtain
-        var pta = new Point3D[4];
+        var pta = new TypoPoint3D[4];
         for (var i = 0; i < pts1.GetLength(0); i++)
         {
             var jj = pts1.GetLength(0) - 1;
-            if (ChartStyle.Elevation >= 0)
+            if (ChartData.Elevation >= 0)
             {
-                if (ChartStyle.Azimuth is >= -90 and <= 90)
+                if (ChartData.Azimuth is >= -90 and <= 90)
                 {
                     jj = 0;
                 }
             }
-            else if (ChartStyle.Elevation < 0)
+            else if (ChartData.Elevation < 0)
             {
                 jj = 0;
-                if (ChartStyle.Azimuth is >= -90 and <= 90)
+                if (ChartData.Azimuth is >= -90 and <= 90)
                 {
                     jj = pts1.GetLength(0) - 1;
                 }
@@ -125,20 +123,20 @@ public class MeshWaterfallChartBuilder : BaseChart3DBuilder
                 continue;
             }
 
-            pta[0] = new Point3D(pts1[i, jj].X, pts1[i, jj].Y, pts1[i, jj].Z);
-            pta[1] = new Point3D(pts1[i + 1, jj].X, pts1[i + 1, jj].Y, pts1[i + 1, jj].Z);
-            pta[2] = new Point3D(pts1[i + 1, jj].X, pts1[i + 1, jj].Y, ChartStyle.Zmin);
-            pta[3] = new Point3D(pts1[i, jj].X, pts1[i, jj].Y, ChartStyle.Zmin);
+            pta[0] = new TypoPoint3D(pts1[i, jj].X, pts1[i, jj].Y, pts1[i, jj].Z);
+            pta[1] = new TypoPoint3D(pts1[i + 1, jj].X, pts1[i + 1, jj].Y, pts1[i + 1, jj].Z);
+            pta[2] = new TypoPoint3D(pts1[i + 1, jj].X, pts1[i + 1, jj].Y, ChartData.Zmin);
+            pta[3] = new TypoPoint3D(pts1[i, jj].X, pts1[i, jj].Y, ChartData.Zmin);
             for (var k = 0; k < 4; k++)
             {
-                pta[k] = Chart3DHelper.Normalize3D(pta[k], ChartStyle, TransformationMatrix);
+                pta[k] = Chart3DHelper.Normalize3D(pta[k], ChartData, TransformationMatrix);
             }
 
             var path = new SKPath();
-            path.AddPoly(new[] { new SKPoint((float)pta[0].X, (float)pta[0].Y),
+            path.AddPoly([ new SKPoint((float)pta[0].X, (float)pta[0].Y),
                 new SKPoint((float)pta[1].X, (float)pta[1].Y),
                 new SKPoint((float)pta[2].X, (float)pta[2].Y),
-                new SKPoint((float)pta[3].X, (float)pta[3].Y)});
+                new SKPoint((float)pta[3].X, (float)pta[3].Y)]);
 
             //var paint = StrokeMeshElement(zValues[ii, jj]);
             //ChartCanvas.DrawPath(path, paint);

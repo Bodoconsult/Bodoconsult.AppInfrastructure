@@ -18,7 +18,7 @@ public class ChartHelper
     /// <param name="dataTable">DataTable to use</param>
     /// <param name="columns">List with columns or null</param>
     /// <param name="chartData">Current <see cref="IChartData"/> instance</param>
-    public static void DataTableToPieChartItemData(DataTable dataTable, string columns, IChartData chartData)
+    public static void DataTableToPieChartItemData(DataTable dataTable, string columns, IChart2DData chartData)
     {
         if (string.IsNullOrEmpty(columns))
         {
@@ -49,7 +49,7 @@ public class ChartHelper
             var item = new PieChartItemData
             {
                 XValue = label,
-                YValue = GetDouble(row[colValue].ToString() ?? "0", chartData.ChartStyle.CultureInfo)
+                YValue = GetDouble(row[colValue].ToString() ?? "0", chartData.CultureInfo)
             };
 
             chartData.DataSource.Add(item);
@@ -64,7 +64,7 @@ public class ChartHelper
     /// <param name="dataTable">DataTable to use</param>
     /// <param name="columns">List with columns or null</param>
     /// <param name="chartData">Current <see cref="IChartData"/> instance</param>
-    public static void DataTableToPointChartItemData(DataTable dataTable, string columns, IChartData chartData)
+    public static void DataTableToPointChartItemData(DataTable dataTable, string columns, IChart2DData chartData)
     {
         if (string.IsNullOrEmpty(columns))
         {
@@ -98,8 +98,8 @@ public class ChartHelper
             var item = new PointChartItemData
             {
                 Label = label,
-                XValue = GetDouble(row[colXValue].ToString() ?? "0", chartData.ChartStyle.CultureInfo),
-                YValue = GetDouble(row[colYValue].ToString() ?? "0", chartData.ChartStyle.CultureInfo),
+                XValue = GetDouble(row[colXValue].ToString() ?? "0", chartData.CultureInfo),
+                YValue = GetDouble(row[colYValue].ToString() ?? "0", chartData.CultureInfo),
                 Color = TypoColor.FromUInt32(Convert.ToUInt32(row[colColor].ToString() ?? "0")),
             };
 
@@ -116,12 +116,12 @@ public class ChartHelper
     /// <param name="dataTable">DataTable to use</param>
     /// <param name="columns">List with columns or null</param>
     /// <param name="chartData">Current <see cref="IChartData"/> instance</param>
-    public static void DataTableToChartItemData(DataTable dataTable, string columns, IChartData chartData)
+    public static void DataTableToChartItemData(DataTable dataTable, string columns, IChart2DData chartData)
     {
         int length;
         int[] columnArray;
         int colLabel;
-        var ci = chartData.ChartStyle.CultureInfo;
+        var ci = chartData.CultureInfo;
 
         if (string.IsNullOrEmpty(columns))
         {
@@ -186,7 +186,7 @@ public class ChartHelper
                     else
                     {
                         label = index + 1;
-                        item.Label = data.ToString();
+                        item.Label = data.ToString() ?? string.Empty;
                     }
                 }
             }
@@ -323,7 +323,7 @@ public class ChartHelper
         if (delta < 1)
         {
 
-            var deltaString = delta.ToString("0.0000000000000000");
+            var deltaString = delta.ToString("0.0000000000000000", CultureInfo.InvariantCulture);
 
             for (var i = 2; i < deltaString.Length; i++)
             {
@@ -366,10 +366,8 @@ public class ChartHelper
         //if (max - maximum > 0.5 * x) max = max - 0.5 * (1 / x);
         //if (min - minimum > 0.5 * x) min = min + 0.5 * (1 / x);
 
-
         minimum = min;
         maximum = max;
         return p;
-
     }
 }

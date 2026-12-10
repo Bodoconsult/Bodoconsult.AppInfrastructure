@@ -68,7 +68,7 @@ public class ElegantTypographyPageHeader : TypographyBase
         PageFooterMargin = GridColumnDividerWidth;
 
 
-        ChartStyle = new ChartStyle
+        Chart2DStyle = new Chart2DStyle
         {
             FontName = FontName,
             TitleFontName = HeadingFontName,

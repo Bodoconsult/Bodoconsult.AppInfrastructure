@@ -11,22 +11,12 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// Contains basic functionality for all types of charts in the current library
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartItemData
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
+public abstract class BaseChart2DBuilder<T>(IChart2DData chartData) : IChart2DBuilder where T : IChartItemData
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current chart data</param>
-    protected BaseChart2DBuilder(IChartData chartData)
-    {
-        ChartData = chartData;
-        Style = ChartData.ChartStyle;
-    }
-
-    /// <summary>
-    /// Current chart style
-    /// </summary>
-    protected ChartStyle Style;
 
     /// <summary>
     /// Maximum length of a label for one axis
@@ -56,7 +46,7 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
     /// <summary>
     /// Contains all data to use in the Chart
     /// </summary>
-    public IChartData ChartData { get; }
+    public IChart2DData ChartData { get; } = chartData;
 
     /// <summary>
     /// Initialize the chart
@@ -90,17 +80,17 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
         ArgumentNullException.ThrowIfNull(Chart);
         ArgumentNullException.ThrowIfNull(ChartData);
 
-        Chart.Title(ChartData.ChartStyle.Title);
+        Chart.Title(ChartData.Title);
         //Chart.Axes.Title.FullFigureCenter = true;
 
         var title = Chart.Axes.Title.Label;
         title.Bold = true;
         title.Alignment = Alignment.UpperCenter;
-        title.FontName = ChartData.ChartStyle.TitleFontName;
-        title.FontSize = (float)Math.Round((double)ChartData.ChartStyle.FontSize * ChartData.ChartStyle.TitleFontSizeDelta, 0);
-        title.ForeColor = ChartData.ChartStyle.TitleColor.ToScottPlotColor();
+        title.FontName = ChartData.TitleFontName;
+        title.FontSize = (float)Math.Round((double)ChartData.FontSize * ChartData.TitleFontSizeDelta, 0);
+        title.ForeColor = ChartData.TitleColor.ToScottPlotColor();
 
-        title.OffsetY = -2 * ChartData.ChartStyle.FontSize;
+        title.OffsetY = -2 * ChartData.FontSize;
     }
 
     /// <summary>
@@ -111,7 +101,6 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
         ArgumentNullException.ThrowIfNull(Chart);
         ArgumentNullException.ThrowIfNull(ChartData);
 
-        var style = ChartData.ChartStyle;
         Chart.Axes.AutoScale();
 
         // Basic grid settings
@@ -125,33 +114,33 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
         Chart.Axes.Top.FrameLineStyle.Width = 0;
 
         Chart.FigureBackground.Color = TypoColors.Transparent.ToScottPlotColor();
-        Chart.DataBackground.Color = ChartData.ChartStyle.BackgroundColor.ToScottPlotColor();
+        Chart.DataBackground.Color = ChartData.BackgroundColor.ToScottPlotColor();
         Chart.Grid.LineColor = TypoColors.Transparent.ToScottPlotColor();
         Chart.Grid.LineWidth = 1;
         Chart.Grid.LinePattern = LinePattern.Dashed;
-        Chart.Axes.Title.Label.ForeColor = ChartData.ChartStyle.TitleColor.ToScottPlotColor();
+        Chart.Axes.Title.Label.ForeColor = ChartData.TitleColor.ToScottPlotColor();
 
         // Titels for axis
 
         // X axis
-        var label = string.IsNullOrEmpty(ChartData.ChartStyle.XLabel)
+        var label = string.IsNullOrEmpty(ChartData.XLabel)
             ? ChartData.PropertiesToUseForChart[0]
-            : ChartData.ChartStyle.XLabel;
+            : ChartData.XLabel;
 
         var labelStyleX = Chart.Axes.Bottom.Label;
         labelStyleX.Text = label;
-        labelStyleX.FontName = style.FontName;
+        labelStyleX.FontName = ChartData.FontName;
         labelStyleX.Bold = true;
-        labelStyleX.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
+        labelStyleX.FontSize = ChartData.FontSize * ChartData.AxisTitleFontSizeDelta;
 
         // Y axis
-        if (string.IsNullOrEmpty(ChartData.ChartStyle.YLabel))
+        if (string.IsNullOrEmpty(ChartData.YLabel))
         {
             label = ChartData.PropertiesToUseForChart.Count > 1 ? ChartData.PropertiesToUseForChart[1] : string.Empty;
         }
         else
         {
-            label = ChartData.ChartStyle.YLabel;
+            label = ChartData.YLabel;
         }
 
         if (string.IsNullOrEmpty(label))
@@ -161,9 +150,9 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
 
         var labelStyleY = Chart.Axes.Left.Label;
         labelStyleY.Text = label;
-        labelStyleY.FontName = style.FontName;
+        labelStyleY.FontName = ChartData.FontName;
         labelStyleY.Bold = true;
-        labelStyleY.FontSize = style.FontSize * style.AxisTitleFontSizeDelta;
+        labelStyleY.FontSize = ChartData.FontSize * ChartData.AxisTitleFontSizeDelta;
 
         FormatTicks();
     }
@@ -253,16 +242,14 @@ public abstract class BaseChart2DBuilder<T> : IChart2DBuilder where T : IChartIt
         ArgumentNullException.ThrowIfNull(Chart);
         ArgumentNullException.ThrowIfNull(ChartData);
 
-        var style = ChartData.ChartStyle;
-
         var tickStyleX = Chart.Axes.Bottom.TickLabelStyle;
         tickStyleX.IsVisible = false;
-        tickStyleX.FontName = style.FontName;
-        tickStyleX.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
+        tickStyleX.FontName = ChartData.FontName;
+        tickStyleX.FontSize = ChartData.FontSize * ChartData.AxisLabelFontSizeDelta;
 
         var tickStyleY = Chart.Axes.Left.TickLabelStyle;
         tickStyleY.IsVisible = false;
-        tickStyleY.FontName = style.FontName;
-        tickStyleY.FontSize = style.FontSize * style.AxisLabelFontSizeDelta;
+        tickStyleY.FontName = ChartData.FontName;
+        tickStyleY.FontSize = ChartData.FontSize * ChartData.AxisLabelFontSizeDelta;
     }
 }

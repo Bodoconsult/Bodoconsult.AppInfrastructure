@@ -36,26 +36,24 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Jahre";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Jahre",
-                YLabel = "Anteil in %"
-            }
+            XNumberFormat = "dd.MM.yyyy"
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart3.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
-        data.ChartStyle.XNumberFormat = "dd.MM.yyyy";
+
 
         data.PropertiesToUseForChart.Add("XValue");
         data.PropertiesToUseForChart.Add("YValue1");
@@ -68,7 +66,7 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
         x.Export();
 
         TestHelper.StartFile(fileName);
@@ -85,28 +83,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Monate";
+        chartStyle.YLabel = "Wert";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
-            ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Monate",
-                YLabel = "Wert"
-            }
+            ChartType = ChartType.LineChart
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart22.xml");
         ChartHelper.DataTableToChartItemData(dt, "1;5;6;7", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
         x.Export();
 
         TestHelper.StartFile(fileName);
@@ -124,28 +119,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Monate";
+        chartStyle.YLabel = "Wert";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
-            ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Monate",
-                YLabel = "Wert"
-            }
+            ChartType = ChartType.LineChart
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart20003.xml");
         ChartHelper.DataTableToChartItemData(dt, "1;2", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -163,28 +155,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
-            ChartType = ChartType.PointChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            }
+            ChartType = ChartType.PointChart
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60012.xml");
         ChartHelper.DataTableToPointChartItemData(dt, "1;2;3;4", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -201,28 +190,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
-            ChartType = ChartType.LineChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            }
+            ChartType = ChartType.LineChart
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60001.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -240,28 +226,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        //chartStyle.XLabel = "Anlageklassen";
+        //chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
-            ChartType = ChartType.StackedColumnChart,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                //XLabel = "Anlageklassen",
-                //YLabel = "Anteil in %"
-            }
+            ChartType = ChartType.StackedColumnChart
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60002.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -278,28 +261,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        //chartStyle.XLabel = "Anlageklassen";
+        //chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                //XLabel = "Anlageklassen",
-                //YLabel = "Anteil in %"
-            },
             FileName = fileName,
             ChartType = ChartType.StackedBarChart,
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60002.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -317,28 +297,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        //chartStyle.XLabel = "Anlageklassen";
+        //chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                //XLabel = "Anlageklassen",
-                //YLabel = "Anteil in %"
-            },
             FileName = fileName,
             ChartType = ChartType.StackedColumn100Chart,
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart60002.xml");
         ChartHelper.DataTableToChartItemData(dt, "", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -356,28 +333,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            },
             FileName = fileName,
             ChartType = ChartType.PieChart,
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart40001.xml");
         ChartHelper.DataTableToPieChartItemData(dt, "1;2", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 
@@ -429,28 +403,25 @@ public class ChartHandler_WithDatabase_Tests : BaseChartHandlerTests
             File.Delete(fileName);
         }
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            },
             FileName = fileName,
             ChartType = ChartType.ColumnChart,
             //PaperColor = Color.Red
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         var dt = TestHelper.GetDataTable("chart190003.xml");
         ChartHelper.DataTableToChartItemData(dt, "1;5;6", data);
 
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 

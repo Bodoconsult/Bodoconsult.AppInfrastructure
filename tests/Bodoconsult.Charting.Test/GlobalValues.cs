@@ -16,7 +16,7 @@ public static class GlobalValues
     {
         var typography = new ElegantTypographyPageHeader("Arial", "Arial", "Arial")
         {
-            ChartStyle =
+            Chart2DStyle =
             {
                 Width = 750,
                 Height = 464,

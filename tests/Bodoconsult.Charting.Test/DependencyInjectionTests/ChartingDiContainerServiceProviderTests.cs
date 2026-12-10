@@ -4,7 +4,7 @@ using System.IO;
 using Bodoconsult.App.Abstractions.DependencyInjection;
 using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.DependencyInjection;
-using Bodoconsult.Charting.Interfaces;
+using Bodoconsult.Charting.Test.Helpers;
 using NUnit.Framework;
 
 namespace Bodoconsult.Charting.Test.DependencyInjectionTests;
@@ -25,11 +25,11 @@ public class ChartingDiContainerServiceProviderTests
         di.BuildServiceProvider();
 
         // Assert
-        var result = di.Get<IChartHandlerFactory>();
+        var result = di.Get<IChart2DHandlerFactory>();
         Assert.That(result, Is.Not.Null);
 
         // Use DI
-        var data = new ChartData
+        var data = new Chart2DData(TestHelper.LoadDefaultChart2DStyle())
         {
             FileName = Path.Combine(Path.GetTempPath(), "test.png")
             // configuring chartdata as required has to be added here

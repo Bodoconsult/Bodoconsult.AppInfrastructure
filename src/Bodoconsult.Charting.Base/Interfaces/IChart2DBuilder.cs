@@ -10,7 +10,7 @@ public interface IChart2DBuilder
     /// <summary>
     /// Current <see cref="ChartData"/>
     /// </summary>
-    IChartData ChartData { get; }
+    IChart2DData ChartData { get; }
 
     /// <summary>
     /// Creates the chart

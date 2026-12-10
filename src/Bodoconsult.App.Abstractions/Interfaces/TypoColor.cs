@@ -44,7 +44,7 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 /// Color defined in ARGB mode
 /// </summary>
 [DebuggerDisplay("R = {R} G = {G} B = {B} A = {A} ({Html, nq})")]
-public class TypoColor: IEquatable<TypoColor>
+public class TypoColor: IEquatable<TypoColor>, ICloneable
 {
     /// <summary>
     /// Default ctor
@@ -215,6 +215,13 @@ public class TypoColor: IEquatable<TypoColor>
     public override int GetHashCode()
     {
         return HashCode.Combine(A, R, G, B);
+    }
+
+    /// <summary>Creates a new object that is a copy of the current instance.</summary>
+    /// <returns>A new object that is a copy of this instance.</returns>
+    public object Clone()
+    {
+        return MemberwiseClone();
     }
 
     /// <summary>

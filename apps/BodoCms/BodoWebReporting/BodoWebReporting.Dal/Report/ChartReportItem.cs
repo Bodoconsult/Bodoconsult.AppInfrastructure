@@ -29,7 +29,7 @@ internal class ChartReportItem : BaseReportItem
     {
         ArgumentNullException.ThrowIfNull(Data);
 
-        Data.Typography.ChartStyle.PaperColor = TypoColors.Transparent;
+        Data.Typography.Chart2DStyle.PaperColor = TypoColors.Transparent;
         Data.Export();
     }
 

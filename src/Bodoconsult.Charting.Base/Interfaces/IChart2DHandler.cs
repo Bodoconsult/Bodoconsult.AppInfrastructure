@@ -7,12 +7,12 @@ namespace Bodoconsult.Charting.Base.Interfaces;
 /// <summary>
 /// Interface for chart handler instances creating 2D charts from basic input <see cref="ChartData"/>
 /// </summary>
-public interface IChartHandler
+public interface IChart2DHandler
 {
     /// <summary>
     /// Current <see cref="ChartData"/> instance to use for chart drawing containing all data to use in the chart
     /// </summary>
-    IChartData ChartData { get; }
+    IChart2DData ChartData { get; }
 
     /// <summary>
     /// Current <see cref="IBitmapServiceFactory"/> instance to create <see cref="IBitmapService"/> instances

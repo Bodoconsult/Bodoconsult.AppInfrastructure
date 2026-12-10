@@ -1,67 +1,27 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.App.Abstractions.Interfaces;
 
 /// <summary>
 /// Point3D - 3D point representation. 
 /// Defaults to (0,0,0).
 /// </summary>
-public struct Point3D
+public struct TypoPoint3D
 {
-    internal double _x;
-    internal double _y;
-    internal double _z;
-
     /// <summary>
     ///     X - double.  Default value is 0.
     /// </summary>
-    public double X
-    {
-        get
-        {
-            return _x;
-        }
-
-        set
-        {
-            _x = value;
-        }
-
-    }
+    public double X { get; set; }
 
     /// <summary>
     ///     Y - double.  Default value is 0.
     /// </summary>
-    public double Y
-    {
-        get
-        {
-            return _y;
-        }
-
-        set
-        {
-            _y = value;
-        }
-
-    }
+    public double Y { get; set; }
 
     /// <summary>
     ///     Z - double.  Default value is 0.
     /// </summary>
-    public double Z
-    {
-        get
-        {
-            return _z;
-        }
-
-        set
-        {
-            _z = value;
-        }
-
-    }
+    public double Z { get; set; }
 
     //------------------------------------------------------
     //
@@ -77,11 +37,11 @@ public struct Point3D
     /// <param name="x">Value of the X coordinate of the new point.</param>
     /// <param name="y">Value of the Y coordinate of the new point.</param>
     /// <param name="z">Value of the Z coordinate of the new point.</param>
-    public Point3D(double x, double y, double z)
+    public TypoPoint3D(double x, double y, double z)
     {
-        _x = x;
-        _y = y;
-        _z = z;
+        X = x;
+        Y = y;
+        Z = z;
     }
 
     #endregion Constructors
@@ -103,9 +63,9 @@ public struct Point3D
     /// <param name="offsetZ">Offset in the Z direction.</param>
     public void Offset(double offsetX, double offsetY, double offsetZ)
     {
-        _x += offsetX;
-        _y += offsetY;
-        _z += offsetZ;
+        X += offsetX;
+        Y += offsetY;
+        Z += offsetZ;
     }
 
     ///// <summary>

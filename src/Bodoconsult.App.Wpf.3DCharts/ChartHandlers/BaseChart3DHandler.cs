@@ -97,8 +97,6 @@ public abstract class BaseChart3DHandler : IChart3DHandler
         {
             var canvas = DrawChart();
             erg = WpfHelper.RenderCanvasToImageStream(canvas,
-                (int)ChartStyle.Width,
-                (int)ChartStyle.Height,
                 WpfHelper.ImageFormat.Png);
 
             var image = RoundCorners(System.Drawing.Image.FromStream(erg), ChartStyle.ChartBorderCornerRadius);
@@ -112,7 +110,7 @@ public abstract class BaseChart3DHandler : IChart3DHandler
         return erg;
     }
 
-    private System.Drawing.Image RoundCorners(System.Drawing.Image image, int cornerRadius)
+    private Bitmap RoundCorners(System.Drawing.Image image, int cornerRadius)
     {
         cornerRadius *= 2;
         var roundedImage = new Bitmap(image.Width, image.Height);

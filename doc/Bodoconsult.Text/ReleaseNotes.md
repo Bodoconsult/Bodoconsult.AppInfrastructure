@@ -37,4 +37,6 @@ NOT intended for public use
 
 # 1.0.12
 
--  
+-   Renamed DocumentFactoryBase to BaseDocumentFactory
+
+-   Added methods from BaseDocumentFactory to IDocumentFactory

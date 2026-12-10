@@ -23,10 +23,10 @@ public class PointChartItemData: IChartItemData
     /// <summary>
     /// Label for the data point
     /// </summary>
-    public string Label { get; set; }
+    public string Label { get; set; } = string.Empty;
 
     /// <summary>
     /// Color index for the data point
     /// </summary>
-    public TypoColor Color { get; set; }
+    public TypoColor Color { get; set; } = TypoColors.Black;
 }

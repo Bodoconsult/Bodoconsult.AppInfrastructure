@@ -31,7 +31,6 @@ public class TypographyBase : BaseTypoPageStyle, ITypography
         TitleFontSize = HeadingFontSize1 + 6;
         SubTitleFontSize = HeadingFontSize1 + 2;
 
-        LineHeight = 0.5;
         LogoWidth = 2 * GridColumnWidth + GridColumnDividerWidth;
 
         MarginLeftFactor = 2;
@@ -41,16 +40,7 @@ public class TypographyBase : BaseTypoPageStyle, ITypography
 
         SetMargins();
 
-        ChartStyle = new ChartStyle();
         Copyright = "Bodoconsult GmbH";
-
-        TableBodyBackground = TypoColors.White;
-        TableHeaderBackground = TypoColors.White;
-        TableBodyUnborderedBackground = TypoColors.Transparent;
-        TableHeaderUnborderedBackground = TypoColors.Transparent;
-        TableCornerRadius = 0.3;
-        TableBorderWidth = 0.05;
-        TableBorderColor = TypoColor.FromArgb(178, 204, 255);
     }
 
     /// <summary>
@@ -74,17 +64,26 @@ public class TypographyBase : BaseTypoPageStyle, ITypography
     /// <summary>
     /// Border color of the table
     /// </summary>
-    public TypoColor TableBorderColor { get; set; }
+    public TypoColor TableBorderColor { get; set; } = TypoColor.FromArgb(178, 204, 255);
 
     /// <summary>
     /// Border width of a table in cm
     /// </summary>
-    public double TableBorderWidth { get; set; }
+    public double TableBorderWidth { get; set; } = 0.05;
 
     /// <summary>
     /// Copyright to print in charts and other items
     /// </summary>
-    public string Copyright { get; set; }
+    public string Copyright
+    {
+        get;
+        set
+        {
+            field = value;
+            Chart2DStyle.Copyright = field;
+            Chart3DStyle.Copyright = field;
+        }
+    }
 
     /// <summary>
     /// Name(s) of the author(s)
@@ -194,7 +193,7 @@ public class TypographyBase : BaseTypoPageStyle, ITypography
     /// <summary>
     /// Line height in cm (Zeilenabstand ZAB in cm)
     /// </summary>
-    public double LineHeight { get; set; }
+    public double LineHeight { get; set; } = 0.5;
 
     /// <summary>
     /// Path to logo to print in the page header
@@ -271,32 +270,37 @@ public class TypographyBase : BaseTypoPageStyle, ITypography
     public string? WatermarkText { get; set; }
 
     /// <summary>
-    /// Styling for charts in the document
+    /// Styling for 2D charts in the document
     /// </summary>
-    public ChartStyle ChartStyle { get; set; }
+    public Chart2DStyle Chart2DStyle { get; set; } = new();
+
+    /// <summary>
+    /// Styling for 2D charts in the document
+    /// </summary>
+    public Chart3DStyle Chart3DStyle { get; set; } = new();
 
     /// <summary>
     /// Color for table header background
     /// </summary>
-    public TypoColor TableHeaderBackground { get; set; }
+    public TypoColor TableHeaderBackground { get; set; } = TypoColors.White;
 
     /// <summary>
     /// Color for table body background
     /// </summary>
-    public TypoColor TableBodyBackground { get; set; }
+    public TypoColor TableBodyBackground { get; set; } = TypoColors.White;
 
     /// <summary>
     /// Color for table header background
     /// </summary>
-    public TypoColor TableHeaderUnborderedBackground { get; set; }
+    public TypoColor TableHeaderUnborderedBackground { get; set; } = TypoColors.Transparent;
 
     /// <summary>
     /// Color for table body background
     /// </summary>
-    public TypoColor TableBodyUnborderedBackground { get; set; }
+    public TypoColor TableBodyUnborderedBackground { get; set; } = TypoColors.Transparent;
 
     /// <summary>
     /// Corner radius of a table in cm
     /// </summary>
-    public double TableCornerRadius { get; set; }
+    public double TableCornerRadius { get; set; } = 0.3;
 }

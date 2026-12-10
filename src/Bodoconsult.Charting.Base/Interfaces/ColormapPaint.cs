@@ -1,8 +1,9 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
 using SkiaSharp;
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
 /// Paint used for color map

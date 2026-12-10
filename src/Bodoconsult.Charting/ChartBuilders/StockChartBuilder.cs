@@ -10,16 +10,13 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// Creates a stock chart
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class StockChartBuilder<T> : BaseChart2DBuilder<T> where T: IChartItemData
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
+public class StockChartBuilder<T>(IChart2DData chartData) : BaseChart2DBuilder<T>(chartData) where T: IChartItemData
 {
     private readonly List<ChartItemData> _data = [];
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current chart data</param>
-    public StockChartBuilder(IChartData chartData) : base(chartData)
-    { }
 
     /// <summary>
     /// Creates the chart

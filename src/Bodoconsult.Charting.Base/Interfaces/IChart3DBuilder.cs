@@ -2,7 +2,7 @@
 
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
 /// Interface for chart builders containing the logic for 3D chart creation

@@ -11,17 +11,14 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// Creates a column chart
 /// </summary>
 /// <typeparam name="T">input data type</typeparam>
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
 
-public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemData
+public class ColumnChartBuilder<T>(IChart2DData chartData) : BaseChart2DBuilder<T>(chartData) where T : IChartItemData
 {
     private string[] _labels = [];
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current chart data</param>
-    public ColumnChartBuilder(IChartData chartData) : base(chartData)
-    { }
 
     /// <summary>
     /// Creates the chart
@@ -52,7 +49,7 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
             }
             else
             {
-                _labels[index] = item.XValue.ToString(ChartData.ChartStyle.CultureInfo);
+                _labels[index] = item.XValue.ToString(ChartData.CultureInfo);
             }
 
             indexers[index] = index;
@@ -86,7 +83,7 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
     {
         var bars = Chart.Add.Bars(xValues, yValues);
         bars.ValueLabelStyle.Bold = true;
-        bars.ValueLabelStyle.FontSize = ChartData.ChartStyle.FontSize;
+        bars.ValueLabelStyle.FontSize = ChartData.FontSize;
 
         var i = 0;
 
@@ -112,12 +109,12 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
         Chart.Grid.YAxisStyle.MajorLineStyle.Width = 0;
 
         Chart.Grid.XAxisStyle.MajorLineStyle.Width = 1;
-        Chart.Grid.XAxisStyle.MajorLineStyle.Color = Style.GridLineColor.ToScottPlotColor();
+        Chart.Grid.XAxisStyle.MajorLineStyle.Color = ChartData.GridLineColor.ToScottPlotColor();
         Chart.Grid.XAxisStyle.MajorLineStyle.Pattern = LinePattern.Dashed;
 
         // X axis
         string label;
-        var formatY = string.IsNullOrEmpty(Style.YNumberFormat) ? "0" : Style.YNumberFormat;
+        var formatY = string.IsNullOrEmpty(ChartData.YNumberFormat) ? "0" : ChartData.YNumberFormat;
         Chart.RenderManager.RenderStarting += (_, _) =>
         {
             TickGen = Chart.Axes.Bottom.TickGenerator;
@@ -149,14 +146,14 @@ public class ColumnChartBuilder<T> : BaseChart2DBuilder<T> where T : IChartItemD
                     continue;
                 }
                 var value = Ticks[i].Position;
-                label = value.ToString(formatY, Style.CultureInfo);
+                label = value.ToString(formatY, ChartData.CultureInfo);
                 Ticks[i] = new Tick(Ticks[i].Position, label);
             }
 
             var tickStyle = Chart.Axes.Bottom.TickLabelStyle;
             tickStyle.IsVisible = false;
-            tickStyle.FontName = Style.FontName;
-            tickStyle.FontSize = Style.FontSize * Style.AxisLabelFontSizeDelta;
+            tickStyle.FontName = ChartData.FontName;
+            tickStyle.FontSize = ChartData.FontSize * ChartData.AxisLabelFontSizeDelta;
 
             Chart.Axes.Bottom.MajorTickStyle.Length = 0;
         };

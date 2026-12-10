@@ -50,7 +50,7 @@ internal class TypographyBaseTests
         Assert.That(Math.Abs(t.TypoMargins.Top - 0.88) < Tolerance);
         Assert.That(Math.Abs(t.TypoMargins.Bottom - 1.75) < Tolerance);
 
-        var erg = t.GetPixelHeight(4);
+        //var erg = t.GetPixelHeight(4);
 
         Assert.That(Math.Abs(t.GetWidth(4) - 11.5) < Tolerance);
         Assert.That(Math.Abs(t.GetHeight(4) - 7.11) < Tolerance);

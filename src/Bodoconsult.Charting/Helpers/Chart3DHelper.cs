@@ -1,7 +1,9 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
 using System.Diagnostics;
-using Bodoconsult.Charting.Interfaces;
+using System.Globalization;
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 
 namespace Bodoconsult.Charting.Helpers;
 
@@ -15,7 +17,7 @@ public static class Chart3DHelper
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>X-axis minimum value</returns>
-    public static double XDataMin(Point3D[,] pointArray)
+    public static double XDataMin(TypoPoint3D[,] pointArray)
     {
         var xmin = double.PositiveInfinity;
         for (var i = 0; i < pointArray.GetLength(0); i++)
@@ -33,7 +35,7 @@ public static class Chart3DHelper
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>X-axis maximum value</returns>
-    public static double XDataMax(Point3D[,] pointArray)
+    public static double XDataMax(TypoPoint3D[,] pointArray)
     {
         var xmax = double.NegativeInfinity;
         for (var i = 0; i < pointArray.GetLength(0); i++)
@@ -51,7 +53,7 @@ public static class Chart3DHelper
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>Y-axis minimum value</returns>
-    public static double YDataMin(Point3D[,] pointArray)
+    public static double YDataMin(TypoPoint3D[,] pointArray)
     {
         var ymin = double.PositiveInfinity;
         for (var i = 0; i < pointArray.GetLength(0); i++)
@@ -69,7 +71,7 @@ public static class Chart3DHelper
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>Y-axis maximum value</returns>
-    public static double YDataMax(Point3D[,] pointArray)
+    public static double YDataMax(TypoPoint3D[,] pointArray)
     {
         var ymax = double.NegativeInfinity;
         for (var i = 0; i < pointArray.GetLength(0); i++)
@@ -87,7 +89,7 @@ public static class Chart3DHelper
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>Z-axis minimum value</returns>
-    public static double ZDataMin(Point3D[,] pointArray)
+    public static double ZDataMin(TypoPoint3D[,] pointArray)
     {
         var zmin = double.PositiveInfinity;
         for (var i = 0; i < pointArray.GetLength(0); i++)
@@ -105,7 +107,7 @@ public static class Chart3DHelper
     /// </summary>
     /// <param name="pointArray">Array of 3D points</param>
     /// <returns>Z-axis maximum value</returns>
-    public static double ZDataMax(Point3D[,] pointArray)
+    public static double ZDataMax(TypoPoint3D[,] pointArray)
     {
         var zmax = double.NegativeInfinity;
         for (var i = 0; i < pointArray.GetLength(0); i++)
@@ -121,35 +123,37 @@ public static class Chart3DHelper
     /// <summary>
     /// Get the eight points defining grid dimensions
     /// </summary>
+    /// <param name="chartData">Chart data</param>
     /// <returns>8 points defining the grid</returns>
-    public static Point3D[] GetGridPoints(ChartStyle3D chartStyle)
+    public static TypoPoint3D[] GetGridPoints(IChart3DData chartData)
     {
-        var pta = new Point3D[8];
-        pta[0] = new Point3D(chartStyle.Xmax, chartStyle.Ymin, chartStyle.Zmin);
-        pta[1] = new Point3D(chartStyle.Xmin, chartStyle.Ymin, chartStyle.Zmin);
-        pta[2] = new Point3D(chartStyle.Xmin, chartStyle.Ymax, chartStyle.Zmin);
-        pta[3] = new Point3D(chartStyle.Xmin, chartStyle.Ymax, chartStyle.Zmax);
-        pta[4] = new Point3D(chartStyle.Xmin, chartStyle.Ymin, chartStyle.Zmax);
-        pta[5] = new Point3D(chartStyle.Xmax, chartStyle.Ymin, chartStyle.Zmax);
-        pta[6] = new Point3D(chartStyle.Xmax, chartStyle.Ymax, chartStyle.Zmax);
-        pta[7] = new Point3D(chartStyle.Xmax, chartStyle.Ymax, chartStyle.Zmin);
+        var pta = new TypoPoint3D[8];
+        pta[0] = new TypoPoint3D(chartData.Xmax, chartData.Ymin, chartData.Zmin);
+        pta[1] = new TypoPoint3D(chartData.Xmin, chartData.Ymin, chartData.Zmin);
+        pta[2] = new TypoPoint3D(chartData.Xmin, chartData.Ymax, chartData.Zmin);
+        pta[3] = new TypoPoint3D(chartData.Xmin, chartData.Ymax, chartData.Zmax);
+        pta[4] = new TypoPoint3D(chartData.Xmin, chartData.Ymin, chartData.Zmax);
+        pta[5] = new TypoPoint3D(chartData.Xmax, chartData.Ymin, chartData.Zmax);
+        pta[6] = new TypoPoint3D(chartData.Xmax, chartData.Ymax, chartData.Zmax);
+        pta[7] = new TypoPoint3D(chartData.Xmax, chartData.Ymax, chartData.Zmin);
         return pta;
     }
 
     /// <summary>
     /// Get the coordinates of the chart box
     /// </summary>
+    /// <param name="chartData">Chart data</param>
     /// <returns>4 points defining the chart box</returns>
-    public static Point3D[] GetCoordinatesOfChartBox(ChartStyle3D chartStyle)
+    public static TypoPoint3D[] GetCoordinatesOfChartBox(IChart3DData chartData)
     {
-        var pta = GetGridPoints(chartStyle);
+        var pta = GetGridPoints(chartData);
 
-        var pts = new Point3D[4];
+        var pts = new TypoPoint3D[4];
         int[] npts = [0, 1, 2, 3];
 
-        if (chartStyle.Elevation >= 0)
+        if (chartData.Elevation >= 0)
         {
-            npts = chartStyle.Azimuth switch
+            npts = chartData.Azimuth switch
             {
                 >= -180 and < -90 => [1, 2, 7, 6],
                 >= -90 and < 0 => [0, 1, 2, 3],
@@ -160,7 +164,7 @@ public static class Chart3DHelper
         }
         else
         {
-            npts = chartStyle.Azimuth switch
+            npts = chartData.Azimuth switch
             {
                 >= -180 and < -90 => [1, 0, 7, 6],
                 >= -90 and < 0 => [0, 7, 2, 3],
@@ -182,20 +186,20 @@ public static class Chart3DHelper
     /// Get 2D coordinates from 3D coordinates
     /// </summary>
     /// <param name="pt">Point</param>
-    /// <param name="chartStyle">Chart style</param>
+    /// <param name="chartData">Chart data</param>
     /// <param name="transformationMatrix">Current transformation matrix</param>
     /// <returns>Normalized point</returns>
-    public static Point3D Normalize3D(Point3D pt, ChartStyle3D chartStyle, Matrix3D transformationMatrix)
+    public static TypoPoint3D Normalize3D(TypoPoint3D pt, IChart3DData chartData, Matrix3D transformationMatrix)
     {
-        var result = new Point3D();
+        var result = new TypoPoint3D();
 
         // Normalize the point
-        var x1 = (pt.X - chartStyle.Xmin) / (chartStyle.Xmax - chartStyle.Xmin) - 0.5;
-        var y1 = (pt.Y - chartStyle.Ymin) / (chartStyle.Ymax - chartStyle.Ymin) - 0.5;
-        var z1 = (pt.Z - chartStyle.Zmin) / (chartStyle.Zmax - chartStyle.Zmin) - 0.5;
+        var x1 = (pt.X - chartData.Xmin) / (chartData.Xmax - chartData.Xmin) - 0.5;
+        var y1 = (pt.Y - chartData.Ymin) / (chartData.Ymax - chartData.Ymin) - 0.5;
+        var z1 = (pt.Z - chartData.Zmin) / (chartData.Zmax - chartData.Zmin) - 0.5;
 
         // Perform transformation on the point using matrix m
-        var transFormResult = transformationMatrix.Transform(new Point3D(x1, y1, z1));
+        var transFormResult = transformationMatrix.Transform(new TypoPoint3D(x1, y1, z1));
         result.X = transFormResult.X;
         result.Y = transFormResult.Y;
         
@@ -204,18 +208,18 @@ public static class Chart3DHelper
         var xScale = 1.0d;
         var yShift = 1.0d;
         var yScale = 1.0d;
-        if (chartStyle.Title == "No Title")
+        if (chartData.Title == "No Title")
         {
             yShift = 0.95;
             yScale = 1.0;
         }
-        if (chartStyle.IsColormap)
+        if (chartData.IsColormap)
         {
             xShift = 0.97;
             xScale = 0.98;
         }
-        result.X = (xShift + xScale * result.X) * chartStyle.Width / 2; //+ chartStyle.Width * 0.03;
-        result.Y = (yShift - yScale * result.Y) * chartStyle.Height / 2; //- chartStyle.Height * 0.03;
+        result.X = (xShift + xScale * result.X) * chartData.Width / 2; //+ chartStyle.Width * 0.03;
+        result.Y = (yShift - yScale * result.Y) * chartData.Height / 2; //- chartStyle.Height * 0.03;
 
         Debug.Print("{0}/{1}/{2}  ---> {3}/{4}/{5}", pt.X, pt.Y, pt.Z, result.X, result.Y, result.Z);
         return result;
@@ -267,7 +271,7 @@ public static class Chart3DHelper
         if (delta < 1)
         {
 
-            var deltaString = delta.ToString("0.0000000000000000");
+            var deltaString = delta.ToString("0.0000000000000000", CultureInfo.InvariantCulture);
 
             for (var i = 2; i < deltaString.Length; i++)
             {

@@ -2,17 +2,17 @@
 
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
-/// Interface for 3D chart generation. Use <see cref="Base3DChart"/> for implementations if possible
+/// Interface for 3D chart generation. Use Base3DChart for implementations if possible
 /// </summary>
 public interface IChart3D
 {
     /// <summary>
-    /// Keeps the current <see cref="ChartStyle"/> object for the chart
+    /// Keeps the current <see cref="ChartData"/> object for the chart
     /// </summary>
-    ChartStyle3D ChartStyle { get; }
+    IChart3DData ChartData { get; }
 
     /// <summary>
     /// Load general data needed to draw the chart. 

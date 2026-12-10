@@ -28,11 +28,11 @@ public class ChartHandler_NoDatabase_LowRes_Tests : BaseChartHandlerTests
     public void Ctor_ValidSetup_PropertiesSetCorrectly()
     {
         // Arrange 
-        var data = new ChartData();
+        var data = new Chart2DData(TestHelper.LoadDefaultChart2DStyle(HighResolution));
         var bitmapServiceFactory = new BitmapServiceFactory();
 
         // Act  
-        var result = new ChartHandler(data, bitmapServiceFactory);
+        var result = new Chart2DHandler(data, bitmapServiceFactory);
 
         // Assert
         Assert.That(result.ChartData, Is.SameAs(data));
@@ -45,29 +45,25 @@ public class ChartHandler_NoDatabase_LowRes_Tests : BaseChartHandlerTests
 
         if (File.Exists(fileName)) File.Delete(fileName);
 
-        var data = new ChartData
+        var chartStyle = TestHelper.LoadDefaultChart2DStyle(HighResolution);
+        chartStyle.Title = "Test portfolio";
+        chartStyle.Copyright = "Testfirma";
+        chartStyle.XLabel = "Anlageklassen";
+        chartStyle.YLabel = "Anteil in %";
+
+        var data = new Chart2DData(chartStyle)
         {
             FileName = fileName,
             ChartType = ChartType.BarChart,
             Quality = 60,
-            ChartStyle =
-            {
-                Title = "Test portfolio",
-                Copyright = "Testfirma",
-                XLabel = "Anlageklassen",
-                YLabel = "Anteil in %"
-            }
+            XNumberFormat = "0%"
         };
-
-        TestHelper.LoadDefaultChartStyle(data, HighResolution);
 
         TestDataHelper.BarChartSample(UseDatabase, data);
 
-        data.ChartStyle.XNumberFormat = "0%";
-
         var bitmapServiceFactory = new BitmapServiceFactory();
 
-        var x = new ChartHandler(data, bitmapServiceFactory);
+        var x = new Chart2DHandler(data, bitmapServiceFactory);
 
         x.Export();
 

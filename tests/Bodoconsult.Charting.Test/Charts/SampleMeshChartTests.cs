@@ -26,7 +26,7 @@ public class SampleMeshChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleMeshChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
+        DataHelper.SetModel(c.ChartData);
 
         c.LoadGeneralData();
         c.CalculateValues();
@@ -48,9 +48,9 @@ public class SampleMeshChartTests
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
         var c = new SampleMeshChart(bitmapServiceFactory);
 
-        DataHelper.SetModel(c.ChartStyle);
+        DataHelper.SetModel(c.ChartData);
 
-        c.ChartStyle.XNumberFormat = "#,##0%";
+        c.ChartData.XNumberFormat = "#,##0%";
         c.LoadGeneralData();
         c.CalculateValues();
 

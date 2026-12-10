@@ -1,7 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Helpers;
-using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 using SkiaSharp;
 
@@ -10,29 +11,26 @@ namespace Bodoconsult.Charting.ChartBuilders;
 /// <summary>
 /// Builder for creating a surface chart with waterfall effect
 /// </summary>
-public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current chart data</param>
+/// <param name="canvas">Current canvas</param>
+public class SurfaceWaterfallChartBuilder(IChart3DData chartData, IBitmapService canvas) : BaseChart3DBuilder(chartData, canvas)
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartStyle">Current chart style</param>
-    /// <param name="canvas">Current canvas</param>
-    public SurfaceWaterfallChartBuilder(ChartStyle3D chartStyle, IBitmapService canvas) : base(chartStyle, canvas)
-    { }
-
     /// <summary>
     /// Adds the core elements to the chart
     /// </summary>
     public override void AddChartCore()
     {
-        var pts = (Point3D[,])Points.Clone();
+        var pts = (TypoPoint3D[,])Points.Clone();
         var length0 = pts.GetLength(0);
         var length1 = pts.GetLength(1);
 
-        var pts1 = new Point3D[length0, length1];
+        var pts1 = new TypoPoint3D[length0, length1];
         //double[,] zValues = new double[pts.GetLength(0), pts.GetLength(1)];
-        ChartStyle.Zmin = Chart3DHelper.ZDataMin(pts);
-        ChartStyle.Zmax = Chart3DHelper.ZDataMax(pts);
+        ChartData.Zmin = Chart3DHelper.ZDataMin(pts);
+        ChartData.Zmax = Chart3DHelper.ZDataMax(pts);
 
         for (var i = 0; i < length0; i++)
         {
@@ -40,12 +38,12 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
             {
                 //zValues[i, j] = pts[i, j].Z;
                 pts1[i, j] = pts[i, j];
-                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartStyle, TransformationMatrix);
+                pts[i, j] = Chart3DHelper.Normalize3D(pts[i, j], ChartData, TransformationMatrix);
             }
         }
 
         // Now draw the surface chart
-        if (ChartStyle.UseInterpolation)
+        if (ChartData.UseInterpolation)
         {
             CreateSurfaceWithInterpolation(length0, length1, pts1, pts);
         }
@@ -55,15 +53,15 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
         }
     }
 
-    private void CreateSurfaceWithInterpolation(int length0, int length1, Point3D[,] pts1, Point3D[,] pts)
+    private void CreateSurfaceWithInterpolation(int length0, int length1, TypoPoint3D[,] pts1, TypoPoint3D[,] pts)
     {
         for (var i = 0; i < length0 - 1; i++)
         {
             int ii;
-            if (ChartStyle.Elevation >= 0)
+            if (ChartData.Elevation >= 0)
             {
                 ii = i;
-                if (ChartStyle.Azimuth is >= -180 and < 0)
+                if (ChartData.Azimuth is >= -180 and < 0)
                 {
                     ii = length0 - 2 - i;
                 }
@@ -71,7 +69,7 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
             else
             {
                 ii = length0 - 2 - i;
-                if (ChartStyle.Azimuth is >= -180 and < 0)
+                if (ChartData.Azimuth is >= -180 and < 0)
                 {
                     ii = i;
                 }
@@ -84,7 +82,7 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
                 //    jj = pts.GetLength(1) - 2 - j;
                 //}
 
-                var points = new Point3D[4];
+                var points = new TypoPoint3D[4];
                 points[0] = pts1[ii, j];
                 points[1] = pts1[ii, j + 1];
                 points[2] = pts1[ii + 1, j + 1];
@@ -92,10 +90,10 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
                 Interpolate(points);
 
                 var path = new SKPath();
-                path.AddPoly(new[] { new SKPoint((float)pts[ii, j].X, (float)pts[ii, j].Y),
+                path.AddPoly([ new SKPoint((float)pts[ii, j].X, (float)pts[ii, j].Y),
                     new SKPoint((float)pts[ii, j + 1].X, (float)pts[ii, j + 1].Y),
                     new SKPoint((float)pts[ii + 1, j + 1].X, (float)pts[ii + 1, j + 1].Y),
-                    new SKPoint((float)pts[ii + 1, j].X, (float)pts[ii + 1, j].Y) });
+                    new SKPoint((float)pts[ii + 1, j].X, (float)pts[ii + 1, j].Y) ]);
 
                 var paint = FillMeshElement(pts1[ii, j].Z);
 
@@ -104,15 +102,15 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
         }
     }
 
-    private void CreateSurfaceWithoutInterpolation(int length0, int length1, Point3D[,] pts, Point3D[,] pts1)
+    private void CreateSurfaceWithoutInterpolation(int length0, int length1, TypoPoint3D[,] pts, TypoPoint3D[,] pts1)
     {
         for (var i = 0; i < length0 - 1; i++)
         {
             int ii;
-            if (ChartStyle.Elevation >= 0)
+            if (ChartData.Elevation >= 0)
             {
                 ii = i;
-                if (ChartStyle.Azimuth is >= -180 and < 0)
+                if (ChartData.Azimuth is >= -180 and < 0)
                 {
                     ii = length0 - 2 - i;
                 }
@@ -120,7 +118,7 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
             else
             {
                 ii = length0 - 2 - i;
-                if (ChartStyle.Azimuth is >= -180 and < 0)
+                if (ChartData.Azimuth is >= -180 and < 0)
                 {
                     ii = i;
                 }
@@ -128,16 +126,16 @@ public class SurfaceWaterfallChartBuilder : BaseChart3DBuilder
             for (var j = 0; j < length1 - 1; j++)
             {
                 var jj = j;
-                if (ChartStyle.Elevation < 0)
+                if (ChartData.Elevation < 0)
                 {
                     jj = length1 - 2 - j;
                 }
 
                 var path = new SKPath();
-                path.AddPoly(new[] { new SKPoint((float)pts[ii, jj].X, (float)pts[ii, jj].Y),
+                path.AddPoly([ new SKPoint((float)pts[ii, jj].X, (float)pts[ii, jj].Y),
                     new SKPoint((float)pts[ii, jj + 1].X, (float)pts[ii, jj + 1].Y),
                     new SKPoint((float)pts[ii + 1, jj + 1].X, (float)pts[ii + 1, jj + 1].Y),
-                    new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) });
+                    new SKPoint((float)pts[ii + 1, jj].X, (float)pts[ii + 1, jj].Y) ]);
 
                 var paint = FillMeshElement(pts1[ii, jj].Z);
 

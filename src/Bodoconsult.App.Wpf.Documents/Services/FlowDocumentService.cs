@@ -1139,7 +1139,7 @@ public class FlowDocumentService
 
             var canvas = (Canvas)WpfHelper.LoadElementFromXamlFile(path);
 
-            var stream = WpfHelper.RenderCanvasToImageStream(canvas, width, height, WpfHelper.ImageFormat.Png);
+            var stream = WpfHelper.RenderCanvasToImageStream(canvas, WpfHelper.ImageFormat.Png);
 
             AddImage(stream);
 
@@ -1159,7 +1159,7 @@ public class FlowDocumentService
         {
             var xaml = XamlWriter.Save(canvas);
             canvas = (Canvas)XamlServices.Parse(xaml);
-            var stream = WpfHelper.RenderCanvasToImageStream(canvas, width, height, WpfHelper.ImageFormat.Png);
+            var stream = WpfHelper.RenderCanvasToImageStream(canvas, WpfHelper.ImageFormat.Png);
 
             AddImage(stream);
 
@@ -1465,7 +1465,7 @@ public class FlowDocumentService
         {
             var canvas = (Canvas)WpfHelper.LoadElementFromXamlFile(canvasPath);
 
-            var stream = WpfHelper.RenderCanvasToImageStream(canvas, width, height, WpfHelper.ImageFormat.Png);
+            var stream = WpfHelper.RenderCanvasToImageStream(canvas, WpfHelper.ImageFormat.Png);
 
             AddFigure(stream, title);
         });
@@ -1484,7 +1484,7 @@ public class FlowDocumentService
         Dispatcher.Invoke(() =>
         {
             canvas = (Canvas)XamlServices.Parse(xaml);
-            var stream = WpfHelper.RenderCanvasToImageStream(canvas, width, height, WpfHelper.ImageFormat.Png);
+            var stream = WpfHelper.RenderCanvasToImageStream(canvas, WpfHelper.ImageFormat.Png);
 
             AddFigure(stream, title);
         });

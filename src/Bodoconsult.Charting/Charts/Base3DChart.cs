@@ -1,31 +1,26 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.Helpers;
-using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 
-namespace Bodoconsult.Charting;
+namespace Bodoconsult.Charting.Charts;
 
 /// <summary>
 /// Base class for 3D charts
 /// </summary>
-public abstract class Base3DChart : IChart3D
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">The chart style to use</param>
+/// <param name="bitmapServiceFactory">The factory for creating bitmap services</param>
+public abstract class Base3DChart(IChart3DData chartData, IBitmapServiceFactory bitmapServiceFactory) : IChart3D
 {
     /// <summary>
     /// The factory for creating bitmap services
     /// </summary>
-    protected readonly IBitmapServiceFactory BitmapServiceFactory;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartStyle">The chart style to use</param>
-    /// <param name="bitmapServiceFactory">The factory for creating bitmap services</param>
-    protected Base3DChart(ChartStyle3D chartStyle, IBitmapServiceFactory bitmapServiceFactory)
-    {
-        ChartStyle = chartStyle;
-        BitmapServiceFactory = bitmapServiceFactory;
-    }
+    protected readonly IBitmapServiceFactory BitmapServiceFactory = bitmapServiceFactory;
 
     /// <summary>
     /// Create the chart handler
@@ -37,9 +32,9 @@ public abstract class Base3DChart : IChart3D
     }
 
     /// <summary>
-    /// Keeps the current <see cref="ChartStyle"/> object for the chart
+    /// Keeps the current <see cref="ChartData"/> object for the chart
     /// </summary>
-    public ChartStyle3D ChartStyle { get; protected set; }
+    public IChart3DData ChartData { get; protected set; } = chartData;
 
     /// <summary>
     /// Load general data needed to draw the chart. 
@@ -48,19 +43,19 @@ public abstract class Base3DChart : IChart3D
     public virtual void LoadGeneralData()
     {
         // Real world data already loaded?
-        if (ChartStyle.PointArray is { Length: > 0 })
+        if (ChartData.PointArray is { Length: > 0 })
         {
-            ChartStyle.Xmin = Chart3DHelper.XDataMin(ChartStyle.PointArray);
-            ChartStyle.Xmax = Chart3DHelper.XDataMax(ChartStyle.PointArray);
-            ChartStyle.Ymin = Chart3DHelper.YDataMin(ChartStyle.PointArray);
-            ChartStyle.Ymax = Chart3DHelper.YDataMax(ChartStyle.PointArray);
+            ChartData.Xmin = Chart3DHelper.XDataMin(ChartData.PointArray);
+            ChartData.Xmax = Chart3DHelper.XDataMax(ChartData.PointArray);
+            ChartData.Ymin = Chart3DHelper.YDataMin(ChartData.PointArray);
+            ChartData.Ymax = Chart3DHelper.YDataMax(ChartData.PointArray);
         }
         else // no real world data
         {
-            ChartStyle.XLimitMin = ChartStyle.Xmin;
-            ChartStyle.YLimitMin = ChartStyle.Ymin;
-            ChartStyle.XNumber = Convert.ToInt16(Math.Abs((ChartStyle.Xmax - ChartStyle.Xmin) / ChartStyle.XSpacing) + 1);
-            ChartStyle.YNumber = Convert.ToInt16(Math.Abs((ChartStyle.Ymax - ChartStyle.Ymin) / ChartStyle.YSpacing) + 1);
+            ChartData.XLimitMin = ChartData.Xmin;
+            ChartData.YLimitMin = ChartData.Ymin;
+            ChartData.XNumber = Convert.ToInt16(Math.Abs((ChartData.Xmax - ChartData.Xmin) / ChartData.XSpacing) + 1);
+            ChartData.YNumber = Convert.ToInt16(Math.Abs((ChartData.Ymax - ChartData.Ymin) / ChartData.YSpacing) + 1);
         }
     }
 

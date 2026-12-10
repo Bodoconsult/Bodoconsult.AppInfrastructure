@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
 /// Types of 3D charts available
 /// </summary>
-public enum Chart3TypeEnum
+public enum Chart3DTypeEnum
 {
     /// <summary>
     /// Surface chart

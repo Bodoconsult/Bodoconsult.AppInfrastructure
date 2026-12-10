@@ -13,12 +13,12 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Base class for <see cref="Document"/> based documents like documents etc.
 /// </summary>
-public abstract class DocumentFactoryBase : IDocumentFactory
+public abstract class BaseDocumentFactory : IDocumentFactory
 {
     /// <summary>
     /// Default ctor
     /// </summary>
-    protected DocumentFactoryBase()
+    protected BaseDocumentFactory()
     {
         Document = new Document();
     }
@@ -27,7 +27,7 @@ public abstract class DocumentFactoryBase : IDocumentFactory
     /// Ctor to provide a predefined document as base for the document
     /// </summary>
     /// <param name="document"></param>
-    protected DocumentFactoryBase(Document document)
+    protected BaseDocumentFactory(Document document)
     {
         Document = document;
     }

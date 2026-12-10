@@ -7,12 +7,12 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 /// <summary>
 /// Contains all properties for formatting a chart
 /// </summary>
-public class ChartStyle: ICloneable
+public class Chart2DStyle : IChart2DStyle
 {
     /// <summary>
     /// Default constructor
     /// </summary>
-    public ChartStyle()
+    public Chart2DStyle()
     {
         const int defaultLineWidth = 1;
 
@@ -304,13 +304,4 @@ public class ChartStyle: ICloneable
     /// Brush used for chart tick
     /// </summary>
     public TypoColor TickColor { get; set; } = TypoColors.Black;
-
-    /// <summary>
-    /// Create a shallow clone of the object
-    /// </summary>
-    /// <returns>Cloned object</returns>
-    public object Clone()
-    {
-        return MemberwiseClone();
-    }
 }

@@ -1,10 +1,11 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
 using System.IO;
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Charting.ChartBuilders;
 using Bodoconsult.Charting.Helpers;
-using Bodoconsult.Charting.Interfaces;
 using Bodoconsult.Charting.Test.Helpers;
 using Bodoconsult.Drawing.SkiaSharp.Services;
 using NUnit.Framework;
@@ -22,7 +23,7 @@ internal class MeshChartBuilderTests
         var fileName = Path.Combine(_tempPath, "SurfaceChartBuilderTests.jpg");
         FileSystemHelper.DeleteFile(fileName);
 
-        var cs = new ChartStyle3D
+        var cs = new Chart3DData(new Chart3DStyle())
         {
             PointArray = DataHelper.GetHistoPointArray()
         };

@@ -110,7 +110,7 @@ public class WebChartExporter
             //Typography.ChartStyle.Width = Width;
             //Typography.ChartStyle.Height = Height;
 
-            Bodoconsult.Charting.Base.Interfaces.ChartData chartData;
+            Chart2DData chartData;
 
             //#if DEBUG
 
@@ -135,17 +135,14 @@ public class WebChartExporter
             {
                 case ChartType.BarChart:
                 case ChartType.ColumnChart:
-                    chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
+                    chartData = new Chart2DData(Typography.Chart2DStyle)
                     {
-                        ChartStyle = Typography.ChartStyle,
-      
                         FileName = WebChart.FileName,
-                        ChartType = WebChart.ChartType
+                        ChartType = WebChart.ChartType,
+                        Title = WebChart.Title ?? "Title",
+                        Copyright = $"© {WebChart.Copyright}",
+                        YLabel = WebChart.YUnit ?? "y-axis"
                     };
-
-                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
-                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
-                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartHelper.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
@@ -154,46 +151,40 @@ public class WebChartExporter
                 case ChartType.StackedColumn100Chart:
                 case ChartType.StackedColumnChart:
                 case ChartType.LineChart:
-                    chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
+                    chartData = new Chart2DData(Typography.Chart2DStyle)
                     {
-                        ChartStyle = Typography.ChartStyle,
                         FileName = WebChart.FileName,
-                        ChartType = WebChart.ChartType
+                        ChartType = WebChart.ChartType,
+                        Title = WebChart.Title ?? "Title",
+                        Copyright = $"© {WebChart.Copyright}",
+                        YLabel = WebChart.YUnit ?? "y-axis"
                     };
-
-                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
-                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
-                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartHelper.DataTableToChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
                     break;
                 case ChartType.PieChart:
-                    chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
+                    chartData = new Chart2DData(Typography.Chart2DStyle)
                     {
-                        ChartStyle = Typography.ChartStyle,
                         FileName = WebChart.FileName,
-                        ChartType = WebChart.ChartType
+                        ChartType = WebChart.ChartType,
+                        Title = WebChart.Title ?? "Title",
+                        Copyright = $"© {WebChart.Copyright}",
+                        YLabel = WebChart.YUnit ?? "y-axis"
                     };
-
-                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
-                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
-                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartHelper.DataTableToPieChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
                     break;
                 case ChartType.PointChart:
-                    chartData = new Bodoconsult.Charting.Base.Interfaces.ChartData
+                    chartData = new Chart2DData(Typography.Chart2DStyle)
                     {
-                        ChartStyle = Typography.ChartStyle,
                         FileName = WebChart.FileName,
-                        ChartType = WebChart.ChartType
+                        ChartType = WebChart.ChartType,
+                        Title = WebChart.Title ?? "Title",
+                        Copyright = $"© {WebChart.Copyright}",
+                        YLabel = WebChart.YUnit ?? "y-axis"
                     };
-
-                    chartData.ChartStyle.Title = WebChart.Title ?? "Title";
-                    chartData.ChartStyle.Copyright = $"© {WebChart.Copyright}";
-                    chartData.ChartStyle.YLabel = WebChart.YUnit ?? "y-axis";
 
                     ChartHelper.DataTableToPointChartItemData(_dt.Copy(), WebChart.Columns, chartData);
 
@@ -207,7 +198,7 @@ public class WebChartExporter
                     throw new ArgumentOutOfRangeException();
             }
 
-            var x = new ChartHandler(chartData, _bitmapServiceFactory);
+            var x = new Chart2DHandler(chartData, _bitmapServiceFactory);
             x.Export();
         }
         catch (Exception ex)

@@ -548,7 +548,7 @@ public class ReportBase : IDisposable
     }
 
     /// <summary>
-    /// Add a image to the report
+    /// Add an image to the report
     /// </summary>
     /// <param name="imagePath">Absolute or relative path to the image</param>
     public ReportImageElement AddImage(string imagePath)
@@ -562,7 +562,7 @@ public class ReportBase : IDisposable
 
 
     /// <summary>
-    /// Add a image to the report
+    /// Add an image to the report
     /// </summary>
     /// <param name="stream">Image as stream</param>
     public ReportImageElement AddImage(Stream stream)

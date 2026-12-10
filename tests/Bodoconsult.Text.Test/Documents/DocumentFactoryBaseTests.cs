@@ -10,7 +10,6 @@ namespace Bodoconsult.Text.Test.Documents;
 [TestFixture]
 internal class DocumentFactoryBaseTests
 {
-
     [Test]
     public void Ctor_ValidSetup_PropsSetCorrectly()
     {

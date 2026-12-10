@@ -17,55 +17,50 @@ namespace Bodoconsult.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation process of a 2D chart
 /// </summary>
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="chartData">Current <see cref="ChartData"/> instance to use for chart drawing containing all data to use in the chart</param>
+/// <param name="bitmapServiceFactory">Current factory for <see cref="IBitmapService"/> instance to use for chart creation</param>
 
-public class ChartHandler : IChartHandler
+public class Chart2DHandler(IChart2DData chartData, IBitmapServiceFactory bitmapServiceFactory) : IChart2DHandler
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="chartData">Current <see cref="ChartData"/> instance to use for chart drawing containing all data to use in the chart</param>
-    /// <param name="bitmapServiceFactory">Current factory for <see cref="IBitmapService"/> instance to use for chart creation</param>
-    public ChartHandler(IChartData chartData, IBitmapServiceFactory bitmapServiceFactory)
-    {
-        ChartData = chartData;
-        BitmapServiceFactory = bitmapServiceFactory;
-    }
 
     /// <summary>
     /// Current <see cref="ChartData"/> instance to use for chart drawing containing all data to use in the chart
     /// </summary>
-    public IChartData ChartData { get; }
+    public IChart2DData ChartData { get; } = chartData;
 
     /// <summary>
     /// Current <see cref="IBitmapServiceFactory"/> instance to create <see cref="IBitmapService"/> instances
     /// </summary>
-    public IBitmapServiceFactory BitmapServiceFactory { get; }
+    public IBitmapServiceFactory BitmapServiceFactory { get; } = bitmapServiceFactory;
 
     ///// <summary>
     ///// Set chart data to high resolution: 4500 x 3000 pixels
     ///// </summary>
     //public void SetChartToHighResolution()
     //{
-    //    ChartData.ChartStyle.Width = 4500;
-    //    ChartData.ChartStyle.Height = 3300;
-    //    ChartData.ChartStyle.FontSize = 70;
-    //    ChartData.ChartStyle.HighQuality = true;
-    //    ChartData.ChartStyle.BorderLineWidth = 2;
-    //    ChartData.ChartStyle.IntervalXLineWidth = 2;
-    //    ChartData.ChartStyle.IntervalYLineWidth = 2;
-    //    ChartData.ChartStyle.ChartBorderCornerRadius = 100;
-    //    ChartData.ChartStyle.CorrectiveFactor = 30;
-    //    ChartData.ChartStyle.ChartBorderWidth = 10;
+    //    ChartData.Width = 4500;
+    //    ChartData.Height = 3300;
+    //    ChartData.FontSize = 70;
+    //    ChartData.HighQuality = true;
+    //    ChartData.BorderLineWidth = 2;
+    //    ChartData.IntervalXLineWidth = 2;
+    //    ChartData.IntervalYLineWidth = 2;
+    //    ChartData.ChartBorderCornerRadius = 100;
+    //    ChartData.CorrectiveFactor = 30;
+    //    ChartData.ChartBorderWidth = 10;
 
     //    switch (ChartData.ChartType)
     //    {
     //        case ChartType.StackedBarChart:
     //        case ChartType.StackedColumn100Chart:
     //        case ChartType.StackedColumnChart:
-    //            ChartData.ChartStyle.SeriesLineWidth = 0;
+    //            ChartData.SeriesLineWidth = 0;
     //            break;
     //        default:
-    //            ChartData.ChartStyle.SeriesLineWidth = 15;
+    //            ChartData.SeriesLineWidth = 15;
     //            break;
     //    }
     //}
@@ -76,6 +71,8 @@ public class ChartHandler : IChartHandler
     /// </summary>
     public void Export()
     {
+        ArgumentException.ThrowIfNullOrEmpty(ChartData.FileName);
+
         if (File.Exists(ChartData.FileName))
         {
             File.Delete(ChartData.FileName);
@@ -120,71 +117,71 @@ public class ChartHandler : IChartHandler
     {
         // New bitmap
         var bs = BitmapServiceFactory.CreateInstance();
-        bs.NewBitmap(ChartData.ChartStyle.Width, ChartData.ChartStyle.Height);
+        bs.NewBitmap(ChartData.Width, ChartData.Height);
 
         // get chart measures
-        var deltaX = (int)(ChartData.ChartStyle.Width * ChartData.ChartStyle.ChartShadow);
-        var deltaY = (int)(ChartData.ChartStyle.Width * ChartData.ChartStyle.ChartShadow);
+        var deltaX = (int)(ChartData.Width * ChartData.ChartShadow);
+        var deltaY = (int)(ChartData.Width * ChartData.ChartShadow);
 
-        var rectWidth = ChartData.ChartStyle.Width - deltaX;
-        var rectHeight = ChartData.ChartStyle.Height - deltaY;
+        var rectWidth = ChartData.Width - deltaX;
+        var rectHeight = ChartData.Height - deltaY;
 
-        var radius = (int)(ChartData.ChartStyle.ChartBorderCornerRadius * 0.25);
+        var radius = (int)(ChartData.ChartBorderCornerRadius * 0.25);
 
         var effLeft = radius;
         var effTop = radius;
-        var effWidth = ChartData.ChartStyle.Width - deltaX - 2 * radius;
-        var effHeight = ChartData.ChartStyle.Height - deltaY - 2 * radius;
+        var effWidth = ChartData.Width - deltaX - 2 * radius;
+        var effHeight = ChartData.Height - deltaY - 2 * radius;
 
-        var color1 = ChartData.ChartStyle.ChartBackgroundColor.ToSkiaColor();
-        var color2 = ChartData.ChartStyle.ChartBackgroundSecondColor.ToSkiaColor();
-        var borderColor = ChartData.ChartStyle.BorderColor.ToSkiaColor();
-        var shadowColor = ChartData.ChartStyle.ChartShadowColor.ToSkiaColor();
+        var color1 = ChartData.ChartBackgroundColor.ToSkiaColor();
+        var color2 = ChartData.ChartBackgroundSecondColor.ToSkiaColor();
+        var borderColor = ChartData.BorderColor.ToSkiaColor();
+        var shadowColor = ChartData.ChartShadowColor.ToSkiaColor();
 
         // Draw shadow and chart background: fill with gradients
-        if (ChartData.ChartStyle.BackGradientStyle == GradientStyle.TopBottom)
+        if (ChartData.BackGradientStyle == GradientStyle.TopBottom)
         {
-            if (ChartData.ChartStyle.ChartBorderCornerRadius > 0)
+            if (ChartData.ChartBorderCornerRadius > 0)
             {
                 bs.DrawRoundedRectangle(deltaX, deltaY, deltaX + rectWidth, deltaY + rectHeight, shadowColor,
                     shadowColor,
-                    ChartData.ChartStyle.ChartBorderCornerRadius, ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderCornerRadius, ChartData.ChartBorderWidth);
                 bs.DrawRoundedRectangleWithVerticalGradient(0, 0, rectWidth, rectHeight, color1, color2, borderColor,
-                    ChartData.ChartStyle.ChartBorderCornerRadius, ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderCornerRadius, ChartData.ChartBorderWidth);
             }
             else
             {
                 bs.DrawRectangle(deltaX, deltaY, deltaX + rectWidth, deltaY + rectHeight, shadowColor, shadowColor,
-                    ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderWidth);
                 bs.DrawRectangle(0, 0, rectWidth, rectHeight, color1, borderColor,
-                    ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderWidth);
             }
         }
         else // Draw shadow and chart background: fill with no gradients
         {
-            if (ChartData.ChartStyle.ChartBorderCornerRadius > 0)
+            if (ChartData.ChartBorderCornerRadius > 0)
             {
                 bs.DrawRoundedRectangle(deltaX, deltaY, deltaX + rectWidth, deltaY + rectHeight, shadowColor,
                     shadowColor,
-                    ChartData.ChartStyle.ChartBorderCornerRadius, ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderCornerRadius, ChartData.ChartBorderWidth);
                 bs.DrawRoundedRectangleWithVerticalGradient(0, 0, rectWidth, rectHeight, color1, color2, borderColor,
-                    ChartData.ChartStyle.ChartBorderCornerRadius, ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderCornerRadius, ChartData.ChartBorderWidth);
             }
             else
             {
                 bs.DrawRectangle(deltaX, deltaY, deltaX + rectWidth, deltaY + rectHeight, shadowColor, shadowColor,
-                    ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderWidth);
                 bs.DrawRectangle(0, 0, rectWidth, rectHeight, color1, borderColor,
-                    ChartData.ChartStyle.ChartBorderWidth);
+                    ChartData.ChartBorderWidth);
             }
         }
 
-        if (ChartData.DataSource is null || ChartData.DataSource.Count == 0)
+        if (ChartData.DataSource.Count == 0)
         {
             const string msg = "No data available! Keine Daten verfügbar!";
 
-            bs.DrawText(msg, rectWidth / 2, rectHeight / 2, ChartData.ChartStyle.FontName,
-                ChartData.ChartStyle.FontSize,
+            bs.DrawText(msg, rectWidth / 2, rectHeight / 2, ChartData.FontName,
+                ChartData.FontSize,
                 SKColors.Black, SKTextAlign.Center);
         }
         else
@@ -194,14 +191,14 @@ public class ChartHandler : IChartHandler
             bs.DrawBitmap(bytes, effLeft, effTop, effLeft + effWidth, effTop + effHeight);
 
             // Copyright
-            var copyright = ChartData.ChartStyle.Copyright;
+            var copyright = ChartData.Copyright;
 
             if (!string.IsNullOrEmpty(copyright))
             {
-                bs.DrawText(copyright, effLeft + effWidth - ChartData.ChartStyle.ChartBorderCornerRadius - 5,
-                    effTop + effHeight - 5, ChartData.ChartStyle.FontName,
-                    ChartData.ChartStyle.CopyrightFontSizeDelta * ChartData.ChartStyle.FontSize,
-                    ChartData.ChartStyle.CopyrightColor.ToSkiaColor(), SKTextAlign.Right);
+                bs.DrawText(copyright, effLeft + effWidth - ChartData.ChartBorderCornerRadius - 5,
+                    effTop + effHeight - 5, ChartData.FontName,
+                    ChartData.CopyrightFontSizeDelta * ChartData.FontSize,
+                    ChartData.CopyrightColor.ToSkiaColor(), SKTextAlign.Right);
             }
         }
 
@@ -231,9 +228,9 @@ public class ChartHandler : IChartHandler
             ChartData.XName = ChartData.PropertiesToUseForChart[0];
         }
 
-        if (string.IsNullOrEmpty(ChartData.ChartStyle.XLabel))
+        if (string.IsNullOrEmpty(ChartData.XLabel))
         {
-            ChartData.ChartStyle.XLabel = ChartData.XName;
+            ChartData.XLabel = ChartData.XName;
         }
 
         if (ChartData.LabelsForSeries.Count == 0)
@@ -241,20 +238,18 @@ public class ChartHandler : IChartHandler
             ChartData.LabelsForSeries = [.. ChartData.PropertiesToUseForChart.Skip(1)];
         }
 
-        var chartData = (ChartData)ChartData.Clone();
-
         IChart2DBuilder chart = ChartData.ChartType switch
         {
-            ChartType.ColumnChart => new ColumnChartBuilder<ChartItemData>(chartData),
-            ChartType.BarChart => new BarChartBuilder<ChartItemData>(chartData),
-            ChartType.StackedBarChart => new StackedBarChartBuilder<ChartItemData>(chartData),
-            ChartType.PointChart => new PointChartBuilder<PointChartItemData>(chartData),
-            ChartType.StackedColumnChart => new StackedColumnChartBuilder<ChartItemData>(chartData),
-            ChartType.StackedColumn100Chart => new StackedColumn100ChartBuilder<ChartItemData>(chartData),
-            ChartType.PieChart => new PieChartBuilder<PieChartItemData>(chartData),
-            ChartType.LineChart => new LineChartBuilder<ChartItemData>(chartData),
-            ChartType.Histogram => new LineHistogramChartBuilder<ChartItemData>(chartData),
-            ChartType.StockChart => new StockChartBuilder<ChartItemData>(chartData),
+            ChartType.ColumnChart => new ColumnChartBuilder<ChartItemData>(ChartData),
+            ChartType.BarChart => new BarChartBuilder<ChartItemData>(ChartData),
+            ChartType.StackedBarChart => new StackedBarChartBuilder<ChartItemData>(ChartData),
+            ChartType.PointChart => new PointChartBuilder<PointChartItemData>(ChartData),
+            ChartType.StackedColumnChart => new StackedColumnChartBuilder<ChartItemData>(ChartData),
+            ChartType.StackedColumn100Chart => new StackedColumn100ChartBuilder<ChartItemData>(ChartData),
+            ChartType.PieChart => new PieChartBuilder<PieChartItemData>(ChartData),
+            ChartType.LineChart => new LineChartBuilder<ChartItemData>(ChartData),
+            ChartType.Histogram => new LineHistogramChartBuilder<ChartItemData>(ChartData),
+            ChartType.StockChart => new StockChartBuilder<ChartItemData>(ChartData),
             _ => throw new NotImplementedException($"No such chart type: {ChartData.ChartType}")
         };
 
@@ -267,27 +262,27 @@ public class ChartHandler : IChartHandler
 
     private void AdjustChartDataToRequestedSize()
     {
-        var ratio = (float)(1.0 + (ChartData.ChartStyle.Width / 750F - 1F) * 0.92);
+        var ratio = (float)(1.0 + (ChartData.Width / 750F - 1F) * 0.92);
 
         if (ratio < 1)
         {
             ratio = 1;
         }
 
-        ChartData.ChartStyle.FontSize = ChartData.ChartStyle.FontSize * ratio * 1.3f;
-        ChartData.ChartStyle.BorderLineWidth = (int)(ChartData.ChartStyle.BorderLineWidth * ratio);
-        ChartData.ChartStyle.IntervalXLineWidth = (int)(ChartData.ChartStyle.IntervalXLineWidth * ratio);
-        ChartData.ChartStyle.IntervalYLineWidth = (int)(ChartData.ChartStyle.IntervalYLineWidth * ratio);
-        ChartData.ChartStyle.ChartBorderCornerRadius = (int)(ChartData.ChartStyle.ChartBorderCornerRadius * ratio);
-        //if (ChartData.ChartStyle.Width>750)  ChartData.ChartStyle.CorrectiveFactor = 30;
-        ChartData.ChartStyle.ChartBorderWidth = (int)(ChartData.ChartStyle.ChartBorderWidth * ratio);
-        ChartData.ChartStyle.IntervalYLineWidth = (int)(ChartData.ChartStyle.IntervalYLineWidth * ratio);
-        ChartData.ChartStyle.IntervalXLineWidth = (int)(ChartData.ChartStyle.IntervalXLineWidth * ratio);
+        ChartData.FontSize = ChartData.FontSize * ratio * 1.3f;
+        ChartData.BorderLineWidth = (int)(ChartData.BorderLineWidth * ratio);
+        ChartData.IntervalXLineWidth = (int)(ChartData.IntervalXLineWidth * ratio);
+        ChartData.IntervalYLineWidth = (int)(ChartData.IntervalYLineWidth * ratio);
+        ChartData.ChartBorderCornerRadius = (int)(ChartData.ChartBorderCornerRadius * ratio);
+        //if (ChartData.Width>750)  ChartData.CorrectiveFactor = 30;
+        ChartData.ChartBorderWidth = (int)(ChartData.ChartBorderWidth * ratio);
+        ChartData.IntervalYLineWidth = (int)(ChartData.IntervalYLineWidth * ratio);
+        ChartData.IntervalXLineWidth = (int)(ChartData.IntervalXLineWidth * ratio);
 
-        ChartData.ChartStyle.SeriesLineWidth = ChartData.ChartType switch
+        ChartData.SeriesLineWidth = ChartData.ChartType switch
         {
             ChartType.StackedBarChart or ChartType.StackedColumn100Chart or ChartType.StackedColumnChart => 0,
-            _ => (int)(ChartData.ChartStyle.SeriesLineWidth * ratio * 1.2)
+            _ => (int)(ChartData.SeriesLineWidth * ratio * 1.2)
         };
     }
 }

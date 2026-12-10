@@ -1,58 +1,14 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
-
-using Bodoconsult.App.Abstractions.Interfaces;
-
 namespace Bodoconsult.Charting.Base.Interfaces;
 
 /// <summary>
-/// Interface for all data needed for a chart to be created
+/// Base interface for all data needed for a chart to be created
 /// </summary>
-public interface IChartData : ICloneable
+public interface IChartData
 {
-    /// <summary>
-    /// Data source to be shown in the chart
-    /// </summary>
-    IList<IChartItemData> DataSource { get; set; }
-
-    /// <summary>
-    /// Contains all formatting properties of a chart
-    /// </summary>
-    ChartStyle ChartStyle { get; set; }
-
-    /// <summary>
-    /// Chart type to use for the chart
-    /// </summary>
-    ChartType ChartType { get; set; }
-
     /// <summary>
     /// File name the chart has to be saved to
     /// </summary>
-    string FileName { get; set; }
-
-    /// <summary>
-    /// Contains all properties of the type contained in <see cref="DataSource"/> to be used as chart series.
-    /// First element is always used as X-Axis
-    /// </summary>
-    IList<string> PropertiesToUseForChart { get; set; }
-
-    /// <summary>
-    /// Contains all the labels used for legends in a chart
-    /// </summary>
-    IList<string> LabelsForSeries { get; set; }
-
-    /// <summary>
-    /// Name of the property representing the X-Axis values
-    /// </summary>
-    string XName { get; set; }
-
-    ///// <summary>
-    ///// Name of copyright holder to print on the chart
-    ///// </summary>
-    //string Copyright { get; set; }
-
-    /// <summary>
-    /// Export image quality between 1 and 100 for JPEG export
-    /// </summary>
-    int Quality { get; set; }
+    string? FileName { get; set; }
 }

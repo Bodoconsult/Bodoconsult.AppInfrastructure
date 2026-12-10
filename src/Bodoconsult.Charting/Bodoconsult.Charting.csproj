@@ -44,4 +44,7 @@
 		<ProjectReference Include="..\Bodoconsult.Charting.Base\Bodoconsult.Charting.Base.csproj" />
 		<ProjectReference Include="..\Bodoconsult.Drawing.SkiaSharp\Bodoconsult.Drawing.SkiaSharp.csproj" />
 	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Interfaces\" />
+	</ItemGroup>
 </Project>

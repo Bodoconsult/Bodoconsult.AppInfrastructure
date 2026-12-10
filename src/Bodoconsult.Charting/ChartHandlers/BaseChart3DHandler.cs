@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using Bodoconsult.Charting.Interfaces;
+using Bodoconsult.App.Abstractions.Interfaces;
+using Bodoconsult.Charting.Base.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Interfaces;
 using Bodoconsult.Drawing.SkiaSharp.Services;
 
@@ -9,24 +10,17 @@ namespace Bodoconsult.Charting.ChartHandlers;
 /// <summary>
 /// Handles the creation of a 3D surface chart
 /// </summary>
-public abstract class BaseChart3DHandler : IChart3DHandler
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public abstract class BaseChart3DHandler(IChart3DData chartData, IBitmapServiceFactory bitmapServiceFactory) : IChart3DHandler
 {
-
-    private IBitmapServiceFactory _bitmapServiceFactory;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    protected BaseChart3DHandler(ChartStyle3D chartStyle, IBitmapServiceFactory bitmapServiceFactory)
-    {
-        ChartStyle = chartStyle;
-        _bitmapServiceFactory = bitmapServiceFactory;
-    }
+    private readonly IBitmapServiceFactory _bitmapServiceFactory = bitmapServiceFactory;
 
     /// <summary>
-    /// Styling information and series data for the surface chart
+    /// Chart data and styling info for the surface chart
     /// </summary>
-    public ChartStyle3D ChartStyle { get; }
+    public IChart3DData ChartData { get; } = chartData;
 
     /// <summary>
     /// Draws the chart in a new canvas

@@ -56,21 +56,12 @@ public static class TestHelper
     }
 
     /// <summary>
-    /// Load a default style for the charts
+    /// Load a default style for the 2D charts
     /// </summary>
-    /// <param name="chartData"></param>
     /// <param name="highResolution"></param>
-    public static void LoadDefaultChartStyle(ChartData chartData, bool highResolution = false)
+    public static IChart2DStyle LoadDefaultChart2DStyle(bool highResolution = false)
     {
-        //data.ChartStyle.BackGradientStyle = GradientStyle.TopBottom;
-
-        //data.ChartStyle.BackgroundColor = Color.White;
-
-        //data.ChartStyle.BackgroundSecondColor = Color.LightBlue;
-        //data.ChartStyle.CopyrightFontSizeDelta = 0.6F;
-
-
-        var chartStyle = GlobalValues.DefaultTypography().ChartStyle;
+        var chartStyle = GlobalValues.DefaultTypography().Chart2DStyle;
 
         if (highResolution)
         {
@@ -81,14 +72,46 @@ public static class TestHelper
 
         chartStyle.CopyrightFontSizeDelta = 0.6F;
         chartStyle.BackgroundColor = TypoColors.Transparent;
-        //_chartStyle.AxisLineColor = Color.DarkBlue;
 
-        //
-        chartData.ChartStyle  = chartStyle;
-        chartData.ChartStyle.Copyright = "(c) Testfirma";
+        //chartStyle.AxisLineColor = Color.DarkBlue;
+        //chartStyle.BackGradientStyle = GradientStyle.TopBottom;
+        //chartStyle.BackgroundColor = Color.White;
+        //chartStyle.BackgroundSecondColor = Color.LightBlue;
+        //chartStyle.CopyrightFontSizeDelta = 0.6F;
 
+        chartStyle.Copyright = "(c) Testfirma";
+
+        return chartStyle;
     }
 
+    /// <summary>
+    /// Load a default style for the 3D charts
+    /// </summary>
+    /// <param name="highResolution"></param>
+    public static IChart3DStyle LoadDefaultChart3DStyle(bool highResolution = false)
+    {
+        var chartStyle = GlobalValues.DefaultTypography().Chart3DStyle;
+
+        if (highResolution)
+        {
+            chartStyle.Width = 4500;
+            chartStyle.Height = 2781;
+            chartStyle.FontSize = 12;
+        }
+
+        chartStyle.CopyrightFontSizeDelta = 0.6F;
+        chartStyle.BackgroundColor = TypoColors.Transparent;
+
+        //chartStyle.AxisLineColor = Color.DarkBlue;
+        //chartStyle.BackGradientStyle = GradientStyle.TopBottom;
+        //chartStyle.BackgroundColor = Color.White;
+        //chartStyle.BackgroundSecondColor = Color.LightBlue;
+        //chartStyle.CopyrightFontSizeDelta = 0.6F;
+
+        chartStyle.Copyright = "(c) Testfirma";
+
+        return chartStyle;
+    }
 
     public static DataTable GetDataTable(string fileName)
     {

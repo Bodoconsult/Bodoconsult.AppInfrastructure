@@ -8,7 +8,7 @@ namespace Bodoconsult.App.Wpf.Charting.Interfaces;
 /// <summary>
 /// Chartstyle enhancements for 3D charts like surface and mesh charts
 /// </summary>
-public class ChartStyle3D: ChartStyle
+public class ChartStyle3D: Chart2DStyle
 {
     #region Ctor
 
@@ -57,7 +57,7 @@ public class ChartStyle3D: ChartStyle
     public TypoLinePatternEnum MeshLinePattern { get; set; } = TypoLinePatternEnum.Solid;
 
     /// <summary>
-    /// Numberformat to use for z-axis labels only: default is value of <see cref="ChartStyle.XNumberFormat"/>
+    /// Numberformat to use for z-axis labels only: default is value of <see cref="Chart2DStyle.XNumberFormat"/>
     /// </summary>
     public string ZNumberFormat { get; set; } = "#,##0.00";
 

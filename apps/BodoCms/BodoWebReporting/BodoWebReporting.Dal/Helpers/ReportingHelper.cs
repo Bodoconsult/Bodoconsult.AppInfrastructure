@@ -20,7 +20,7 @@ public static class ReportingHelper
         {
             GridColumnCount = 12,
             GridColumnWidth = 1.8,
-            ChartStyle =
+            Chart2DStyle =
             {
                 Width = 750,
                 Height = 464,

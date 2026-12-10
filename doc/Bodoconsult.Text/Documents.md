@@ -14,18 +14,18 @@ LDML is a markup language to define the content of structured text documents wit
 
 # Fast access to LDML: DocumentBuilder class
 
-Normally you should not have to deal to much with LGML directly. For eyery different document your need you should create a derived class based on DocumentFactoryBase and create an override for CreateDocument() method to build your document as required.
+Normally you should not have to deal to much with LGML directly. For eyery different document your need you should create a derived class based on BaseDocumentFactory and create an override for CreateDocument() method to build your document as required.
 
 ![DocumentBuilder class](../../images/DocumentBuilder.png)
 
-Document factories based on DocumentFactoryBase can be loaded via DI container using a factory of factories as it implements IDocumentFactory interface.
+Document factories based on BaseDocumentFactory can be loaded via DI container using a factory of factories as it implements IDocumentFactory interface.
 
 ``` csharp
 
 /// <summary>
 /// Test class for a report factory
 /// </summary>
-internal class TestReportFactory : DocumentFactoryBase
+internal class TestReportFactory : BaseDocumentFactory
 {
     /// <summary>
     /// Create the full report. Implement all logic needed to create the full report you want to get
@@ -137,7 +137,7 @@ internal class TestReportFactory : DocumentFactoryBase
 ```
 
 
-Then setup a DocumentBuilder instance with this factory and choose a IDocumentRendererFactory as requested. Currently available are PlainTextDocumentRendererFactory, RtfDocumentRendererFactory and HtmlDocumentRendererFactory in Bodoconsult.Text Nuget package and PdfDocumentRendererFactory in Bodoconsult.Text.Pdf Nuget package.
+Then setup a DocumentBuilder instance with this factory and choose a IDocumentRendererFactory as requested. Currently available are PlainTextDocumentRendererFactory, RtfDocumentRendererFactory and HtmlDocumentRendererFactory in Bodoconsult.Text Nuget package, PdfDocumentRendererFactory in Bodoconsult.Text.Pdf Nuget package and WpfDocumentRendererFactory in Bodoconsult.App.Wpf.Documents Nuget package.
 
 ``` csharp
     [Test]

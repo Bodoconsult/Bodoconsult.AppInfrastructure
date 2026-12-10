@@ -1,6 +1,10 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Text.Documents;
+using System;
+using System.Collections.Generic;
+using System.Data;
 
 namespace Bodoconsult.Text.Interfaces;
 
@@ -35,4 +39,70 @@ public interface IDocumentFactory
     /// Create the full document. Implement all logic needed to create the full document you want to get
     /// </summary>
     void CreateDocument();
+
+    /// <summary>
+    /// Create a new section in the document
+    /// </summary>
+    /// <param name="sectionName">Name of the new section</param>
+    Section CreateNewSection(string sectionName);
+
+    /// <summary>
+    /// Add a heading of a certain heading level
+    /// </summary>
+    /// <param name="content">Content</param>
+    /// <param name="headingLevel">Heading level</param>
+    void AddHeading(HeadingLevel headingLevel, string content);
+
+    /// <summary>
+    /// Add a paragraph to a document
+    /// </summary>
+    /// <param name="paragraphType">Paragraph type</param>
+    /// <param name="content">Content</param>
+    /// <param name="source">Source for citation</param>
+    /// <exception cref="ArgumentOutOfRangeException">Paragraph type not found</exception>
+    void AddParagraph(ParagraphType paragraphType, string content, string source = null);
+
+    /// <summary>
+    /// Add a list
+    /// </summary>
+    /// <param name="list">List items</param>
+    /// <param name="listStyle">List style</param>
+    void AddList(List<string> list, ListStyleTypeEnum listStyle);
+
+    /// <summary>
+    /// Add an image
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    void AddImage(string content, string uri, int originalWidth, int originalHeight);
+
+    /// <summary>
+    /// Add a figure
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    void AddFigure(string content, string uri, int originalWidth, int originalHeight);
+
+    /// <summary>
+    /// Add an equation
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    Equation AddEquation(string content, string uri, int originalWidth, int originalHeight);
+
+    /// <summary>
+    /// Add a table
+    /// </summary>
+    /// <param name="table">Table to add</param>
+    /// <param name="legend">Legend for the table</param>
+    void AddTable(DataTable table, string legend);
 }

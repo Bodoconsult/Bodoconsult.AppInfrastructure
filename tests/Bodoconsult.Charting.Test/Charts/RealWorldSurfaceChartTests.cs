@@ -42,12 +42,17 @@ public class RealWorldSurfaceChartTests
         var data = DataHelper.GetHistoPointArray();
 
         IBitmapServiceFactory bitmapServiceFactory = new BitmapServiceFactory();
-        var c = new RealWorldSurfaceChart(data, bitmapServiceFactory);
-        c.ChartStyle.XTickDistance = 200;
-        c.ChartStyle.YTickDistance = 0.1;
-        c.ChartStyle.XSpacing = 200;
-        c.ChartStyle.YSpacing = 0.1;
-        c.ChartStyle.YNumberFormat = "#,##0.0";
+        var c = new RealWorldSurfaceChart(data, bitmapServiceFactory)
+        {
+            ChartData =
+            {
+                XTickDistance = 200,
+                YTickDistance = 0.1,
+                XSpacing = 200,
+                YSpacing = 0.1,
+                YNumberFormat = "#,##0.0"
+            }
+        };
 
         c.LoadGeneralData();
         c.CalculateValues();
@@ -60,46 +65,46 @@ public class RealWorldSurfaceChartTests
         FileSystemHelper.RunInDebugMode(fileName);
     }
 
-    [Explicit]
-    [Test]
-    public void TestExportChartAsXps()
-    {
-        //Arrange
-        var fileName = Path.Combine(_tempPath, "chart3D_MonteCarloTimePathSurfaceChart_Export.xps");
+    //[Explicit]
+    //[Test]
+    //public void TestExportChartAsXps()
+    //{
+    //    // Arrange
+    //    var fileName = Path.Combine(_tempPath, "chart3D_MonteCarloTimePathSurfaceChart_Export.xps");
 
-        //var input = new McpsSurfaceChartInputData
-        //{
-        //    ConstantValue = 5,
-        //    Xmin = 9,
-        //    Xmax = 12,
-        //    Ymin = 1.4,
-        //    Ymax = 1.6,
-        //    TimePeriods = 10,
-        //    Xspacing = 0.1,
-        //    Yspacing = 0.1,
-        //    NumberFormat = "#,##0.0",
-        //    NumberFormatZ = "#,##0"
-        //};
+    //    var input = new McpsSurfaceChartInputData
+    //    {
+    //        ConstantValue = 5,
+    //        Xmin = 9,
+    //        Xmax = 12,
+    //        Ymin = 1.4,
+    //        Ymax = 1.6,
+    //        TimePeriods = 10,
+    //        Xspacing = 0.1,
+    //        Yspacing = 0.1,
+    //        NumberFormat = "#,##0.0",
+    //        NumberFormatZ = "#,##0"
+    //    };
 
-        //var c = new RealWorldSurfaceChart(input);
+    //    var c = new RealWorldSurfaceChart(input);
 
-        //c.LoadGeneralData();
-        //c.CalculateValues();
-
-
-        //var r = new ReportBase();
-        //r.AddHeader("Surface chart", 1);
-
-        //r.AddFigure(c.ExportChartAsStream(), "3D surface chart");
+    //    c.LoadGeneralData();
+    //    c.CalculateValues();
 
 
-        //// Act
-        //r.BuildReport();
-        //r.SaveAsXps(fileName);
+    //    var r = new ReportBase();
+    //    r.AddHeader("Surface chart", 1);
 
-        ////Assert
-        //Assert.That(File.Exists(fileName));
-        //Process.Start(fileName);
+    //    r.AddFigure(c.ExportChartAsStream(), "3D surface chart");
 
-    }
+
+    //    // Act
+    //    r.BuildReport();
+    //    r.SaveAsXps(fileName);
+
+    //    //Assert
+    //    Assert.That(File.Exists(fileName));
+    //    Process.Start(fileName);
+
+    //}
 }

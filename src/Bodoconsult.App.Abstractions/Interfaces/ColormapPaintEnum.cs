@@ -1,6 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-namespace Bodoconsult.Charting.Interfaces;
+namespace Bodoconsult.App.Abstractions.Interfaces;
 
 /// <summary>
 /// Type of color map
