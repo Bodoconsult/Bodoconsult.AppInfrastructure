@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using System.Diagnostics;
 using Bodoconsult.App.Extensions;
 
 namespace Bodoconsult.App.Helpers;
@@ -115,11 +116,23 @@ public static class AsyncHelper
     /// <param name="cancellationToken">Current cancellation token</param>
     public static void Delay(int milliSeconds, CancellationToken cancellationToken)
     {
-        var t = Task.Run(async delegate
+        try
         {
-            await Task.Delay(milliSeconds, cancellationToken);
-            return 42;
-        }, cancellationToken);
-        t.Wait(cancellationToken);
+            var t = Task.Run(async delegate
+            {
+                await Task.Delay(milliSeconds, cancellationToken);
+                return 42;
+            }, cancellationToken);
+            t.Wait(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            // Do nothing
+        }
+        catch (Exception e)
+        {
+            // Do nothing
+            Debug.Print(e.ToString());
+        }
     }
 }

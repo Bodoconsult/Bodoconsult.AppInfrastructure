@@ -23,18 +23,7 @@ public sealed class MailHandler : IMailHandler
     private readonly IMailer _mailer;
     private readonly IMailStorageService _service;
     private readonly List<string> _tempFiles = [];
-
     private readonly IBodoWebMailerAppGlobals _appGlobals;
-
-    /// <summary>
-    /// Delegate for handling status messages for console
-    /// </summary>
-    public StatusMessageDelegate StatusChanged { get; }
-
-    /// <summary>
-    /// Admin mail address
-    /// </summary>
-    public string AdminMailAddress { get; set; }
 
     /// <summary>
     /// Default ctor
@@ -59,6 +48,16 @@ public sealed class MailHandler : IMailHandler
 
         _appGlobals = globals;
     }
+
+    /// <summary>
+    /// Delegate for handling status messages for console
+    /// </summary>
+    public StatusMessageDelegate StatusChanged { get; }
+
+    /// <summary>
+    /// Admin mail address
+    /// </summary>
+    public string AdminMailAddress { get; set; }
 
     /// <summary>
     /// Start mailing

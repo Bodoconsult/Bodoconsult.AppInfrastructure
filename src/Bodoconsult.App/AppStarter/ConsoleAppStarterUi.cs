@@ -58,7 +58,7 @@ public class ConsoleAppStarterUi : BaseAppStarterUi
 
             while (!_cancellationTokenSource.Token.IsCancellationRequested)
             {
-                AsyncHelper.Delay(1000);
+                AsyncHelper.Delay(1000, _cancellationTokenSource.Token);
             }
         }
         catch (Exception e)

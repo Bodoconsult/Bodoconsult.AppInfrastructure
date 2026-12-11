@@ -135,45 +135,43 @@ public class BodoWebMailerService : IApplicationService
 
         _isStopped = true;
 
+        //// Do all needed to stop youe app correctly
+        //var di = Globals.Instance.DiContainer;
+
+        //try
+        //{
+        //    // Stop performance logging
+        //    var perflog = di.Get<IPerformanceLoggerManager>();
+        //    perflog?.StopLogging();
+        //}
+        //catch (Exception e)
+        //{
+        //    Debug.Print(e.Message);
+        //    //_appLogger.LogError($"Performance logging could not be stopped", new object[]{e});
+        //}
 
 
-        // Do all needed to stop youe app correctly
-        var di = Globals.Instance.DiContainer;
+        //var gms = di.Get<IGeneralAppManagementManager>();
+        //var request = new EmptyBusinessTransactionRequestData();
 
-        try
-        {
-            // Stop performance logging
-            var perflog = di.Get<IPerformanceLoggerManager>();
-            perflog?.StopLogging();
-        }
-        catch (Exception e)
-        {
-            Debug.Print(e.Message);
-            //_appLogger.LogError($"Performance logging could not be stopped", new object[]{e});
-        }
+        //DefaultBusinessTransactionReply result;
 
+        //// Create log dump on app stop
+        //try
+        //{
 
-        var gms = di.Get<IGeneralAppManagementManager>();
-        var request = new EmptyBusinessTransactionRequestData();
+        //    // ToDo: fill request with useful information for logging
+        //    result = gms.CreateLogDump(request);
 
-        DefaultBusinessTransactionReply result;
-
-        // Create log dump on app stop
-        try
-        {
-
-            // ToDo: fill request with useful information for logging
-            result = gms.CreateLogDump(request);
-
-            //if (result != null)
-            //{
-                _appLogger?.LogWarning($"CreateLogDump: error code {result.ErrorCode}: {result.Message}");
-            //}
-        }
-        catch
-        {
-            // Do nothing
-        }
+        //    //if (result != null)
+        //    //{
+        //        _appLogger?.LogWarning($"CreateLogDump: error code {result.ErrorCode}: {result.Message}");
+        //    //}
+        //}
+        //catch
+        //{
+        //    // Do nothing
+        //}
 
         // Stop logging now
         try
