@@ -8,14 +8,15 @@ using Bodoconsult.App.Exceptions;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.App.Interfaces;
 
+#pragma warning disable IDE0130 // Der Namespace entspricht stimmt nicht der Ordnerstruktur.
 namespace Bodoconsult.App;
+#pragma warning restore IDE0130 // Der Namespace entspricht stimmt nicht der Ordnerstruktur.
 
 /// <summary>
 /// Base class for <see cref="IAppBuilder"/> implementations
 /// </summary>
 public class BaseAppBuilder : IAppBuilder
 {
-
     /// <summary>
     /// Curent app logger
     /// </summary>
@@ -46,8 +47,7 @@ public class BaseAppBuilder : IAppBuilder
     /// Logging configurators to use
     /// </summary>
     public IList<ILoggerProviderConfigurator> LoggerProviderConfigurators { get; } =
-        new List<ILoggerProviderConfigurator>();
-
+        (List<ILoggerProviderConfigurator>)[];
 
     /// <summary>
     /// Current <see cref="IAppStarterUi"/> instance

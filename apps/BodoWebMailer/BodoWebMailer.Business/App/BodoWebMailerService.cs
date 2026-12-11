@@ -2,13 +2,9 @@
 
 using Bodoconsult.App.Abstractions.Delegates;
 using Bodoconsult.App.Abstractions.Interfaces;
-using Bodoconsult.App.BusinessTransactions.Replies;
-using Bodoconsult.App.BusinessTransactions.RequestData;
 using Bodoconsult.App.Helpers;
-using Bodoconsult.App.Interfaces;
 using BodoWebMailer.Business.Interfaces;
 using System;
-using System.Diagnostics;
 using System.Threading;
 
 namespace BodoWebMailer.Business.App;
@@ -16,21 +12,13 @@ namespace BodoWebMailer.Business.App;
 /// <summary>
 /// Current implementation of <see cref="IApplicationService"/>
 /// </summary>
-public class BodoWebMailerService : IApplicationService
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class BodoWebMailerService(IAppLoggerProxy appLogger, IAppGlobals appGlobals) : IApplicationService
 {
     private bool _isStopped;
     private bool _isStarting;
-    private readonly IAppLoggerProxy _appLogger;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public BodoWebMailerService(IAppLoggerProxy appLogger, IAppGlobals appGlobals)
-    {
-        _appLogger = appLogger;
-        AppGlobals = appGlobals;
-        Offline = false;
-    }
 
     /// <summary>
     /// Request application stop delegate
@@ -40,12 +28,12 @@ public class BodoWebMailerService : IApplicationService
     /// <summary>
     /// Current app globals
     /// </summary>
-    public IAppGlobals AppGlobals { get; }
+    public IAppGlobals AppGlobals { get; } = appGlobals;
 
     /// <summary>
     /// Application status offline true / false
     /// </summary>
-    public bool Offline { get; set; }
+    public bool Offline { get; set; } = false;
 
     /// <summary>
     /// Register required services like GRPC clients etc.
@@ -71,11 +59,6 @@ public class BodoWebMailerService : IApplicationService
         _isStarting = false;
 
         // Do start your workload here
-        //PasswordHandler.Key1 = "Mail2020";
-        //PasswordHandler.Key2 = "2020Mail";
-        //PasswordHandler.Key3 = "20Mail20";
-        //PasswordHandler.Salt = [0x49, 0x76, 0x61, 0x6e, 0x20, 0x4d, 0x65, 0x64, 0x76, 0x65, 0x64, 0x65, 0x76];
-        
         var mh = AppGlobals.DiContainer.Get<IMailHandler>();
         mh.StartMailing();
 
@@ -105,21 +88,12 @@ public class BodoWebMailerService : IApplicationService
         throw new NotSupportedException();
     }
 
-    //private void OnLicenseMissingEvent(object sender, LicenseMissingArgs e)
-    //{
-    //    var msg = $"License is missing: {e.ErrorMessage}. Application will stop";
-    //    _appLogger.LogError(msg);
-    //    StopApplication();
-
-    //    LicenseMissingDelegate?.Invoke(msg);
-    //}
-
     /// <summary>
     /// Stop the application
     /// </summary>
     public void StopApplication()
     {
-        _appLogger.LogWarning("Stopping application starts...");
+        appLogger.LogWarning("Stopping application starts...");
 
         // Start process running? If yes leave here
         if (_isStarting)
@@ -176,18 +150,16 @@ public class BodoWebMailerService : IApplicationService
         // Stop logging now
         try
         {
-            if (_appLogger != null)
+            if (appLogger != null)
             {
-                _appLogger.StopLogging();
-                _appLogger.Dispose();
+                appLogger.StopLogging();
+                appLogger.Dispose();
             }
-
         }
         catch
         {
             // Do nothing
         }
-
     }
 
     /// <summary>

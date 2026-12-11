@@ -128,6 +128,7 @@ public class ProducerConsumerQueue<T> : IProducerConsumerQueue<T> where T : clas
     public void StopConsumer()
     {
         IsActivated = false;
+
         _cancellationTokenSource.Cancel(false);
         _internalQueue.Writer.TryComplete();
 

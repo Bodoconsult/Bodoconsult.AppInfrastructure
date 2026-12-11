@@ -78,7 +78,7 @@ public sealed class MailHandler : IMailHandler
 
         var mailItems = _service.GetMails();
 
-        if (!mailItems.Any())
+        if (mailItems.Count == 0)
         {
             return;
         }
@@ -177,7 +177,7 @@ public sealed class MailHandler : IMailHandler
             return;
         }
 
-        var queries = (Dictionary<string, string>)JsonConvert.DeserializeObject(item.Queries, typeof(Dictionary<string, string>));
+        var queries = JsonConvert.DeserializeObject<Dictionary<string, string>>(item.Queries);
 
         if (queries == null)
         {
@@ -214,7 +214,6 @@ public sealed class MailHandler : IMailHandler
 
     public void Status(string message)
     {
-        var x = StatusChanged;
-        x?.Invoke(message);
+        StatusChanged?.Invoke(message);
     }
 }

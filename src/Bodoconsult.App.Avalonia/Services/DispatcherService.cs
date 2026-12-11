@@ -27,8 +27,7 @@ public static class DispatcherService
     {
         try
         {
-
-            _cancellationTokenSource.Cancel();
+            _cancellationTokenSource.Cancel(false);
 
             //var lf = CurrentApplication.ApplicationLifetime;
 

@@ -200,7 +200,7 @@ public class PerformanceLogger : IPerformanceLogger
         try
         {
             _session?.Dispose();
-            _cancellationTokenSource.Cancel();
+            _cancellationTokenSource.Cancel(false);
         }
         catch (EndOfStreamException ex)
         {

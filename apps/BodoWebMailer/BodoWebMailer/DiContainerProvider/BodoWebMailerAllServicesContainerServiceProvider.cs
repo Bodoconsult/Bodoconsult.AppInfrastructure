@@ -64,9 +64,9 @@ public class BodoWebMailerAllServicesContainerServiceProvider : IDiContainerServ
         diContainer.AddSingletonInstance(_appGlobals.LogDataFactory);
         diContainer.AddSingleton<IAppLoggerProxyFactory, AppLoggerProxyFactory>();
 
-        // benchmark
-        var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, _appGlobals.LogDataFactory);
-        diContainer.AddSingletonInstance(benchProxy);
+        //// benchmark
+        //var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, _appGlobals.LogDataFactory);
+        //diContainer.AddSingletonInstance(benchProxy);
 
         // General app management
         diContainer.AddSingleton<IGeneralAppManagementService, GeneralAppManagementService>();
@@ -88,9 +88,6 @@ public class BodoWebMailerAllServicesContainerServiceProvider : IDiContainerServ
 
         // Load all other services required for the app now
         diContainer.AddSingleton<IApplicationService, BodoWebMailerService>();
-
-        // ...
-
     }
 
     /// <summary>
@@ -106,14 +103,5 @@ public class BodoWebMailerAllServicesContainerServiceProvider : IDiContainerServ
         // Set logger to current logger factory
         var loggerFactory = diContainer.Get<ILoggerFactory>();
         appLogger.UpdateILoggerFactory(loggerFactory);
-
-        //// Example 1: Load the job scheduler now
-        //var scheduler = diContainer.Get<IJobSchedulerManagementDelegate>();
-        //scheduler.StartJobScheduler();
-
-        //// Example 2: Load business transactions
-        //var btl = diContainer.Get<IBusinessTransactionLoader>();
-        //btl.LoadProviders();
-
     }
 }

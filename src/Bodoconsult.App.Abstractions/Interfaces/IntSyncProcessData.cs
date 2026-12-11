@@ -77,7 +77,7 @@ public class IntSyncProcessData<T> : IDisposable where T : class?
             {
                 if (!CancellationTokenSource.IsCancellationRequested)
                 {
-                    CancellationTokenSource.Cancel();
+                    CancellationTokenSource.Cancel(false);
                 }
 
                 CancellationTokenSource.Dispose();

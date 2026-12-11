@@ -31,9 +31,9 @@ public sealed class SqlServerMailStorageService : IMailStorageService
     {
         _db = SqlClientConnManager.GetConnManager(globals.AppStartParameter.DefaultConnectionString);
 
-#if DEBUG
-        _db.Exec("INSERT INTO [dbo].[tMail] ([M_From],[M_To],[M_Subject],[M_Body], [M_SignatureTemplate], [M_LogoPath]) VALUES ('noreply@bodoconsult.de','test@bodoconsult.de','Test','Testbody', 'Bodoconsult', 'C:\\Bodoconsult\\Logos\\BodoConsult.gif')");
-#endif
+//#if DEBUG
+//        _db.Exec("INSERT INTO [dbo].[tMail] ([M_From],[M_To],[M_Subject],[M_Body], [M_SignatureTemplate], [M_LogoPath]) VALUES ('noreply@bodoconsult.de','test@bodoconsult.de','Test','Testbody', 'Bodoconsult', 'C:\\Bodoconsult\\Logos\\BodoConsult.gif')");
+//#endif
     }
 
     /// <summary>

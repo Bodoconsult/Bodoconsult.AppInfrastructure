@@ -11,7 +11,6 @@ using Bodoconsult.App.Extensions;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.Web.Mail.Helpers;
 using BodoWebMailer.Business.Helpers;
-using BodoWebMailer.Business.Interfaces;
 
 namespace BodoWebMailer;
 
@@ -107,7 +106,7 @@ public class BodoWebMailerConsoleStarter : BaseConsoleStarter
     public int RunMainTask(IConsoleStarter consoleStarter)
 #pragma warning restore CA1822
     {
-        var globals = (IBodoWebMailerAppGlobals)Globals.Instance;
+        var globals = Globals.Instance;
         globals.DataProtectionService = consoleStarter.DataProtectionService;
 
         globals.LoggingConfig.AddDefaultLoggerProviderConfiguratorsForConsoleApp();
@@ -117,7 +116,7 @@ public class BodoWebMailerConsoleStarter : BaseConsoleStarter
         param.SoftwareTeam = "Robert Leisner";
 
         // Now start app buiding process
-        IAppBuilder builder = new BodoWebMailerAppBuilder(globals);
+        var builder = new BodoWebMailerAppBuilder(globals);
 #if !DEBUG
         AppDomain.CurrentDomain.UnhandledException += builder.CurrentDomainOnUnhandledException;
 #endif

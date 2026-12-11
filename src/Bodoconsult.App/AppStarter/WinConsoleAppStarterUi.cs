@@ -76,7 +76,7 @@ public class WinConsoleAppStarterUi : BaseAppStarterUi
     /// <param name="appTitle">App title to set</param>
     public override void TerminateAppWithMessage(string message, string appTitle)
     {
-        _cancellationTokenSource?.Cancel();
+        _cancellationTokenSource?.Cancel(false);
 
         Debug.Print(message);
         Console.WriteLine(message);

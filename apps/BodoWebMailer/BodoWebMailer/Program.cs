@@ -11,10 +11,10 @@ internal class Program
     private static int Main(string[] args)
     {
         var starter = new BodoWebMailerConsoleStarter(args);
-        return starter.Start();
-        
-        //var x = starter.Start();
-        //Debug.Print($"Return value {x}");
-        //return x;
+        //return starter.Start();
+
+        var x = starter.Start();
+        Debug.Print($"Return value {x}");
+        return x;
     }
 }

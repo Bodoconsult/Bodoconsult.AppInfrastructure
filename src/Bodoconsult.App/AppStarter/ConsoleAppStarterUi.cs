@@ -12,18 +12,7 @@ namespace Bodoconsult.App.AppStarter;
 /// </summary>
 public class ConsoleAppStarterUi : BaseAppStarterUi
 {
-
     private CancellationTokenSource? _cancellationTokenSource;
-
-    /// <summary>
-    /// Message shown during console is waiting
-    /// </summary>
-    public string MsgConsoleWait { get; set; } = string.Empty;
-
-    /// <summary>
-    /// Message "how to shitdon server app"
-    /// </summary>
-    public string MsgHowToShutdownServer { get; set; } = string.Empty;
 
     /// <summary>
     /// Default ctor
@@ -40,6 +29,15 @@ public class ConsoleAppStarterUi : BaseAppStarterUi
         //ConsoleService.CsShowWindow(ConsoleService.ConsoleHandle, ConsoleService.ShowWindowShow);
     }
 
+    /// <summary>
+    /// Message shown during console is waiting
+    /// </summary>
+    public string MsgConsoleWait { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Message "how to shitdon server app"
+    /// </summary>
+    public string MsgHowToShutdownServer { get; set; } = string.Empty;
 
     /// <summary>
     /// Wait while the application runs
@@ -61,12 +59,15 @@ public class ConsoleAppStarterUi : BaseAppStarterUi
                 AsyncHelper.Delay(1000, _cancellationTokenSource.Token);
             }
         }
+        catch (OperationCanceledException)
+        {
+            // Do nothing
+        }
         catch (Exception e)
         {
             HandleException(e);
         }
     }
-
 
     /// <summary>
     /// Show a message and then terminate the app
@@ -75,12 +76,22 @@ public class ConsoleAppStarterUi : BaseAppStarterUi
     /// <param name="appTitle">App title to set</param>
     public override void TerminateAppWithMessage(string message, string appTitle)
     {
-        _cancellationTokenSource?.Cancel();
+        try
+        {
+            _cancellationTokenSource?.Cancel(false);
+        }
+        catch (OperationCanceledException)
+        {
+            // Do nothing
+        }
+        catch (Exception e)
+        {
+            HandleException(e);
+        }
 
         Debug.Print(message);
         Console.WriteLine(message);
-        AsyncHelper.Delay(5000);
-
+        AsyncHelper.Delay(3000);
     }
 
     /// <summary>
@@ -89,10 +100,10 @@ public class ConsoleAppStarterUi : BaseAppStarterUi
     /// <param name="e"></param>
     public override void HandleException(Exception? e)
     {
-        //if (e is null)
-        //{
-        //    return;
-        //}
+        if (e is null)
+        {
+            return;
+        }
 
         try
         {
