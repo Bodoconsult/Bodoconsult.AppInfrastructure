@@ -17,6 +17,9 @@ namespace JobExecuter.Dal.Executer;
 /// Executer for taking a full backup of all SQL database on Ms SqlServer with exception of TempDB. Uses the following SQL statement:
 /// BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
 /// </summary>
+/// <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+/// See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+/// </remarks>
 internal class SqlBackupAllDatabasesExecuter : BaseExecuter
 {
     private const string SqlBackup = "BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'";
@@ -52,9 +55,9 @@ internal class SqlBackupAllDatabasesExecuter : BaseExecuter
                 var localFile = NamingHelper.ClearPath(Path.Combine(_jobTask.LocalTarget, _jobTask.FileName),
                     _jobTask.Server, dbName);
 
-                if (localPath is null)
+                if (string.IsNullOrEmpty(localPath ))
                 {
-                    var msg = $"Local path is null for {dbName}";
+                    var msg = $"Local path is null or empty for {dbName}";
                     Errors.Add(new Exception(msg));
                     SetStatus(msg);
                     continue;
@@ -64,11 +67,7 @@ internal class SqlBackupAllDatabasesExecuter : BaseExecuter
 
                 try
                 {
-
-                    if (!Directory.Exists(localPath))
-                    {
-                        Directory.CreateDirectory(localPath);
-                    }
+                    FileSystemHelper.CreateDirectory(localPath);
 
                     db.Exec(sql);
 
@@ -77,23 +76,17 @@ internal class SqlBackupAllDatabasesExecuter : BaseExecuter
                     if (!(string.IsNullOrEmpty(_jobTask.NetworkTarget) || !File.Exists(localFile)))
                     {
                         var networkPath = NamingHelper.ClearPath(_jobTask.NetworkTarget, _jobTask.Server, dbName);
-
-                        if (networkPath is null)
+                        if (string.IsNullOrEmpty(networkPath))
                         {
-                            var msg = $"Network path is null for {dbName}";
+                            var msg = $"Network path is null or empty for {dbName}";
                             Errors.Add(new Exception(msg));
                             SetStatus(msg);
                             continue;
                         }
+                        FileSystemHelper.CreateDirectory(networkPath);
 
-
-                        if (!Directory.Exists(networkPath))
-                        {
-                            Directory.CreateDirectory(networkPath);
-                        }
-
-                        var networkFile = NamingHelper.ClearPath(Path.Combine(_jobTask.NetworkTarget, _jobTask.FileName),
-                            _jobTask.Server, dbName);
+                        var networkFile = NamingHelper.ClearPath(Path.Combine(networkPath, _jobTask.FileName), _jobTask.Server, dbName);
+                        ArgumentException.ThrowIfNullOrEmpty(networkFile);
                         FileSystemHelper.DeleteFile(networkFile);
 
                         if (_jobTask.RemoveLocalBackup)
@@ -107,9 +100,6 @@ internal class SqlBackupAllDatabasesExecuter : BaseExecuter
                             SetStatus("Successful copied local backup to network path: {0}", networkFile);
                         }
                     }
-
-                        
-
                 }
                 catch (Exception ex)
                 {

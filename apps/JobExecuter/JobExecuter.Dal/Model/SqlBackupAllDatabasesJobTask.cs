@@ -8,7 +8,11 @@ namespace JobExecuter.Dal.Model;
 /// <summary>
 /// Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.
 /// </summary>
-/// <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
+/// <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
+///
+/// If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+/// See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+/// </remarks>
 /// <example>
 /// <include file='..\Samples\SqlBackupAllDatabasesJobTask.xml' path='*'/>
 ///  </example>

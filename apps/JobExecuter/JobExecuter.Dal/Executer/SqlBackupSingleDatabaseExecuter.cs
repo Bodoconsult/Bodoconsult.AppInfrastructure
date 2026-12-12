@@ -2,6 +2,7 @@
 
 using System;
 using System.IO;
+using Bodoconsult.App.Helpers;
 using Bodoconsult.Database.SqlClient;
 using JobExecuter.Base;
 using JobExecuter.Base.Interfaces;
@@ -15,15 +16,13 @@ namespace JobExecuter.Dal.Executer;
 /// Executer for taking a full backup of a SQL database on Ms SqlServer. Uses the following SQL statement:
 /// BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
 /// </summary>
+/// <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+/// See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+/// </remarks>
 internal class SqlBackupSingleDatabaseExecuter : BaseExecuter
 {
-        
-    //private const string ConnectionString = "Data Source={0};Initial Catalog={1};Integrated Security=SSPI;TrustServerCertificate=True;";
-
     private const string SqlBackup = "BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'";
-
     private readonly SqlBackupSingleDatabaseJobTask _jobTask;
-
 
     /// <summary>
     /// Run job task
@@ -39,10 +38,17 @@ internal class SqlBackupSingleDatabaseExecuter : BaseExecuter
 
         SetStatus("Start backup of database'{1}' on server '{0}'...",_jobTask.Server, _jobTask.DatabaseName);
 
+        if (string.IsNullOrEmpty(localPath))
+        {
+            var msg = $"Local path is null or empty for {_jobTask.DatabaseName}";
+            Errors.Add(new Exception(msg));
+            SetStatus(msg);
+            return false;
+        }
+
         try
         {
-
-            if (!Directory.Exists(localPath)) Directory.CreateDirectory(localPath);
+            FileSystemHelper.CreateDirectory(localPath);
 
             var db = SqlClientConnManager.GetConnManager(sConn);
             db.SetCommandTimeout(_jobTask.Timeout);
@@ -51,13 +57,24 @@ internal class SqlBackupSingleDatabaseExecuter : BaseExecuter
 
             SetStatus("Successful local backup: {0}", sql);
 
-            if (string.IsNullOrEmpty(_jobTask.NetworkTarget) || !File.Exists(localFile)) return true;
+            if (string.IsNullOrEmpty(_jobTask.NetworkTarget) || !File.Exists(localFile))
+            {
+                return true;
+            }
 
             var networkPath = NamingHelper.ClearPath(_jobTask.NetworkTarget, _jobTask.Server, _jobTask.DatabaseName);
-            if (!Directory.Exists(networkPath)) Directory.CreateDirectory(networkPath);
+            if (string.IsNullOrEmpty( networkPath))
+            {
+                var msg = $"Network path is null or empty for {_jobTask.DatabaseName}";
+                Errors.Add(new Exception(msg));
+                SetStatus(msg);
+                return false;
+            }
+            FileSystemHelper.CreateDirectory(networkPath);
 
-            var networkFile = NamingHelper.ClearPath( Path.Combine(_jobTask.NetworkTarget, _jobTask.FileName), _jobTask.Server, _jobTask.DatabaseName);
-            if (File.Exists(networkFile)) File.Delete(networkFile);
+            var networkFile = NamingHelper.ClearPath( Path.Combine(networkPath, _jobTask.FileName), _jobTask.Server, _jobTask.DatabaseName);
+            ArgumentException.ThrowIfNullOrEmpty(networkFile);
+            FileSystemHelper.DeleteFile(networkFile);
 
             if (_jobTask.RemoveLocalBackup)
             {

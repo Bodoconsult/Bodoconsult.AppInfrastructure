@@ -8,14 +8,16 @@ namespace JobExecuter.Dal.Model;
 /// <summary>
 /// Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.
 /// </summary>
-/// <remarks>Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
+/// <remarks>Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
+///
+/// If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+/// See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+/// </remarks>
 /// <example>
 /// <include file='..\Samples\SqlBackupLogSingleDatabaseJobTask.xml' path='*'/>
 ///  </example>
 public sealed class SqlBackupLogSingleDatabaseJobTask : SqlBaseJobTask
 {
-
-
     /// <summary>
     /// Name of the database to backup
     /// </summary>

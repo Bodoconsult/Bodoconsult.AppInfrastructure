@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Threading;
 
 namespace Bodoconsult.Drawing.SkiaSharp.Services;
 
@@ -93,6 +94,18 @@ public class BitmapService : IBitmapService
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing)
+        {
+            return;
+        }
+
         CurrentCanvas.Dispose();
         CurrentBitmap.Dispose();
     }
@@ -555,7 +568,7 @@ public class BitmapService : IBitmapService
         var point2 = new SKPoint((int)(xKorr + rect.Width * Math.Cos(angleRad)), (int)(yKorr + rect.Width * Math.Sin(angleRad)));
 
         var path = new SKPath();
-        path.AddPoly(new[] { point1, point2 }, false);
+        path.AddPoly([point1, point2], false);
 
         CurrentCanvas.DrawTextOnPath(text, path, 0, 0, alignment, font, paint);
         path.Dispose();

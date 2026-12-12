@@ -127,11 +127,25 @@ public static class FileSystemHelper
     /// Create a directory if it is not existing already
     /// </summary>
     /// <param name="directoryName">Directory to be created</param>
-    public static void CreateDirectory(string directoryName)
+    /// <returns>True if the directory was created else false</returns>
+    public static bool CreateDirectory(string directoryName)
     {
-        if (!Directory.Exists(directoryName))
+        if (Directory.Exists(directoryName))
         {
-            Directory.CreateDirectory( directoryName);
+            return false;
         }
+
+        // Check UNC path for beeing long enough to create the directory
+        if (directoryName.StartsWith(@"\\", StringComparison.OrdinalIgnoreCase))
+        {
+            var s = directoryName.Replace(@"\\", string.Empty, StringComparison.OrdinalIgnoreCase).Split('\\', StringSplitOptions.RemoveEmptyEntries);
+            if (s.Length < 3)
+            {
+                return false;
+            }
+        }
+
+        Directory.CreateDirectory( directoryName);
+        return true;
     }
 }

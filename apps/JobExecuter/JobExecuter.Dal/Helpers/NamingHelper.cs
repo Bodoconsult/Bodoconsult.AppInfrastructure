@@ -7,7 +7,7 @@ namespace JobExecuter.Dal.Helpers;
 /// <summary>
 /// Helper class for naming issues
 /// </summary>
-public class NamingHelper
+public static class NamingHelper
 {
     /// <summary>
     /// Get the computer name
@@ -27,15 +27,15 @@ public class NamingHelper
     /// <returns></returns>
     public static string ClearPath(string path, string server, string database)
     {
-        server = server.Replace("\\", "_")
-            .Replace("(", string.Empty)
-            .Replace(")", string.Empty)
-            .Replace(".", Environment.MachineName)
-            .Replace("(local)", Environment.MachineName);
+        server = server.Replace("\\", "_", StringComparison.OrdinalIgnoreCase)
+            .Replace("(", string.Empty, StringComparison.OrdinalIgnoreCase)
+            .Replace(")", string.Empty, StringComparison.OrdinalIgnoreCase)
+            .Replace(".", Environment.MachineName, StringComparison.OrdinalIgnoreCase)
+            .Replace("(local)", Environment.MachineName, StringComparison.OrdinalIgnoreCase);
 
-        return path.Replace("??server??", server).Replace("??database??", database)
-            .Replace("??date??", $"{DateTime.Now:yyyyMMdd}")
-            .Replace("??time??", $"{DateTime.Now:yyyyMMddHHmm}");
+        return path.Replace("??server??", server).Replace("??database??", database, StringComparison.OrdinalIgnoreCase)
+            .Replace("??date??", $"{DateTime.Now:yyyyMMdd}", StringComparison.OrdinalIgnoreCase)
+            .Replace("??time??", $"{DateTime.Now:yyyyMMddHHmm}", StringComparison.OrdinalIgnoreCase);
     }
 
 }

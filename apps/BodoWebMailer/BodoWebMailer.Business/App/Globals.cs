@@ -6,6 +6,7 @@ using Bodoconsult.App.Abstractions.DependencyInjection;
 using Bodoconsult.App.Abstractions.Interfaces;
 using BodoWebMailer.Business.Interfaces;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Threading;
 
@@ -48,8 +49,21 @@ public class Globals : IBodoWebMailerAppGlobals
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
-        //throw new NotImplementedException();
+        Dispose(true);
+        GC.SuppressFinalize(this);
     }
+
+    /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing)
+        {
+            return;
+        }
+        
+        EventWaitHandle?.Dispose();
+    }
+
 
     /// <summary>
     /// This event is set if the application is started only as singleton

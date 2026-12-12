@@ -2,12 +2,9 @@
 
 using Bodoconsult.App.Abstractions.Delegates;
 using Bodoconsult.App.Abstractions.Interfaces;
-using Bodoconsult.App.BusinessTransactions.RequestData;
 using Bodoconsult.App.Helpers;
-using Bodoconsult.App.Interfaces;
 using JobExecuter.Dal.JobMailer;
 using System;
-using System.Diagnostics;
 using System.Threading;
 
 namespace JobExecuter.Dal.App;
@@ -186,24 +183,24 @@ public class JobExecuterService : IApplicationService
 
 
 
-        // Do all needed to stop youe app correctly
-        var di = Globals.Instance.DiContainer;
+        //// Do all needed to stop youe app correctly
+        //var di = Globals.Instance.DiContainer;
 
-        try
-        {
-            // Stop performance logging
-            var perflog = di.Get<IPerformanceLoggerManager>();
-            perflog?.StopLogging();
-        }
-        catch (Exception e)
-        {
-            Debug.Print(e.Message);
-            //_appLogger.LogError($"Performance logging could not be stopped", new object[]{e});
-        }
+        //try
+        //{
+        //    // Stop performance logging
+        //    var perflog = di.Get<IPerformanceLoggerManager>();
+        //    perflog?.StopLogging();
+        //}
+        //catch (Exception e)
+        //{
+        //    Debug.Print(e.Message);
+        //    //_appLogger.LogError($"Performance logging could not be stopped", new object[]{e});
+        //}
 
 
-        var gms = di.Get<IGeneralAppManagementManager>();
-        var request = new EmptyBusinessTransactionRequestData();
+        //var gms = di.Get<IGeneralAppManagementManager>();
+        //var request = new EmptyBusinessTransactionRequestData();
 
         //DefaultBusinessTransactionReply result;
 

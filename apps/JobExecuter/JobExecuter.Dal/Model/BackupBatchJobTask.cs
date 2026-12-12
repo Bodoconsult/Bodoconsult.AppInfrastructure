@@ -17,6 +17,9 @@ namespace JobExecuter.Dal.Model;
 /// <example>
 /// <include file='..\Samples\BackupBatchJobTask.xml' path='*'/>
 ///  </example>
+/// <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+/// See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+/// </remarks>
 public sealed class BackupBatchJobTask : BaseJobTask, IBackupConfig
 {
     /// <summary>

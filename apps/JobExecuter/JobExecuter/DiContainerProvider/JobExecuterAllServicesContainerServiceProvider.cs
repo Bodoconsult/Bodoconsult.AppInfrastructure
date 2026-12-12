@@ -49,9 +49,9 @@ public class JobExecuterAllServicesContainerServiceProvider : IDiContainerServic
         diContainer.AddSingletonInstance(_appGlobals.LogDataFactory);
         diContainer.AddSingleton<IAppLoggerProxyFactory, AppLoggerProxyFactory>();
 
-        // benchmark
-        var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, _appGlobals.LogDataFactory);
-        diContainer.AddSingletonInstance(benchProxy);
+        //// benchmark
+        //var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, _appGlobals.LogDataFactory);
+        //diContainer.AddSingletonInstance(benchProxy);
 
         // General app management
         diContainer.AddSingleton<IGeneralAppManagementService, GeneralAppManagementService>();

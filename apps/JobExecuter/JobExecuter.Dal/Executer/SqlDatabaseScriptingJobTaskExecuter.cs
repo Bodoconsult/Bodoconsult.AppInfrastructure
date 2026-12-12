@@ -1,16 +1,9 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using DocumentFormat.OpenXml.Wordprocessing;
 using JobExecuter.Base;
 using JobExecuter.Base.Interfaces;
 using JobExecuter.Dal.Model;
-using Microsoft.Data.SqlClient;
-using Microsoft.SqlServer.Management.Common;
 using Microsoft.SqlServer.Management.Smo;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text;
 
 namespace JobExecuter.Dal.Executer;
 

@@ -12,7 +12,11 @@ namespace JobExecuter.Dal.Model;
 /// <summary>
 /// Backup of a folder based on robocopy.exe by Microsoft.
 /// </summary>
-/// <remarks>Robocopy.exe is installed automatically starting with Windows 7 and Windows 2008 Server.</remarks>
+/// <remarks>Robocopy.exe is installed automatically starting with Windows 7 and Windows 2008 Server.
+///
+/// If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+/// See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+/// </remarks>
 /// <example>
 /// <include file='..\Samples\FolderBackupJobTask.xml' path='*'/>
 ///  </example>

@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
 using Bodoconsult.App.Helpers;
-using Bodoconsult.Database.Interfaces;
 using Bodoconsult.Database.SqlClient;
-using JobExecuter.Base.Interfaces;
 using JobExecuter.Dal.Delegates;
 using JobExecuter.Dal.Extensions;
 using Microsoft.SqlServer.Management.Smo;
