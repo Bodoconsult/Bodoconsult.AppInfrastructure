@@ -36,7 +36,14 @@ public class FigureDocxTextRendererElement : DocxTextRendererElementBase
         StylesetHelper.GetWidthAndHeightInCm(MeasurementHelper.GetCmFromPx(_figure.OriginalWidth),
             MeasurementHelper.GetCmFromPx(_figure.OriginalHeight), maxWidth, maxHeight, out var width, out var height);
 
-        renderer.DocxDocument.AddImage(_figure.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        if (_figure.ImageData is not null)
+        {
+            renderer.DocxDocument.AddImage(_figure.ImageData, _figure.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        }
+        else
+        {
+            renderer.DocxDocument.AddImage(_figure.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        }
 
         var childs = new List<Inline>();
 

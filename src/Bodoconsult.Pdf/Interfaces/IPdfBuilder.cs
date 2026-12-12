@@ -356,12 +356,32 @@ public interface IPdfBuilder : IDisposable
     /// <summary>
     /// Add a figure to the document
     /// </summary>
+    /// <param name="imageData">Full file path to the figure image</param>
+    /// <param name="legend">Legend for the figure</param>
+    /// <param name="tag">Link tag name</param>
+    /// <param name="width">Width in cm</param>
+    /// <param name="height">Height in cm</param>
+    void AddFigure(byte[] imageData, string legend, string tag, double width, double height);
+
+    /// <summary>
+    /// Add a figure to the document
+    /// </summary>
     /// <param name="imagePath">Full file path to the equation image</param>
     /// <param name="legend">Legend for the equation</param>
     /// <param name="tag">Link tag name</param>
     /// <param name="width">Width in cm</param>
     /// <param name="height">Height in cm</param>
     void AddEquation(string imagePath, string legend, string tag, double width, double height);
+
+    /// <summary>
+    /// Add a figure to the document
+    /// </summary>
+    /// <param name="imageData">Byte array with equation image</param>
+    /// <param name="legend">Legend for the equation</param>
+    /// <param name="tag">Link tag name</param>
+    /// <param name="width">Width in cm</param>
+    /// <param name="height">Height in cm</param>
+    void AddEquation(byte[] imageData, string legend, string tag, double width, double height);
 
     /// <summary>
     /// Set a footer text for content and toc. Use style Footer

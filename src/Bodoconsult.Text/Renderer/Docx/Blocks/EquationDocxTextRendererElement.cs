@@ -36,7 +36,15 @@ public class EquationDocxTextRendererElement : DocxTextRendererElementBase
         StylesetHelper.GetWidthAndHeightInCm(MeasurementHelper.GetCmFromPx(_equation.OriginalWidth),
             MeasurementHelper.GetCmFromPx(_equation.OriginalHeight), maxWidth, maxHeight, out var width, out var height);
 
-        renderer.DocxDocument.AddImage(_equation.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        if (_equation.ImageData is not null)
+        {
+            renderer.DocxDocument.AddImage(_equation.ImageData, _equation.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        }
+        else
+        {
+            renderer.DocxDocument.AddImage(_equation.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        }
+
 
         var childs = new List<Inline>();
 

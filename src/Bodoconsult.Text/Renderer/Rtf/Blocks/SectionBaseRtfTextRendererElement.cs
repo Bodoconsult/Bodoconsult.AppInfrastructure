@@ -321,41 +321,7 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
         // Logo
         if (section == ITypography.LogoIndicator && !string.IsNullOrEmpty(documentMetaData.LogoPath))
         {
-            // Get the content of all inlines as string
-            var sb = new StringBuilder();
-
-            var width = MeasurementHelper.GetTwipsFromCm(documentMetaData.LogoWidth);
-            var height = (int)(width / TypographicConstants.GoldenerSchnittRatio);
-
-            // Add the image
-            var bytes = ImageHelper.GetBytes(documentMetaData.LogoPath);
-
-            var path = documentMetaData.LogoPath.ToLowerInvariant();
-
-            sb.Append(@"{{\*\shppict\pict");
-
-            if (path.EndsWith(".jpg") || path.EndsWith(".jpeg"))
-            {
-                sb.Append("\\jpegblip");
-            }
-            else if (path.EndsWith(".png"))
-            {
-                sb.Append("\\pngblip");
-            }
-            else
-            {
-                throw new NotSupportedException("Unsupported image format. Use JPEG or PNG images!");
-            }
-
-            sb.Append($@"\picw{width}\pich{height}\picwgoal{width}\pichgoal{height}\bin{{");
-
-            var str = BitConverter.ToString(bytes, 0).Replace("-", string.Empty);
-            sb.Append(str);
-            sb.Append("}}}");
-
-            Debug.Print(sb.ToString());
-
-            content.Append(sb);
+            CreateLogo(content, documentMetaData);
         }
 
         // Footer / header text
@@ -415,4 +381,44 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
         }
     }
 
+    private static void CreateLogo(StringBuilder content, DocumentMetaData documentMetaData)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(documentMetaData.LogoPath);
+
+        // Get the content of all inlines as string
+        var sb = new StringBuilder();
+
+        var width = MeasurementHelper.GetTwipsFromCm(documentMetaData.LogoWidth);
+        var height = (int)(width / TypographicConstants.GoldenerSchnittRatio);
+
+        // Add the image
+        var bytes = ImageHelper.GetBytes(documentMetaData.LogoPath);
+
+        var path = documentMetaData.LogoPath.ToLowerInvariant();
+
+        sb.Append(@"{{\*\shppict\pict");
+
+        if (path.EndsWith(".jpg") || path.EndsWith(".jpeg"))
+        {
+            sb.Append("\\jpegblip");
+        }
+        else if (path.EndsWith(".png"))
+        {
+            sb.Append("\\pngblip");
+        }
+        else
+        {
+            throw new NotSupportedException("Unsupported image format. Use JPEG or PNG images!");
+        }
+
+        sb.Append($@"\picw{width}\pich{height}\picwgoal{width}\pichgoal{height}\bin{{");
+
+        var str = BitConverter.ToString(bytes, 0).Replace("-", string.Empty);
+        sb.Append(str);
+        sb.Append("}}}");
+
+        Debug.Print(sb.ToString());
+
+        content.Append(sb);
+    }
 }

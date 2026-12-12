@@ -47,7 +47,16 @@ public class FigurePdfTextRendererElement : PdfTextRendererElementBase
         var sb = new StringBuilder();
         PdfDocumentRendererHelper.RenderBlockInlinesToStringForPdf(renderer, childs, sb);
 
-        renderer.PdfDocument.AddFigure(_figure.Uri, sb.ToString(), _figure.TagName, MeasurementHelper.GetCmFromTwips(width), MeasurementHelper.GetCmFromTwips(height));
+        
 
+        if (_figure.ImageData is not null)
+        {
+            _figure.ImageData.Position = 0;
+            renderer.PdfDocument.AddFigure(_figure.ImageData.ToArray(), sb.ToString(), _figure.TagName, MeasurementHelper.GetCmFromTwips(width), MeasurementHelper.GetCmFromTwips(height));
+        }
+        else
+        {
+            renderer.PdfDocument.AddFigure(_figure.Uri, sb.ToString(), _figure.TagName, MeasurementHelper.GetCmFromTwips(width), MeasurementHelper.GetCmFromTwips(height));
+        }
     }
 }

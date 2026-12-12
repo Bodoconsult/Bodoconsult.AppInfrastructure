@@ -1033,6 +1033,34 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// <summary>
     /// Add a figure to the document
     /// </summary>
+    /// <param name="imageData">Full file path to the figure image</param>
+    /// <param name="legend">Legend for the figure</param>
+    /// <param name="tag">Link tag name</param>
+    /// <param name="width">Width in cm</param>
+    /// <param name="height">Height in cm</param>
+    public void AddFigure(byte[] imageData, string legend, string tag, double width, double height)
+    {
+        var imagePath = PdfHelper.MigraDocFilenameFromByteArray(imageData);
+        AddImage(imagePath, width, height);
+
+        if (string.IsNullOrEmpty(legend))
+        {
+            return;
+        }
+
+        var p = Content.AddParagraph(legend, "Figure");
+
+        if (string.IsNullOrEmpty(tag))
+        {
+            return;
+        }
+
+        p.AddBookmark(tag);
+    }
+
+    /// <summary>
+    /// Add a figure to the document
+    /// </summary>
     /// <param name="imagePath">Full file path to the equation image</param>
     /// <param name="legend">Legend for the equation</param>
     /// <param name="tag">Link tag name</param>
@@ -1040,6 +1068,35 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// <param name="height">Height in cm</param>
     public virtual void AddEquation(string imagePath, string legend, string tag, double width, double height)
     {
+        AddImage(imagePath, width, height);
+
+        if (string.IsNullOrEmpty(legend))
+        {
+            return;
+        }
+
+        var p = Content.AddParagraph(legend, "Equation");
+
+        if (string.IsNullOrEmpty(tag))
+        {
+            return;
+        }
+
+        p.AddBookmark(tag);
+    }
+
+    /// <summary>
+    /// Add a figure to the document
+    /// </summary>
+    /// <param name="imageData">Byte array with equation image</param>
+    /// <param name="legend">Legend for the equation</param>
+    /// <param name="tag">Link tag name</param>
+    /// <param name="width">Width in cm</param>
+    /// <param name="height">Height in cm</param>
+    public void AddEquation(byte[] imageData, string legend, string tag, double width, double height)
+    {
+        var imagePath = PdfHelper.MigraDocFilenameFromByteArray(imageData);
+
         AddImage(imagePath, width, height);
 
         if (string.IsNullOrEmpty(legend))

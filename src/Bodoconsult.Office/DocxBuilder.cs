@@ -499,10 +499,7 @@ public class DocxBuilder : IDisposable
         // Logo
         if (section == ITypography.LogoIndicator && !string.IsNullOrEmpty(DocumentMetaData?.LogoPath))
         {
-            _imageCounter++;
-            var imageRun = CreateImageRun(docPart, DocumentMetaData.LogoPath,
-                MeasurementHelper.GetPxFromCm(DocumentMetaData.LogoWidth), 0, _imageCounter, "Header");
-            para.Append(imageRun);
+            CreateLogo(docPart, para);
         }
 
         // Tab
@@ -613,6 +610,25 @@ public class DocxBuilder : IDisposable
             var run = CreateRun("\t");
             para.Append(run);
         }
+    }
+
+    private void CreateLogo(OpenXmlPart docPart, Paragraph para)
+    {
+        _imageCounter++;
+
+        ArgumentException.ThrowIfNullOrEmpty(DocumentMetaData?.LogoPath);
+
+        var fi = new FileInfo(DocumentMetaData.LogoPath);
+
+        var ext = fi.Extension.ToLowerInvariant();
+
+        using var fis = new FileStream(DocumentMetaData.LogoPath, FileMode.Open, FileAccess.Read);
+
+        var imageRun = CreateImageRun(docPart, fis, ext, fi.Name, MeasurementHelper.GetPxFromCm(DocumentMetaData.LogoWidth), 0, _imageCounter, "Header");
+
+        fis.Close();
+
+        para.Append(imageRun);
     }
 
     /// <summary>
@@ -870,10 +886,10 @@ public class DocxBuilder : IDisposable
     /// <param name="pPr">Paragraph properties</param>
     private static void CreateBorders(ITypoParagraphStyle typoStyle, ParagraphProperties pPr)
     {
-        if (typoStyle.TypoBorderBrush is null)
-        {
-            return;
-        }
+        //if (typoStyle.TypoBorderBrush is null)
+        //{
+        //    return;
+        //}
 
         // Borders
         var tblBorders = new ParagraphBorders();
@@ -1146,7 +1162,44 @@ public class DocxBuilder : IDisposable
         //para.ParagraphProperties?.AddChild(new Justification { Val = JustificationValues.Center });
 
         _imageCounter++;
-        var rImg = CreateImageRun(MainDocumentPart, path, width, height, _imageCounter);
+
+        var fi = new FileInfo(path);
+
+        var ext = fi.Extension.ToLowerInvariant();
+
+        using var fis = new FileStream(path, FileMode.Open, FileAccess.Read);
+        var rImg = CreateImageRun(MainDocumentPart, fis, ext, fi.Name, width, height, _imageCounter);
+        fis.Close();
+
+        
+        para.Append(rImg);
+
+        return para;
+    }
+
+    /// <summary>
+    /// Add a paragraph
+    /// </summary>
+    /// <param name="stream">Stream with image data</param>
+    /// <param name="fileName">Image filename</param>
+    /// <param name="styleName">Name of the style for the paragraph</param>
+    /// <param name="width">Width in pixels</param>
+    /// <param name="height">Height in pixels</param>
+    public Paragraph AddImage(Stream stream, string fileName, string styleName, int width, int height)
+    {
+        ArgumentNullException.ThrowIfNull(MainDocumentPart);
+
+        var para = CreateBaseParagraph(styleName);
+
+        //para.ParagraphProperties?.AddChild(new Justification { Val = JustificationValues.Center });
+
+        _imageCounter++;
+
+        stream.Position = 0;
+
+        var fi = new FileInfo(fileName);
+        var rImg = CreateImageRun(MainDocumentPart, stream, fi.Extension.ToLowerInvariant(), fi.Name, width, height, _imageCounter);
+
         para.Append(rImg);
 
         return para;
@@ -1156,13 +1209,15 @@ public class DocxBuilder : IDisposable
     /// Create a run with an image
     /// </summary>
     /// <param name="mainDocumentPart">Main document part</param>
-    /// <param name="path">Path to the image</param>
+    /// <param name="ext">File extension for file format selection</param>
+    /// <param name="fileName">Filename</param>
     /// <param name="width">Width in px</param>
     /// <param name="height">Height in px</param>
     /// <param name="imageCounter">Current image counter</param>
     /// <param name="prefix">Prefix to separate header / footer images</param>
+    /// <param name="data">Stream with image data</param>
     /// <returns>Run with the image</returns>
-    public static Run CreateImageRun(OpenXmlPart mainDocumentPart, string path, int width, int height, int imageCounter,
+    public static Run CreateImageRun(OpenXmlPart mainDocumentPart, Stream data, string ext, string fileName, int width, int height, int imageCounter,
         string? prefix = null)
     {
         Debug.Print($"Image {imageCounter}");
@@ -1179,13 +1234,7 @@ public class DocxBuilder : IDisposable
         //var xTwips = 990000L;
         //var yTwips = 792000L;
 
-        var fi = new FileInfo(path);
-
-        var ext = fi.Extension.ToLowerInvariant();
-
-        using var fis = new FileStream(path, FileMode.Open, FileAccess.Read);
-        var ip = AddImagePart(mainDocumentPart, fis, ext);
-        fis.Close();
+        var ip = AddImagePart(mainDocumentPart, data, ext);
 
         ArgumentNullException.ThrowIfNull(ip);
 
@@ -1222,7 +1271,7 @@ public class DocxBuilder : IDisposable
                                 new PIC.NonVisualDrawingProperties
                                 {
                                     Id = (uint)imageCounter,
-                                    Name = fi.Name
+                                    Name = fileName
                                 },
                                 new PIC.NonVisualPictureDrawingProperties()),
                             new PIC.BlipFill(

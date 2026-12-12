@@ -31,10 +31,15 @@ public class ImageDocxTextRendererElement : DocxTextRendererElementBase
         // Get max height and with for images in cm
         StylesetHelper.GetMaxWidthAndHeightInCm(renderer.Styleset, out var maxWidth, out var maxHeight);
 
-        StylesetHelper.GetWidthAndHeightInCm(MeasurementHelper.GetCmFromPx(_image.OriginalWidth),
-            MeasurementHelper.GetCmFromPx(_image.OriginalHeight), maxWidth, maxHeight, out var width, out var height);
+        StylesetHelper.GetWidthAndHeightInCm(MeasurementHelper.GetCmFromPx(_image.OriginalWidth), MeasurementHelper.GetCmFromPx(_image.OriginalHeight), maxWidth, maxHeight, out var width, out var height);
 
-        renderer.DocxDocument.AddImage(_image.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
-
+        if (_image.ImageData is not null)
+        {
+            renderer.DocxDocument.AddImage(_image.ImageData, _image.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        }
+        else
+        {
+            renderer.DocxDocument.AddImage(_image.Uri, "Image", MeasurementHelper.GetPxFromCm(width), MeasurementHelper.GetPxFromCm(height));
+        }
     }
 }
