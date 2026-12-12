@@ -7,15 +7,17 @@ using Bodoconsult.App.Abstractions.Typography;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.ExtendedProperties;
 using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Vml;
 using DocumentFormat.OpenXml.Vml.Office;
 using DocumentFormat.OpenXml.Vml.Wordprocessing;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System.Diagnostics;
 using System.Globalization;
-using A = DocumentFormat.OpenXml.Drawing;
+using DocumentFormat.OpenXml.Drawing;
+using DocumentFormat.OpenXml.Vml;
 using DW = DocumentFormat.OpenXml.Drawing.Wordprocessing;
-using W = DocumentFormat.OpenXml.Wordprocessing;
+using Fill = DocumentFormat.OpenXml.Vml.Fill;
+using HorizontalAnchorValues = DocumentFormat.OpenXml.Vml.Wordprocessing.HorizontalAnchorValues;
+using Lock = DocumentFormat.OpenXml.Vml.Office.Lock;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
 using PIC = DocumentFormat.OpenXml.Drawing.Pictures;
@@ -24,9 +26,9 @@ using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
 using Style = DocumentFormat.OpenXml.Wordprocessing.Style;
 using Tabs = DocumentFormat.OpenXml.Wordprocessing.Tabs;
 using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
-using HorizontalAnchorValues = DocumentFormat.OpenXml.Vml.Wordprocessing.HorizontalAnchorValues;
-using Lock = DocumentFormat.OpenXml.Vml.Office.Lock;
 using VerticalAnchorValues = DocumentFormat.OpenXml.Vml.Wordprocessing.VerticalAnchorValues;
+using W = DocumentFormat.OpenXml.Wordprocessing;
+using Shape = DocumentFormat.OpenXml.Vml.Shape;
 
 // http://officeopenxml.com/
 
@@ -280,45 +282,50 @@ public class DocxBuilder : IDisposable
         //element.Save(numberingPart);
 
         // Background image
-        if (!string.IsNullOrEmpty(DocumentMetaData.BackgroundImagePath))
+        if (string.IsNullOrEmpty(DocumentMetaData.BackgroundImagePath))
         {
-            var fi = new FileInfo(DocumentMetaData.BackgroundImagePath);
-            var ip = AddImagePart(MainDocumentPart, DocumentMetaData.BackgroundImagePath, fi.Extension);
-
-            if (ip is null)
-            {
-                return;
-            }
-
-            var id = MainDocumentPart.GetIdOfPart(ip);
-
-            var docBg = new DocumentBackground
-            {
-                Color = "FFFFFF",
-                Background = new Background
-                {
-                    Id = "_background",
-                    //BlackWhiteMode = BlackAndWhiteModeValues.White,
-                    //TargetScreenSize = ScreenSizeValues.Sz1024x768,
-                    Fill = new Fill
-                    {
-                        RelationshipId = id,
-                        Title = "background",
-                        Recolor = false,
-                        Type = FillTypeValues.Frame,
-                        Aspect = ImageAspectValues.AtLeast,
-                        AlignShape = true,
-                        //Position = new StringValue("0")
-                    },
-                    Filled = true
-                }
-            };
-
-            MainDocumentPart.Document.InsertAt(docBg, 0);
-
-            var dbs = new DisplayBackgroundShape { Val = new OnOffValue(true) };
-            Settings.Settings.Append(dbs);
+            return;
         }
+
+        var fi = new FileInfo(DocumentMetaData.BackgroundImagePath);
+            
+        using var fis = new FileStream(DocumentMetaData.BackgroundImagePath, FileMode.Open, FileAccess.Read);
+        var ip = AddImagePart(MainDocumentPart, fis, fi.Extension);
+        fis.Close();
+
+        if (ip is null)
+        {
+            return;
+        }
+
+        var id = MainDocumentPart.GetIdOfPart(ip);
+
+        var docBg = new DocumentBackground
+        {
+            Color = "FFFFFF",
+            Background = new Background
+            {
+                Id = "_background",
+                //BlackWhiteMode = BlackAndWhiteModeValues.White,
+                //TargetScreenSize = ScreenSizeValues.Sz1024x768,
+                Fill = new Fill
+                {
+                    RelationshipId = id,
+                    Title = "background",
+                    Recolor = false,
+                    Type = FillTypeValues.Frame,
+                    Aspect = ImageAspectValues.AtLeast,
+                    AlignShape = true,
+                    //Position = new StringValue("0")
+                },
+                Filled = true
+            }
+        };
+
+        MainDocumentPart.Document.InsertAt(docBg, 0);
+
+        var dbs = new DisplayBackgroundShape { Val = new OnOffValue(true) };
+        Settings.Settings.Append(dbs);
     }
 
     private void AddBulletedNumbering(NumberFormatValues numberFormat, string bullet)
@@ -470,14 +477,14 @@ public class DocxBuilder : IDisposable
             para.ParagraphProperties ??= new ParagraphProperties();
 
             para.ParagraphProperties.Tabs = new Tabs();
-            var tabStop = new TabStop
+            var tabStop = new W.TabStop
             {
                 Val = TabStopValues.Center,
                 Position = posTwips / 2
             };
             para.ParagraphProperties.Tabs.Append(tabStop);
 
-            tabStop = new TabStop
+            tabStop = new W.TabStop
             {
                 Val = TabStopValues.Right,
                 Position = posTwips
@@ -505,14 +512,14 @@ public class DocxBuilder : IDisposable
             para.ParagraphProperties ??= new ParagraphProperties();
 
             para.ParagraphProperties.Tabs = new Tabs();
-            var tabStop = new TabStop
+            var tabStop = new W.TabStop
             {
                 Val = TabStopValues.Right,
                 Position = posTwips
             };
             para.ParagraphProperties.Tabs.Append(tabStop);
 
-            tabStop = new TabStop
+            tabStop = new W.TabStop
             {
                 Val = TabStopValues.Center,
                 Position = posTwips / 2
@@ -579,7 +586,7 @@ public class DocxBuilder : IDisposable
             para.Append(new Run(new FieldCode
             { Space = SpaceProcessingModeValues.Preserve, Text = $" PAGE  \\* {pNf}  \\* MERGEFORMAT " }));
             para.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }));
-            para.Append(new Run(new RunProperties(new NoProof()), new Text("1")));
+            para.Append(new Run(new W.RunProperties(new NoProof()), new Text("1")));
             para.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.End }));
 
         }
@@ -622,7 +629,7 @@ public class DocxBuilder : IDisposable
             Text = $" PAGEREF {bookmark} \\# \"0\"  \\* MERGEFORMAT "
         }));
         para.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }));
-        para.Append(new Run(new RunProperties(new NoProof())));
+        para.Append(new Run(new W.RunProperties(new NoProof())));
         para.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.End }));
     }
 
@@ -1176,7 +1183,9 @@ public class DocxBuilder : IDisposable
 
         var ext = fi.Extension.ToLowerInvariant();
 
-        var ip = AddImagePart(mainDocumentPart, path, ext);
+        using var fis = new FileStream(path, FileMode.Open, FileAccess.Read);
+        var ip = AddImagePart(mainDocumentPart, fis, ext);
+        fis.Close();
 
         ArgumentNullException.ThrowIfNull(ip);
 
@@ -1205,9 +1214,9 @@ public class DocxBuilder : IDisposable
                 Id = (uint)imageCounter,
                 Name = $"{prefix}Image {imageCounter}"
             },
-            new DW.NonVisualGraphicFrameDrawingProperties(new A.GraphicFrameLocks { NoChangeAspect = true }),
-            new A.Graphic(
-                new A.GraphicData(
+            new DW.NonVisualGraphicFrameDrawingProperties(new GraphicFrameLocks { NoChangeAspect = true }),
+            new Graphic(
+                new GraphicData(
                         new PIC.Picture(
                             new PIC.NonVisualPictureProperties(
                                 new PIC.NonVisualDrawingProperties
@@ -1217,27 +1226,27 @@ public class DocxBuilder : IDisposable
                                 },
                                 new PIC.NonVisualPictureDrawingProperties()),
                             new PIC.BlipFill(
-                                new A.Blip(
-                                    new A.BlipExtensionList(
-                                        new A.BlipExtension
+                                new Blip(
+                                    new BlipExtensionList(
+                                        new BlipExtension
                                         {
                                             Uri = "{28A0092B-C50C-407E-A947-70E740481C1C}"
                                         })
                                 )
                                 {
                                     Embed = relationshipId,
-                                    CompressionState = A.BlipCompressionValues.Print
+                                    CompressionState = BlipCompressionValues.Print
                                 },
-                                new A.Stretch(
-                                    new A.FillRectangle())),
+                                new Stretch(
+                                    new FillRectangle())),
                             new PIC.ShapeProperties(
-                                new A.Transform2D(
-                                    new A.Offset { X = 0L, Y = 0L },
-                                    new A.Extents { Cx = xTwips, Cy = yTwips }),
-                                new A.PresetGeometry(
-                                        new A.AdjustValueList()
+                                new Transform2D(
+                                    new Offset { X = 0L, Y = 0L },
+                                    new Extents { Cx = xTwips, Cy = yTwips }),
+                                new PresetGeometry(
+                                        new AdjustValueList()
                                     )
-                                { Preset = A.ShapeTypeValues.Rectangle }))
+                                { Preset = ShapeTypeValues.Rectangle }))
                     )
                 { Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture" })
         )
@@ -1280,7 +1289,7 @@ public class DocxBuilder : IDisposable
         return para;
     }
 
-    private static ImagePart? AddImagePart(OpenXmlPart docPart, string path, string ext)
+    private static ImagePart? AddImagePart(OpenXmlPart docPart, Stream data, string ext)
     {
         var imageType = ext switch
         {
@@ -1296,25 +1305,20 @@ public class DocxBuilder : IDisposable
             case MainDocumentPart m:
                 {
                     var imagePart = m.AddImagePart(imageType);
-                    using var fis = new FileStream(path, FileMode.Open, FileAccess.Read);
-                    imagePart.FeedData(fis);
-                    fis.Close();
+                    imagePart.FeedData(data);
                     return imagePart;
                 }
             case HeaderPart h:
                 {
                     var imagePart = h.AddImagePart(imageType);
-                    using var fis = new FileStream(path, FileMode.Open, FileAccess.Read);
-                    imagePart.FeedData(fis);
-                    fis.Close();
+                    imagePart.FeedData(data);
                     return imagePart;
                 }
             case FooterPart f:
                 {
                     var imagePart = f.AddImagePart(imageType);
-                    using var fis = new FileStream(path, FileMode.Open, FileAccess.Read);
-                    imagePart.FeedData(fis);
-                    fis.Close();
+
+                    imagePart.FeedData(data);
                     return imagePart;
                 }
             default:
@@ -1439,14 +1443,14 @@ public class DocxBuilder : IDisposable
     /// <param name="text">Text</param>
     /// <param name="mainPart">Current main part. Use <see cref="MainDocumentPart"/> normally</param>
     /// <returns>Hyperlink item</returns>
-    public static Hyperlink CreateHyperlink(string url, string text, MainDocumentPart mainPart)
+    public static W.Hyperlink CreateHyperlink(string url, string text, MainDocumentPart mainPart)
     {
         var hr = mainPart.AddHyperlinkRelationship(new Uri(url), true);
         var hrContactId = hr.Id;
-        return new Hyperlink(
+        return new W.Hyperlink(
                 new ProofError { Type = ProofingErrorValues.GrammarStart },
                 new Run(
-                    new RunProperties(
+                    new W.RunProperties(
                         new RunStyle { Val = "Hyperlink" },
                         new Color { Val = new StringValue(TypoColors.Blue.ToHtml2()) }),
                     new Text(text) { Space = SpaceProcessingModeValues.Preserve }
@@ -1461,13 +1465,13 @@ public class DocxBuilder : IDisposable
     /// <param name="runs">Text parts to add to the run</param>
     /// <param name="mainPart">Current main part. Use <see cref="MainDocumentPart"/> normally</param>
     /// <returns>Hyperlink item</returns>
-    public static Hyperlink CreateHyperlink(string url, IList<OpenXmlElement> runs, MainDocumentPart mainPart)
+    public static W.Hyperlink CreateHyperlink(string url, IList<OpenXmlElement> runs, MainDocumentPart mainPart)
     {
         var hr = mainPart.AddHyperlinkRelationship(new Uri(url), true);
         var hrContactId = hr.Id;
 
         var run = new Run(
-            new RunProperties(
+            new W.RunProperties(
                 new RunStyle { Val = "Hyperlink" },
                 new Color { Val = TypoColors.Blue.ToHtml2() }));
 
@@ -1477,7 +1481,7 @@ public class DocxBuilder : IDisposable
             run.AppendChild(subRun);
         }
 
-        return new Hyperlink(
+        return new W.Hyperlink(
                 new ProofError { Type = ProofingErrorValues.GrammarStart },
                 run)
         { History = OnOffValue.FromBoolean(true), Id = hrContactId };
@@ -1510,7 +1514,7 @@ public class DocxBuilder : IDisposable
     public static Run CreateRunBold(string text)
     {
         var run = new Run();
-        var rp = new RunProperties
+        var rp = new W.RunProperties
         {
             Bold = new Bold { Val = OnOffValue.FromBoolean(true) }
         };
@@ -1528,7 +1532,7 @@ public class DocxBuilder : IDisposable
     public static Run CreateRunItalic(string text)
     {
         var run = new Run();
-        var rp = new RunProperties
+        var rp = new W.RunProperties
         {
             Italic = new Italic { Val = OnOffValue.FromBoolean(true) }
         };
@@ -1584,7 +1588,7 @@ public class DocxBuilder : IDisposable
     public static Run CreateRunBold(IList<OpenXmlElement> runs)
     {
         var run = new Run();
-        var rp = new RunProperties
+        var rp = new W.RunProperties
         {
             Bold = new Bold { Val = OnOffValue.FromBoolean(true) }
         };
@@ -1608,7 +1612,7 @@ public class DocxBuilder : IDisposable
     public static Run CreateRunItalic(IList<OpenXmlElement> runs)
     {
         var run = new Run();
-        var rp = new RunProperties
+        var rp = new W.RunProperties
         {
             Italic = new Italic { Val = OnOffValue.FromBoolean(true) }
         };
@@ -1630,7 +1634,7 @@ public class DocxBuilder : IDisposable
     /// <returns>Line break run</returns>
     public static Run CreateLineBreak()
     {
-        return new Run(new Break { Type = BreakValues.TextWrapping });
+        return new Run(new W.Break { Type = BreakValues.TextWrapping });
     }
 
     /// <summary>
@@ -1639,7 +1643,7 @@ public class DocxBuilder : IDisposable
     /// <returns>Page break run</returns>
     public static Run CreatePageBreak()
     {
-        return new Run(new Break { Type = BreakValues.Page });
+        return new Run(new W.Break { Type = BreakValues.Page });
     }
 
     /// <summary>
@@ -1648,7 +1652,7 @@ public class DocxBuilder : IDisposable
     /// <returns>Column break run</returns>
     public static Run CreateColumnBreak()
     {
-        return new Run(new Break { Type = BreakValues.Column });
+        return new Run(new W.Break { Type = BreakValues.Column });
     }
 
     /// <summary>
@@ -1746,7 +1750,7 @@ public class DocxBuilder : IDisposable
     {
         ArgumentNullException.ThrowIfNull(Body);
 
-        var table = new Table();
+        var table = new W.Table();
 
         // Create a TableProperties object and specify its border information.
         var borderSizeLeft = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Left);
@@ -1760,7 +1764,7 @@ public class DocxBuilder : IDisposable
 
         var color = new StringValue { Value = typoTableStyle.TypoBorderBrush.TypoColor.ToHtml2() };
 
-        var tblProp = new TableProperties(
+        var tblProp = new W.TableProperties(
             new TableJustification { Val = TableRowAlignmentValues.Center },
             new TableLayout { Type = TableLayoutValues.Autofit },
             new TableBorders(
@@ -1807,7 +1811,7 @@ public class DocxBuilder : IDisposable
         table.AppendChild(tblProp);
 
         // Add a grid
-        var grid = new TableGrid();
+        var grid = new W.TableGrid();
         table.Append(grid);
 
         var headerColor = typoTableStyle.TypoTableHeaderBackColor.ToHtml2();
@@ -1818,7 +1822,7 @@ public class DocxBuilder : IDisposable
         for (var index = 0; index < rows.Count; index++)
         {
             var row = rows[index];
-            var tr = new TableRow();
+            var tr = new W.TableRow();
 
             string cellColor;
 
@@ -1909,7 +1913,7 @@ public class DocxBuilder : IDisposable
             Val = new StringValue("2")
         };
 
-        var rp = new RunProperties
+        var rp = new W.RunProperties
         {
             FontSize = fontSize2
         };
@@ -1923,14 +1927,14 @@ public class DocxBuilder : IDisposable
         return para;
     }
 
-    private static void AddCells(TableRow row, List<DocxTableCell> cells, string cellColor)
+    private static void AddCells(W.TableRow row, List<DocxTableCell> cells, string cellColor)
     {
 
         foreach (var cell in cells)
         {
-            var tc = new TableCell
+            var tc = new W.TableCell
             {
-                TableCellProperties = new TableCellProperties
+                TableCellProperties = new W.TableCellProperties
                 {
                     Shading = new Shading { Fill = cellColor }
                 }
@@ -1979,7 +1983,7 @@ public class DocxBuilder : IDisposable
     {
         ArgumentNullException.ThrowIfNull(Body);
 
-        var table = new Table();
+        var table = new W.Table();
 
         var leftColWidth = (double)MeasurementHelper.GetDxaFromCm(termWidth);
         var rightColWidth = (double)MeasurementHelper.GetDxaFromCm(itemsWidth);
@@ -1988,7 +1992,7 @@ public class DocxBuilder : IDisposable
         var borderValue = W.BorderValues.None;
         const uint borderSize = 0u;
 
-        var tblProp = new TableProperties(
+        var tblProp = new W.TableProperties(
             new TableWidth
             {
                 Width = total.ToString("0"),
@@ -2019,12 +2023,12 @@ public class DocxBuilder : IDisposable
                     Val = borderValue,
                     Size = borderSize
                 },
-                new InsideHorizontalBorder
+                new W.InsideHorizontalBorder
                 {
                     Val = borderValue,
                     Size = borderSize
                 },
-                new InsideVerticalBorder
+                new W.InsideVerticalBorder
                 {
                     Val = borderValue,
                     Size = borderSize
@@ -2034,13 +2038,13 @@ public class DocxBuilder : IDisposable
         // Append the TableProperties object to the empty table.
         table.Append(tblProp);
 
-        var grid = new TableGrid();
+        var grid = new W.TableGrid();
         table.Append(grid);
 
         // Append rows
         foreach (var row in rows)
         {
-            var tr = new TableRow();
+            var tr = new W.TableRow();
 
             // Left column
             var leftCell = CreateLeftColumn(row, leftColWidth / total);
@@ -2057,12 +2061,12 @@ public class DocxBuilder : IDisposable
 
     }
 
-    private static TableCell CreateLeftColumn(DocxDefinitionListRow row, double width)
+    private static W.TableCell CreateLeftColumn(DocxDefinitionListRow row, double width)
     {
         //Debug.Print(width.ToString("P", CultureInfo.InvariantCulture));
 
-        var tc = new TableCell();
-        var tcp = new TableCellProperties
+        var tc = new W.TableCell();
+        var tcp = new W.TableCellProperties
         {
             TableCellWidth = new TableCellWidth
             {
@@ -2099,10 +2103,10 @@ public class DocxBuilder : IDisposable
         return tc;
     }
 
-    private static TableCell CreateRightColumn(DocxDefinitionListRow row, double width)
+    private static W.TableCell CreateRightColumn(DocxDefinitionListRow row, double width)
     {
-        var tc = new TableCell();
-        var tcp = new TableCellProperties
+        var tc = new W.TableCell();
+        var tcp = new W.TableCellProperties
         {
             TableCellWidth = new TableCellWidth
             {
@@ -2187,12 +2191,12 @@ public class DocxBuilder : IDisposable
             paragraphProperties2.Append(paragraphStyleId2);
 
             var run1 = new Run();
-            var runProperties1 = new RunProperties();
+            var runProperties1 = new W.RunProperties();
             var noProof1 = new NoProof();
             var languages1 = new Languages { EastAsia = "en-US" };
             runProperties1.Append(noProof1);
             runProperties1.Append(languages1);
-            var picture1 = new Picture();
+            var picture1 = new W.Picture();
             var shapetype1 = new Shapetype
             {
                 Id = "_x0000_t136",

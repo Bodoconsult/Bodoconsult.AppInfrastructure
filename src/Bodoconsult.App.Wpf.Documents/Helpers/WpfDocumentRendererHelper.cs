@@ -1,9 +1,5 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using System.Windows;
-using System.Windows.Documents;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using Bodoconsult.App.Abstractions.Helpers;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Wpf.Documents.Delegates;
@@ -14,6 +10,12 @@ using Bodoconsult.App.Wpf.Documents.Renderer.Inlines;
 using Bodoconsult.App.Wpf.Documents.WpfElements;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Helpers;
+using DocumentFormat.OpenXml.Vml;
+using System.IO;
+using System.Windows;
+using System.Windows.Documents;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Block = Bodoconsult.Text.Documents.Block;
 using Figure = System.Windows.Documents.Figure;
 using Image = System.Windows.Controls.Image;
@@ -323,16 +325,33 @@ public static class WpfDocumentRendererHelper
 
         renderer.Dispatcher.Invoke(() =>
         {
-
             var wpfImage = new Image
             {
                 Margin = NoMarginThickness
             };
-            var bimg = new BitmapImage();
-            bimg.BeginInit();
-            bimg.UriSource = new Uri(image.Uri, UriKind.RelativeOrAbsolute);
-            bimg.EndInit();
-            wpfImage.Source = bimg;
+
+            if (image.ImageData is not null)
+            {
+                var bimg = new BitmapImage();
+                image.ImageData.Position = 0;
+                bimg.BeginInit();
+                bimg.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
+                bimg.CacheOption = BitmapCacheOption.OnLoad;
+                bimg.UriSource = null;
+                bimg.StreamSource = image.ImageData;
+                bimg.EndInit();
+                bimg.Freeze();
+
+                wpfImage.Source = bimg;
+            }
+            else
+            {
+                var bimg = new BitmapImage();
+                bimg.BeginInit();
+                bimg.UriSource = new Uri(image.Uri, UriKind.RelativeOrAbsolute);
+                bimg.EndInit();
+                wpfImage.Source = bimg;
+            }
 
             wpfImage.Width = MeasurementHelper.GetDiuFromTwips(width);
             wpfImage.Height = MeasurementHelper.GetDiuFromTwips(height);

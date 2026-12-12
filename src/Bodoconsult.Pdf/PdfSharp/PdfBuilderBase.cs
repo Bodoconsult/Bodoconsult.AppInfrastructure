@@ -1890,12 +1890,36 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// <summary>
     /// Add an image
     /// </summary>
-    /// <param name="fileName">Path to the image to add</param>
+    /// <param name="fileName">Path to the image to add. To provide an in-memory image, use method <see cref="PdfHelper.MigraDocFilenameFromByteArray"/></param>
     /// <param name="width">Width of the image in cm</param>
     /// <param name="height">Height of the image in cm</param>
     public void AddImage(string fileName, double width, double height)
     {
         // Add an empty paragraph to keep distance
+        var frame = Content.AddTextFrame();
+        frame.Height = Unit.FromCentimeter(height);
+        frame.Width = Unit.FromCentimeter(width);
+        frame.Left = ShapePosition.Center;
+
+        var p = frame.AddParagraph();
+        p.Style = "Image";
+
+        var image = p.AddImage(fileName);
+        image.Width = frame.Width;
+        image.Height = frame.Height;
+    }
+
+    /// <summary>
+    /// Add an image
+    /// </summary>
+    /// <param name="imageData">Byte array with image data</param>
+    /// <param name="width">Width of the image in cm</param>
+    /// <param name="height">Height of the image in cm</param>
+    public void AddImage(byte[] imageData, double width, double height)
+    {
+        // Add an empty paragraph to keep distance
+        var fileName = PdfHelper.MigraDocFilenameFromByteArray(imageData);
+
         var frame = Content.AddTextFrame();
         frame.Height = Unit.FromCentimeter(height);
         frame.Width = Unit.FromCentimeter(width);
@@ -2047,7 +2071,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
         {
             var nextLetter = html.Substring(startTag + 1, 2);
 
-            switch (nextLetter.ToLower())
+            switch (nextLetter.ToLowerInvariant())
             {
                 case "p ":
                 case "p>":
@@ -2062,7 +2086,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
 
                     var content = html.Substring(endTagStartTag + 1, endTag - endTagStartTag - 1);
 
-                    switch (nextLetter.ToLower())
+                    switch (nextLetter.ToLowerInvariant())
                     {
                         case "p ":
                         case "p>":

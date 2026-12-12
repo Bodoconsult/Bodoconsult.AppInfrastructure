@@ -25,7 +25,6 @@ public class PdfCreatorTests
         CreateFile(fileName);
     }
 
-
     [Test]
     public void TestPdfCreatorWithDefaultStyleSheetLandScape()
     {
@@ -36,7 +35,6 @@ public class PdfCreatorTests
     [Test]
     public void TestPdfCreatorWithDefaultStyleSheet2Files()
     {
-
         var fileName1 = Path.Combine(TestHelper.TempPath, "pdf1.pdf");
 
         CreateFile(fileName1);
@@ -109,6 +107,11 @@ public class PdfCreatorTests
         pdf.AddParagraph(TestDataHelper.MassText, "Normal");
 
         pdf.AddImage(TestHelper.TestChartImage, 10, 6);
+
+        pdf.AddParagraph(TestDataHelper.MassText, "Normal");
+
+        var bytes = File.ReadAllBytes(TestHelper.TestChartImage);
+        pdf.AddImage(bytes, 10, 6);
 
         pdf.AddHeading2("Heading 2-2", "Heading2");
         pdf.AddParagraph(TestDataHelper.MassText, "Normal");

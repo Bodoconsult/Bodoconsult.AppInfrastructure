@@ -517,6 +517,14 @@ public interface IPdfBuilder : IDisposable
     void AddImage(string fileName, double width, double height);
 
     /// <summary>
+    /// Add an image
+    /// </summary>
+    /// <param name="imageData">Byte array with image data</param>
+    /// <param name="width">Width of the image in cm</param>
+    /// <param name="height">Height of the image in cm</param>
+    void AddImage(byte[] imageData, double width, double height);
+
+    /// <summary>
     /// Fill image in a certain table cell of a small table defined by row and column number
     /// </summary>
     /// <param name="column">Column number of the cell starting with 0</param>

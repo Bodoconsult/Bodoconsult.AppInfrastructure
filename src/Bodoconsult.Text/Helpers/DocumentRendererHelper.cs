@@ -11,6 +11,7 @@ using Bodoconsult.Text.Renderer.Rtf.Blocks;
 using Bodoconsult.Text.Renderer.Rtf.Inlines;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace Bodoconsult.Text.Helpers;
@@ -31,7 +32,7 @@ public static class DocumentRendererHelper
     {
         return pageNumberFormat switch
         {
-            PageNumberFormatEnum.Decimal => page.ToString("0"),
+            PageNumberFormatEnum.Decimal => page.ToString("0", CultureInfo.InvariantCulture),
             PageNumberFormatEnum.UpperRoman => page.ArabicToRoman().ToUpperInvariant(),
             PageNumberFormatEnum.LowerRoman => page.ArabicToRoman().ToLowerInvariant(),
             PageNumberFormatEnum.UpperLatin => page.ToUpperLatin(),
@@ -48,11 +49,8 @@ public static class DocumentRendererHelper
     /// <param name="childInlines">Current child inlines</param>
     /// <param name="tag">Tag to add before and after the inlines</param>
     /// <param name="isBlock">Parent element is a block</param>
-    public static void RenderInlineChildsToPlainText(ITextDocumentRenderer renderer, StringBuilder sb,
-        List<Inline> childInlines,
-        string tag = null, bool isBlock = false)
+    public static void RenderInlineChildsToPlainText(ITextDocumentRenderer renderer, StringBuilder sb, List<Inline> childInlines, string tag = null, bool isBlock = false)
     {
-
         if (!string.IsNullOrEmpty(tag))
         {
             sb.Append(tag);
@@ -379,7 +377,17 @@ public static class DocumentRendererHelper
             MeasurementHelper.GetTwipsFromPx(image.OriginalHeight), maxWidth, maxHeight, out var width, out var height);
 
         // Add the image
-        var bytes = ImageHelper.GetBytes(image.Uri);
+        byte[] bytes;
+
+        if (image.ImageData is not null)
+        {
+            image.ImageData.Position = 0;
+            bytes = image.ImageData.ToArray();
+        }
+        else
+        {
+            bytes = ImageHelper.GetBytes(image.Uri);
+        }
 
         var path = image.Uri.ToLowerInvariant();
 
@@ -430,10 +438,8 @@ public static class DocumentRendererHelper
     /// <param name="tagToUse">Tag to use</param>
     /// <param name="localCss">Local CSS class name</param>
     /// <param name="className">Class name</param>
-    public static void CreateImageHtml(ITextDocumentRenderer renderer, ImageBase image, string tagToUse,
-        string localCss, string className)
+    public static void CreateImageHtml(ITextDocumentRenderer renderer, ImageBase image, string tagToUse, string localCss, string className)
     {
-
         // Get the image file name
         var uri = renderer.RegisterImage(image.Uri);
 
@@ -441,7 +447,6 @@ public static class DocumentRendererHelper
         {
             return;
         }
-
 
         // Get the content of all inlines as string
         var sb = new StringBuilder();

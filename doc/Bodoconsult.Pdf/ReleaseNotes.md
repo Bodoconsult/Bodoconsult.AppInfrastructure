@@ -44,3 +44,5 @@ NOT intended for public use
 -   PdfBuilder and PdfCreator class allow saving the DDL markup for the PDF next to the PDF with extension .mdddl. This may be helpful finding bugs in PDF creation process. Use CreateDdlFile property set to true to activate DDL creation.
 
 -   Bugfixing table handling for multipage tables
+
+-   Added method void AddImage(byte[] imageData, double width, double height) to PdfBuilder and PdfCreator classes for handling of in-memory images

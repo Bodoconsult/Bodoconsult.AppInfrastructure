@@ -190,7 +190,17 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
             };
 
             // Add the image
-            var bytes = ImageHelper.GetBytes(image.Uri);
+            byte[] bytes;
+
+            if (image.ImageData is not null)
+            {
+                image.ImageData.Position = 0;
+                bytes = image.ImageData.ToArray();
+            }
+            else
+            {
+                bytes = ImageHelper.GetBytes(image.Uri);
+            }
 
             var path = image.Uri.ToLowerInvariant();
 

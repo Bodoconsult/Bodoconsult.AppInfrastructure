@@ -68,5 +68,13 @@ public static class PdfHelper
         }
     }
 
-
+    /// <summary>
+    /// Get a MigraDoc filename containing the image data as base64 encoded string
+    /// </summary>
+    /// <param name="image">Byte array with image data</param>
+    /// <returns>MigraDoc filename containing the image data as base64 encoded string</returns>
+    public static string MigraDocFilenameFromByteArray(byte[] image)
+    {
+        return $"base64:{Convert.ToBase64String(image)}";
+    }
 }

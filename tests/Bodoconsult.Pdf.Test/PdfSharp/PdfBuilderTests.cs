@@ -253,6 +253,9 @@ public class PdfBuilderTests
 
         pdf.AddImage(TestHelper.TestChartImage, 10, 6);
 
+        var bytes = File.ReadAllBytes(TestHelper.TestChartImage);
+        pdf.AddImage(bytes, 10, 6);
+
         pdf.AddHeading2("Überschrift 2-2", "b4");
         pdf.AddParagraph(TestDataHelper.MassText, "Normal");
 
