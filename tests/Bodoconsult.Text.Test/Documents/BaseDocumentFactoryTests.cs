@@ -8,7 +8,7 @@ using NUnit.Framework;
 namespace Bodoconsult.Text.Test.Documents;
 
 [TestFixture]
-internal class DocumentFactoryBaseTests
+internal class BaseDocumentFactoryTests
 {
     [Test]
     public void Ctor_ValidSetup_PropsSetCorrectly()

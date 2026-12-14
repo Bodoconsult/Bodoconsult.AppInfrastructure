@@ -5,6 +5,7 @@ using Bodoconsult.Text.Documents;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 
 namespace Bodoconsult.Text.Interfaces;
 
@@ -80,6 +81,17 @@ public interface IDocumentFactory
     void AddImage(string content, string uri, int originalWidth, int originalHeight);
 
     /// <summary>
+    /// Add an image
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="imageData">Memory stream with the image data</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    void AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight);
+
+    /// <summary>
     /// Add a figure
     /// </summary>
     /// <param name="content">Title of the equation</param>
@@ -90,6 +102,17 @@ public interface IDocumentFactory
     void AddFigure(string content, string uri, int originalWidth, int originalHeight);
 
     /// <summary>
+    /// Add a figure
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="imageData">Memory stream with the image data</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    void AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight);
+
+    /// <summary>
     /// Add an equation
     /// </summary>
     /// <param name="content">Title of the equation</param>
@@ -98,6 +121,17 @@ public interface IDocumentFactory
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
     Equation AddEquation(string content, string uri, int originalWidth, int originalHeight);
+
+    /// <summary>
+    /// Add an equation
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="imageData">Memory stream with the image data</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    Equation AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight);
 
     /// <summary>
     /// Add a table

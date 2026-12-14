@@ -107,12 +107,10 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
         base.RenderIt(renderer);
 
         renderer.Content.Append('}');
-
     }
 
     private static void AddHeader(ITextDocumentRenderer renderer, PageStyleBase pageStyle, SectionBase section)
     {
-
         var md = renderer.Document.DocumentMetaData;
         var sb = new StringBuilder();
 

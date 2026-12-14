@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Text.Extensions;
 using Bodoconsult.Text.Helpers;
@@ -225,6 +226,26 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     }
 
     /// <summary>
+    /// Add an image
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="imageData">Memory stream with the image data</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    public void AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight)
+    {
+        var result = new Image(content, uri)
+        {
+            OriginalWidth = originalWidth,
+            OriginalHeight = originalHeight,
+            ImageData = imageData
+        };
+        CurrentSection.AddBlock(result);
+    }
+
+    /// <summary>
     /// Add a figure
     /// </summary>
     /// <param name="content">Title of the equation</param>
@@ -243,6 +264,26 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     }
 
     /// <summary>
+    /// Add a figure
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="imageData">Memory stream with the image data</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    public void AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight)
+    {
+        var result = new Figure(content, uri)
+        {
+            OriginalWidth = originalWidth,
+            OriginalHeight = originalHeight,
+            ImageData = imageData
+        };
+        CurrentSection.AddBlock(result);
+    }
+
+    /// <summary>
     /// Add an equation
     /// </summary>
     /// <param name="content">Title of the equation</param>
@@ -256,6 +297,27 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         {
             OriginalWidth = originalWidth,
             OriginalHeight = originalHeight
+        };
+        CurrentSection.AddBlock(result);
+        return result;
+    }
+
+    /// <summary>
+    /// Add an equation
+    /// </summary>
+    /// <param name="content">Title of the equation</param>
+    /// <param name="imageData">Memory stream with the image data</param>
+    /// <param name="uri">URI of the equation image</param>
+    /// <param name="originalWidth">Original image width</param>
+    /// <param name="originalHeight">Original image height</param>
+    /// <returns>Equation instance for setting enhanced properties</returns>
+    public Equation AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight)
+    {
+        var result = new Equation(content, uri)
+        {
+            OriginalWidth = originalWidth,
+            OriginalHeight = originalHeight,
+            ImageData = imageData
         };
         CurrentSection.AddBlock(result);
         return result;

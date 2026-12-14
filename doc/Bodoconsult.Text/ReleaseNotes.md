@@ -40,3 +40,9 @@ NOT intended for public use
 -   Renamed DocumentFactoryBase to BaseDocumentFactory
 
 -   Added methods from BaseDocumentFactory to IDocumentFactory
+
+-   Added handling of in-memory images to document renderers: use Image.ImageData property
+
+-   Added methods IDocumentFactory.AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight), IDocumentFactory.AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) and IDocumentFactory.AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) for handling of in-memory images
+
+-   Added methods BaseDocumentFactory.AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight), BaseDocumentFactory.AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) and BaseDocumentFactory.AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) for handling of in-memory images

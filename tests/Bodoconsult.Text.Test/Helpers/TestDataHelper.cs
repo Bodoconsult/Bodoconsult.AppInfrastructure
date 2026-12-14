@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using System.IO;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Extensions;
 using Bodoconsult.Text.Helpers;
@@ -35,7 +36,7 @@ public static class TestDataHelper
         {
             Name = "MyReport",
         };
-        
+
         // Metadata (add before style set)
         var meta = new DocumentMetaData
         {
@@ -214,46 +215,71 @@ public static class TestDataHelper
         section.AddBlock(paragraph);
 
         // Add an image
-        var image = new Image("Test image", TestHelper.TestChartImage)
+        var image = new Image("Test image file", TestHelper.TestChartImage)
         {
             OriginalHeight = 1075,
             OriginalWidth = 1725
         };
         section.AddBlock(image);
 
+        // Add an image
+
+
+        var image2 = new Image("Test image in-memory", TestHelper.TestChartImage)
+        {
+            OriginalHeight = 1075,
+            OriginalWidth = 1725,
+            ImageData = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage))
+        };
+        section.AddBlock(image2);
+
         // Add a figure 1
-        var figure1 = new Figure("Figure 1", TestHelper.TestChartImage)
+        var figure1 = new Figure("Figure 1 file", TestHelper.TestChartImage)
         {
             OriginalHeight = 1075,
             OriginalWidth = 1725
-        }; ;
+        };
         section.AddBlock(figure1);
+
+        var figure3 = new Figure("Figure 1 in-memory", TestHelper.TestChartImage)
+        {
+            OriginalHeight = 1075,
+            OriginalWidth = 1725,
+            ImageData = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage))
+        };
+        section.AddBlock(figure3);
 
         // Add a figure 2
         var figure2 = new Figure("Figure 2", TestHelper.TestDistributionImage)
         {
             OriginalHeight = 1075,
             OriginalWidth = 1725
-        }; ;
+        };
         section.AddBlock(figure2);
 
         // Add an equation 1
-        var equiation1 = new Equation("Equation 1", TestHelper.TestEquationImage)
+        var equiation1 = new Equation("Equation 1 file", TestHelper.TestEquationImage)
         {
             OriginalHeight = 100,
             OriginalWidth = 300
-        }; ;
+        }; 
         section.AddBlock(equiation1);
 
+        var equiation3 = new Equation("Equation 1 in-memory", TestHelper.TestEquationImage)
+        {
+            OriginalHeight = 100,
+            OriginalWidth = 300,
+            ImageData = new MemoryStream(File.ReadAllBytes(TestHelper.TestEquationImage))
+        }; 
+        section.AddBlock(equiation3);
 
         // Add an equation 2
         var equiation2 = new Equation("Equation 2", TestHelper.TestEquationImage)
         {
             OriginalHeight = 100,
             OriginalWidth = 300
-        }; ;
+        };
         section.AddBlock(equiation2);
-
 
         // Add a list
         var list = new List();
@@ -539,7 +565,7 @@ public static class TestDataHelper
         {
             OriginalHeight = 1075,
             OriginalWidth = 1725
-        }; ;
+        };
         section.AddBlock(figure1);
 
         // Add a figure 2
@@ -547,7 +573,7 @@ public static class TestDataHelper
         {
             OriginalHeight = 1075,
             OriginalWidth = 1725
-        }; ;
+        };
         section.AddBlock(figure2);
 
         // Add an equation 1
@@ -555,7 +581,7 @@ public static class TestDataHelper
         {
             OriginalHeight = 159,
             OriginalWidth = 588
-        }; ;
+        };
         section.AddBlock(equiation1);
 
         // Add an equation 2
@@ -563,7 +589,7 @@ public static class TestDataHelper
         {
             OriginalHeight = 159,
             OriginalWidth = 588
-        }; ;
+        };
         section.AddBlock(equiation2);
 
         // Add a list
