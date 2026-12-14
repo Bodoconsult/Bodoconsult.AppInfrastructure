@@ -253,7 +253,7 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
-    public void AddFigure(string content, string uri, int originalWidth, int originalHeight)
+    public Figure AddFigure(string content, string uri, int originalWidth, int originalHeight)
     {
         var result = new Figure(content, uri)
         {
@@ -261,6 +261,7 @@ public abstract class BaseDocumentFactory : IDocumentFactory
             OriginalHeight = originalHeight
         };
         CurrentSection.AddBlock(result);
+        return result;
     }
 
     /// <summary>
@@ -272,7 +273,7 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
-    public void AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight)
+    public Figure AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight)
     {
         var result = new Figure(content, uri)
         {
@@ -281,6 +282,7 @@ public abstract class BaseDocumentFactory : IDocumentFactory
             ImageData = imageData
         };
         CurrentSection.AddBlock(result);
+        return result;
     }
 
     /// <summary>

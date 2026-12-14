@@ -99,7 +99,7 @@ public interface IDocumentFactory
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
-    void AddFigure(string content, string uri, int originalWidth, int originalHeight);
+    Figure AddFigure(string content, string uri, int originalWidth, int originalHeight);
 
     /// <summary>
     /// Add a figure
@@ -110,7 +110,7 @@ public interface IDocumentFactory
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
-    void AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight);
+    Figure AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight);
 
     /// <summary>
     /// Add an equation
