@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using Bodoconsult.App.Extensions;
@@ -88,7 +89,6 @@ public abstract class TextElement : DocumentElement
 
             if (value is IPropertyAsAttributeElement pe)
             {
-
                 var propValue = pe.ToPropertyValue();
 
                 if (!string.IsNullOrEmpty(propValue))
@@ -102,6 +102,11 @@ public abstract class TextElement : DocumentElement
 
             switch (value.GetType().Name.ToLowerInvariant())
             {
+                case "memorystream":
+                    var ms = (MemoryStream)value;
+                    ms.Position = 0;
+                    v = $"base64:{Convert.ToBase64String(ms.ToArray())}";
+                    break;
                 case "double":
                 case "single":
                 case "float":

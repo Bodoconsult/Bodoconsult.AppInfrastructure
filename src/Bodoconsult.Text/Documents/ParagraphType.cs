@@ -32,7 +32,15 @@ public enum ParagraphType
     /// </summary>
     Code,
     /// <summary>
-    /// Paragraph containing an info message
+    /// Paragraph containing a code piece
+    /// </summary>
+    CodeSmall,
+    /// <summary>
+    /// Paragraph containing a code piece in small fontsize
+    /// </summary>
+    CodeExtraSmall,
+    /// <summary>
+    /// Paragraph containing an info message in extrasmall fontsize
     /// </summary>
     Info,
     /// <summary>

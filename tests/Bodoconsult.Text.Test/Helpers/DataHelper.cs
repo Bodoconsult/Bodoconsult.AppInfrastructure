@@ -222,4 +222,20 @@ public class DataHelper
 
         return dt;
     }
+
+    public static string[,] GetStringTable()
+    {
+        var result = new string[3, 2];
+
+        result[0, 0] = "Column1";
+        result[0, 1] = "Column2";
+
+        result[1, 0] = "Blubb1";
+        result[1, 1] = "Blubb2";
+
+        result[2, 0] = "Blabb1";
+        result[2, 1] = "Blabb2";
+
+        return result;
+    }
 }

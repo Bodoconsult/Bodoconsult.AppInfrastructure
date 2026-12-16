@@ -70,6 +70,16 @@ public class PlainTextRendererElementFactory : ITextRendererElementFactory
             return new CodePlainTextRendererElement(code);
         }
 
+        if (textElement is CodeSmall codeSmall)
+        {
+            return new CodeSmallPlainTextRendererElement(codeSmall);
+        }
+
+        if (textElement is CodeExtraSmall codeExtraSmall)
+        {
+            return new CodeExtraSmallPlainTextRendererElement(codeExtraSmall);
+        }
+
         if (textElement is Cell cell)
         {
             return new CellPlainTextRendererElement(cell);

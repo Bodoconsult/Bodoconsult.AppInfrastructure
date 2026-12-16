@@ -2,6 +2,7 @@
 
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Test.Helpers;
@@ -46,7 +47,7 @@ internal class DocumentTests
     }
 
     [Test]
-    public void ToLdmlString_ValidDoument_LdmlCreated()
+    public void ToLdmlString_ValidDocument_LdmlCreated()
     {
         // Arrange 
         var doc = TestDataHelper.CreateDocument();
@@ -82,4 +83,24 @@ internal class DocumentTests
 
     }
 
+    [Test]
+    public void ToLdmlString_ValidImage_LdmlCreated()
+    {
+        // Arrange 
+        var image = new Image("Blubb", "test.png")
+            {
+                ImageData = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage))
+            };
+
+        var sb = new StringBuilder();
+
+        // Act  
+        image.ToLdmlString(sb, string.Empty);
+
+        // Assert
+        Assert.That(sb.Length, Is.Not.EqualTo(0));
+
+        Debug.Print(sb.ToString());
+
+    }
 }

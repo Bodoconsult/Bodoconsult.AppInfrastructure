@@ -83,6 +83,16 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
             return new CodePdfTextRendererElement(code);
         }
 
+        if (textElement is CodeSmall codeSmall)
+        {
+            return new CodeSmallPdfTextRendererElement(codeSmall);
+        }
+
+        if (textElement is CodeExtraSmall codeExtraSmall)
+        {
+            return new CodeExtraSmallPdfTextRendererElement(codeExtraSmall);
+        }
+
         if (textElement is Cell cell)
         {
             return new CellPdfTextRendererElement(cell);
@@ -363,6 +373,16 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
             return new CodeStylePdfTextRendererElement(codeStyle);
         }
 
+        if (textElement is CodeSmallStyle codeSmallStyle)
+        {
+            return new CodeSmallStylePdfTextRendererElement(codeSmallStyle);
+        }
+
+        if (textElement is CodeExtraSmallStyle codeExtraSmallStyle)
+        {
+            return new CodeExtraSmallStylePdfTextRendererElement(codeExtraSmallStyle);
+        }
+
         if (textElement is DefinitionListStyle definitionListStyle)
         {
             return new DefinitionListStylePdfTextRendererElement(definitionListStyle);
@@ -590,6 +610,5 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
         }
 
         return null;
-
     }
 }

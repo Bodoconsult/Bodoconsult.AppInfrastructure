@@ -165,6 +165,8 @@ public class DefaultStyleSet : IStyleSet
 
         Details = CreateDetailsStyle();
         Code = CreateCodeStyle();
+        CodeSmall = CreateCodeSmallStyle();
+        CodeExtraSmall = CreateCodeExtraSmallStyle();
         Citation = CreateCitationStyle();
         CitationSource = CreateCitationSourceStyle();
         Info = CreateInfoStyle();
@@ -306,6 +308,100 @@ public class DefaultStyleSet : IStyleSet
             {
                 Name = "Courier New",
                 Size = DefaultFontSize- 2,
+                Color = Colors.Black,
+                Italic = false,
+                Bold = false
+            },
+            ParagraphFormat =
+            {
+                Alignment = ParagraphAlignment.Left,
+                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceAfter = 2 * DefaultVerticalMargin
+            }
+        };
+        style.ParagraphFormat.TabStops.ClearAll();
+        style.ParagraphFormat.TabStops.AddTabStop("0.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("1cm");
+        style.ParagraphFormat.TabStops.AddTabStop("1.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("2cm");
+        style.ParagraphFormat.TabStops.AddTabStop("2.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("3cm");
+        style.ParagraphFormat.TabStops.AddTabStop("3.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("4cm");
+        style.ParagraphFormat.TabStops.AddTabStop("4.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("5cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("6cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("7cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("8cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("9cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("10cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("11cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("12cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("13cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("14cm");
+        style.ParagraphFormat.TabStops.AddTabStop("26.7cm", TabAlignment.Right);
+        return style;
+    }
+
+    /// <summary>
+    /// Create <see cref="CodeSmall"/> style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCodeSmallStyle()
+    {
+        var style = new Style("CodeSmall", "Normal")
+        {
+            Font =
+            {
+                Name = "Courier New",
+                Size = DefaultFontSize- 4,
+                Color = Colors.Black,
+                Italic = false,
+                Bold = false
+            },
+            ParagraphFormat =
+            {
+                Alignment = ParagraphAlignment.Left,
+                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceAfter = 2 * DefaultVerticalMargin
+            }
+        };
+        style.ParagraphFormat.TabStops.ClearAll();
+        style.ParagraphFormat.TabStops.AddTabStop("0.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("1cm");
+        style.ParagraphFormat.TabStops.AddTabStop("1.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("2cm");
+        style.ParagraphFormat.TabStops.AddTabStop("2.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("3cm");
+        style.ParagraphFormat.TabStops.AddTabStop("3.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("4cm");
+        style.ParagraphFormat.TabStops.AddTabStop("4.5cm");
+        style.ParagraphFormat.TabStops.AddTabStop("5cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("6cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("7cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("8cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("9cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("10cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("11cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("12cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("13cm");
+        //style.ParagraphFormat.TabStops.AddTabStop("14cm");
+        style.ParagraphFormat.TabStops.AddTabStop("26.7cm", TabAlignment.Right);
+        return style;
+    }
+
+    /// <summary>
+    /// Create <see cref="CodeExtraSmall"/> style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCodeExtraSmallStyle()
+    {
+        var style = new Style("CodeExtraSmall", "Normal")
+        {
+            Font =
+            {
+                Name = "Courier New",
+                Size = DefaultFontSize- 6,
                 Color = Colors.Black,
                 Italic = false,
                 Bold = false
@@ -1765,6 +1861,16 @@ public class DefaultStyleSet : IStyleSet
     /// Style for code segment paragraphs
     /// </summary>
     public Style Code { get; set; }
+
+    /// <summary>
+    /// Style for code segment paragraphs
+    /// </summary>
+    public Style CodeSmall { get; set; }
+
+    /// <summary>
+    /// Style for code segment paragraphs
+    /// </summary>
+    public Style CodeExtraSmall { get; set; }
 
     /// <summary>
     /// Style for info segment paragraphs

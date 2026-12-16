@@ -325,6 +325,19 @@ public class LdmlReader
             return;
         }
 
+        // MemoryStream
+        if (propType == typeof(MemoryStream))
+        {
+            var value = attr.Value[7..];
+
+            var bytes = Convert.FromBase64String(value);
+
+            var ms = new MemoryStream(bytes);
+
+            prop.SetValue(element, ms);
+            return;
+        }
+
         // Normal property
 
         //// Prop Name

@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Interfaces;
@@ -41,7 +42,7 @@ public static class DocumentReflectionHelper
 
             var isPropElement = typeof(IPropertyAsAttributeElement).IsAssignableFrom(propType);
 
-            if (!propType.IsPrimitive && propType != typeof(string) && !propType.IsEnum && !isPropElement && !(propType.IsGenericType && propType.GetGenericTypeDefinition() == typeof(LdmlList<>)) && propType != typeof(Type))
+            if (!propType.IsPrimitive && propType != typeof(string) && !propType.IsEnum && !isPropElement && !(propType.IsGenericType && propType.GetGenericTypeDefinition() == typeof(LdmlList<>)) && propType != typeof(Type) && propType != typeof(MemoryStream))
             {
                 continue;
             }

@@ -83,6 +83,16 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
             return new CodeWpfTextRendererElement(code);
         }
 
+        if (textElement is CodeSmall codeSmall)
+        {
+            return new CodeSmallWpfTextRendererElement(codeSmall);
+        }
+
+        if (textElement is CodeExtraSmall codeExtraSmall)
+        {
+            return new CodeExtraSmallWpfTextRendererElement(codeExtraSmall);
+        }
+
         if (textElement is Cell cell)
         {
             return new CellWpfTextRendererElement(cell);
@@ -363,6 +373,15 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
             return new CodeStyleWpfTextRendererElement(codeStyle);
         }
 
+        if (textElement is CodeSmallStyle codeSmallStyle)
+        {
+            return new CodeSmallStyleWpfTextRendererElement(codeSmallStyle);
+        } 
+        
+        if (textElement is CodeExtraSmallStyle codeExtraSmallStyle)
+        {
+            return new CodeExtraSmallStyleWpfTextRendererElement(codeExtraSmallStyle);
+        }
         if (textElement is WatermarkStyle waterMarkStyle)
         {
             return new WatermarkStyleWpfTextRendererElement(waterMarkStyle);

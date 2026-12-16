@@ -147,7 +147,6 @@ public static class TestDataHelper
         heading5 = new Heading5("2.1.1.1.1. Heading level 5");
         section.AddBlock(heading5);
 
-
         // Add a paragraph with multiple inlines
         paragraph = new Paragraph("Paragraph with LineBreak and Bold and BoldItalic: ");
 
@@ -184,6 +183,14 @@ public static class TestDataHelper
         // Add a code
         var code = new Code($"Code: {MassText}");
         section.AddBlock(code);
+
+        // Add a code
+        var codeSmall = new CodeSmall($"CodeSmall: {MassText}");
+        section.AddBlock(codeSmall);
+
+        // Add a code
+        var codeExtraSmall = new CodeExtraSmall($"CodeExtraSmall: {MassText}");
+        section.AddBlock(codeExtraSmall);
 
         // Add an info
         var info = new Info($"Info: {MassText}");

@@ -274,6 +274,20 @@ public interface IPdfBuilder : IDisposable
     Paragraph AddCode(string text);
 
     /// <summary>
+    /// Add a small CODE paragraph
+    /// </summary>
+    /// <param name="text">Initial text to add to the paragraph</param>
+    /// <returns>The new paragraph instance</returns>
+    Paragraph AddCodeSmall(string text);
+
+    /// <summary>
+    /// Add an extrasmall CODE paragraph
+    /// </summary>
+    /// <param name="text">Initial text to add to the paragraph</param>
+    /// <returns>The new paragraph instance</returns>
+    Paragraph AddCodeExtraSmall(string text);
+
+    /// <summary>
     /// Add a CITATION paragraph
     /// </summary>
     /// <param name="text">Initial text to add to the paragraph</param>

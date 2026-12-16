@@ -17,6 +17,6 @@ public class CodeStyleRtfTextRendererElement : RtfParagraphStyleTextRendererElem
     public CodeStyleRtfTextRendererElement(CodeStyle style) : base(style)
     {
         _style = style;
-        ClassName = "CodeStyle";
+        ClassName = style.StyleName;
     }
 }

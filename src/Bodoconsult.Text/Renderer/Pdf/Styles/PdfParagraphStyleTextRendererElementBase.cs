@@ -14,7 +14,6 @@ namespace Bodoconsult.Text.Renderer.Pdf.Styles;
 /// </summary>
 public class PdfParagraphStyleTextRendererElementBase : IPdfTextRendererElement
 {
-
     /// <summary>
     /// Current block to renderer
     /// </summary>
@@ -54,7 +53,6 @@ public class PdfParagraphStyleTextRendererElementBase : IPdfTextRendererElement
     /// <param name="renderer">Current renderer</param>
     public void RenderIt(PdfTextDocumentRenderer renderer)
     {
-
         var styleName = Style.Name.Replace("Style", string.Empty);
 
         if (styleName == "Paragraph")
@@ -67,5 +65,7 @@ public class PdfParagraphStyleTextRendererElementBase : IPdfTextRendererElement
         Debug.Print($"{Style.Name} => {pdfStyle?.Name}");
 
         PdfDocumentRendererHelper.RenderParagraphStyle(Style, pdfStyle);
+
+        Debug.Print($"{Style.Name} => {pdfStyle?.Name}: {pdfStyle?.Font.Size}pt");
     }
 }

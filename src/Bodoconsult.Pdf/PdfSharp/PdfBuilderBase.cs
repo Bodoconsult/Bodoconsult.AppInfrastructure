@@ -873,6 +873,26 @@ public abstract class PdfBuilderBase : IPdfBuilder
     }
 
     /// <summary>
+    /// Add a small CODE paragraph
+    /// </summary>
+    /// <param name="text">Initial text to add to the paragraph</param>
+    /// <returns>The new paragraph instance</returns>
+    public Paragraph AddCodeSmall(string text)
+    {
+        return AddParagraph(text, "CodeSmall");
+    }
+
+    /// <summary>
+    /// Add an extrasmall CODE paragraph
+    /// </summary>
+    /// <param name="text">Initial text to add to the paragraph</param>
+    /// <returns>The new paragraph instance</returns>
+    public Paragraph AddCodeExtraSmall(string text)
+    {
+        return AddParagraph(text, "CodeExtraSmall");
+    }
+
+    /// <summary>
     /// Add a CITATION paragraph
     /// </summary>
     /// <param name="text">Initial text to add to the paragraph</param>
@@ -2296,6 +2316,8 @@ public abstract class PdfBuilderBase : IPdfBuilder
         AddStyle(styleSet.ChartTitle);
         AddStyle(styleSet.ChartYLabel);
         AddStyle(styleSet.Code);
+        AddStyle(styleSet.CodeSmall);
+        AddStyle(styleSet.CodeExtraSmall);
         AddStyle(styleSet.Details);
         AddStyle(styleSet.DefinitionListItem);
         AddStyle(styleSet.DefinitionListTerm);

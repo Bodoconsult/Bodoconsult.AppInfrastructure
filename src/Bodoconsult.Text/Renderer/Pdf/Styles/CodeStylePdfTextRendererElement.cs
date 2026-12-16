@@ -17,6 +17,6 @@ public class CodeStylePdfTextRendererElement : PdfParagraphStyleTextRendererElem
     public CodeStylePdfTextRendererElement(CodeStyle style) : base(style)
     {
         _style = style;
-        ClassName = "CodeStyle";
+        ClassName = style.StyleName;
     }
 }

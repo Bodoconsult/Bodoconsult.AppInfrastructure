@@ -56,6 +56,8 @@ internal class TestReportFactory : BaseDocumentFactory
 
         AddParagraph(ParagraphType.Paragraph, TestDataHelper.MassText);
 
+        AddTable(DataHelper.GetStringTable(), "String table");
+
         // Add a figure 2
         AddFigure("A distribution", TestHelper.TestDistributionImage, 1725, 1075);
 

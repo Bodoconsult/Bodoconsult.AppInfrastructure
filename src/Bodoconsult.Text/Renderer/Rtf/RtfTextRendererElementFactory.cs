@@ -2,6 +2,8 @@
 
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Interfaces;
+using Bodoconsult.Text.Renderer.Pdf.Blocks;
+using Bodoconsult.Text.Renderer.Pdf.Styles;
 using Bodoconsult.Text.Renderer.Rtf.Blocks;
 using Bodoconsult.Text.Renderer.Rtf.Inlines;
 using Bodoconsult.Text.Renderer.Rtf.Styles;
@@ -73,6 +75,17 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
         {
             return new CodeRtfTextRendererElement(code);
         }
+
+        if (textElement is CodeSmall codeSmall)
+        {
+            return new CodeSmallRtfTextRendererElement(codeSmall);
+        }
+
+        if (textElement is CodeExtraSmall codeExtraSmall)
+        {
+            return new CodeExtraSmallRtfTextRendererElement(codeExtraSmall);
+        }
+
 
         if (textElement is Cell cell)
         {
@@ -352,6 +365,16 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is CodeStyle codeStyle)
         {
             return new CodeStyleRtfTextRendererElement(codeStyle);
+        }
+
+        if (textElement is CodeSmallStyle codeSmallStyle)
+        {
+            return new CodeSmallStyleRtfTextRendererElement(codeSmallStyle);
+        }
+
+        if (textElement is CodeExtraSmallStyle codeExtraSmallStyle)
+        {
+            return new CodeExtraSmallStyleRtfTextRendererElement(codeExtraSmallStyle);
         }
 
         if (textElement is DefinitionListStyle definitionListStyle)

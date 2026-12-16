@@ -2,6 +2,7 @@
 
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Helpers;
+using Bodoconsult.Text.Test.Helpers;
 using Bodoconsult.Text.Test.TestData;
 using NUnit.Framework;
 
@@ -317,8 +318,6 @@ internal class BaseDocumentFactoryTests
         Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(ParagraphJustify)));
     }
 
-
-
     [Test]
     public void AddParagraph_Info_InfoAdded()
     {
@@ -466,5 +465,46 @@ internal class BaseDocumentFactoryTests
         Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(SectionSubtitle)));
     }
 
+    [Test]
+    public void AddTable_TableFromDataTable_TableAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
 
+        // Act  
+        report.AddTable(DataHelper.GetDataTable(), "Blubb");
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Table)));
+    }
+
+
+    [Test]
+    public void AddTable_TableFromStringTable_TableAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        // Act  
+        report.AddTable(DataHelper.GetStringTable(), "Blubb");
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Table)));
+    }
 }

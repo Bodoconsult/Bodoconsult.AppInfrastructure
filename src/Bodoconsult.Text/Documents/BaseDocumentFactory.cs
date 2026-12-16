@@ -163,6 +163,12 @@ public abstract class BaseDocumentFactory : IDocumentFactory
             case ParagraphType.Code:
                 CurrentSection.AddBlock(new Code(content));
                 break;
+            case ParagraphType.CodeSmall:
+                CurrentSection.AddBlock(new CodeSmall(content));
+                break;
+            case ParagraphType.CodeExtraSmall:
+                CurrentSection.AddBlock(new CodeExtraSmall(content));
+                break;
             case ParagraphType.Info:
                 CurrentSection.AddBlock(new Info(content));
                 break;
@@ -333,6 +339,22 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     public void AddTable(DataTable table, string legend)
     {
         var dtp = new DataTableParser(table);
+        dtp.ParseColumns();
+        dtp.ParseRows();
+
+        ElementContentParser.Parse(legend, dtp.Table);
+
+        CurrentSection.AddBlock(dtp.Table);
+    }
+
+    /// <summary>
+    /// Add a table
+    /// </summary>
+    /// <param name="data">2-dimensional string array with table data to add</param>
+    /// <param name="legend">Legend for the table</param>
+    public void AddTable(string[,] data, string legend)
+    {
+        var dtp = new StringTableParser(data);
         dtp.ParseColumns();
         dtp.ParseRows();
 

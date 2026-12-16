@@ -42,6 +42,8 @@ public abstract class SectionBase : Block
         typeof(List),
         typeof(Citation),
         typeof(Code),
+        typeof(CodeSmall),
+        typeof(CodeExtraSmall),
         typeof(Error),
         typeof(Warning),
         typeof(Info),

@@ -19,22 +19,18 @@ public class TableService
     private readonly TableTypes _typeOfTable;
     private readonly TypographySettingsService _typographySettingsService;
     private readonly FlowDocumentService _flowDocumentService;
-
     private bool _isHeader;
     private bool _isBorder = true;
     private BlockUIContainer _th;
     private BlockUIContainer _tf;
-
-    private Paragraph _tableParagraph;
+    private readonly Paragraph _tableParagraph;
     private readonly string[,] _data;
     private TextAlignment[] _alignments;
     private double[] _columnWidths;
     private int _start;
     private int _numberOfColumns;
     private readonly bool _keepTogether;
-
-    readonly int _dpi = 300;
-
+    private readonly int _dpi = 300;
 
     /// <summary>
     /// Default ctor
@@ -332,8 +328,7 @@ public class TableService
             };
 
 
-            var run = paragraph.Inlines.FirstInline as Run;
-            if (run != null && !string.IsNullOrEmpty(run.Text))
+            if (paragraph.Inlines.FirstInline is Run run && !string.IsNullOrEmpty(run.Text))
             {
                 var ft = new FormattedText(run.Text, _flowDocumentService.TypographySettingsService.DocumentMetaData.CultureInfo, FlowDirection.LeftToRight, new Typeface(run.FontFamily, run.FontStyle, run.FontWeight, run.FontStretch), run.FontSize, Brushes.Black, _dpi);
                 _columnWidths[column] = Math.Max(_columnWidths[column], ft.Width * 1.1 + cell.Padding.Left + +cell.Padding.Right);
@@ -362,7 +357,6 @@ public class TableService
 
         for (var row = _start; row < _data.GetLength(0); row++)
         {
-
             var tableRow = new TableRow();
             rowGroup.Rows.Add(tableRow);
             var currentRow = tableRow;
@@ -374,7 +368,6 @@ public class TableService
 
             for (var column = 0; column < _data.GetLength(1); column++)
             {
-
                 var paragraph = new Paragraph(new Run(_data[row, column]))
                 {
                     TextAlignment = _alignments[column]
@@ -385,15 +378,13 @@ public class TableService
                 };
                 currentRow.Cells.Add(cell);
 
-                var run = paragraph.Inlines.FirstInline as Run;
-                if (run is null || string.IsNullOrEmpty(run.Text))
+                if (paragraph.Inlines.FirstInline is not Run run || string.IsNullOrEmpty(run.Text))
                 {
                     continue;
                 }
 
                 var ft = new FormattedText(run.Text, _flowDocumentService.TypographySettingsService.DocumentMetaData.CultureInfo, FlowDirection.LeftToRight, new Typeface(run.FontFamily, run.FontStyle, run.FontWeight, run.FontStretch), run.FontSize, Brushes.Black, _dpi);
                 _columnWidths[column] = Math.Max(_columnWidths[column], ft.Width * 1.1 + cell.Padding.Left + +cell.Padding.Right);
-
             }
         }
 

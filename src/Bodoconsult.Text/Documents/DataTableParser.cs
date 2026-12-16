@@ -31,8 +31,6 @@ public class DataTableParser
         Table = new Table(legend);
     }
 
-
-
     /// <summary>
     /// Current <see cref="DataTable"/> to parse
     /// </summary>
@@ -63,9 +61,9 @@ public class DataTableParser
         }
     }
 
-    private string GetFormat(Type type)
+    private static string GetFormat(Type type)
     {
-        var dt = type.ToString().ToLower().Replace("system.", string.Empty);
+        var dt = type.ToString().ToLowerInvariant().Replace("system.", string.Empty);
 
         return dt switch
         {

@@ -9,7 +9,6 @@ namespace Bodoconsult.Text.Renderer.PlainText;
 /// </summary>
 public class CodePlainTextRendererElement : ParagraphBasePlainTextRendererElement
 {
-
     /// <summary>
     /// Default ctor
     /// </summary>

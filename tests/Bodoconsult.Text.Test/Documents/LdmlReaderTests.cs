@@ -105,7 +105,6 @@ public class LdmlReaderTests
         Assert.That(section2.IncludeInToc, Is.False);
     }
 
-
     [Test]
     public void ParseLdml_Heading1Style_DocParsed()
     {
@@ -132,7 +131,6 @@ public class LdmlReaderTests
 
         // Assert
         Assert.That(r.TextElement, Is.Not.Null);
-
     }
 
     [Test]
@@ -157,7 +155,6 @@ public class LdmlReaderTests
 
         // Assert
         Assert.That(r.TextElement, Is.Not.Null);
-
     }
 
     [Test]
@@ -179,7 +176,6 @@ public class LdmlReaderTests
 
         // Assert
         Assert.That(r.TextElement, Is.Not.Null);
-
     }
 
     [Test]
@@ -198,4 +194,31 @@ public class LdmlReaderTests
         Assert.That(sb.ToString().Contains("PaperFormat"));
     }
 
+    [Test]
+    public void ParseLdml_Image_DocParsed()
+    {
+        // Arrange 
+        var sb = new StringBuilder();
+
+        var image = new Image("Blubb", "test.png")
+        {
+            ImageData = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage))
+        };
+
+        image.ToLdmlString(sb, "  ");
+
+        Debug.Print(sb.ToString());
+
+        var r = new LdmlReader(sb.ToString());
+
+        // Act  
+        r.ParseLdml();
+
+        // Assert
+        Assert.That(r.TextElement, Is.Not.Null);
+
+        var image2 = (Image)r.TextElement;
+
+        Assert.That(image2.ImageData, Is.Not.Null);
+    }
 }

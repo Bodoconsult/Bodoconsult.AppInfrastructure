@@ -70,6 +70,16 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
             return new CodeHtmlTextRendererElement(code);
         }
 
+        if (textElement is CodeSmall codeSmall)
+        {
+            return new CodeSmallHtmlTextRendererElement(codeSmall);
+        }
+
+        if (textElement is CodeExtraSmall codeExtraSmall)
+        {
+            return new CodeExtraSmallHtmlTextRendererElement(codeExtraSmall);
+        }
+
         if (textElement is Cell cell)
         {
             return new CellHtmlTextRendererElement(cell);
@@ -348,6 +358,16 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is CodeStyle codeStyle)
         {
             return new CodeStyleHtmlTextRendererElement(codeStyle);
+        }
+
+        if (textElement is CodeSmallStyle codeSmallStyle)
+        {
+            return new CodeSmallStyleHtmlTextRendererElement(codeSmallStyle);
+        }
+
+        if (textElement is CodeExtraSmallStyle codeExtraSmallStyle)
+        {
+            return new CodeExtraSmallStyleHtmlTextRendererElement(codeExtraSmallStyle);
         }
 
         if (textElement is DefinitionListStyle definitionListStyle)

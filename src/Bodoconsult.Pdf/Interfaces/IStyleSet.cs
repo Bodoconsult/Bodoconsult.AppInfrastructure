@@ -239,6 +239,16 @@ public interface IStyleSet
     Style Code { get; }
 
     /// <summary>
+    /// Style for code segment paragraphs with small fontsize
+    /// </summary>
+    Style CodeSmall { get; }
+
+    /// <summary>
+    /// Style for code segment paragraphs with extrasmall fontsize
+    /// </summary>
+    Style CodeExtraSmall { get; }
+
+    /// <summary>
     /// Style for info segment paragraphs
     /// </summary>
     Style Info { get; }

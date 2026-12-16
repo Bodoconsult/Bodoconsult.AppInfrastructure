@@ -83,6 +83,16 @@ public class DocxTextRendererElementFactory : IDocxTextRendererElementFactory
             return new CodeDocxTextRendererElement(code);
         }
 
+        if (textElement is CodeSmall codeSmall)
+        {
+            return new CodeSmallDocxTextRendererElement(codeSmall);
+        }
+
+        if (textElement is CodeExtraSmall codeExtraSmall)
+        {
+            return new CodeExtraSmallDocxTextRendererElement(codeExtraSmall);
+        }
+
         if (textElement is Cell cell)
         {
             return new CellDocxTextRendererElement(cell);
@@ -361,6 +371,16 @@ public class DocxTextRendererElementFactory : IDocxTextRendererElementFactory
         if (textElement is CodeStyle codeStyle)
         {
             return new CodeStyleDocxTextRendererElement(codeStyle);
+        }
+
+        if (textElement is CodeSmallStyle codeSmallStyle)
+        {
+            return new CodeSmallStyleDocxTextRendererElement(codeSmallStyle);
+        }
+
+        if (textElement is CodeExtraSmallStyle codeExtraSmallStyle)
+        {
+            return new CodeExtraSmallStyleDocxTextRendererElement(codeExtraSmallStyle);
         }
 
         if (textElement is WatermarkStyle watermarkStyle)

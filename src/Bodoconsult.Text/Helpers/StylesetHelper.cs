@@ -57,6 +57,14 @@ public static class StylesetHelper
         var codeStyle = new CodeStyle();
         styleSet.AddBlock(codeStyle);
 
+        // Add style CodeSmallStyle for CodeSmall instances 
+        var codeSmallStyle = new CodeSmallStyle();
+        styleSet.AddBlock(codeSmallStyle);
+
+        // Add style CodeExtraSmallStyle for CodeExtraSmall instances 
+        var codeExtraSmallStyle = new CodeExtraSmallStyle();
+        styleSet.AddBlock(codeExtraSmallStyle);
+
         // Add style ColumnStyle for Column instances 
         var columnStyle = new ColumnStyle();
         styleSet.AddBlock(columnStyle);
@@ -276,6 +284,14 @@ public static class StylesetHelper
         // Add style CodeStyle for Code instances 
         var codeStyle = new CodeStyle();
         styleSet.AddBlock(codeStyle);
+
+        // Add style CodeSmallStyle for CodeSmall instances 
+        var codeSmallStyle = new CodeSmallStyle();
+        styleSet.AddBlock(codeSmallStyle);
+
+        // Add style CodeExtraSmallStyle for CodeExtraSmall instances 
+        var codeExtraSmallStyle = new CodeExtraSmallStyle();
+        styleSet.AddBlock(codeExtraSmallStyle);
 
         // Add style ColumnStyle for Column instances 
         var columnStyle = new ColumnStyle();
@@ -531,6 +547,14 @@ public static class StylesetHelper
         // Add style CodeStyle for Code instances 
         var codeStyle = new CodeStyle();
         styleSet.AddBlock(codeStyle);
+
+        // Add style CodeSmallStyle for CodeSmall instances 
+        var codeSmallStyle = new CodeSmallStyle();
+        styleSet.AddBlock(codeSmallStyle);
+
+        // Add style CodeExtraSmallStyle for CodeExtraSmall instances 
+        var codeExtraSmallStyle = new CodeExtraSmallStyle();
+        styleSet.AddBlock(codeExtraSmallStyle);
 
         // Add style ColumnStyle for Column instances 
         var columnStyle = new ColumnStyle();

@@ -670,6 +670,9 @@
             Executer for taking a full backup of all SQL database on Ms SqlServer with exception of TempDB. Uses the following SQL statement:
             BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
             </summary>
+            <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+            </remarks>
         </member>
         <member name="M:JobExecuter.Dal.Executer.SqlBackupAllDatabasesExecuter.Run">
             <summary>
@@ -708,6 +711,9 @@
             Executer for taking a full backup of a SQL database on Ms SqlServer. Uses the following SQL statement:
             BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
             </summary>
+            <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+            </remarks>
         </member>
         <member name="M:JobExecuter.Dal.Executer.SqlBackupSingleDatabaseExecuter.Run">
             <summary>
@@ -2843,6 +2849,9 @@
 	"WriteToEventLog": true
 }</sample>
              </example>
+            <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+            </remarks>
         </member>
         <member name="P:JobExecuter.Dal.Model.BackupBatchJobTask.ShadowingSourceDrive">
             <summary>
@@ -2903,15 +2912,18 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.CmdBatchJobTask">
-            <summary>
-            Task to run a cmd.exe batch from a file or a string.  
-            </summary>
-            <remarks>Set either <see cref="P:JobExecuter.Dal.Model.CmdBatchJobTask.Filename" /> or <see cref="P:JobExecuter.Dal.Model.CmdBatchJobTask.BatchFileContent" />. In doubt <see cref="P:JobExecuter.Dal.Model.CmdBatchJobTask.BatchFileContent" /> wins!
-            The advantage of running a batch in mode <see cref="F:JobExecuter.Dal.Enums.CmdBatchRunType.LineByLine" /> that the batch runs line per line as separated processes. 
-            The lines must be independent from each other.
-            </remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to run a cmd.exe batch from a file or a string.  
+             </summary>
+             <remarks>Set either <see cref="P:JobExecuter.Dal.Model.CmdBatchJobTask.Filename" /> or <see cref="P:JobExecuter.Dal.Model.CmdBatchJobTask.BatchFileContent" />. In doubt <see cref="P:JobExecuter.Dal.Model.CmdBatchJobTask.BatchFileContent" /> wins!
+             The advantage of running a batch in mode <see cref="F:JobExecuter.Dal.Enums.CmdBatchRunType.LineByLine" /> that the batch runs line per line as separated processes. 
+             The lines must be independent from each other.
+            
+             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for CmdBatchJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.CmdBatchJobTask",
@@ -2952,7 +2964,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.CmdBatchJobTask.Filename">
             <summary>
@@ -3322,12 +3334,16 @@
             </summary>
         </member>
         <member name="T:JobExecuter.Dal.Model.FolderBackupJobTask">
-            <summary>
-            Backup of a folder based on robocopy.exe by Microsoft.
-            </summary>
-            <remarks>Robocopy.exe is installed automatically starting with Windows 7 and Windows 2008 Server.</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Backup of a folder based on robocopy.exe by Microsoft.
+             </summary>
+             <remarks>Robocopy.exe is installed automatically starting with Windows 7 and Windows 2008 Server.
+            
+             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for FolderBackupJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.FolderBackupJobTask",
@@ -3351,7 +3367,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="M:JobExecuter.Dal.Model.FolderBackupJobTask.#ctor">
             <summary>
@@ -3418,6 +3434,9 @@
 	"WriteToEventLog": true
 }</sample>
              </example>
+            <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+            </remarks>
         </member>
         <member name="P:JobExecuter.Dal.Model.FolderCleanJobTask.FolderPath">
             <summary>
@@ -3471,6 +3490,9 @@
 	"WriteToEventLog": true
 }</sample>
              </example>
+            <remarks>If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+            </remarks>
         </member>
         <member name="M:JobExecuter.Dal.Model.FolderComplianceJobTask.#ctor">
             <summary>
@@ -3746,12 +3768,16 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask">
-            <summary>
-            Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.
-            </summary>
-            <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.
+             </summary>
+             <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
+            
+             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlBackupAllDatabasesJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask",
@@ -3786,7 +3812,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlBackupAllDatabasesJobTask.LocalTarget">
             <summary>
@@ -3825,12 +3851,16 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask">
-            <summary>
-            Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.
-            </summary>
-            <remarks>Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.
+             </summary>
+             <remarks>Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
+            
+             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlBackupLogSingleDatabaseJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask",
@@ -3854,7 +3884,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlBackupLogSingleDatabaseJobTask.DatabaseName">
             <summary>
@@ -3896,12 +3926,16 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask">
-            <summary>
-            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008
-            </summary>
-            <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008
+             </summary>
+             <remarks>Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'
+            
+             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
+             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlBackupSingleDatabaseJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask",
@@ -3938,7 +3972,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlBackupSingleDatabaseJobTask.DatabaseName">
             <summary>
