@@ -728,10 +728,16 @@
             <param name="jobTask">job task to run</param>
         </member>
         <member name="T:JobExecuter.Dal.Executer.SqlBatchExecuter">
-            <inheritdoc />
-            <summary>
-            Run a SQL batch from a file or from a string
-            </summary>
+             <inheritdoc />
+             <summary>
+             Run a SQL batch from a file or from a string
+             </summary>
+             <remarks>
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
         </member>
         <member name="M:JobExecuter.Dal.Executer.SqlBatchExecuter.Run">
             <summary>
@@ -3775,6 +3781,11 @@
             
              If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.
              See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
              </remarks>
              <example>
              <sample>{
@@ -4024,13 +4035,20 @@
             </summary>
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlBatchJobTask">
-            <summary>
-            Task to run a SQL batch from a file or from a string against a Microsoft® SqlServer 
-            </summary>
-            <remarks>SQL statements must be separated by GO. The SQL statements must address database correctly, i.e EXEC testdb.dbo.TestProc.
-            All SQL statements are running on the same connection. This makes it possible to use temporary tables in SQL statements.</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to run a SQL batch from a file or from a string against a Microsoft® SqlServer 
+             </summary>
+             <remarks>SQL statements must be separated by GO. The SQL statements must address database correctly, i.e EXEC testdb.dbo.TestProc.
+             All SQL statements are running on the same connection. This makes it possible to use temporary tables in SQL statements.
+            
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlBatchJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlBatchJobTask",
@@ -4063,7 +4081,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlBatchJobTask.DatabaseName">
             <summary>
@@ -4081,15 +4099,25 @@
             </summary>
         </member>
         <member name="M:JobExecuter.Dal.Model.SqlBatchJobTask.GetFactory">
-            <inheritdoc />
+            <summary>
+            Get the factory for the task's executer class
+            </summary>
+            <returns>Task executer factory</returns>
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask">
-            <summary>
-            Task to collect compliance relevante information for all SQL databases on a Microsoft® SqlServer 
-            </summary>
-            <remarks>Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the job running user to be member of the sysadmin or securityadmin server roles.</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to collect compliance relevante information for all SQL databases on a Microsoft® SqlServer 
+             </summary>
+             <remarks>Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the job running user to be member of the sysadmin or securityadmin server roles.
+            
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlComplianceAllDatabasesJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask",
@@ -4113,7 +4141,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlComplianceAllDatabasesJobTask.Server">
             <summary>
@@ -4124,11 +4152,17 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask">
-            <summary>
-            Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer 
-            </summary>
-            <example>
-            <sample>{
+             <summary>
+             Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer 
+             </summary>
+             <remarks>
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlComplianceSingleDatabaseJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask",
@@ -4153,7 +4187,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlComplianceSingleDatabaseJobTask.Server">
             <summary>
@@ -4169,12 +4203,19 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask">
-            <summary>
-            Task to take a full script of the requested databases on a Microsoft® SqlServer
-            </summary>
-            <remarks>Uses SMO to script the requested databases</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Task to take a full script of the requested databases on a Microsoft® SqlServer
+             </summary>
+             <remarks>Uses SMO to script the requested databases.
+            
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlDatabaseScriptingJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask",
@@ -4204,7 +4245,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="P:JobExecuter.Dal.Model.SqlDatabaseScriptingJobTask.Databases">
             <summary>
@@ -4228,6 +4269,12 @@
              </summary>
             <remarks><para>A database may contain stored procs under the schema dbo and names beginning with spDbDocu_ for adding database specific content to the docmentation.</para>
              <para>For parts of the documentation the user running the job needs certain permissions. To give least possible permissions, this user should  be part of a user defined server role on the SqlServer with the permissions VIEW ANY DEFINITION and GRANT VIEW SERVER STATE. You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!</para>
+            
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
              </remarks>
              <code>
              CREATE SERVER ROLE NameOfNewServerRole
@@ -4287,7 +4334,14 @@
              <remarks><para>A database may contain stored procs under the schema dbo and names beginning with spDbDocu_ foradding database specific content to the docmentation.</para>
              <para>For parts of the documentation the user running the job needs certain permissions.
              To give least possible permissions, this user should be part of a user defined server role on the SqlServer with the permissions VIEW ANY DEFINITION and GRANT VIEW SERVER STATE.
-             You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!</para></remarks>
+             You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!</para>
+            
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
              <code>
              CREATE SERVER ROLE NameOfNewServerRole
             
@@ -4346,12 +4400,18 @@
             <inheritdoc />
         </member>
         <member name="T:JobExecuter.Dal.Model.SqlMaintenanceJobTask">
-            <summary>
-            Job to perfrom maintenance on a Microsoft® SqlServer instance
-            </summary>
-            <remarks>Needs sysadmin permissions to run successfully on the instance of SqlServer</remarks>
-            <example>
-            <sample>{
+             <summary>
+             Job to perfrom maintenance on a Microsoft® SqlServer instance
+             </summary>
+             <remarks>Needs sysadmin permissions to run successfully on the instance of SqlServer.
+            
+             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. 
+             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.
+            
+             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
+             </remarks>
+             <example>
+             <sample>{
 	"$type": "JobExecuter.Dal.Model.Job, JobExecuter.Dal",
 	"Name": "Sample job for SqlMaintenanceJobTask",
 	"Description": "This job contains one or more sample JobTasks for class JobExecuter.Dal.Model.SqlMaintenanceJobTask",
@@ -4377,7 +4437,7 @@
 	"Timeout": 500,
 	"WriteToEventLog": true
 }</sample>
-             </example>
+              </example>
         </member>
         <member name="M:JobExecuter.Dal.Model.SqlMaintenanceJobTask.#ctor">
             <summary>

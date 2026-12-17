@@ -631,7 +631,7 @@
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "CmdBatchJobTask",
-			"Content2": "            Task to run a cmd.exe batch from a file or a string.  \r\n            ",
+			"Content2": "             Task to run a cmd.exe batch from a file or a string.  \r\n             ",
 			"ClassName": null
 		},
 		{
@@ -666,7 +666,7 @@
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "FolderBackupJobTask",
-			"Content2": "            Backup of a folder based on robocopy.exe by Microsoft.\r\n            ",
+			"Content2": "             Backup of a folder based on robocopy.exe by Microsoft.\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -715,49 +715,49 @@
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlBackupAllDatabasesJobTask",
-			"Content2": "            Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.\r\n            ",
+			"Content2": "             Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlBackupLogSingleDatabaseJobTask",
-			"Content2": "            Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.\r\n            ",
+			"Content2": "             Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlBackupSingleDatabaseJobTask",
-			"Content2": "            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008\r\n            ",
+			"Content2": "             Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlBatchJobTask",
-			"Content2": "            Task to run a SQL batch from a file or from a string against a Microsoft® SqlServer \r\n            ",
+			"Content2": "             Task to run a SQL batch from a file or from a string against a Microsoft® SqlServer \r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlComplianceAllDatabasesJobTask",
-			"Content2": "            Task to collect compliance relevante information for all SQL databases on a Microsoft® SqlServer \r\n            ",
+			"Content2": "             Task to collect compliance relevante information for all SQL databases on a Microsoft® SqlServer \r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlComplianceSingleDatabaseJobTask",
-			"Content2": "            Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer \r\n            ",
+			"Content2": "             Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer \r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlDatabaseScriptingJobTask",
-			"Content2": "            Task to take a full script of the requested databases on a Microsoft® SqlServer\r\n            ",
+			"Content2": "             Task to take a full script of the requested databases on a Microsoft® SqlServer\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -778,7 +778,7 @@
 			"$type": "Bodoconsult.Text.Model.DefinitionListTextItem, Bodoconsult.Text",
 			"LogicalType": "DefinitionListLine",
 			"Content": "SqlMaintenanceJobTask",
-			"Content2": "            Job to perfrom maintenance on a Microsoft® SqlServer instance\r\n            ",
+			"Content2": "             Job to perfrom maintenance on a Microsoft® SqlServer instance\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -897,6 +897,12 @@
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
 			"Content": "\r\n            Task to run a backup of the file system.  \r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "P",
+			"Content": "If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n            ",
 			"ClassName": null
 		},
 		{
@@ -1025,13 +1031,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to run a cmd.exe batch from a file or a string.  \r\n            ",
+			"Content": "\r\n             Task to run a cmd.exe batch from a file or a string.  \r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Set either CmdBatchJobTask.Filename or CmdBatchJobTask.BatchFileContent. In doubt CmdBatchJobTask.BatchFileContent wins!\r\n            The advantage of running a batch in mode CmdBatchRunType.LineByLine that the batch runs line per line as separated processes. \r\n            The lines must be independent from each other.\r\n            ",
+			"Content": "Set either CmdBatchJobTask.Filename or CmdBatchJobTask.BatchFileContent. In doubt CmdBatchJobTask.BatchFileContent wins!\r\n             The advantage of running a batch in mode CmdBatchRunType.LineByLine that the batch runs line per line as separated processes. \r\n             The lines must be independent from each other.\r\n            \r\n             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -1436,13 +1442,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Backup of a folder based on robocopy.exe by Microsoft.\r\n            ",
+			"Content": "\r\n             Backup of a folder based on robocopy.exe by Microsoft.\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Robocopy.exe is installed automatically starting with Windows 7 and Windows 2008 Server.",
+			"Content": "Robocopy.exe is installed automatically starting with Windows 7 and Windows 2008 Server.\r\n            \r\n             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -1537,6 +1543,12 @@
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
 			"Content": "\r\n            Task to clean a folder from old files\r\n            ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "P",
+			"Content": "If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n            See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n            ",
 			"ClassName": null
 		},
 		{
@@ -2008,13 +2020,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.\r\n            ",
+			"Content": "\r\n             Task to take a full backup for all SQL databases (with exception of TempDb) on a Microsoft® SqlServer starting with version 2008.\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'",
+			"Content": "Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'\r\n            \r\n             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2101,13 +2113,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.\r\n            ",
+			"Content": "\r\n             Task to take a log file backup for a single SQL database on Microsoft® SqlServer starting with version 2008.\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'",
+			"Content": "Uses the following SQl statement: BACKUP LOG [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'\r\n            \r\n             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2201,13 +2213,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008\r\n            ",
+			"Content": "\r\n             Task to take a full backup for a single SQL database on Microsoft® SqlServer starting with version 2008\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'",
+			"Content": "Uses the following SQl statement: BACKUP DATABASE [{0}] TO DISK = N'{1}' WITH  INIT, SKIP, FORMAT,  NOUNLOAD,  NAME = N'{0} full backup'\r\n            \r\n             If you can't access an SMB drive with an IP address in the UNC path, try to use NetBIOS or FQDN instead.\r\n             See https://learn.microsoft.com/en-us/answers/questions/5830388/how-to-get-a-task-scheduler-task-to-access-an-smb\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2301,13 +2313,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to run a SQL batch from a file or from a string against a Microsoft® SqlServer \r\n            ",
+			"Content": "\r\n             Task to run a SQL batch from a file or from a string against a Microsoft® SqlServer \r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "SQL statements must be separated by GO. The SQL statements must address database correctly, i.e EXEC testdb.dbo.TestProc.\r\n            All SQL statements are running on the same connection. This makes it possible to use temporary tables in SQL statements.",
+			"Content": "SQL statements must be separated by GO. The SQL statements must address database correctly, i.e EXEC testdb.dbo.TestProc.\r\n             All SQL statements are running on the same connection. This makes it possible to use temporary tables in SQL statements.\r\n            \r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2387,13 +2399,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to collect compliance relevante information for all SQL databases on a Microsoft® SqlServer \r\n            ",
+			"Content": "\r\n             Task to collect compliance relevante information for all SQL databases on a Microsoft® SqlServer \r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the job running user to be member of the sysadmin or securityadmin server roles.",
+			"Content": "Databases Master, Msdb, Model and TempDb are excluded by this task. Requires the job running user to be member of the sysadmin or securityadmin server roles.\r\n            \r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2487,7 +2499,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer \r\n            ",
+			"Content": "\r\n             Task to collect compliance relevante information for a single SQL database on a Microsoft® SqlServer \r\n             ",
+			"ClassName": null
+		},
+		{
+			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
+			"LogicalType": "P",
+			"Content": "\r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2588,13 +2606,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Task to take a full script of the requested databases on a Microsoft® SqlServer\r\n            ",
+			"Content": "\r\n             Task to take a full script of the requested databases on a Microsoft® SqlServer\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Uses SMO to script the requested databases",
+			"Content": "Uses SMO to script the requested databases.\r\n            \r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2673,7 +2691,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "??pa??A database may contain stored procs under the schema dbo and names beginning with spDbDocu_ for adding database specific content to the docmentation.??pe????pa??For parts of the documentation the user running the job needs certain permissions. To give least possible permissions, this user should  be part of a user defined server role on the SqlServer with the permissions VIEW ANY DEFINITION and GRANT VIEW SERVER STATE. You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!??pe??",
+			"Content": "??pa??A database may contain stored procs under the schema dbo and names beginning with spDbDocu_ for adding database specific content to the docmentation.??pe????pa??For parts of the documentation the user running the job needs certain permissions. To give least possible permissions, this user should  be part of a user defined server role on the SqlServer with the permissions VIEW ANY DEFINITION and GRANT VIEW SERVER STATE. You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!??pe??\r\n            \r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2779,7 +2797,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "??pa??A database may contain stored procs under the schema dbo and names beginning with spDbDocu_ foradding database specific content to the docmentation.??pe????pa??For parts of the documentation the user running the job needs certain permissions.\r\n             To give least possible permissions, this user should be part of a user defined server role on the SqlServer with the permissions VIEW ANY DEFINITION and GRANT VIEW SERVER STATE.\r\n             You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!??pe??",
+			"Content": "??pa??A database may contain stored procs under the schema dbo and names beginning with spDbDocu_ foradding database specific content to the docmentation.??pe????pa??For parts of the documentation the user running the job needs certain permissions.\r\n             To give least possible permissions, this user should be part of a user defined server role on the SqlServer with the permissions VIEW ANY DEFINITION and GRANT VIEW SERVER STATE.\r\n             You should avoid making the user a sysadmin for security reasons. User must have access to each database with least possible permissions!??pe??\r\n            \r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -2886,13 +2904,13 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "\r\n            Job to perfrom maintenance on a Microsoft® SqlServer instance\r\n            ",
+			"Content": "\r\n             Job to perfrom maintenance on a Microsoft® SqlServer instance\r\n             ",
 			"ClassName": null
 		},
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Needs sysadmin permissions to run successfully on the instance of SqlServer",
+			"Content": "Needs sysadmin permissions to run successfully on the instance of SqlServer.\r\n            \r\n             Starting with Windows Server 2019 certain remote services are closed by default. This may lead to authentification issues with remote SqLServers from a JobExecuter instances started by Windows TaskScheduler. \r\n             To resolve it, run Enable-WSManCredSSP Client –DelegateComputer ??schedTaskHost?? on the task server and Enable-WSManCredSSP Server on the SQL servers.\r\n            \r\n             If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message \"Login Failed for user: 'NT AUTHORITY\\ANONYMOUS LOGON'\". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).\r\n             ",
 			"ClassName": null
 		},
 		{
@@ -3203,7 +3221,7 @@
 		{
 			"$type": "Bodoconsult.Text.Model.TextItem, Bodoconsult.Text",
 			"LogicalType": "P",
-			"Content": "Date this documentation was created: 09.12.2026 08:09",
+			"Content": "Date this documentation was created: 17.12.2026 14:07",
 			"ClassName": null
 		},
 		{
