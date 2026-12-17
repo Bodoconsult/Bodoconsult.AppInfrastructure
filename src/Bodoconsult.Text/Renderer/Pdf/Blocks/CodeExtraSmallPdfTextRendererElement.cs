@@ -26,7 +26,6 @@ public class CodeExtraSmallPdfTextRendererElement : ParagraphPdfTextRendererElem
     /// <param name="renderer">Current renderer</param>
     public override void RenderIt(PdfTextDocumentRenderer renderer)
     {
-        // ToDo: extra small
         base.RenderIt(renderer);
         Paragraph = renderer.PdfDocument.AddCodeExtraSmall(Content.ToString());
     }
