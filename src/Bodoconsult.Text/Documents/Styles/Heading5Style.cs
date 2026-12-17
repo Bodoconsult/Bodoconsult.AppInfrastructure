@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Heading5"/> instances
 /// </summary>
-public class Heading5Style : ParagraphStyleBase
+public sealed class Heading5Style : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

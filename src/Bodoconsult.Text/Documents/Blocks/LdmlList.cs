@@ -10,7 +10,7 @@ namespace Bodoconsult.Text.Documents;
 /// List for LDML text elements
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class LdmlList<T> : List<T> where T : DocumentElement
+public sealed class LdmlList<T> : List<T> where T : DocumentElement
 {
     private readonly object _parent;
 

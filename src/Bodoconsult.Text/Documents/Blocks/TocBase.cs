@@ -20,5 +20,4 @@ public abstract class TocBase: ParagraphBase
         typeof(Italic),
         typeof(LineBreak)
     ];
-
 }

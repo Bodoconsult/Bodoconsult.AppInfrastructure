@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// A brush using a solid color
 /// </summary>
-public class SolidColorBrush : Brush
+public sealed class SolidColorBrush : Brush
 {
     /// <summary>
     /// Default ctor

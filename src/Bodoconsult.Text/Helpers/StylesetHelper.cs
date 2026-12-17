@@ -249,6 +249,10 @@ public static class StylesetHelper
         var watermarkStyle = new WatermarkStyle();
         styleSet.AddBlock(watermarkStyle);
 
+        // Add style SubHeaderStyle for SubHeader instances 
+        var subHeaderStyle = new SubHeaderStyle();
+        styleSet.AddBlock(subHeaderStyle);
+
         return styleSet;
     }
 
@@ -494,6 +498,10 @@ public static class StylesetHelper
         // Add style WatermarkStyle for Watermark instances 
         var watermarkStyle = new WatermarkStyle();
         styleSet.AddBlock(watermarkStyle);
+
+        // Add style SubHeaderStyle for SubHeader instances 
+        var subHeaderStyle = new SubHeaderStyle();
+        styleSet.AddBlock(subHeaderStyle);
 
         return styleSet;
     }
@@ -754,6 +762,10 @@ public static class StylesetHelper
         // Add style WatermarkStyle for Watermark instances 
         var watermarkStyle = new WatermarkStyle();
         styleSet.AddBlock(watermarkStyle);
+
+        // Add style SubHeaderStyle for SubHeader instances 
+        var subHeaderStyle = new SubHeaderStyle();
+        styleSet.AddBlock(subHeaderStyle);
 
         return styleSet;
     }

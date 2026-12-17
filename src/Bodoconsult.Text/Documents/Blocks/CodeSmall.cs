@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Code in smaller fontsize
 /// </summary>
-public class CodeSmall : ParagraphBase
+public sealed class CodeSmall : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

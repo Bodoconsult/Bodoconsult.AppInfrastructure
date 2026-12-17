@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for document element
 /// </summary>
-public class DocumentStyle: PageStyleBase
+public sealed class DocumentStyle : PageStyleBase
 {
     /// <summary>
     /// Default ctor

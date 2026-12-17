@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="CellCenterStyle"/> instances
 /// </summary>
-public class CellCenterStyle : ParagraphStyleBase
+public sealed class CellCenterStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

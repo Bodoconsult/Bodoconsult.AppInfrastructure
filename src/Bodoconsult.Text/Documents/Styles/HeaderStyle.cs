@@ -3,7 +3,7 @@
 /// <summary>
 /// Style for header instances
 /// </summary>
-public class HeaderStyle : ParagraphStyleBase
+public sealed class HeaderStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

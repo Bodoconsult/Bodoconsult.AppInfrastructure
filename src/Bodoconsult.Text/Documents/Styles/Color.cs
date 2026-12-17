@@ -11,7 +11,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Color defined in ARGB mode
 /// </summary>
-public class Color: TypoColor, IPropertyAsAttributeElement
+public sealed class Color : TypoColor, IPropertyAsAttributeElement
 {
     /// <summary>
     /// Default ctor

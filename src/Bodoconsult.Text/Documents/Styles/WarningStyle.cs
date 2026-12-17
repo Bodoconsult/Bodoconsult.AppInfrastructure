@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Warning"/> instances
 /// </summary>
-public class WarningStyle : ParagraphStyleBase
+public sealed class WarningStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

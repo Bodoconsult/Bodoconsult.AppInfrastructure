@@ -17,6 +17,6 @@ public class CodeStyleWpfTextRendererElement : WpfParagraphStyleTextRendererElem
     public CodeStyleWpfTextRendererElement(CodeStyle style) : base(style)
     {
         _style = style;
-        ClassName = "CodeStyle";
+        ClassName = style.Name;
     }
 }

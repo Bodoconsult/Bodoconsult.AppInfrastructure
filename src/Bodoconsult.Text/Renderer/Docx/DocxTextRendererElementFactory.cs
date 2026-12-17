@@ -273,6 +273,11 @@ public class DocxTextRendererElementFactory : IDocxTextRendererElementFactory
             return new WarningDocxTextRendererElement(warning);
         }
 
+        if (textElement is SubHeader subHeader)
+        {
+            return new SubHeaderDocxTextRendererElement(subHeader);
+        }
+
         // ToDo: add all others
 
         // Inline based elements
@@ -607,6 +612,11 @@ public class DocxTextRendererElementFactory : IDocxTextRendererElementFactory
         if (textElement is WarningStyle warningStyle)
         {
             return new WarningStyleDocxTextRendererElement(warningStyle);
+        }
+
+        if (textElement is SubHeaderStyle subHeaderStyle)
+        {
+            return new SubHeaderStyleDocxTextRendererElement(subHeaderStyle);
         }
 
         return null;

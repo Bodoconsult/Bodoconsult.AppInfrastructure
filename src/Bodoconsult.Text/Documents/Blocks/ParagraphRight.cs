@@ -9,9 +9,8 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Paragraph right 
 /// </summary>
-public class ParagraphRight: ParagraphBase
+public sealed class ParagraphRight : ParagraphBase
 {
-
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
     /// </summary>

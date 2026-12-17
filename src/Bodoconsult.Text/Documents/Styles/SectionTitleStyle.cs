@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="SectionTitle"/> instances
 /// </summary>
-public class SectionTitleStyle : ParagraphStyleBase
+public sealed class SectionTitleStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

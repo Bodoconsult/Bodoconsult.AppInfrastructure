@@ -53,7 +53,6 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// </summary>
     public Section CurrentSection { get; protected set; }
 
-
     /// <summary>
     /// Load existing document metadata and replace the existing one
     /// </summary>
@@ -85,7 +84,6 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         var section = CreateNewSection("Body");
         section.IsRestartPageNumberingRequired = true;
     }
-
 
     /// <summary>
     /// Create a new section in the document
@@ -189,6 +187,9 @@ public abstract class BaseDocumentFactory : IDocumentFactory
                 break;
             case ParagraphType.SectionSubtitle:
                 CurrentSection.AddBlock(new SectionSubtitle(content));
+                break;
+            case ParagraphType.SubHeader:
+                CurrentSection.AddBlock(new SubHeader(content));
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(paragraphType), paragraphType, null);

@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Table"/> instances
 /// </summary>
-public class TableStyle : StyleBase, ITypoTableStyle
+public sealed class TableStyle : StyleBase, ITypoTableStyle
 {
     /// <summary>
     /// Default ctor

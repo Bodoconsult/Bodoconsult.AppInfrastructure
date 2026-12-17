@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Table"/> instances
 /// </summary>
-public class TableHeaderCenterStyle : ParagraphStyleBase
+public sealed class TableHeaderCenterStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

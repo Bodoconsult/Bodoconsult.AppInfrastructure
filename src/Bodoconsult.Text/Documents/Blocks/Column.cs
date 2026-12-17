@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// A table column
 /// </summary>
-public class Column : Block
+public sealed class Column : Block
 {
     /// <summary>
     /// Default ctor

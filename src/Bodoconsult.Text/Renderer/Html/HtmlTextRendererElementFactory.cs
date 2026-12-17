@@ -260,6 +260,11 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
             return new WarningHtmlTextRendererElement(warning);
         }
 
+        if (textElement is SubHeader subHeader)
+        {
+            return new SubHeaderHtmlTextRendererElement(subHeader);
+        }
+
         // ToDo: add all others
 
         // Inline based elements
@@ -594,6 +599,11 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is WatermarkStyle watermarkStyle)
         {
             return new WatermarkStyleHtmlTextRendererElement(watermarkStyle);
+        }
+
+        if (textElement is SubHeaderStyle subHeaderStyle)
+        {
+            return new SubHeaderStyleHtmlTextRendererElement(subHeaderStyle);
         }
 
         return null;

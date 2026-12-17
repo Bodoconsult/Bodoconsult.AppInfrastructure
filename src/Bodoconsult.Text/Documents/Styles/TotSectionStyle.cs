@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for a TOT section element
 /// </summary>
-public class TotSectionStyle : PageStyleBase
+public sealed class TotSectionStyle : PageStyleBase
 {
     /// <summary>
     /// Default ctor

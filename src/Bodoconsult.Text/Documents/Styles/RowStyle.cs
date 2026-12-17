@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Row"/> instances
 /// </summary>
-public class RowStyle : StyleBase
+public sealed class RowStyle : StyleBase
 {
     /// <summary>
     /// Default ctor

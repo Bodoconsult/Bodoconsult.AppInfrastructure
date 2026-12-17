@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// SectionSubtitle
 /// </summary>
-public class SectionSubtitle : ParagraphBase
+public sealed class SectionSubtitle : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

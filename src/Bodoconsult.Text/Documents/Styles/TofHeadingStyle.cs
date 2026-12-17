@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for TOF heading instances
 /// </summary>
-public class TofHeadingStyle : ParagraphStyleBase
+public sealed class TofHeadingStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

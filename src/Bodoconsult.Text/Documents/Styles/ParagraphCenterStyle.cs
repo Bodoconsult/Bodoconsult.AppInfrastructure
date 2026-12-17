@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="ParagraphCenter"/> instances
 /// </summary>
-public class ParagraphCenterStyle : ParagraphStyleBase
+public sealed class ParagraphCenterStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

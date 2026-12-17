@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Tot element for TOT content
 /// </summary>
-public class Tot : ParagraphBase
+public sealed class Tot : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

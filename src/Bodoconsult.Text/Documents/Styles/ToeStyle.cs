@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Toe"/> instances
 /// </summary>
-public class ToeStyle : ParagraphStyleBase
+public sealed class ToeStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

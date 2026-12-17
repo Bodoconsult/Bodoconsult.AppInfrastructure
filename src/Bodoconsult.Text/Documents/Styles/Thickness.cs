@@ -12,7 +12,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Thickness definition for margins and 
 /// </summary>
-public class Thickness : TypoThickness, IPropertyAsAttributeElement
+public sealed class Thickness : TypoThickness, IPropertyAsAttributeElement
 {
     /// <summary>
     /// Default ctor

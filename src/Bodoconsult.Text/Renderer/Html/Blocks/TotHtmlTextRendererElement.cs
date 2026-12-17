@@ -9,14 +9,14 @@ namespace Bodoconsult.Text.Renderer.Html;
 /// </summary>
 public class TotHtmlTextRendererElement : HtmlLinkTextRendererElementBase
 {
-    private readonly Tot _tot;
+    private readonly Tot _style;
 
     /// <summary>
     /// Default ctor
     /// </summary>
-    public TotHtmlTextRendererElement(Tot tot) : base(tot)
+    public TotHtmlTextRendererElement(Tot style) : base(style)
     {
-        _tot = tot;
-        ClassName = tot.StyleName;
+        _style = style;
+        ClassName = style.StyleName;
     }
 }

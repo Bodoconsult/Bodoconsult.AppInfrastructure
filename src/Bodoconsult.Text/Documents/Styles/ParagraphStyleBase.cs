@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// A style for a normal left aligned paragraph
 /// </summary>
-public class ParagraphStyleBase : StyleBase, ITypoParagraphStyle
+public abstract class ParagraphStyleBase : StyleBase, ITypoParagraphStyle
 {
     /// <summary>
     /// Font name

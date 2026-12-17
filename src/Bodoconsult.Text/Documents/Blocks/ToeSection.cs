@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Section containing an automatically caclulated table-of-equiation (TOE) section. All blocks and inlines are cleared before calculation of TOE during rendering process
 /// </summary>
-public class ToeSection : SectionBase
+public sealed class ToeSection : SectionBase
 {
     /// <summary>
     /// Default ctor

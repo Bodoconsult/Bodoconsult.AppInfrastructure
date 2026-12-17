@@ -11,7 +11,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Paper format
 /// </summary>
-public class PaperFormat : TypoPaperFormat, IPropertyAsAttributeElement
+public sealed class PaperFormat : TypoPaperFormat, IPropertyAsAttributeElement
 {
     /// <summary>
     /// Default ctor

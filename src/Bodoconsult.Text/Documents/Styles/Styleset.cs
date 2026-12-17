@@ -14,7 +14,6 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public class Styleset : Block
 {
-
     #region Default values
 
     /// <summary>

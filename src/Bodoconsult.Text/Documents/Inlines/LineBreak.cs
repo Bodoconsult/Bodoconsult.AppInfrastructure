@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Add a line break span
 /// </summary>
-public class LineBreak : SpanBase
+public sealed class LineBreak : SpanBase
 {
     /// <summary>
     /// Add the current element to a document defined in LDML (Logical document markup language)

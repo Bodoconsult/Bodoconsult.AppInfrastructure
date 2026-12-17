@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Table"/> instances
 /// </summary>
-public class TableHeaderLeftStyle : ParagraphStyleBase
+public sealed class TableHeaderLeftStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

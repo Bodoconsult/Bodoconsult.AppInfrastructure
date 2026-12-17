@@ -12,7 +12,6 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public abstract class SectionBase : Block
 {
-
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
     /// </summary>

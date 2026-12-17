@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// A table
 /// </summary>
-public class Table : Block
+public sealed class Table : Block
 {
 
     /// <summary>

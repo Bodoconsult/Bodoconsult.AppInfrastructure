@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Bold text span
 /// </summary>
-public class Bold : SpanBase
+public sealed class Bold : SpanBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

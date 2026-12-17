@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Warning
 /// </summary>
-public class Warning : ParagraphBase
+public sealed class Warning : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
@@ -21,7 +21,6 @@ public class Warning : ParagraphBase
         typeof(Italic),
         typeof(LineBreak)
     ];
-
 
     /// <summary>
     /// Default ctor

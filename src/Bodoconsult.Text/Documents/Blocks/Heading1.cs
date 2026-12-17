@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Heading level 1
 /// </summary>
-public class Heading1 : HeadingBase
+public sealed class Heading1 : HeadingBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

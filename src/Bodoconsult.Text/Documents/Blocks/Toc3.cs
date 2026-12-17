@@ -7,9 +7,8 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Toc3
 /// </summary>
-public class Toc3 : TocBase
+public sealed class Toc3 : TocBase
 {
-
     /// <summary>
     /// Default ctor
     /// </summary>

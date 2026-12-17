@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Toe element for TOE content
 /// </summary>
-public class Toe : ParagraphBase
+public sealed class Toe : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

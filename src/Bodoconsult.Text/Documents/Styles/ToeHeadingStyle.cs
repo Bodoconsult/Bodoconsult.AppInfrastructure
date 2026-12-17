@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for TOE heading instances
 /// </summary>
-public class ToeHeadingStyle : ParagraphStyleBase
+public sealed class ToeHeadingStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

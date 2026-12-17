@@ -1,9 +1,11 @@
-﻿namespace Bodoconsult.Text.Documents;
+﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
+
+namespace Bodoconsult.Text.Documents;
 
 /// <summary>
 /// Style for <see cref="DefinitionList"/> instances
 /// </summary>
-public class DefinitionListStyle : StyleBase
+public sealed class DefinitionListStyle : StyleBase
 {
     /// <summary>
     /// Default ctor

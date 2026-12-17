@@ -66,6 +66,9 @@ public enum ParagraphType
     /// <summary>
     /// Section subtitle
     /// </summary>
-    SectionSubtitle
-
+    SectionSubtitle,
+    /// <summary>
+    /// Subheader
+    /// </summary>
+    SubHeader
 }

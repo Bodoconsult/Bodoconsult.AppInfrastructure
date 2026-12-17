@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Toc3"/> instances
 /// </summary>
-public class Toc3Style : ParagraphStyleBase
+public sealed class Toc3Style : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

@@ -13,7 +13,6 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public abstract class StyleBase : Block
 {
-
     /// <summary>
     /// Default ctor
     /// </summary>

@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="ListItem"/> instances
 /// </summary>
-public class ListItemStyle : ParagraphStyleBase
+public sealed class ListItemStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

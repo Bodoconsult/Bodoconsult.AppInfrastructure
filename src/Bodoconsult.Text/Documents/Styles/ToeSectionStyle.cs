@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for a TOE section element
 /// </summary>
-public class ToeSectionStyle : PageStyleBase
+public sealed class ToeSectionStyle : PageStyleBase
 {
     /// <summary>
     /// Default ctor

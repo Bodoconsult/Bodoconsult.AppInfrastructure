@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Definition list
 /// </summary>
-public class DefinitionList : Block
+public sealed class DefinitionList : Block
 {
     /// <summary>
     /// Default ctor

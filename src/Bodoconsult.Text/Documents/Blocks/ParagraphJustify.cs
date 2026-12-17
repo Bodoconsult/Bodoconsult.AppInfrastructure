@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Paragraph Justify
 /// </summary>
-public class ParagraphJustify: ParagraphBase
+public sealed class ParagraphJustify : ParagraphBase
 {
 
     /// <summary>

@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Info"/> instances
 /// </summary>
-public class InfoStyle : ParagraphStyleBase
+public sealed class InfoStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

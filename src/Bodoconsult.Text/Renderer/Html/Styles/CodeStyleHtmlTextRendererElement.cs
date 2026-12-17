@@ -17,6 +17,6 @@ public class CodeStyleHtmlTextRendererElement : HtmlParagraphStyleTextRendererEl
     public CodeStyleHtmlTextRendererElement(CodeStyle style) : base(style)
     {
         _style = style;
-        ClassName = "CodeStyle";
+        ClassName = style.StyleName;
     }
 }

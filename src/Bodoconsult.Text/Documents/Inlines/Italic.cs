@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Italic text span
 /// </summary>
-public class Italic : SpanBase
+public sealed class Italic : SpanBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

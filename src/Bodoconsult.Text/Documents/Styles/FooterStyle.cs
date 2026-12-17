@@ -3,7 +3,7 @@
 /// <summary>
 /// Style for footer instances
 /// </summary>
-public class FooterStyle : ParagraphStyleBase
+public sealed class FooterStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

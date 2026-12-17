@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Definition list term
 /// </summary>
-public class DefinitionListTerm : ParagraphBase
+public sealed class DefinitionListTerm : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

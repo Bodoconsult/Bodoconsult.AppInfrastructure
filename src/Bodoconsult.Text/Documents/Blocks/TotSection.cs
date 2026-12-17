@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Section containing an automatically caclulated table-of-tables (TOF) section. All blocks and inlines are cleared before calculation of TOT during rendering process
 /// </summary>
-public class TotSection : SectionBase
+public sealed class TotSection : SectionBase
 {
     /// <summary>
     /// Default ctor

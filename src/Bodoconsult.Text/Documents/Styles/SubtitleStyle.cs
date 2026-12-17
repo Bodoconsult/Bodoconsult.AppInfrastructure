@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Subtitle"/> instances
 /// </summary>
-public class SubtitleStyle : ParagraphStyleBase
+public sealed class SubtitleStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

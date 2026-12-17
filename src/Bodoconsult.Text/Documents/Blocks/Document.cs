@@ -7,11 +7,9 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Document block element. Root element
 /// </summary>
-public class Document : Block
+public sealed class Document : Block
 {
     private bool _isFirstSection;
-
-
 
     /// <summary>
     /// Default ctor

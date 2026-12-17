@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Equation"/> instances
 /// </summary>
-public class EquationStyle : ImageStyleBase
+public sealed class EquationStyle : ImageStyleBase
 {
     /// <summary>
     /// Default ctor

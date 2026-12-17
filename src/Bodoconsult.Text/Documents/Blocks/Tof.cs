@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Tof element for TOF content
 /// </summary>
-public class Tof : ParagraphBase
+public sealed class Tof : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

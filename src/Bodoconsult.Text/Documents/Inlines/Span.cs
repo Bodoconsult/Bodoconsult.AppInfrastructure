@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// A span element contains plain text
 /// </summary>
-public class Span: SpanBase
+public sealed class Span : SpanBase
 {
     /// <summary>
     /// Default ctor

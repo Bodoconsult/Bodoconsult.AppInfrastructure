@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Table"/> legend instances
 /// </summary>
-public class TableLegendStyle : ParagraphStyleBase
+public sealed class TableLegendStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

@@ -8,7 +8,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// A table row
 /// </summary>
-public class Row : Block
+public sealed class Row : Block
 {
     /// <summary>
     /// Static list with all allowed inline elements for rows

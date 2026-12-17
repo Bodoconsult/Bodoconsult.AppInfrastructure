@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Heading2"/> instances
 /// </summary>
-public class Heading2Style : ParagraphStyleBase
+public sealed class Heading2Style : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

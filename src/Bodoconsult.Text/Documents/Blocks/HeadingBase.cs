@@ -5,8 +5,5 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Heading base class
 /// </summary>
-public class HeadingBase : ParagraphBase
-{
-
-
-}
+public abstract class HeadingBase : ParagraphBase
+{ }

@@ -10,15 +10,13 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public abstract class SpanBase : Inline
 {
-    private string _content;
-
     /// <summary>
     /// The content of the span element. May only be set if there is no inline child element loaded
     /// </summary>
     [DoNotSerialize]
     public string Content
     {
-        get => _content;
+        get;
         set
         {
             if (Inlines.Count > 0)
@@ -26,7 +24,7 @@ public abstract class SpanBase : Inline
                 return;
             }
 
-            _content = value;
+            field = value;
         }
     }
 

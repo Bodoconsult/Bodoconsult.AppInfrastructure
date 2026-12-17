@@ -13,7 +13,7 @@ namespace Bodoconsult.Text.Documents;
 /// Defines a size of an element on the paper with width and height in cm
 /// </summary>
 [DebuggerDisplay("Width = {Width} Height = {Height}")]
-public class Size : TypoSize, IPropertyAsAttributeElement
+public sealed class Size : TypoSize, IPropertyAsAttributeElement
 {
     /// <summary>
     /// Default ctor

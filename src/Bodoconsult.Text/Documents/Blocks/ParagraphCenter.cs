@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Paragraph Central 
 /// </summary>
-public class ParagraphCenter: ParagraphBase
+public sealed class ParagraphCenter : ParagraphBase
 {
 
     /// <summary>

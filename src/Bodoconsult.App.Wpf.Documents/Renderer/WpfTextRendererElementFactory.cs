@@ -273,6 +273,11 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
             return new WarningWpfTextRendererElement(warning);
         }
 
+        if (textElement is SubHeader subHeader)
+        {
+            return new SubHeaderWpfTextRendererElement(subHeader);
+        }
+
         // ToDo: add all others
 
         // Inline based elements
@@ -606,6 +611,11 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
         if (textElement is WarningStyle warningStyle)
         {
             return new WarningStyleWpfTextRendererElement(warningStyle);
+        }
+
+        if (textElement is SubHeaderStyle subHeaderStyle)
+        {
+            return new SubHeaderStyleWpfTextRendererElement(subHeaderStyle);
         }
 
         return null;

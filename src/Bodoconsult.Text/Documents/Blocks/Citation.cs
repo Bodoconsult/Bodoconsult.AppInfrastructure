@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Citation
 /// </summary>
-public class Citation : ParagraphBase
+public sealed class Citation : ParagraphBase
 {
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs

@@ -6,7 +6,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Represents a document section. Every document has ho have at least one section
 /// </summary>
-public class Section : SectionBase
+public sealed class Section : SectionBase
 {
     /// <summary>
     /// Default ctor

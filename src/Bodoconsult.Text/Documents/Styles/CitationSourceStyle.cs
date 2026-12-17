@@ -9,7 +9,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Citation"/> source instances
 /// </summary>
-public class CitationSourceStyle : ParagraphStyleBase
+public sealed class CitationSourceStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="CodeSmall"/> instances
 /// </summary>
-public class CodeSmallStyle : ParagraphStyleBase
+public sealed class CodeSmallStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

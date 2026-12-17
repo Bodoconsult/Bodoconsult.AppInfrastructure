@@ -7,7 +7,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="ParagraphJustify"/> instances
 /// </summary>
-public class ParagraphJustifyStyle : ParagraphStyleBase
+public sealed class ParagraphJustifyStyle : ParagraphStyleBase
 {
     /// <summary>
     /// Default ctor

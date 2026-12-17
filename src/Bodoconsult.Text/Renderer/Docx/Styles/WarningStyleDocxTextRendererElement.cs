@@ -9,15 +9,14 @@ namespace Bodoconsult.Text.Renderer.Docx.Styles;
 /// </summary>
 public class WarningStyleDocxTextRendererElement : DocxParagraphStyleTextRendererElementBase
 {
-    private readonly WarningStyle _warningStyle;
+    private readonly WarningStyle _style;
 
     /// <summary>
     /// Default ctor
     /// </summary>
-    public WarningStyleDocxTextRendererElement(WarningStyle warningStyle) : base(warningStyle)
+    public WarningStyleDocxTextRendererElement(WarningStyle style) : base(style)
     {
-        _warningStyle = warningStyle;
-        ClassName = "WarningStyle";
+        _style = style;
+        ClassName = style.StyleName;
     }
 }
-

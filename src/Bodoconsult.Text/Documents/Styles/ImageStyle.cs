@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Style for <see cref="Image"/> instances
 /// </summary>
-public class ImageStyle : ImageStyleBase
+public sealed class ImageStyle : ImageStyleBase
 {
     /// <summary>
     /// Default ctor
