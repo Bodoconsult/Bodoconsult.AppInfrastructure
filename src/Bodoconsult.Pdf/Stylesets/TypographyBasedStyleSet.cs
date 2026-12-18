@@ -311,7 +311,7 @@ public class TypographyBasedStyleSet : DefaultStyleSet
             Font =
             {
                 Name = "Arial Narrow",
-                Size = DefaultFontSize- 2,
+                Size = DefaultFontSize,
                 Color = Colors.Black
             },
             ParagraphFormat =
@@ -1124,28 +1124,28 @@ public class TypographyBasedStyleSet : DefaultStyleSet
         return style;
     }
 
-    /// <summary>
-    /// Create <see cref="DefaultStyleSet.NormalTable"/> style
-    /// </summary>
-    /// <returns>Style</returns>
-    protected override Style CreateNormalTableStyle()
-    {
-        return new Style("NormalTable", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = DefaultFontSize-2
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 3 * DefaultVerticalMargin,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                PageBreakBefore = false,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
+    ///// <summary>
+    ///// Create <see cref="DefaultStyleSet.NormalTable"/> style
+    ///// </summary>
+    ///// <returns>Style</returns>
+    //protected override Style CreateNormalTableStyle()
+    //{
+    //    return new Style("NormalTable", "Normal")
+    //    {
+    //        Font =
+    //        {
+    //            Name = "Arial Narrow",
+    //            Size = DefaultFontSize-2
+    //        },
+    //        ParagraphFormat =
+    //        {
+    //            SpaceBefore = 3 * DefaultVerticalMargin,
+    //            SpaceAfter = 3 * DefaultVerticalMargin,
+    //            PageBreakBefore = false,
+    //            Alignment = ParagraphAlignment.Center
+    //        }
+    //    };
+    //}
 
     /// <summary>
     /// Create <see cref="DefaultStyleSet.ParagraphJustify"/> style

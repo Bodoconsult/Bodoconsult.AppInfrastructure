@@ -24,14 +24,18 @@ public class TablePdfTextRendererElement : PdfTextRendererElementBase
         ClassName = "TableStyle";
     }
 
-
     /// <summary>
     /// Render the element
     /// </summary>
     /// <param name="renderer">Current renderer</param>
     public override void RenderIt(PdfTextDocumentRenderer renderer)
     {
-        var dt = new PdfTable();
+        var dt = new PdfTable
+        {
+            IsNoHeader = _table.IsNoHeader,
+            IsUnbordered = _table.IsUnbordered,
+        };
+
         var sb = new StringBuilder();
 
         var childs = new List<Inline>();
@@ -40,7 +44,6 @@ public class TablePdfTextRendererElement : PdfTextRendererElementBase
             childs.Add(new Span(_table.CurrentPrefix));
         }
         childs.AddRange(_table.ChildInlines);
-
 
         PdfDocumentRendererHelper.RenderBlockInlinesToStringForPdf(renderer, childs, sb);
         var legend = sb.ToString();
@@ -61,11 +64,9 @@ public class TablePdfTextRendererElement : PdfTextRendererElementBase
             dt.Columns.Add(col);
         }
 
-
         foreach (var dataRow in _table.Rows)
         {
             var row = new PdfRow();
-
 
             foreach (var cell in dataRow.Cells)
             {

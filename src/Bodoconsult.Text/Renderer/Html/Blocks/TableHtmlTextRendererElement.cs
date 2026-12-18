@@ -26,7 +26,6 @@ public class TableHtmlTextRendererElement : HtmlTextRendererElementBase
         TagToUse = "table";
     }
 
-
     /// <summary>
     /// Render the element
     /// </summary>
@@ -47,8 +46,7 @@ public class TableHtmlTextRendererElement : HtmlTextRendererElementBase
 
         // Header row
         AddHeaderRow(renderer, _table);
-
-
+        
         // Rows
         DocumentRendererHelper.RenderRowsToHtml(renderer, _table.Rows);
 
@@ -75,6 +73,11 @@ public class TableHtmlTextRendererElement : HtmlTextRendererElementBase
 
     private static void AddHeaderRow(ITextDocumentRenderer renderer, Table table)
     {
+        if (table.IsNoHeader)
+        {
+            return;
+        }
+
         renderer.Content.AppendLine("<tr class=\"RowStyle\">");
 
         foreach (var column in table.Columns)

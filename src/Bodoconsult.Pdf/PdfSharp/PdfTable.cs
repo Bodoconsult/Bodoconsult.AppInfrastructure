@@ -31,9 +31,9 @@ public class PdfTable
     public List<PdfRow> Rows { get;  } = [];
 
     /// <summary>
-    /// The name of the table style
+    /// The name of the table style. Defaults to table
     /// </summary>
-    public string TableStyleName { get; set; } = "NormalTable";
+    public string TableStyleName { get; set; } = "Table";
 
     /// <summary>
     /// Legend to be written below the table
@@ -74,4 +74,14 @@ public class PdfTable
     /// Width of table or 0 to fit to the full available width. Applied only, if <see cref="FitToWidth"/> is set to true
     /// </summary>
     public double Width { get; set; }
+
+    /// <summary>
+    /// Is there no header row for the table
+    /// </summary>
+    public bool IsNoHeader { get; set; }
+
+    /// <summary>
+    /// Is the table unbordered?
+    /// </summary>
+    public bool IsUnbordered { get; set; }
 }

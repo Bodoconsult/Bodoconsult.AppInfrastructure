@@ -36,7 +36,6 @@ public class DataTableParser
     /// </summary>
     public DataTable DataTable  { get;  }
 
-
     /// <summary>
     /// The <see cref="Table"/> instance as result
     /// </summary>

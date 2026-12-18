@@ -35,18 +35,21 @@ public class TablePlainTextRendererElement : ITextRendererElement
         // Get the content of all inlines as string
         var sb = new StringBuilder();
 
-        // Header row
-        renderer.Content.AppendLine("");
+        renderer.Content.AppendLine(string.Empty);
 
         var rowData = new List<List<string>>();
 
-        var row = new List<string>();
-        foreach (var column in _table.Columns)
+        // Header row
+        if (!_table.IsNoHeader)
         {
-            row.Add(column.Name);
-        }
+            var row = new List<string>();
+            foreach (var column in _table.Columns)
+            {
+                row.Add(column.Name);
+            }
 
-        rowData.Add(row);
+            rowData.Add(row);
+        }
 
         // Rows
         DocumentRendererHelper.RenderRowsToPlain(renderer, _table.Rows, rowData);
@@ -57,8 +60,12 @@ public class TablePlainTextRendererElement : ITextRendererElement
         // Print table
         PrintTable(renderer, rowData, _table);
 
-
         // Legend
+        if (_table.ChildInlines.Count==0)
+        {
+            return;
+        }
+
         var childs = new List<Inline>();
 
         if (!string.IsNullOrEmpty(_table.CurrentPrefix))
@@ -71,7 +78,7 @@ public class TablePlainTextRendererElement : ITextRendererElement
         DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, childs);
 
         renderer.Content.Append(sb);
-        renderer.Content.AppendLine("");
+        renderer.Content.AppendLine(string.Empty);
     }
 
     private void GetMaximumLengtOfContent(List<List<string>> rowData)
@@ -95,8 +102,9 @@ public class TablePlainTextRendererElement : ITextRendererElement
     {
         AddLine(renderer, table);
 
-        foreach (var tableRow in rowData)
+        for (var i = 0; i < rowData.Count; i++)
         {
+            var tableRow = rowData[i];
             renderer.Content.Append('|');
             for (var index = 0; index < tableRow.Count; index++)
             {
@@ -106,6 +114,11 @@ public class TablePlainTextRendererElement : ITextRendererElement
             }
 
             renderer.Content.Append(Environment.NewLine);
+
+            if (i == 0 && !table.IsNoHeader)
+            {
+                AddLine(renderer, table);
+            }
         }
 
         AddLine(renderer, table);
@@ -126,29 +139,29 @@ public class TablePlainTextRendererElement : ITextRendererElement
     private static string GetFormattedString(Column column, string value)
     {
         // Right aligned
-        if (column.DataType == typeof(double) || column.DataType == typeof(float) || 
-            column.DataType == typeof(short) || column.DataType == typeof(int) || 
-            column.DataType == typeof(long) || column.DataType == typeof(Int128) || 
+        if (column.DataType == typeof(double) || column.DataType == typeof(float) ||
+            column.DataType == typeof(short) || column.DataType == typeof(int) ||
+            column.DataType == typeof(long) || column.DataType == typeof(Int128) ||
             column.DataType == typeof(byte))
         {
             return value.PadLeft(column.MaxLength);
         }
 
-        // Centered aligned
-        if (column.DataType == typeof(bool) || column.DataType == typeof(DateTime))
+        // Default: left aligned
+        if (column.DataType != typeof(bool) && column.DataType != typeof(DateTime))
         {
-            if (value.Length == column.MaxLength)
-            {
-                return value;
-            }
-            
-            var length1 = (column.MaxLength -value.Length) / 2;
-            var length2 = column.MaxLength - value.Length - length1;
-
-            return length2 <= 0 ? $"{" ".Repeat(length1)}{value}" : $"{" ".Repeat(length1)}{value}{" ".Repeat(length2)}";
+            return value.PadRight(column.MaxLength);
         }
 
-        // Default: left aligned
-        return value.PadRight(column.MaxLength);
+        // Centered aligned
+        if (value.Length == column.MaxLength)
+        {
+            return value;
+        }
+
+        var length1 = (column.MaxLength - value.Length) / 2;
+        var length2 = column.MaxLength - value.Length - length1;
+
+        return length2 <= 0 ? $"{" ".Repeat(length1)}{value}" : $"{" ".Repeat(length1)}{value}{" ".Repeat(length2)}";
     }
 }

@@ -65,7 +65,7 @@ public class ListPlainTextRendererElement : ParagraphBasePlainTextRendererElemen
 
         for (var i = 0; i < lineNumber; i++)
         {
-            renderer.Content.AppendLine("");
+            renderer.Content.AppendLine(string.Empty);
         }
     }
 }

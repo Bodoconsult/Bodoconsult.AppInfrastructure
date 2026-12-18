@@ -29,4 +29,6 @@ NOT intended for public use
 
 # 1.0.12
 
--  
+-   Added DocxTableRow.IsHeaderRow property to mark first row as header row or not
+
+-   Added header row to tables if DocxTableRow.IsHeaderRow=true for first row

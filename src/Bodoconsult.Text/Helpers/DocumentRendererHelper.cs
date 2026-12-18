@@ -271,6 +271,8 @@ public static class DocumentRendererHelper
         //    rendererElement.RenderToString(renderer);
         //}
 
+        var table = (Table)cells[0].Column.Parent;
+
         var colorIndex = renderer.Styleset.GetIndexOfColor(color) + 1;
 
         var sb = new StringBuilder();
@@ -279,7 +281,15 @@ public static class DocumentRendererHelper
         {
             var cell = cells[index];
             //var twips = cell.Column.MaxLength * 200;
-            renderer.Content.Append($@"\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\clcbpat{colorIndex}\cellx{index + 1}000 ");
+
+            if (table.IsUnbordered)
+            {
+                renderer.Content.Append($@"\clcbpat{colorIndex}\cellx{index + 1}000 ");
+            }
+            else
+            {
+                renderer.Content.Append($@"\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\clcbpat{colorIndex}\cellx{index + 1}000 ");
+            }
 
             var rendererElement = (CellRtfTextRendererElement)renderer.TextRendererElementFactory.CreateInstance(cell);
             rendererElement.RenderToString(renderer, sb);

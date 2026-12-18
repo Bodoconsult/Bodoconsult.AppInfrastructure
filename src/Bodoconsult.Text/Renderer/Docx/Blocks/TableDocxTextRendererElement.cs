@@ -34,15 +34,44 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
     /// <param name="renderer">Current renderer</param>
     public override void RenderIt(DocxTextDocumentRenderer renderer)
     {
-
         var style = renderer.Styleset.FindStyle(_table.StyleName);
 
         List<OpenXmlElement> runs;
         var rows = new List<DocxTableRow>();
 
+        // Add header row if required
+        if (!_table.IsNoHeader)
+        {
+            var dataRow = new DocxTableRow
+            {
+                IsHeaderRow = true,
+                IsUnbordered = _table.IsUnbordered
+            };
+
+            foreach (var cell in _table.Columns)
+            {
+                var dataCell = new DocxTableCell();
+
+                runs = [];
+
+                DocxDocumentRendererHelper.RenderBlockInlinesToRunsForDocx(renderer, [new Span(cell.Name)], runs);
+                dataCell.Items.AddRange(runs);
+
+                dataCell.StyleId = GetStyleName(cell);
+
+                dataRow.Cells.Add(dataCell);
+            }
+
+            rows.Add(dataRow);
+        }
+
+        // Data rows
         foreach (var row in _table.Rows)
         {
-            var dataRow = new DocxTableRow();
+            var dataRow = new DocxTableRow
+            {
+                IsUnbordered = _table.IsUnbordered
+            };
 
             foreach (var cell in row.Cells)
             {
@@ -52,16 +81,20 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
                 DocxDocumentRendererHelper.RenderBlockInlinesToRunsForDocx(renderer, cell.ChildInlines, runs);
                 dataCell.Items.AddRange(runs);
 
-                dataCell.StyleId = GetStyleName(cell);
+                dataCell.StyleId = GetStyleName(cell.Column);
 
                 dataRow.Cells.Add(dataCell);
             }
 
             rows.Add(dataRow);
-
         }
 
         renderer.DocxDocument.AddTable(rows, (ITypoTableStyle)style, _table.TagName);
+
+        if (_table.ChildInlines.Count == 0)
+        {
+            return; // No legend
+        }
 
         // Legend
         var childs = new List<Inline>();
@@ -121,41 +154,41 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
         //renderer.DocxDocument.AddTable(dt, legend, _table.TagName);
     }
 
-    private static string GetStyleName(Cell cell)
+    private static string GetStyleName(Column column)
     {
-        if (cell.Column.DataType == typeof(double))
+        if (column.DataType == typeof(double))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(float))
+        if (column.DataType == typeof(float))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(short))
+        if (column.DataType == typeof(short))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(int))
+        if (column.DataType == typeof(int))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(long))
+        if (column.DataType == typeof(long))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(Int128))
+        if (column.DataType == typeof(Int128))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(byte))
+        if (column.DataType == typeof(byte))
         {
             return "CellRight";
         }
-        if (cell.Column.DataType == typeof(bool))
+        if (column.DataType == typeof(bool))
         {
             return "CellCenter";
         }
-        if (cell.Column.DataType == typeof(DateTime))
+        if (column.DataType == typeof(DateTime))
         {
             return "CellCenter";
         }

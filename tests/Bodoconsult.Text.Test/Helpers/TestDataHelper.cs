@@ -362,6 +362,21 @@ public static class TestDataHelper
 
         section.AddBlock(dtp4.Table);
 
+        // Add a table without header
+        var dtp5 = new DataTableParser(dt, "Portfolio")
+        {
+            Table =
+            {
+                TableSize = TableSizeEnum.Normal,
+                IsNoHeader = true,
+                IsUnbordered = true
+            }
+        };
+        dtp5.ParseColumns();
+        dtp5.ParseRows();
+
+        section.AddBlock(dtp5.Table);
+
         // Keep distance
         paragraph = new Paragraph(MassText);
         section.AddBlock(paragraph);

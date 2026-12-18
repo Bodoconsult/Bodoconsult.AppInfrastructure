@@ -20,7 +20,7 @@ public class TableRtfTextRendererElement : ITextRendererElement
     /// <summary>
     /// Default ctor
     /// </summary>
-    public TableRtfTextRendererElement(Table table) 
+    public TableRtfTextRendererElement(Table table)
     {
         _table = table;
     }
@@ -44,24 +44,43 @@ public class TableRtfTextRendererElement : ITextRendererElement
         ParagraphStyleBase style;
         var sb = new StringBuilder();
 
-        var colorIndex = renderer.Styleset.GetIndexOfColor(tableStyle.TableHeaderBackgroundColor) + 1;
-
-        for (var index = 0; index < _table.Columns.Count; index++)
+        // header row?
+        if (!_table.IsNoHeader)
         {
-            var column = _table.Columns[index];
-            style = (ParagraphStyleBase)renderer.Styleset.FindStyle($"TableHeader{DocumentRendererHelper.GetAlignment(column.DataType)}Style");
+            var colorIndex = renderer.Styleset.GetIndexOfColor(tableStyle.TableHeaderBackgroundColor) + 1;
 
-            renderer.Content.Append($@"\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\clcbpat{colorIndex}\cellx{index + 1}000");
+            for (var index = 0; index < _table.Columns.Count; index++)
+            {
+                var column = _table.Columns[index];
+                style = (ParagraphStyleBase)renderer.Styleset.FindStyle(
+                    $"TableHeader{DocumentRendererHelper.GetAlignment(column.DataType)}Style");
 
-            sb.Append(@"\intbl\pard\plain");
-            sb.Append(RtfHelper.GetFormatSettings(style, renderer.Styleset, true));
-            sb.Append($"{{{column.Name}}}\\cell");
+                if (_table.IsUnbordered)
+                {
+                    renderer.Content.Append($@"\clcbpat{colorIndex}\cellx{index + 1}000");
+                }
+                else
+                {
+                    renderer.Content.Append($@"\clbrdrt\brdrs\clbrdrl\brdrs\clbrdrb\brdrs\clbrdrr\brdrs\clcbpat{colorIndex}\cellx{index + 1}000");
+                }
+                
+                sb.Append(@"\intbl\pard\plain");
+                sb.Append(RtfHelper.GetFormatSettings(style, renderer.Styleset, true));
+                sb.Append($"{{{column.Name}}}\\cell");
+            }
+
+            renderer.Content.Append(sb);
+            renderer.Content.Append($"\\row{Environment.NewLine}");
         }
 
-        renderer.Content.Append(sb);
-        renderer.Content.Append($"\\row{Environment.NewLine}");
-
+        // Data rows
         DocumentRendererHelper.RenderRowsToRtf(renderer, _table.Rows, tableStyle);
+
+        // Legend
+        if (_table.ChildInlines.Count == 0)
+        {
+            return;
+        }
 
         style = (ParagraphStyleBase)renderer.Styleset.FindStyle("TableLegendStyle");
         renderer.Content.Append($@"\pard\plain\q{renderer.Styleset.GetIndexOfStyle("TableLegendStyle")}{RtfHelper.GetFormatSettings(style, renderer.Styleset)}\sb{MeasurementHelper.GetTwipsFromCm(tableStyle.Margins.Bottom)}{{");

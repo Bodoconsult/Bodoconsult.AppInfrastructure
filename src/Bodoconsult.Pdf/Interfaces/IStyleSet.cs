@@ -63,10 +63,10 @@ public interface IStyleSet
     /// </summary>
     Style Normal { get; }
 
-    /// <summary>
-    /// Style used a table base. Do NOT change this style
-    /// </summary>
-    Style NormalTable { get; }
+    ///// <summary>
+    ///// Style used a table base. Do NOT change this style
+    ///// </summary>
+    //Style NormalTable { get; }
 
     /// <summary>
     /// Title

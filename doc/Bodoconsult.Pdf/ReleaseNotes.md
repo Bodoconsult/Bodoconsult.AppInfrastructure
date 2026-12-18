@@ -46,3 +46,8 @@ NOT intended for public use
 -   Bugfixing table handling for multipage tables
 
 -   Added method void AddImage(byte[] imageData, double width, double height) to PdfBuilder and PdfCreator classes for handling of in-memory images
+
+-   Added PdfTable.IsHeaderRow property to mark first row as header row or not
+
+-   Added header row to tables if PdfTable.IsHeaderRow=true for first row
+

@@ -30,11 +30,6 @@ namespace Bodoconsult.Pdf.PdfSharp;
 /// </summary>
 public abstract class PdfBuilderBase : IPdfBuilder
 {
-    /// <summary>
-    /// Width of a char in cm
-    /// </summary>
-    private const double CharWidth = 0.16;
-
     #region Protected properties
 
     /// <summary>
@@ -1438,15 +1433,33 @@ public abstract class PdfBuilderBase : IPdfBuilder
             throw new ArgumentException("Wrong DocumentObject type. Must be Section or TextFrame");
         }
 
-        table.LeftPadding = 2;
-        table.RightPadding = 2;
-        table.TopPadding = 2;
-        table.BottomPadding = 2;
-        table.Borders.Left.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Left);
-        table.Borders.Top.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Top);
-        table.Borders.Right.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Right);
-        table.Borders.Bottom.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Bottom);
-        table.Borders.Color = borderColor;
+        if (dt.IsUnbordered)
+        {
+            table.LeftPadding = 0;
+            table.RightPadding = 2;
+            table.TopPadding = 0;
+            table.BottomPadding = 2;
+
+            table.Borders.Left.Width = 0;
+            table.Borders.Top.Width = 0;
+            table.Borders.Right.Width = 0;
+            table.Borders.Bottom.Width = 0;
+            table.Borders.Color = Colors.Transparent;
+        }
+        else
+        {
+            table.LeftPadding = 2;
+            table.RightPadding = 2;
+            table.TopPadding = 2;
+            table.BottomPadding = 2;
+
+            table.Borders.Left.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Left);
+            table.Borders.Top.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Top);
+            table.Borders.Right.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Right);
+            table.Borders.Bottom.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Bottom);
+            table.Borders.Color = borderColor;
+        }
+
         table.Rows.Alignment = RowAlignment.Center;
         table.Style = dt.TableStyleName;
 
@@ -1455,9 +1468,9 @@ public abstract class PdfBuilderBase : IPdfBuilder
         par.Format.SpaceBefore = StyleSet.Table.ParagraphFormat.SpaceBefore;
 
         // Calculate column length
-        CalculateColumnWidth(dt, table);
+        CalculateColumnWidth(dt, table, style.Font.Size.Millimeter);
 
-
+        // Format columns
         var colCount = dt.Columns.Count;
 
         for (var i = 1; i <= colCount; i++)
@@ -1476,23 +1489,26 @@ public abstract class PdfBuilderBase : IPdfBuilder
             };
         }
 
-        // Kopfzeile schreiben
-        var header = table.AddRow();
-        header.Shading.Color = dt.TableStyle.TypoTableHeaderBackColor.ToPdfColor();
-        header.Format.Font.Color = Colors.Black;
-        header.Format.Font.Size = style.Font.Size;
-        header.Format.Font.Name = style.Font.Name;
-
-        for (var i = 0; i < table.Columns.Count; i++)
+        // Header row
+        if (!dt.IsNoHeader)
         {
-            var cell = header.Cells[i];
-            var p = cell.AddParagraph(dt.Columns[i].ColumnName);
-            p.Format.Font.Size = style.Font.Size;
-            p.Format.Font.Name = style.Font.Name;
-            p.Format.Font.Bold = true;
+            var header = table.AddRow();
+            header.Shading.Color = dt.TableStyle.TypoTableHeaderBackColor.ToPdfColor();
+            header.Format.Font.Color = Colors.Black;
+            header.Format.Font.Size = style.Font.Size;
+            header.Format.Font.Name = style.Font.Name;
+
+            for (var i = 0; i < table.Columns.Count; i++)
+            {
+                var cell = header.Cells[i];
+                var p = cell.AddParagraph(dt.Columns[i].ColumnName);
+                p.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
+                p.Format.Font.Name = style.Font.Name;
+                p.Format.Font.Bold = true;
+            }
         }
 
-        // Inhaltszeilen schreiben
+        // Data rows
         var shadow = false;
 
         foreach (var r in dt.Rows)
@@ -1516,7 +1532,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
                 var dataCell = r.Cells[i];
 
                 var p = cell.AddParagraph(dataCell.Content);
-                p.Format.Font.Size = style.Font.Size;
+                p.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
                 p.Format.Font.Name = style.Font.Name;
             }
 
@@ -1532,17 +1548,22 @@ public abstract class PdfBuilderBase : IPdfBuilder
         return table;
     }
 
-    private void CalculateColumnWidth(PdfTable dt, Table table)
+    private void CalculateColumnWidth(PdfTable dt, Table table, double fontSizeinMm)
     {
         const int columnMaxLength = 25;
 
+        var charWidth = fontSizeinMm * 0.06;
+
         // Calculate maxlength for columns (column name)
-        foreach (var col in dt.Columns)
+        if (!dt.IsNoHeader)
         {
-            var len = col.ColumnName.Length;
-            if (col.MaxLength < len)
+            foreach (var col in dt.Columns)
             {
-                col.MaxLength = len;
+                var len = col.ColumnName.Length;
+                if (col.MaxLength < len)
+                {
+                    col.MaxLength = len;
+                }
             }
         }
 
@@ -1571,14 +1592,13 @@ public abstract class PdfBuilderBase : IPdfBuilder
                     col.MaxLength = columnMaxLength;
                 }
 
-                col.Width = col.MaxLength * CharWidth;
+                col.Width = col.MaxLength * charWidth;
             }
 
             return;
         }
 
         // Adjust the table to column width
-
         double width = 0;
         var count = 0;
 
@@ -1590,15 +1610,14 @@ public abstract class PdfBuilderBase : IPdfBuilder
             }
             else
             {
-                width += col.MaxLength * CharWidth;
+                width += col.MaxLength * charWidth;
             }
         }
 
-        var availableWidth = dt.Width == 0 ? StyleSet.TypeAreaWidth.Value : dt.Width - 2 * table.LeftPadding.Centimeter -  table.RightPadding.Centimeter;
+        var availableWidth = dt.Width == 0 ? StyleSet.TypeAreaWidth.Value : dt.Width - 2 * table.LeftPadding.Centimeter - table.RightPadding.Centimeter;
 
         var remainingWidth = availableWidth - width;
 
-        
         if (count > 0)
         {
             // At least one long columns found
@@ -1612,7 +1631,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
                 }
                 else
                 {
-                    col.Width = col.MaxLength * CharWidth;
+                    col.Width = col.MaxLength * charWidth;
                 }
             }
 
@@ -1624,7 +1643,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
 
         foreach (var col in dt.Columns)
         {
-            col.Width = col.MaxLength * CharWidth + addWidth;
+            col.Width = col.MaxLength * charWidth + addWidth;
         }
     }
 
@@ -2329,7 +2348,6 @@ public abstract class PdfBuilderBase : IPdfBuilder
         AddStyle(styleSet.ParagraphJustify);
         AddStyle(styleSet.Footer);
 
-        AddStyle(styleSet.NormalTable);
         AddStyle(styleSet.Bullet1);
         AddStyle(styleSet.ChartCell);
         AddStyle(styleSet.ChartTitle);

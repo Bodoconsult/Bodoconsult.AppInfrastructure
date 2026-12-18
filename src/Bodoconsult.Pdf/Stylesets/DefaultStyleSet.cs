@@ -123,7 +123,7 @@ public class DefaultStyleSet : IStyleSet
         ParagraphCenter = CreateParameterCenterStyle();
         ParagraphJustify = CreateParagrapghJustifyStyle();
 
-        NormalTable = CreateNormalTableStyle();
+        //NormalTable = CreateNormalTableStyle();
 
         SubHeader = CreateSubHeaderStyle();
 
@@ -578,7 +578,7 @@ public class DefaultStyleSet : IStyleSet
             Font =
             {
                 Name = "Arial Narrow",
-                Size = DefaultFontSize- 2,
+                Size = DefaultFontSize,
                 Color = Colors.Black
             },
             ParagraphFormat =
@@ -1402,28 +1402,28 @@ public class DefaultStyleSet : IStyleSet
         return style;
     }
 
-    /// <summary>
-    /// Create <see cref="NormalTable"/> style
-    /// </summary>
-    /// <returns>Style</returns>
-    protected virtual Style CreateNormalTableStyle()
-    {
-        return new Style("NormalTable", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = DefaultFontSize-2
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 3 * DefaultVerticalMargin,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                PageBreakBefore = false,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
+    ///// <summary>
+    ///// Create <see cref="NormalTable"/> style
+    ///// </summary>
+    ///// <returns>Style</returns>
+    //protected virtual Style CreateNormalTableStyle()
+    //{
+    //    return new Style("NormalTable", "Normal")
+    //    {
+    //        Font =
+    //        {
+    //            Name = "Arial Narrow",
+    //            Size = DefaultFontSize-2
+    //        },
+    //        ParagraphFormat =
+    //        {
+    //            SpaceBefore = 3 * DefaultVerticalMargin,
+    //            SpaceAfter = 3 * DefaultVerticalMargin,
+    //            PageBreakBefore = false,
+    //            Alignment = ParagraphAlignment.Center
+    //        }
+    //    };
+    //}
 
     /// <summary>
     /// Create <see cref="ParagraphJustify"/> style
@@ -1719,10 +1719,10 @@ public class DefaultStyleSet : IStyleSet
     /// </summary>
     public Style SubHeader { get; set; }
 
-    /// <summary>
-    /// Style used a table base. Do NOT change this style
-    /// </summary>
-    public Style NormalTable { get; set; }
+    ///// <summary>
+    ///// Style used a table base. Do NOT change this style
+    ///// </summary>
+    //public Style NormalTable { get; set; }
 
     /// <summary>
     /// Table format

@@ -1801,15 +1801,22 @@ public class DocxBuilder : IDisposable
 
         var table = new W.Table();
 
-        // Create a TableProperties object and specify its border information.
-        var borderSizeLeft = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Left);
-        var borderSizeRight = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Right);
-        var borderSizeTop = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Top);
-        var borderSizeBottom = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Bottom);
-        var borderSizeHorizontal = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.InsideHorizontalBorderWidth);
-        var borderSizeVertical = (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.InsideVerticalBorderWidth);
+        var isUnbordered = false;
 
-        var borderValue = W.BorderValues.Single;
+        if (rows.Count > 0)
+        {
+            isUnbordered = rows[0].IsUnbordered;
+        }
+
+        // Create a TableProperties object and specify its border information.
+        var borderSizeLeft = isUnbordered ? 0 :(uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Left);
+        var borderSizeRight = isUnbordered ? 0 : (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Right);
+        var borderSizeTop = isUnbordered ? 0 : (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Top);
+        var borderSizeBottom = isUnbordered ? 0 : (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.TypoBorderThickness.Bottom);
+        var borderSizeHorizontal = isUnbordered ? 0 : (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.InsideHorizontalBorderWidth);
+        var borderSizeVertical = isUnbordered ? 0 : (uint)MeasurementHelper.GetTwipsFromCm(typoTableStyle.InsideVerticalBorderWidth);
+
+        var borderValue = isUnbordered ? W.BorderValues.None : W.BorderValues.Single;
 
         var color = new StringValue { Value = typoTableStyle.TypoBorderBrush.TypoColor.ToHtml2() };
 
@@ -1875,7 +1882,7 @@ public class DocxBuilder : IDisposable
 
             string cellColor;
 
-            if (index == 0)
+            if (row.IsHeaderRow && index == 0)
             {
                 cellColor = headerColor;
             }

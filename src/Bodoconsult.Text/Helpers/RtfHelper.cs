@@ -18,8 +18,9 @@ public static class RtfHelper
     /// <param name="style">Style</param>
     /// <param name="styleset">Current styleset</param>
     /// <param name="isTable">Is paragraph in a table</param>
+    /// <param name="isUnbordered">Is the cell unbordered</param>
     /// <returns>RTF format settings</returns>
-    public static StringBuilder GetFormatSettings(ParagraphStyleBase style, Styleset styleset, bool isTable = false)
+    public static StringBuilder GetFormatSettings(ParagraphStyleBase style, Styleset styleset, bool isTable = false, bool isUnbordered = false)
     {
         var sb = new StringBuilder();
 

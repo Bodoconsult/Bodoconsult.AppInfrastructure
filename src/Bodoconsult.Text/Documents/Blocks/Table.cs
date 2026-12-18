@@ -11,7 +11,6 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public sealed class Table : Block
 {
-
     /// <summary>
     /// Static list with all allowed block elements for paragraphs
     /// </summary>
@@ -84,9 +83,14 @@ public sealed class Table : Block
     public string CurrentPrefix { get; set; }
 
     /// <summary>
-    /// Is there no header row for the table
+    /// Is there no header row for the table?
     /// </summary>
     public bool IsNoHeader { get; set; }
+
+    /// <summary>
+    /// Is the table unbordered?
+    /// </summary>
+    public bool IsUnbordered { get; set; }
 
     /// <summary>
     /// The requested size of the table. Defaults to TableSizeEnum.Normal
@@ -103,23 +107,4 @@ public sealed class Table : Block
     //    AddTagWithAttributes($"{indent}", TagToUse, document, true);
     //    document.AppendLine($"{indent}</{TagToUse}>");
     //}
-}
-
-/// <summary>
-/// Table size enum
-/// </summary>
-public enum TableSizeEnum
-{
-    /// <summary>
-    /// Normal (CellLeftStyle, CellRightStyle, CellCenterStyle)
-    /// </summary>
-    Normal,
-    /// <summary>
-    /// Small (CellSmallLeftStyle, CellSmallRightStyle, CellSmallCenterStyle)
-    /// </summary>
-    Small,
-    /// <summary>
-    /// Extrasmall (CellExtraSmallLeftStyle, CellExtraSmallRightStyle, CellExtraSmallCenterStyle)
-    /// </summary>
-    ExtraSmall
 }

@@ -79,7 +79,7 @@ public class LdmlReaderTests
         var sb = new StringBuilder();
 
         var doc = TestDataHelper.CreateDocument();
-        var section = (Section)doc.ChildBlocks.FirstOrDefault(x=> x.GetType() == typeof(Section));
+        var section = (Section)doc.ChildBlocks.FirstOrDefault(x=> x is Section);
 
         Assert.That(section, Is.Not.Null);
 
@@ -98,10 +98,9 @@ public class LdmlReaderTests
         Assert.That(r.TextElement, Is.Not.Null);
 
         var doc2 = (Document)r.TextElement;
-        var section2 = (Section)doc2.ChildBlocks.FirstOrDefault(x => x.GetType() == typeof(Section));
+        var section2 = (Section)doc2.ChildBlocks.FirstOrDefault(x => x is Section);
 
         Assert.That(section2, Is.Not.Null);
-
         Assert.That(section2.IncludeInToc, Is.False);
     }
 
@@ -151,8 +150,6 @@ public class LdmlReaderTests
         };
         dtp.ParseColumns();
         dtp.ParseRows();
-
-
         dtp.Table.ToLdmlString(sb, string.Empty);
 
         Debug.Print(sb.ToString());
@@ -232,7 +229,6 @@ public class LdmlReaderTests
         Assert.That(r.TextElement, Is.Not.Null);
 
         var image2 = (Image)r.TextElement;
-
         Assert.That(image2.ImageData, Is.Not.Null);
     }
 }
