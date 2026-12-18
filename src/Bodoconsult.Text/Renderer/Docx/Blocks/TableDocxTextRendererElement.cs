@@ -42,7 +42,6 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
 
         foreach (var row in _table.Rows)
         {
-
             var dataRow = new DocxTableRow();
 
             foreach (var cell in row.Cells)
@@ -122,7 +121,7 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
         //renderer.DocxDocument.AddTable(dt, legend, _table.TagName);
     }
 
-    private string GetStyleName(Documents.Cell cell)
+    private static string GetStyleName(Cell cell)
     {
         if (cell.Column.DataType == typeof(double))
         {

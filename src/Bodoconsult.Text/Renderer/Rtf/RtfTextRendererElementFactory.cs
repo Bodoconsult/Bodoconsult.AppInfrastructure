@@ -267,6 +267,11 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
             return new WarningRtfTextRendererElement(warning);
         }
 
+        if (textElement is SubHeader subHeader)
+        {
+            return new SubHeaderRtfTextRendererElement(subHeader);
+        }
+
         // ToDo: add all others
 
         // Inline based elements
@@ -600,6 +605,11 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is WatermarkStyle watermarkStyle)
         {
             return new WatermarkStyleRtfTextRendererElement(watermarkStyle);
+        }
+
+        if (textElement is SubHeaderStyle subHeaderStyle)
+        {
+            return new SubHeaderStyleRtfTextRendererElement(subHeaderStyle);
         }
 
         return null;

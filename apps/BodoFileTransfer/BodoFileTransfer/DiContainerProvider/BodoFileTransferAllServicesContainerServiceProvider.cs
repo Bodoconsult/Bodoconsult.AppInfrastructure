@@ -59,13 +59,13 @@ public class BodoFileTransferAllServicesContainerServiceProvider : IDiContainerS
         diContainer.AddSingletonInstance(Globals.Instance.LogDataFactory);
         diContainer.AddSingleton<IAppLoggerProxyFactory, AppLoggerProxyFactory>();
 
-        // benchmark
-        var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, Globals.Instance.LogDataFactory);
-        diContainer.AddSingletonInstance(benchProxy);
+        //// benchmark
+        //var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, Globals.Instance.LogDataFactory);
+        //diContainer.AddSingletonInstance(benchProxy);
 
-        // General app management
-        diContainer.AddSingleton<IGeneralAppManagementService, GeneralAppManagementService>();
-        diContainer.AddSingleton<IGeneralAppManagementManager, GeneralAppManagementManager>();
+        //// General app management
+        //diContainer.AddSingleton<IGeneralAppManagementService, GeneralAppManagementService>();
+        //diContainer.AddSingleton<IGeneralAppManagementManager, GeneralAppManagementManager>();
 
         // Services
         diContainer.AddSingleton<IMailer, O365Mailer>();
@@ -84,19 +84,8 @@ public class BodoFileTransferAllServicesContainerServiceProvider : IDiContainerS
     {
         var appLogger = diContainer.Get<IAppLoggerProxy>();
 
-        appLogger.LogInformation($"Benchmark starts logging to {_benchmarkFileName}...");
-
         // Set logger to current logger factory
         var loggerFactory = diContainer.Get<ILoggerFactory>();
         appLogger.UpdateILoggerFactory(loggerFactory);
-
-        //// Example 1: Load the job scheduler now
-        //var scheduler = diContainer.Get<IJobSchedulerManagementDelegate>();
-        //scheduler.StartJobScheduler();
-
-        //// Example 2: Load business transactions
-        //var btl = diContainer.Get<IBusinessTransactionLoader>();
-        //btl.LoadProviders();
-
     }
 }

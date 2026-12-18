@@ -188,6 +188,10 @@ public static class TestDataHelper
         var codeSmall = new CodeSmall($"CodeSmall: {MassText}");
         section.AddBlock(codeSmall);
 
+        // Add a subheader
+        var subHeader = new SubHeader("Subheader");
+        section.AddBlock(subHeader);
+
         // Add a code
         var codeExtraSmall = new CodeExtraSmall($"CodeExtraSmall: {MassText}");
         section.AddBlock(codeExtraSmall);
@@ -306,12 +310,57 @@ public static class TestDataHelper
         // Add a table
         var dt = DataHelper.GetDataTable();
 
-        var dtp = new DataTableParser(dt, "Portfolio");
+        var dtp = new DataTableParser(dt, "Portfolio")
+        {
+            Table =
+            {
+                TableSize = TableSizeEnum.Normal
+            }
+        };
         dtp.ParseColumns();
         dtp.ParseRows();
 
-        // Assert
         section.AddBlock(dtp.Table);
+
+        // Add a small table
+        var dtp2 = new DataTableParser(dt, "Portfolio")
+        {
+            Table =
+            {
+                TableSize = TableSizeEnum.Small
+            }
+        };
+        dtp2.ParseColumns();
+        dtp2.ParseRows();
+
+        section.AddBlock(dtp2.Table);
+
+        // Add an extrasmall table 
+        var dtp3 = new DataTableParser(dt, "Portfolio")
+        {
+            Table =
+            {
+                TableSize = TableSizeEnum.ExtraSmall
+            }
+        };
+        dtp3.ParseColumns();
+        dtp3.ParseRows();
+
+        section.AddBlock(dtp3.Table);
+
+        // Add a table without header
+        var dtp4 = new DataTableParser(dt, "Portfolio")
+        {
+            Table =
+            {
+                TableSize = TableSizeEnum.Normal,
+                IsNoHeader = true
+            }
+        };
+        dtp4.ParseColumns();
+        dtp4.ParseRows();
+
+        section.AddBlock(dtp4.Table);
 
         // Keep distance
         paragraph = new Paragraph(MassText);

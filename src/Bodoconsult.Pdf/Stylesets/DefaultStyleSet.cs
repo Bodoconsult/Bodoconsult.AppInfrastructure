@@ -125,6 +125,8 @@ public class DefaultStyleSet : IStyleSet
 
         NormalTable = CreateNormalTableStyle();
 
+        SubHeader = CreateSubHeaderStyle();
+
         Heading1 = CreateHeading1Style();
         Heading2 = CreateHeading2Style();
         Heading3 = CreateHeading3Style();
@@ -1448,6 +1450,31 @@ public class DefaultStyleSet : IStyleSet
     }
 
     /// <summary>
+    /// Create <see cref="SubHeader"/> style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateSubHeaderStyle()
+    {
+        return new Style("SubHeader", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial",
+                Size =  DefaultFontSize,
+                Bold = true,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceAfter = DefaultVerticalMargin,
+                PageBreakBefore = false,
+                Alignment = ParagraphAlignment.Left,
+            }
+        };
+    }
+
+    /// <summary>
     /// Create <see cref="ParagraphCenter"/> style
     /// </summary>
     /// <returns>Style</returns>
@@ -1686,6 +1713,11 @@ public class DefaultStyleSet : IStyleSet
     /// Watermark paragraph style
     /// </summary>
     public Style Watermark { get; set; }
+
+    /// <summary>
+    /// Style for subheader paragraphs
+    /// </summary>
+    public Style SubHeader { get; set; }
 
     /// <summary>
     /// Style used a table base. Do NOT change this style

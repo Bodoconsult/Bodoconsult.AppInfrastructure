@@ -14,7 +14,7 @@ public sealed class SubHeaderStyle : ParagraphStyleBase
     {
         TagToUse = "SubHeaderStyle";
         Name = TagToUse;
-
+        KeepWithNextParagraph = true;
         Bold = true;
         Margins.Top = 2 * Margins.Top;
     }

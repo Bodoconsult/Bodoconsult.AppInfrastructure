@@ -68,9 +68,9 @@ public class BodoWebMailerAllServicesContainerServiceProvider : IDiContainerServ
         //var benchProxy = AppBenchProxy.CreateAppBenchProxy(_benchmarkFileName, _appGlobals.LogDataFactory);
         //diContainer.AddSingletonInstance(benchProxy);
 
-        // General app management
-        diContainer.AddSingleton<IGeneralAppManagementService, GeneralAppManagementService>();
-        diContainer.AddSingleton<IGeneralAppManagementManager, GeneralAppManagementManager>();
+        //// General app management
+        //diContainer.AddSingleton<IGeneralAppManagementService, GeneralAppManagementService>();
+        //diContainer.AddSingleton<IGeneralAppManagementManager, GeneralAppManagementManager>();
 
         // Services
         diContainer.AddSingleton<IMailStorageService, SqlServerMailStorageService>();
@@ -98,7 +98,7 @@ public class BodoWebMailerAllServicesContainerServiceProvider : IDiContainerServ
     {
         var appLogger = diContainer.Get<IAppLoggerProxy>();
 
-        appLogger.LogInformation($"Benchmark starts logging to {_benchmarkFileName}...");
+        //appLogger.LogInformation($"Benchmark starts logging to {_benchmarkFileName}...");
 
         // Set logger to current logger factory
         var loggerFactory = diContainer.Get<ILoggerFactory>();

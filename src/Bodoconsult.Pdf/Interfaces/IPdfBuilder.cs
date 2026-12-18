@@ -246,6 +246,13 @@ public interface IPdfBuilder : IDisposable
     void AddParagraph(Paragraph paragraph);
 
     /// <summary>
+    /// Add a sub header
+    /// </summary>
+    /// <param name="text">Text content</param>
+    /// <returns>Paragraph instance</returns>
+    Paragraph AddSubHeader(string text);
+
+    /// <summary>
     /// Add a WARNING paragraph
     /// </summary>
     /// <param name="text">Initial text to add to the paragraph</param>
@@ -595,4 +602,6 @@ public interface IPdfBuilder : IDisposable
     /// <param name="styleName">Name of the style</param>
     /// <returns>Style</returns>
     Style GetStyle(string styleName);
+
+    
 }

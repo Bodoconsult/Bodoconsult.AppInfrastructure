@@ -833,6 +833,25 @@ public abstract class PdfBuilderBase : IPdfBuilder
     }
 
     /// <summary>
+    /// Add a sub header
+    /// </summary>
+    /// <param name="text">Text content</param>
+    /// <returns>Paragraph instance</returns>
+    public Paragraph AddSubHeader(string text)
+    {
+        var paragraph = new Paragraph
+        {
+            Style = "SubHeader"
+        };
+
+        paragraph.AddText(text ?? string.Empty);
+
+        Content.Add(paragraph);
+
+        return paragraph;
+    }
+
+    /// <summary>
     /// Add a WARNING paragraph
     /// </summary>
     /// <param name="text">Initial text to add to the paragraph</param>
@@ -2354,6 +2373,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
         AddStyle(styleSet.Info);
         AddStyle(styleSet.Warning);
         AddStyle(styleSet.Error);
+        AddStyle(styleSet.SubHeader);
     }
 
     /// <summary>

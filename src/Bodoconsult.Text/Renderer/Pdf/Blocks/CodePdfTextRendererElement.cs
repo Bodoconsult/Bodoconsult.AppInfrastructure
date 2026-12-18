@@ -30,3 +30,30 @@ public class CodePdfTextRendererElement : ParagraphPdfTextRendererElementBase
         Paragraph = renderer.PdfDocument.AddCode(Content.ToString());
     }
 }
+
+/// <summary>
+/// PDF rendering element for <see cref="SubHeader"/> instances
+/// </summary>
+public class SubHeaderPdfTextRendererElement : ParagraphPdfTextRendererElementBase
+{
+    private readonly SubHeader _paragraph;
+
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    public SubHeaderPdfTextRendererElement(SubHeader paragraph) : base(paragraph)
+    {
+        _paragraph = paragraph;
+        ClassName = paragraph.StyleName;
+    }
+
+    /// <summary>
+    /// Render the element
+    /// </summary>
+    /// <param name="renderer">Current renderer</param>
+    public override void RenderIt(PdfTextDocumentRenderer renderer)
+    {
+        base.RenderIt(renderer);
+        Paragraph = renderer.PdfDocument.AddSubHeader(Content.ToString());
+    }
+}

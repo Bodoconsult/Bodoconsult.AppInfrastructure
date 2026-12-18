@@ -337,7 +337,8 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// </summary>
     /// <param name="table">Table to add</param>
     /// <param name="legend">Legend for the table</param>
-    public void AddTable(DataTable table, string legend)
+    /// <returns>Table object for further formatting if required</returns>
+    public Table AddTable(DataTable table, string legend)
     {
         var dtp = new DataTableParser(table);
         dtp.ParseColumns();
@@ -346,6 +347,8 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         ElementContentParser.Parse(legend, dtp.Table);
 
         CurrentSection.AddBlock(dtp.Table);
+
+        return dtp.Table;
     }
 
     /// <summary>
@@ -353,7 +356,8 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// </summary>
     /// <param name="data">2-dimensional string array with table data to add</param>
     /// <param name="legend">Legend for the table</param>
-    public void AddTable(string[,] data, string legend)
+    /// <returns>Table object for further formatting if required</returns>
+    public Table AddTable(string[,] data, string legend)
     {
         var dtp = new StringTableParser(data);
         dtp.ParseColumns();
@@ -362,6 +366,8 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         ElementContentParser.Parse(legend, dtp.Table);
 
         CurrentSection.AddBlock(dtp.Table);
+
+        return dtp.Table;
     }
 
     /// <summary>

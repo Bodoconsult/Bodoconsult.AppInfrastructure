@@ -260,6 +260,11 @@ public class PlainTextRendererElementFactory : ITextRendererElementFactory
             return new WarningPlainTextRendererElement(warning);
         }
 
+        if (textElement is SubHeader subHeader)
+        {
+            return new SubHeaderPlainTextRendererElement(subHeader);
+        }
+
         // ToDo: add all others
 
         // Inline based elements

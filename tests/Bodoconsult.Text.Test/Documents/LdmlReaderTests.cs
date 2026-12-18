@@ -141,9 +141,18 @@ public class LdmlReaderTests
 
         var dt = DataHelper.GetDataTable();
 
-        var dtp = new DataTableParser(dt);
+        var dtp = new DataTableParser(dt)
+        {
+            Table =
+            {
+                TableSize = TableSizeEnum.ExtraSmall,
+                IsNoHeader = true
+            }
+        };
         dtp.ParseColumns();
         dtp.ParseRows();
+
+
         dtp.Table.ToLdmlString(sb, string.Empty);
 
         Debug.Print(sb.ToString());
@@ -155,6 +164,11 @@ public class LdmlReaderTests
 
         // Assert
         Assert.That(r.TextElement, Is.Not.Null);
+
+        var table = (Table)r.TextElement;
+
+        Assert.That(table.IsNoHeader, Is.True);
+        Assert.That(table.TableSize, Is.EqualTo(TableSizeEnum.ExtraSmall));
     }
 
     [Test]

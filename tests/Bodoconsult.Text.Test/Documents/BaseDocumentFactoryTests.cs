@@ -382,6 +382,27 @@ internal class BaseDocumentFactoryTests
     }
 
     [Test]
+    public void AddParagraph_SubHeader_WarningAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        // Act  
+        report.AddParagraph(ParagraphType.SubHeader, "Blubb");
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(SubHeader)));
+    }
+
+    [Test]
     public void AddParagraph_Titel_TitelAdded()
     {
         // Arrange 

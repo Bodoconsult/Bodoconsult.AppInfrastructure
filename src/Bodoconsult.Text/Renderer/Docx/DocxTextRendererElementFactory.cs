@@ -620,6 +620,5 @@ public class DocxTextRendererElementFactory : IDocxTextRendererElementFactory
         }
 
         return null;
-
     }
 }

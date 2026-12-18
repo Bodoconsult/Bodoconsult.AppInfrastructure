@@ -19,24 +19,4 @@ public class ToeRtfTextRendererElement : ToxRtfTextRendererElementBase
         _toe = toe;
         ClassName = toe.StyleName;
     }
-
-    ///// <summary>
-    ///// Render the element
-    ///// </summary>
-    ///// <param name="renderer">Current renderer</param>
-    //public override void RenderIt(ITextDocumentRender renderer)
-    //{
-    //    // Get the content of all inlines as string
-    //    var sb = new StringBuilder();
-
-    //    var style = (ParagraphStyleBase)renderer.Styleset.FindStyle(_toe.StyleName);
-    //    renderer.Content.Append($"\\pard\\plain\\q{renderer.Styleset.GetIndexOfStyle(Block.StyleName)}{RtfHelper.GetFormatSettings(style, renderer.Styleset)}{{");
-
-    //    DocumentRendererHelper.RenderInlineChildsToRtf(renderer, sb, Block.ChildInlines);
-
-    //    CleanRtfString(sb);
-
-    //    renderer.Content.Append($"{{\\field{{\\*\\fldinst HYPERLINK \"#{_toe.TagName}\"}}{{\\{sb}}}}}");
-    //    renderer.Content.Append($"\\par}}{Environment.NewLine}");
-    //}
 }

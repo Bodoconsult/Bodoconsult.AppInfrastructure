@@ -69,19 +69,29 @@ public sealed class Table : Block
     /// Columns of the table
     /// </summary>
     [DoNotSerialize]
-    public List<Column> Columns => Blocks.ToList<Column>(x => x.GetType() == typeof(Column));
+    public List<Column> Columns => Blocks.ToList<Column>(x => x is Column);
 
     /// <summary>
     /// Rows of the table
     /// </summary>
     [DoNotSerialize]
 
-    public List<Row> Rows => Blocks.ToList<Row>(x => x.GetType() == typeof(Row));
+    public List<Row> Rows => Blocks.ToList<Row>(x => x is Row);
 
     /// <summary>
     /// Prefix for the table
     /// </summary>
     public string CurrentPrefix { get; set; }
+
+    /// <summary>
+    /// Is there no header row for the table
+    /// </summary>
+    public bool IsNoHeader { get; set; }
+
+    /// <summary>
+    /// The requested size of the table. Defaults to TableSizeEnum.Normal
+    /// </summary>
+    public TableSizeEnum TableSize { get; set; } = TableSizeEnum.Normal;
 
     ///// <summary>
     ///// Add the current element to a document defined in LDML (Logical document markup language)
@@ -93,4 +103,23 @@ public sealed class Table : Block
     //    AddTagWithAttributes($"{indent}", TagToUse, document, true);
     //    document.AppendLine($"{indent}</{TagToUse}>");
     //}
+}
+
+/// <summary>
+/// Table size enum
+/// </summary>
+public enum TableSizeEnum
+{
+    /// <summary>
+    /// Normal (CellLeftStyle, CellRightStyle, CellCenterStyle)
+    /// </summary>
+    Normal,
+    /// <summary>
+    /// Small (CellSmallLeftStyle, CellSmallRightStyle, CellSmallCenterStyle)
+    /// </summary>
+    Small,
+    /// <summary>
+    /// Extrasmall (CellExtraSmallLeftStyle, CellExtraSmallRightStyle, CellExtraSmallCenterStyle)
+    /// </summary>
+    ExtraSmall
 }

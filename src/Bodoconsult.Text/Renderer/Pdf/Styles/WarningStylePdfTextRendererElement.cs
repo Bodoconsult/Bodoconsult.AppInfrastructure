@@ -9,14 +9,14 @@ namespace Bodoconsult.Text.Renderer.Pdf.Styles;
 /// </summary>
 public class WarningStylePdfTextRendererElement : PdfParagraphStyleTextRendererElementBase
 {
-    private readonly WarningStyle _warningStyle;
+    private readonly WarningStyle _style;
 
     /// <summary>
     /// Default ctor
     /// </summary>
-    public WarningStylePdfTextRendererElement(WarningStyle warningStyle) : base(warningStyle)
+    public WarningStylePdfTextRendererElement(WarningStyle style) : base(style)
     {
-        _warningStyle = warningStyle;
-        ClassName = "WarningStyle";
+        _style = style;
+        ClassName = style.StyleName;
     }
 }

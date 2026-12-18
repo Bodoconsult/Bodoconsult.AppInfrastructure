@@ -322,4 +322,9 @@ public interface IStyleSet
     /// Watermark paragraph style
     /// </summary>
     Style Watermark { get; set; }
+
+    /// <summary>
+    /// Style for subheader paragraphs
+    /// </summary>
+    Style SubHeader { get; }
 }

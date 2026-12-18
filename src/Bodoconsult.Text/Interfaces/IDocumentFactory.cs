@@ -138,12 +138,12 @@ public interface IDocumentFactory
     /// </summary>
     /// <param name="table">Table to add</param>
     /// <param name="legend">Legend for the table</param>
-    void AddTable(DataTable table, string legend);
+    Table AddTable(DataTable table, string legend);
 
     /// <summary>
     /// Add a table
     /// </summary>
     /// <param name="data">2-dimensional string array with table data to add</param>
     /// <param name="legend">Legend for the table</param>
-    void AddTable(string[,] data, string legend);
+    Table AddTable(string[,] data, string legend);
 }

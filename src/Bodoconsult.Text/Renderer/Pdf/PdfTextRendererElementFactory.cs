@@ -273,6 +273,11 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
             return new WarningPdfTextRendererElement(warning);
         }
 
+        if (textElement is SubHeader subHeader)
+        {
+            return new SubHeaderPdfTextRendererElement(subHeader);
+        }
+
         // ToDo: add all others
 
         // Inline based elements
@@ -607,6 +612,11 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
         if (textElement is WatermarkStyle watermarkStyle)
         {
             return new WatermarkStylePdfTextRendererElement(watermarkStyle);
+        }
+
+        if (textElement is SubHeaderStyle subHeaderStyle)
+        {
+            return new SubHeaderStylePdfTextRendererElement(subHeaderStyle);
         }
 
         return null;
