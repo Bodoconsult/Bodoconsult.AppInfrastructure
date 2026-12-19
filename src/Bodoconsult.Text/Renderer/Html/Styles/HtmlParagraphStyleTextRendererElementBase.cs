@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 using Bodoconsult.App.Abstractions.Extensions;
 using Bodoconsult.App.Extensions;
@@ -66,9 +68,11 @@ public class HtmlParagraphStyleTextRendererElementBase: ITextRendererElement
         {
             sb.AppendLine("     font-style: italic;");
         }
+
+        //Debug.Print($"{Style.Name}: {Style.Paddings.Top}");
         
-        sb.AppendLine($"     margin: {Style.Margins.Top.ToString("0.00")}cm {Style.Margins.Right.ToString("0.00")}cm {Style.Margins.Bottom.ToString("0.00")}cm {Style.Margins.Left.ToString("0.00")}cm;");
-        sb.AppendLine($"     padding: {Style.Paddings.Top.ToString("0")}pt {Style.Paddings.Right.ToString("0")}pt {Style.Paddings.Bottom.ToString("0")}pt {Style.Paddings.Left.ToString("0")}pt;");
+        sb.AppendLine($"     margin: {Style.Margins.Top.ToString("0.00", CultureInfo.InvariantCulture)}cm {Style.Margins.Right.ToString("0.00", CultureInfo.InvariantCulture)}cm {Style.Margins.Bottom.ToString("0.00", CultureInfo.InvariantCulture)}cm {Style.Margins.Left.ToString("0.00", CultureInfo.InvariantCulture)}cm;");
+        sb.AppendLine($"     padding: {Style.Paddings.Top.FromCmToPoint()}pt {Style.Paddings.Right.FromCmToPoint()}pt {Style.Paddings.Bottom.FromCmToPoint()}pt {Style.Paddings.Left.FromCmToPoint()}pt;");
         sb.AppendLine($"     border-width: {Style.BorderThickness.Top.FromCmToPoint()}pt {Style.BorderThickness.Right.FromCmToPoint()}pt {Style.BorderThickness.Bottom.FromCmToPoint()}pt {Style.BorderThickness.Left.FromCmToPoint()}pt;");
         
         var color = (Color)Style.BorderBrush?.TypoColor;
@@ -86,7 +90,6 @@ public class HtmlParagraphStyleTextRendererElementBase: ITextRendererElement
         {
             sb.AppendLine($"     {css}");
         }
-
         
         sb.AppendLine("}");
         renderer.Content.Append(sb);

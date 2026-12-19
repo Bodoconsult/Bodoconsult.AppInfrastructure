@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using System.Diagnostics;
 using System.Text;
 using Bodoconsult.App.Abstractions.Helpers;
 using Bodoconsult.Text.Documents;
@@ -30,7 +31,6 @@ public class StylesetHtmlTextRendererElement : HtmlTextRendererElementBase
     /// <param name="renderer">Current renderer</param>
     public override void RenderIt(ITextDocumentRenderer renderer)
     {
-
         var wStyle = (ParagraphStyleBase)renderer.Styleset.FindStyle("WatermarkStyle");
 
         renderer.Content.AppendLine("<style>");
@@ -66,6 +66,7 @@ public class StylesetHtmlTextRendererElement : HtmlTextRendererElementBase
 
         foreach (var style in _styleset.StyleDictionary.Values)
         {
+            Debug.Print(style.Name);
             var rendererElement = renderer.TextRendererElementFactory.CreateInstance(style);
             rendererElement.RenderIt(renderer);
         }

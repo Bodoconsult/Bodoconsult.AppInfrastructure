@@ -42,7 +42,7 @@ public class Styleset : Block
     public static double DefaultPaddingWidth { get; set; } = 2 * TypoThickness.LineWidth1Pt;
 
     /// <summary>
-    /// Default padding width in cm. Default 3pt
+    /// Default padding width in cm. Default 2pt
     /// </summary>
     public static double DefaultTablePaddingWidth { get; set; } = 2 * TypoThickness.LineWidth1Pt;
 
@@ -158,7 +158,7 @@ public class Styleset : Block
         Blocks.Add(block);
         block.Parent = this;
 
-        StyleDictionary.Add(block.GetType().Name, sb);
+        StyleDictionary.Add(type.Name, sb);
     }
 
     /// <summary>

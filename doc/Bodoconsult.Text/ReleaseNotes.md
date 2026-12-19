@@ -46,3 +46,5 @@ NOT intended for public use
 -   Added methods IDocumentFactory.AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight), IDocumentFactory.AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) and IDocumentFactory.AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) for handling of in-memory images
 
 -   Added methods BaseDocumentFactory.AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight), BaseDocumentFactory.AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) and BaseDocumentFactory.AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) for handling of in-memory images
+
+-   Minor bugfixes for HTML text renderer regarding padding

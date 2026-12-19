@@ -134,16 +134,38 @@ public interface IDocumentFactory
     Equation AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight);
 
     /// <summary>
+    /// Add a table with header and border
+    /// </summary>
+    /// <param name="table">Table to add</param>
+    /// <param name="legend">Legend for the table</param>
+    /// <returns>Table object for further formatting if required</returns>
+    Table AddTable(DataTable table, string legend);
+
+    /// <summary>
     /// Add a table
     /// </summary>
     /// <param name="table">Table to add</param>
     /// <param name="legend">Legend for the table</param>
-    Table AddTable(DataTable table, string legend);
+    /// <param name="isNoHeader">Is there no header row for the table?</param>
+    /// <param name="isUnbordered">Is the table unbordered?</param>
+    /// <returns>Table object for further formatting if required</returns>
+    Table AddTable(DataTable table, string legend, bool isNoHeader, bool isUnbordered);
 
     /// <summary>
     /// Add a table
     /// </summary>
     /// <param name="data">2-dimensional string array with table data to add</param>
     /// <param name="legend">Legend for the table</param>
+    /// <returns>Table object for further formatting if required</returns>
     Table AddTable(string[,] data, string legend);
+
+    /// <summary>
+    /// Add a table
+    /// </summary>
+    /// <param name="data">2-dimensional string array with table data to add</param>
+    /// <param name="legend">Legend for the table</param>
+    /// <param name="isNoHeader">Is there no header row for the table?</param>
+    /// <param name="isUnbordered">Is the table unbordered?</param>
+    /// <returns>Table object for further formatting if required</returns>
+    Table AddTable(string[,] data, string legend, bool isNoHeader, bool isUnbordered);
 }

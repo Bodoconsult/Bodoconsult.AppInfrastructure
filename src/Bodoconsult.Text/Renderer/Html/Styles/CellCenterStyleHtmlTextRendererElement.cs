@@ -18,6 +18,5 @@ public class CellCenterStyleHtmlTextRendererElement : CellStyleHtmlTextRendererE
     {
         _cellCenterStyle = cellCenterStyle;
         ClassName = "CellCenterStyle";
-        
     }
 }

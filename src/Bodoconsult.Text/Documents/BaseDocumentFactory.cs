@@ -333,12 +333,25 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     }
 
     /// <summary>
-    /// Add a table
+    /// Add a table with header and border
     /// </summary>
     /// <param name="table">Table to add</param>
     /// <param name="legend">Legend for the table</param>
     /// <returns>Table object for further formatting if required</returns>
     public Table AddTable(DataTable table, string legend)
+    {
+        return AddTable(table, legend, false, false);
+    }
+
+    /// <summary>
+    /// Add a table
+    /// </summary>
+    /// <param name="table">Table to add</param>
+    /// <param name="legend">Legend for the table</param>
+    /// <param name="isNoHeader">Is there no header row for the table?</param>
+    /// <param name="isUnbordered">Is the table unbordered?</param>
+    /// <returns>Table object for further formatting if required</returns>
+    public Table AddTable(DataTable table, string legend, bool isNoHeader, bool isUnbordered)
     {
         var dtp = new DataTableParser(table);
         dtp.ParseColumns();
@@ -347,6 +360,16 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         ElementContentParser.Parse(legend, dtp.Table);
 
         CurrentSection.AddBlock(dtp.Table);
+
+        if (isUnbordered)
+        {
+            dtp.Table.IsUnbordered = true;
+        }
+
+        if (isNoHeader)
+        {
+            dtp.Table.IsNoHeader = true;
+        }
 
         return dtp.Table;
     }
@@ -359,6 +382,19 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// <returns>Table object for further formatting if required</returns>
     public Table AddTable(string[,] data, string legend)
     {
+        return AddTable(data, legend, false, false);
+    }
+
+    /// <summary>
+    /// Add a table
+    /// </summary>
+    /// <param name="data">2-dimensional string array with table data to add</param>
+    /// <param name="legend">Legend for the table</param>
+    /// <param name="isNoHeader">Is there no header row for the table?</param>
+    /// <param name="isUnbordered">Is the table unbordered?</param>
+    /// <returns>Table object for further formatting if required</returns>
+    public Table AddTable(string[,] data, string legend, bool isNoHeader, bool isUnbordered)
+    {
         var dtp = new StringTableParser(data);
         dtp.ParseColumns();
         dtp.ParseRows();
@@ -366,6 +402,16 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         ElementContentParser.Parse(legend, dtp.Table);
 
         CurrentSection.AddBlock(dtp.Table);
+
+        if (isUnbordered)
+        {
+            dtp.Table.IsUnbordered = true;
+        }
+
+        if (isNoHeader)
+        {
+            dtp.Table.IsNoHeader = true;
+        }
 
         return dtp.Table;
     }

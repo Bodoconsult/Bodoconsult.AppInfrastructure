@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Extensions;
 
 namespace Bodoconsult.App.Test.Extensions;
@@ -7,7 +8,6 @@ namespace Bodoconsult.App.Test.Extensions;
 [TestFixture]
 internal class DoubleExtensionsTests
 {
-
     [Test]
     public void AsSqlString_Number_Returns5001()
     {
@@ -19,7 +19,6 @@ internal class DoubleExtensionsTests
 
         // Assert
         Assert.That(result, Is.EqualTo("5001"));
-
     }
 
     [Test]
@@ -33,7 +32,44 @@ internal class DoubleExtensionsTests
 
         // Assert
         Assert.That(result, Is.EqualTo("5001.01"));
-
     }
 
+    [Test]
+    public void FromCmToPoint_NumberWith1pt_Returns1()
+    {
+        // Arrange 
+        const double value = 1 * TypoThickness.LineWidth1Pt;
+
+        // Act  
+        var result = value.FromCmToPoint();
+
+        // Assert
+        Assert.That(result, Is.EqualTo("1"));
+    }
+
+    [Test]
+    public void FromCmToPoint_NumberWith2pt_Returns2()
+    {
+        // Arrange 
+        const double value = 2 * TypoThickness.LineWidth1Pt;
+
+        // Act  
+        var result = value.FromCmToPoint();
+
+        // Assert
+        Assert.That(result, Is.EqualTo("2"));
+    }
+
+    [Test]
+    public void FromCmToPoint_NumberWith3pt_Returns3()
+    {
+        // Arrange 
+        const double value = 3 * TypoThickness.LineWidth1Pt;
+
+        // Act  
+        var result = value.FromCmToPoint();
+
+        // Assert
+        Assert.That(result, Is.EqualTo("3"));
+    }
 }

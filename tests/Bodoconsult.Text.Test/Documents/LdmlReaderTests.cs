@@ -101,6 +101,7 @@ public class LdmlReaderTests
         var section2 = (Section)doc2.ChildBlocks.FirstOrDefault(x => x is Section);
 
         Assert.That(section2, Is.Not.Null);
+
         Assert.That(section2.IncludeInToc, Is.False);
     }
 
@@ -229,6 +230,7 @@ public class LdmlReaderTests
         Assert.That(r.TextElement, Is.Not.Null);
 
         var image2 = (Image)r.TextElement;
+
         Assert.That(image2.ImageData, Is.Not.Null);
     }
 }

@@ -17,6 +17,6 @@ public class CellLeftStyleHtmlTextRendererElement : CellStyleHtmlTextRendererEle
     public CellLeftStyleHtmlTextRendererElement(CellLeftStyle cellLeftStyle) : base(cellLeftStyle)
     {
         _cellLeftStyle = cellLeftStyle;
-        ClassName = "CellLeftStyle";
+        ClassName = cellLeftStyle.StyleName;
     }
 }
