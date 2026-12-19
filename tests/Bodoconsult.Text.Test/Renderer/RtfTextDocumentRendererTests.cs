@@ -125,7 +125,6 @@ public class RtfTextDocumentRendererTests
         var section = document.AddSection();
         section.PageSetup = styleset.PageSetup.Clone();
 
-
         // Add a paragraph
         section.AddParagraph("Blubb");
 

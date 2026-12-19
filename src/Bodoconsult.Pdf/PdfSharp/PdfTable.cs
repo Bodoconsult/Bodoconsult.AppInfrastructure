@@ -2,6 +2,7 @@
 
 using Bodoconsult.App.Abstractions.Interfaces;
 using System.Collections.Generic;
+using Bodoconsult.Pdf.Interfaces;
 
 namespace Bodoconsult.Pdf.PdfSharp;
 
@@ -84,4 +85,9 @@ public class PdfTable
     /// Is the table unbordered?
     /// </summary>
     public bool IsUnbordered { get; set; }
+
+    /// <summary>
+    /// The requested size of the table. Defaults to TableSizeEnum.Normal
+    /// </summary>
+    public PdfTableSizeEnum TableSize { get; set; } = PdfTableSizeEnum.Normal;
 }

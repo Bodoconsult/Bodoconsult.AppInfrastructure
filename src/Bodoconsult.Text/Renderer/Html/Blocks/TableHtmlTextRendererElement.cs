@@ -73,6 +73,13 @@ public class TableHtmlTextRendererElement : HtmlTextRendererElementBase
 
     private static void AddHeaderRow(ITextDocumentRenderer renderer, Table table)
     {
+        var size = table.TableSize switch
+        {
+            TableSizeEnum.Small => "Small",
+            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            _ => string.Empty
+        };
+
         if (table.IsNoHeader)
         {
             return;
@@ -82,7 +89,7 @@ public class TableHtmlTextRendererElement : HtmlTextRendererElementBase
 
         foreach (var column in table.Columns)
         {
-            renderer.Content.AppendLine($"<th class=\"TableHeader{DocumentRendererHelper.GetAlignment(column.DataType)}Style\">{column.Name}</th>");
+            renderer.Content.AppendLine($"<th class=\"TableHeader{size}{DocumentRendererHelper.GetAlignment(column.DataType)}Style\">{column.Name}</th>");
         }
 
         renderer.Content.AppendLine("</tr>");

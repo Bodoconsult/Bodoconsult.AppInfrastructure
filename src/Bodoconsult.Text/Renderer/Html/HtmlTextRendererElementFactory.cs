@@ -344,6 +344,37 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
             return new CellCenterStyleHtmlTextRendererElement(cellCenterStyle);
         }
 
+        if (textElement is CellSmallLeftStyle cellSmallLeftStyle)
+        {
+            return new CellSmallLeftStyleHtmlTextRendererElement(cellSmallLeftStyle);
+        }
+
+        if (textElement is CellSmallRightStyle cellSmallRightStyle)
+        {
+            return new CellSmallRightStyleHtmlTextRendererElement(cellSmallRightStyle);
+        }
+
+        if (textElement is CellSmallCenterStyle cellSmallCenterStyle)
+        {
+            return new CellSmallCenterStyleHtmlTextRendererElement(cellSmallCenterStyle);
+        }
+
+        if (textElement is CellExtraSmallLeftStyle cellExtraSmallLeftStyle)
+        {
+            return new CellExtraSmallLeftStyleHtmlTextRendererElement(cellExtraSmallLeftStyle);
+        }
+
+        if (textElement is CellExtraSmallRightStyle cellExtraSmallRightStyle)
+        {
+            return new CellExtraSmallRightStyleHtmlTextRendererElement(cellExtraSmallRightStyle);
+        }
+
+        if (textElement is CellExtraSmallCenterStyle cellExtraSmallCenterStyle)
+        {
+            return new CellExtraSmallCenterStyleHtmlTextRendererElement(cellExtraSmallCenterStyle);
+        }
+
+
         if (textElement is ColumnStyle columnStyle)
         {
             return new ColumnStyleHtmlTextRendererElement(columnStyle);
@@ -518,6 +549,36 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is TableHeaderCenterStyle tableHeaderCenterStyle)
         {
             return new TableHeaderCenterStyleHtmlTextRendererElement(tableHeaderCenterStyle);
+        }
+
+        if (textElement is TableHeaderSmallLeftStyle TableHeaderSmallLeftStyle)
+        {
+            return new TableHeaderSmallLeftStyleHtmlTextRendererElement(TableHeaderSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderSmallRightStyle TableHeaderSmallRightStyle)
+        {
+            return new TableHeaderSmallRightStyleHtmlTextRendererElement(TableHeaderSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderSmallCenterStyle TableHeaderSmallCenterStyle)
+        {
+            return new TableHeaderSmallCenterStyleHtmlTextRendererElement(TableHeaderSmallCenterStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallLeftStyle TableHeaderExtraSmallLeftStyle)
+        {
+            return new TableHeaderExtraSmallLeftStyleHtmlTextRendererElement(TableHeaderExtraSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallRightStyle TableHeaderExtraSmallRightStyle)
+        {
+            return new TableHeaderExtraSmallRightStyleHtmlTextRendererElement(TableHeaderExtraSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallCenterStyle TableHeaderExtraSmallCenterStyle)
+        {
+            return new TableHeaderExtraSmallCenterStyleHtmlTextRendererElement(TableHeaderExtraSmallCenterStyle);
         }
 
         if (textElement is TableLegendStyle tableLegendStyle)

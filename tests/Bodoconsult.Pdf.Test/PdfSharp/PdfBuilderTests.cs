@@ -4,7 +4,6 @@ using Bodoconsult.App.Helpers;
 using Bodoconsult.Pdf.Extensions;
 using Bodoconsult.Pdf.Interfaces;
 using Bodoconsult.Pdf.PdfSharp;
-using Bodoconsult.Pdf.Stylesets;
 using Bodoconsult.Text.Test.Helpers;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.Rendering;
@@ -146,6 +145,9 @@ public class PdfBuilderTests
         var code = ResourceHelper.GetTextResource("code1.txt").Replace("\\t", "\t");
 
         var pdfTable = DataHelper.GetSmallDataTable().ToPdfTable();
+        var pdfTableSmall = DataHelper.GetSmallDataTable().ToPdfTable();
+        var pdfTableExtraSmall = DataHelper.GetSmallDataTable().ToPdfTable();
+
         var pdfTableWithCss = DataHelper.GetSmallDataTableWithCssInfo().ToPdfTableWithCssInfo(DataTableExtensions.BodoconsultCssColors);
         var pdfLargeTable = DataHelper.GetLargeDataTable().ToPdfTable();
         var pdfLargeTableWithCss = DataHelper.GetLargeDataTableWithCssInfo().ToPdfTableWithCssInfo(DataTableExtensions.BodoconsultCssColors);
@@ -193,10 +195,25 @@ public class PdfBuilderTests
 
         pdf.AddParagraph(TestDataHelper.MassText, "Normal");
 
+        // Normal table
         pdfTable.Heading = "Tabellenunterschrift (ohne CSS)";
         pdfTable.HeadingStyleName = "NoHeading1";
 
         pdf.AddTable(pdfTable);
+
+        // Small table
+        pdfTableSmall.TableSize = PdfTableSizeEnum.Small;
+        pdfTableSmall.Heading = "Small table";
+        pdfTableSmall.HeadingStyleName = "NoHeading1";
+
+        pdf.AddTable(pdfTableSmall);
+
+        // Extrasmall table
+        pdfTableExtraSmall.TableSize = PdfTableSizeEnum.ExtraSmall;
+        pdfTableExtraSmall.Heading = "Extrasmall table";
+        pdfTableExtraSmall.HeadingStyleName = "NoHeading1";
+
+        pdf.AddTable(pdfTableExtraSmall);
 
         pdf.AddParagraph(TestDataHelper.MassText, "Normal");
 
@@ -331,7 +348,7 @@ public class PdfBuilderTests
         style.Font.Size = 9;
 
         // Spezielles Format für Tabellenbasis (nicht ändern!)
-        style = styleSet.NormalTable;
+        style = styleSet.Table;
         style.Font.Name = "Arial Narrow";
         style.Font.Size = 8;
         style.ParagraphFormat.SpaceBefore = 0;

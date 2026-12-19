@@ -57,7 +57,7 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
                 DocxDocumentRendererHelper.RenderBlockInlinesToRunsForDocx(renderer, [new Span(cell.Name)], runs);
                 dataCell.Items.AddRange(runs);
 
-                dataCell.StyleId = GetStyleName(cell);
+                dataCell.StyleId = GetStyleName(cell, _table.TableSize, true);
 
                 dataRow.Cells.Add(dataCell);
             }
@@ -81,7 +81,7 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
                 DocxDocumentRendererHelper.RenderBlockInlinesToRunsForDocx(renderer, cell.ChildInlines, runs);
                 dataCell.Items.AddRange(runs);
 
-                dataCell.StyleId = GetStyleName(cell.Column);
+                dataCell.StyleId = GetStyleName(cell.Column, _table.TableSize, false);
 
                 dataRow.Cells.Add(dataCell);
             }
@@ -106,94 +106,36 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
         runs = [];
         DocxDocumentRendererHelper.RenderBlockInlinesToRunsForDocx(renderer, childs, runs);
         renderer.DocxDocument.AddParagraph(runs, "TableLegend");
-
-
-        //DocxDocumentRendererHelper.RenderBlockInlinesToStringForDocx(renderer, childs, sb);
-        //var legend = sb.ToString();
-
-        //foreach (var column in _table.Columns)
-        //{
-        //    var col = new DocxColumn(column.Name);
-
-        //    switch (DocumentRendererHelper.GetAlignment(column.DataType))
-        //    {
-        //        case "Center":
-        //            col.TextAlignment = DocxTextAlignment.Center;
-        //            break;
-        //        case "Right":
-        //            col.TextAlignment = DocxTextAlignment.Right;
-        //            break;
-        //        default:
-        //            col.TextAlignment = DocxTextAlignment.Left;
-        //            break;
-        //    }
-
-        //    col.MaxLength = column.MaxLength;
-
-        //    dt.Columns.Add(col);
-        //}
-
-
-        //foreach (var dataRow in _table.Rows)
-        //{
-        //    var row = new DocxRow();
-
-
-        //    foreach (var cell in dataRow.Cells)
-        //    {
-        //        sb.Clear();
-        //        DocxDocumentRendererHelper.RenderBlockInlinesToStringForDocx(renderer, cell.ChildInlines, sb);
-
-        //        var DocxCell = new DocxCell(sb.ToString());
-        //        row.Cells.Add(DocxCell);
-        //    }
-
-        //    dt.Rows.Add(row);
-        //}
-
-        //renderer.DocxDocument.AddTable(dt, legend, _table.TagName);
     }
 
-    private static string GetStyleName(Column column)
+    private static string GetStyleName(Column column, TableSizeEnum tableSize, bool isHeader)
     {
-        if (column.DataType == typeof(double))
+        var prefix = isHeader ? "TableHeader" : "Cell";
+
+        var size = tableSize switch
         {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(float))
+            TableSizeEnum.Small => "Small",
+            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            _ => string.Empty
+        };
+
+        if (column.DataType == typeof(double) || 
+            column.DataType == typeof(float) || 
+            column.DataType == typeof(short) || 
+            column.DataType == typeof(int) || 
+            column.DataType == typeof(long) || 
+            column.DataType == typeof(Int128) || 
+            column.DataType == typeof(byte))
         {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(short))
-        {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(int))
-        {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(long))
-        {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(Int128))
-        {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(byte))
-        {
-            return "CellRight";
-        }
-        if (column.DataType == typeof(bool))
-        {
-            return "CellCenter";
-        }
-        if (column.DataType == typeof(DateTime))
-        {
-            return "CellCenter";
+            return $"{prefix}{size}Right";
         }
 
-        // ToDo: Other alignments
-        return "CellLeft";
+        if (column.DataType == typeof(bool) || 
+            column.DataType == typeof(DateTime))
+        {
+            return $"{prefix}{size}Center";
+        }
+
+        return $"{prefix}{size}Left";
     }
 }

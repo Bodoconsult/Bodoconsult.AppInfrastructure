@@ -3,7 +3,6 @@
 using Bodoconsult.App.Helpers;
 using Bodoconsult.Pdf.Interfaces;
 using Bodoconsult.Pdf.PdfSharp;
-using Bodoconsult.Pdf.Stylesets;
 using Bodoconsult.Text.Test.Helpers;
 using MigraDoc.DocumentObjectModel;
 using NUnit.Framework;
@@ -42,7 +41,6 @@ public class PdfCreatorTests
         var fileName2 = Path.Combine(TestHelper.TempPath, "pdf2.pdf");
 
         CreateFile(fileName2);
-
     }
 
     private static void CreateFile(string fileName, bool landscape = false)
@@ -159,7 +157,7 @@ public class PdfCreatorTests
         style.Font.Size = 9;
 
         // Spezielles Format für Tabellenbasis (nicht ändern!)
-        style = styleSet.NormalTable;
+        style = styleSet.Table;
         style.Font.Name = "Arial Narrow";
         style.Font.Size = 8;
         style.ParagraphFormat.SpaceBefore = 0;

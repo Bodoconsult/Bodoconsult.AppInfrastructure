@@ -5,7 +5,7 @@ using Bodoconsult.App.Abstractions.Interfaces;
 namespace Bodoconsult.Text.Documents;
 
 /// <summary>
-/// Style for <see cref="CellLeftStyle"/> instances
+/// Style for <see cref="Cell"/> instances
 /// </summary>
 public sealed class CellLeftStyle : ParagraphStyleBase
 {

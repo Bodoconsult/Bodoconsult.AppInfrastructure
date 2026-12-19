@@ -13,7 +13,6 @@ namespace Bodoconsult.Text.Renderer.Docx.Styles;
 /// </summary>
 public class DocxParagraphStyleTextRendererElementBase : IDocxTextRendererElement
 {
-
     /// <summary>
     /// Current block to renderer
     /// </summary>

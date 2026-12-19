@@ -1397,7 +1397,14 @@ public abstract class PdfBuilderBase : IPdfBuilder
         }
 
         // Load the table style
-        var style = Document.Styles[dt.TableStyleName];
+        var styleName = dt.TableSize switch
+        {
+            PdfTableSizeEnum.Small => "TableSmall",
+            PdfTableSizeEnum.ExtraSmall => "TableExtraSmall",
+            _ => "Table"
+        };
+
+        var style = Document.Styles[styleName];
 
         ArgumentNullException.ThrowIfNull(style);
 
@@ -1408,7 +1415,6 @@ public abstract class PdfBuilderBase : IPdfBuilder
         }
 
         // Add aditional infos
-
         if (!string.IsNullOrEmpty(dt.AdditionalInfos))
         {
             AddParagraph(dt.AdditionalInfos, dt.AdditionalInfosStyleName);
@@ -1418,8 +1424,8 @@ public abstract class PdfBuilderBase : IPdfBuilder
         var borderColor = dt.TableStyle.TypoBorderBrush.TypoColor.ToPdfColor();
 
 
+        // Place the table
         Table table;
-
         if (documentObject is Section s)
         {
             table = s.AddTable();
@@ -1433,6 +1439,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
             throw new ArgumentException("Wrong DocumentObject type. Must be Section or TextFrame");
         }
 
+        // Borders?
         if (dt.IsUnbordered)
         {
             table.LeftPadding = 0;
@@ -2366,6 +2373,8 @@ public abstract class PdfBuilderBase : IPdfBuilder
         AddStyle(styleSet.Heading5);
         AddStyle(styleSet.NoHeading1);
         AddStyle(styleSet.Table);
+        AddStyle(styleSet.TableSmall);
+        AddStyle(styleSet.TableExtraSmall);
         AddStyle(styleSet.TableLegend);
         AddStyle(styleSet.Image);
         AddStyle(styleSet.Figure);

@@ -48,11 +48,11 @@ public class CellHtmlTextRendererElement : HtmlTextRendererElementBase
 
         if (string.IsNullOrEmpty(LocalCss))
         {
-            renderer.Content.AppendLine($"<{TagToUse} class=\"{ClassName}\">");
+            renderer.Content.Append($"<{TagToUse} class=\"{ClassName}\">");
         }
         else
         {
-            renderer.Content.AppendLine($"<{TagToUse} class=\"{ClassName}\" style=\"{LocalCss}\">");
+            renderer.Content.Append($"<{TagToUse} class=\"{ClassName}\" style=\"{LocalCss}\">");
         }
 
         DocumentRendererHelper.RenderBlockChildsToHtml(renderer, Block.ChildBlocks);
@@ -64,44 +64,32 @@ public class CellHtmlTextRendererElement : HtmlTextRendererElementBase
 
     private string GetClassName(Cell cell)
     {
-        if (cell.Column.DataType == typeof(double))
+        var table = (Table)cell.Column.Parent;
+
+        var size = table.TableSize switch
         {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(float))
+            TableSizeEnum.Small => "Small",
+            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            _ => string.Empty
+        };
+        
+        if (cell.Column.DataType == typeof(double) || 
+            cell.Column.DataType == typeof(float) || 
+            cell.Column.DataType == typeof(short) || 
+            cell.Column.DataType == typeof(int) || 
+            cell.Column.DataType == typeof(long) || 
+            cell.Column.DataType == typeof(Int128) || 
+            cell.Column.DataType == typeof(byte))
         {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(short))
-        {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(int))
-        {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(long))
-        {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(Int128))
-        {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(byte))
-        {
-            return "CellRightStyle";
-        }
-        if (cell.Column.DataType == typeof(bool))
-        {
-            return "CellCenterStyle";
-        }
-        if (cell.Column.DataType == typeof(DateTime))
-        {
-            return "CellCenterStyle";
+            return $"Cell{size}RightStyle";
         }
 
-        // ToDo: Other alignments
-        return "CellLeftStyle";
+        if (cell.Column.DataType == typeof(bool) || 
+            cell.Column.DataType == typeof(DateTime))
+        {
+            return $"Cell{size}CenterStyle";
+        }
+
+        return $"Cell{size}LeftStyle";
     }
 }

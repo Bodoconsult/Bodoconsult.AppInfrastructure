@@ -134,6 +134,16 @@ public interface IStyleSet
     Style Table { get; }
 
     /// <summary>
+    /// Table small format
+    /// </summary>
+    Style TableSmall { get; set; }
+
+    /// <summary>
+    /// Table extrasmall format
+    /// </summary>
+    Style TableExtraSmall { get; set; }
+
+    /// <summary>
     /// Style used for table legends
     /// </summary>
     Style TableLegend { get; }

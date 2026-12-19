@@ -17,6 +17,6 @@ public class TableHeaderLeftStyleDocxTextRendererElement : DocxParagraphStyleTex
     public TableHeaderLeftStyleDocxTextRendererElement(TableHeaderLeftStyle tableHeaderStyle) : base(tableHeaderStyle)
     {
         _tableHeaderStyle = tableHeaderStyle;
-        ClassName = "TableHeaderStyle";
+        ClassName = "TableHeaderLeftStyle";
     }
 }

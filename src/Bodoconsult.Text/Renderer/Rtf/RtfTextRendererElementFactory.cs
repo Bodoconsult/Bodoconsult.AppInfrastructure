@@ -2,8 +2,6 @@
 
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Interfaces;
-using Bodoconsult.Text.Renderer.Pdf.Blocks;
-using Bodoconsult.Text.Renderer.Pdf.Styles;
 using Bodoconsult.Text.Renderer.Rtf.Blocks;
 using Bodoconsult.Text.Renderer.Rtf.Inlines;
 using Bodoconsult.Text.Renderer.Rtf.Styles;
@@ -362,6 +360,36 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
             return new CellCenterStyleRtfTextRendererElement(cellCenterStyle);
         }
 
+        if (textElement is CellSmallLeftStyle cellSmallLeftStyle)
+        {
+            return new CellSmallLeftStyleRtfTextRendererElement(cellSmallLeftStyle);
+        }
+
+        if (textElement is CellSmallRightStyle cellSmallRightStyle)
+        {
+            return new CellSmallRightStyleRtfTextRendererElement(cellSmallRightStyle);
+        }
+
+        if (textElement is CellSmallCenterStyle cellSmallCenterStyle)
+        {
+            return new CellSmallCenterStyleRtfTextRendererElement(cellSmallCenterStyle);
+        }
+
+        if (textElement is CellExtraSmallLeftStyle cellExtraSmallLeftStyle)
+        {
+            return new CellExtraSmallLeftStyleRtfTextRendererElement(cellExtraSmallLeftStyle);
+        }
+
+        if (textElement is CellExtraSmallRightStyle cellExtraSmallRightStyle)
+        {
+            return new CellExtraSmallRightStyleRtfTextRendererElement(cellExtraSmallRightStyle);
+        }
+
+        if (textElement is CellExtraSmallCenterStyle cellExtraSmallCenterStyle)
+        {
+            return new CellExtraSmallCenterStyleRtfTextRendererElement(cellExtraSmallCenterStyle);
+        }
+
         if (textElement is ColumnStyle columnStyle)
         {
             return new ColumnStyleRtfTextRendererElement(columnStyle);
@@ -525,6 +553,36 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is TableHeaderCenterStyle tableHeaderCenterStyle)
         {
             return new TableHeaderCenterStyleRtfTextRendererElement(tableHeaderCenterStyle);
+        }
+
+        if (textElement is TableHeaderSmallLeftStyle TableHeaderSmallLeftStyle)
+        {
+            return new TableHeaderSmallLeftStyleRtfTextRendererElement(TableHeaderSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderSmallRightStyle TableHeaderSmallRightStyle)
+        {
+            return new TableHeaderSmallRightStyleRtfTextRendererElement(TableHeaderSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderSmallCenterStyle TableHeaderSmallCenterStyle)
+        {
+            return new TableHeaderSmallCenterStyleRtfTextRendererElement(TableHeaderSmallCenterStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallLeftStyle TableHeaderExtraSmallLeftStyle)
+        {
+            return new TableHeaderExtraSmallLeftStyleRtfTextRendererElement(TableHeaderExtraSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallRightStyle TableHeaderExtraSmallRightStyle)
+        {
+            return new TableHeaderExtraSmallRightStyleRtfTextRendererElement(TableHeaderExtraSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallCenterStyle TableHeaderExtraSmallCenterStyle)
+        {
+            return new TableHeaderExtraSmallCenterStyleRtfTextRendererElement(TableHeaderExtraSmallCenterStyle);
         }
 
         if (textElement is TableLegendStyle tableLegendStyle)

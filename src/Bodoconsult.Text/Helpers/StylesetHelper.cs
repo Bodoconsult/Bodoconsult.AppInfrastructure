@@ -49,6 +49,30 @@ public static class StylesetHelper
         var cellStyleCenter = new CellCenterStyle();
         styleSet.AddBlock(cellStyleCenter);
 
+        // Add style CellSmallStyleCenter for Cell instances
+        var cellSmallStyleCenter = new CellSmallCenterStyle();
+        styleSet.AddBlock(cellSmallStyleCenter);
+
+        // Add style CellSmallStyleLeft for Cell instances
+        var cellSmallStyleLeft = new CellSmallLeftStyle();
+        styleSet.AddBlock(cellSmallStyleLeft);
+
+        // Add style CellSmallStyleRight for Cell instances
+        var cellSmallStyleRight = new CellSmallRightStyle();
+        styleSet.AddBlock(cellSmallStyleRight);
+
+        // Add style CellExtraSmallStyleLeft for Cell instances
+        var cellExtraSmallStyleLeft = new CellExtraSmallLeftStyle();
+        styleSet.AddBlock(cellExtraSmallStyleLeft);
+
+        // Add style CellExtraSmallStyleRight for Cell instances
+        var cellExtraSmallStyleRight = new CellExtraSmallRightStyle();
+        styleSet.AddBlock(cellExtraSmallStyleRight);
+
+        // Add style CellExtraSmallStyleCenter for Cell instances
+        var cellExtraSmallStyleCenter = new CellExtraSmallCenterStyle();
+        styleSet.AddBlock(cellExtraSmallStyleCenter);
+
         // Add style CitationStyle for Citation instances 
         var citationSourceStyle = new CitationSourceStyle();
         styleSet.AddBlock(citationSourceStyle);
@@ -185,6 +209,30 @@ public static class StylesetHelper
         var tableHeaderRightStyle = new TableHeaderRightStyle();
         styleSet.AddBlock(tableHeaderRightStyle);
 
+        // Add style TableHeaderSmallLeftStyle for Table instances 
+        var tableHeaderSmallLeftStyle = new TableHeaderSmallLeftStyle();
+        styleSet.AddBlock(tableHeaderSmallLeftStyle);
+
+        // Add style TableHeaderSmallCenterStyle for Table instances 
+        var tableHeaderSmallCenterStyle = new TableHeaderSmallCenterStyle();
+        styleSet.AddBlock(tableHeaderSmallCenterStyle);
+
+        // Add style TableHeaderSmallRightStyle for Table instances 
+        var tableHeaderSmallRightStyle = new TableHeaderSmallRightStyle();
+        styleSet.AddBlock(tableHeaderSmallRightStyle);
+
+        // Add style TableHeaderExtraSmallLeftStyle for Table instances 
+        var tableHeaderExtraSmallLeftStyle = new TableHeaderExtraSmallLeftStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallLeftStyle);
+
+        // Add style TableHeaderExtraSmallCenterStyle for Table instances 
+        var tableHeaderExtraSmallCenterStyle = new TableHeaderExtraSmallCenterStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallCenterStyle);
+
+        // Add style TableHeaderExtraSmallRightStyle for Table instances 
+        var tableHeaderExtraSmallRightStyle = new TableHeaderExtraSmallRightStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallRightStyle);
+
         // Add style TableLegendStyle for Table instances 
         var tableLegendStyle = new TableLegendStyle();
         styleSet.AddBlock(tableLegendStyle);
@@ -313,6 +361,30 @@ public static class StylesetHelper
         var cellStyleCenter = new CellCenterStyle();
         styleSet.AddBlock(cellStyleCenter);
 
+        // Add style CellSmallStyleCenter for Cell instances
+        var cellSmallStyleCenter = new CellSmallCenterStyle();
+        styleSet.AddBlock(cellSmallStyleCenter);
+
+        // Add style CellSmallStyleLeft for Cell instances
+        var cellSmallStyleLeft = new CellSmallLeftStyle();
+        styleSet.AddBlock(cellSmallStyleLeft);
+
+        // Add style CellSmallStyleRight for Cell instances
+        var cellSmallStyleRight = new CellSmallRightStyle();
+        styleSet.AddBlock(cellSmallStyleRight);
+
+        // Add style CellExtraSmallStyleLeft for Cell instances
+        var cellExtraSmallStyleLeft = new CellExtraSmallLeftStyle();
+        styleSet.AddBlock(cellExtraSmallStyleLeft);
+
+        // Add style CellExtraSmallStyleRight for Cell instances
+        var cellExtraSmallStyleRight = new CellExtraSmallRightStyle();
+        styleSet.AddBlock(cellExtraSmallStyleRight);
+
+        // Add style CellExtraSmallStyleCenter for Cell instances
+        var cellExtraSmallStyleCenter = new CellExtraSmallCenterStyle();
+        styleSet.AddBlock(cellExtraSmallStyleCenter);
+
         // Add style DefinitionListStyle for DefinitionList instances
         var definitionListStyle = new DefinitionListStyle();
         styleSet.AddBlock(definitionListStyle);
@@ -434,6 +506,31 @@ public static class StylesetHelper
         // Add style TableHeaderRightStyle for Table instances 
         var tableHeaderRightStyle = new TableHeaderRightStyle();
         styleSet.AddBlock(tableHeaderRightStyle);
+
+        // Add style TableHeaderSmallLeftStyle for Table instances 
+        var tableHeaderSmallLeftStyle = new TableHeaderSmallLeftStyle();
+        styleSet.AddBlock(tableHeaderSmallLeftStyle);
+
+        // Add style TableHeaderSmallCenterStyle for Table instances 
+        var tableHeaderSmallCenterStyle = new TableHeaderSmallCenterStyle();
+        styleSet.AddBlock(tableHeaderSmallCenterStyle);
+
+        // Add style TableHeaderSmallRightStyle for Table instances 
+        var tableHeaderSmallRightStyle = new TableHeaderSmallRightStyle();
+        styleSet.AddBlock(tableHeaderSmallRightStyle);
+
+        // Add style TableHeaderExtraSmallLeftStyle for Table instances 
+        var tableHeaderExtraSmallLeftStyle = new TableHeaderExtraSmallLeftStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallLeftStyle);
+
+        // Add style TableHeaderExtraSmallCenterStyle for Table instances 
+        var tableHeaderExtraSmallCenterStyle = new TableHeaderExtraSmallCenterStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallCenterStyle);
+
+        // Add style TableHeaderExtraSmallRightStyle for Table instances 
+        var tableHeaderExtraSmallRightStyle = new TableHeaderExtraSmallRightStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallRightStyle);
+
 
         // Add style TableLegendStyle for Table instances 
         var tableLegendStyle = new TableLegendStyle();
@@ -580,6 +677,30 @@ public static class StylesetHelper
         var cellStyleCenter = new CellCenterStyle();
         styleSet.AddBlock(cellStyleCenter);
 
+        // Add style CellSmallStyleCenter for Cell instances
+        var cellSmallStyleCenter = new CellSmallCenterStyle();
+        styleSet.AddBlock(cellSmallStyleCenter);
+
+        // Add style CellSmallStyleLeft for Cell instances
+        var cellSmallStyleLeft = new CellSmallLeftStyle();
+        styleSet.AddBlock(cellSmallStyleLeft);
+
+        // Add style CellSmallStyleRight for Cell instances
+        var cellSmallStyleRight = new CellSmallRightStyle();
+        styleSet.AddBlock(cellSmallStyleRight);
+
+        // Add style CellExtraSmallStyleLeft for Cell instances
+        var cellExtraSmallStyleLeft = new CellExtraSmallLeftStyle();
+        styleSet.AddBlock(cellExtraSmallStyleLeft);
+
+        // Add style CellExtraSmallStyleRight for Cell instances
+        var cellExtraSmallStyleRight = new CellExtraSmallRightStyle();
+        styleSet.AddBlock(cellExtraSmallStyleRight);
+
+        // Add style CellExtraSmallStyleCenter for Cell instances
+        var cellExtraSmallStyleCenter = new CellExtraSmallCenterStyle();
+        styleSet.AddBlock(cellExtraSmallStyleCenter);
+
         // Add style DefinitionListStyle for DefinitionList instances
         var definitionListStyle = new DefinitionListStyle();
         styleSet.AddBlock(definitionListStyle);
@@ -698,6 +819,30 @@ public static class StylesetHelper
         // Add style TableHeaderRightStyle for Table instances 
         var tableHeaderRightStyle = new TableHeaderRightStyle();
         styleSet.AddBlock(tableHeaderRightStyle);
+
+        // Add style TableHeaderSmallLeftStyle for Table instances 
+        var tableHeaderSmallLeftStyle = new TableHeaderSmallLeftStyle();
+        styleSet.AddBlock(tableHeaderSmallLeftStyle);
+
+        // Add style TableHeaderSmallCenterStyle for Table instances 
+        var tableHeaderSmallCenterStyle = new TableHeaderSmallCenterStyle();
+        styleSet.AddBlock(tableHeaderSmallCenterStyle);
+
+        // Add style TableHeaderSmallRightStyle for Table instances 
+        var tableHeaderSmallRightStyle = new TableHeaderSmallRightStyle();
+        styleSet.AddBlock(tableHeaderSmallRightStyle);
+
+        // Add style TableHeaderExtraSmallLeftStyle for Table instances 
+        var tableHeaderExtraSmallLeftStyle = new TableHeaderExtraSmallLeftStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallLeftStyle);
+
+        // Add style TableHeaderExtraSmallCenterStyle for Table instances 
+        var tableHeaderExtraSmallCenterStyle = new TableHeaderExtraSmallCenterStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallCenterStyle);
+
+        // Add style TableHeaderExtraSmallRightStyle for Table instances 
+        var tableHeaderExtraSmallRightStyle = new TableHeaderExtraSmallRightStyle();
+        styleSet.AddBlock(tableHeaderExtraSmallRightStyle);
 
         // Add style TableLegendStyle for Table instances 
         var tableLegendStyle = new TableLegendStyle();

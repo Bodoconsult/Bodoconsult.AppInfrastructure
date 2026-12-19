@@ -89,8 +89,7 @@ public static class DocumentRendererHelper
 
         foreach (var inline in childInlines)
         {
-            var rendererElement =
-                (InlineHtmlTextRendererElementBase)renderer.TextRendererElementFactory.CreateInstance(inline);
+            var rendererElement = (InlineHtmlTextRendererElementBase)renderer.TextRendererElementFactory.CreateInstance(inline);
             rendererElement.RenderToString(renderer, sb);
         }
 
@@ -150,7 +149,6 @@ public static class DocumentRendererHelper
     /// <param name="tableStyle"></param>
     public static void RenderRowsToRtf(ITextDocumentRenderer renderer, List<Row> rows, TableStyle tableStyle)
     {
-        
         var backColor = tableStyle.TableBackColor;
         var alternateBackColor = tableStyle.TableAlternateBackColor;
 
@@ -272,6 +270,13 @@ public static class DocumentRendererHelper
         //}
 
         var table = (Table)cells[0].Column.Parent;
+
+        var size = table.TableSize switch
+        {
+            TableSizeEnum.Small => "Small",
+            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            _ => string.Empty
+        };
 
         var colorIndex = renderer.Styleset.GetIndexOfColor(color) + 1;
 

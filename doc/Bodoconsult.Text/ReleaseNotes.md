@@ -48,3 +48,5 @@ NOT intended for public use
 -   Added methods BaseDocumentFactory.AddImage(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight), BaseDocumentFactory.AddFigure(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) and BaseDocumentFactory.AddEquation(string content, MemoryStream imageData, string uri, int originalWidth, int originalHeight) for handling of in-memory images
 
 -   Minor bugfixes for HTML text renderer regarding padding
+
+-   Added Table.TableSize to choose normal table fontsize, small table fontsize or extrasmall table fontsize

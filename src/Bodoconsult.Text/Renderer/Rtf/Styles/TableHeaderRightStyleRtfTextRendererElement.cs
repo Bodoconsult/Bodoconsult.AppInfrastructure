@@ -17,6 +17,6 @@ public class TableHeaderRightStyleRtfTextRendererElement : RtfParagraphStyleText
     public TableHeaderRightStyleRtfTextRendererElement(TableHeaderRightStyle style) : base(style)
     {
         _style = style;
-        ClassName = "TableHeaderStyle";
+        ClassName = "TableHeaderRightStyle";
     }
 }

@@ -179,6 +179,8 @@ public class DefaultStyleSet : IStyleSet
         Equation = CreateEquationStyle();
 
         Table = CreateTableStyle();
+        TableSmall = CreateTableSmallStyle();
+        TableExtraSmall = CreateTableExtraSmallStyle();
         TableLegend = CreateTableLegendStyle();
 
         Bullet1 = CreateBullet1Style();
@@ -585,6 +587,52 @@ public class DefaultStyleSet : IStyleSet
             {
                 SpaceBefore = 3 * DefaultVerticalMargin,
                 SpaceAfter = 3 * DefaultVerticalMargin,
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create <see cref="TableSmall"/> style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableSmallStyle()
+    {
+        return new Style("TableSmall", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceAfter = 2 * DefaultVerticalMargin,
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create <see cref="TableExtraSmall"/> style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableExtraSmallStyle()
+    {
+        return new Style("TableExtraSmall", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = 1 * DefaultVerticalMargin,
+                SpaceAfter = 1 * DefaultVerticalMargin,
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -1728,6 +1776,16 @@ public class DefaultStyleSet : IStyleSet
     /// Table format
     /// </summary>
     public Style Table { get; set; }
+
+    /// <summary>
+    /// Table small format
+    /// </summary>
+    public Style TableSmall { get; set; }
+
+    /// <summary>
+    /// Table extrasmall format
+    /// </summary>
+    public Style TableExtraSmall { get; set; }
 
     /// <summary>
     /// Style used for table legends

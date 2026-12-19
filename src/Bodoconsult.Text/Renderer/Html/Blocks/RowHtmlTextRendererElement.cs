@@ -39,8 +39,6 @@ public class RowHtmlTextRendererElement : HtmlTextRendererElementBase
             renderer.Content.AppendLine($"<{TagToUse} class=\"{ClassName}\" style=\"{LocalCss}\">");
         }
 
-
-
         DocumentRendererHelper.RenderCellsToHtml(renderer, _row.Cells);
 
         renderer.Content.Append($"</{TagToUse}>{Environment.NewLine}");

@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using System.Text;
+using Bodoconsult.Pdf.Interfaces;
 using Bodoconsult.Pdf.PdfSharp;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Helpers;
@@ -34,6 +35,13 @@ public class TablePdfTextRendererElement : PdfTextRendererElementBase
         {
             IsNoHeader = _table.IsNoHeader,
             IsUnbordered = _table.IsUnbordered,
+            TableSize = _table.TableSize switch
+            {
+                TableSizeEnum.Normal => PdfTableSizeEnum.Normal,
+                TableSizeEnum.Small => PdfTableSizeEnum.Small,
+                TableSizeEnum.ExtraSmall => PdfTableSizeEnum.ExtraSmall,
+                _ => PdfTableSizeEnum.Normal
+            }
         };
 
         var sb = new StringBuilder();

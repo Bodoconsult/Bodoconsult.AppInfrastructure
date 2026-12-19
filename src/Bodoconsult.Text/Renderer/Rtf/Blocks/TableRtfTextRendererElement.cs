@@ -31,6 +31,13 @@ public class TableRtfTextRendererElement : ITextRendererElement
     /// <param name="renderer">Current renderer</param>
     public void RenderIt(ITextDocumentRenderer renderer)
     {
+        var size = _table.TableSize switch
+        {
+            TableSizeEnum.Small => "Small",
+            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            _ => string.Empty
+        };
+
         var tableStyle = (TableStyle)renderer.Styleset.FindStyle("TableStyle");
 
         // top margin
@@ -53,7 +60,7 @@ public class TableRtfTextRendererElement : ITextRendererElement
             {
                 var column = _table.Columns[index];
                 style = (ParagraphStyleBase)renderer.Styleset.FindStyle(
-                    $"TableHeader{DocumentRendererHelper.GetAlignment(column.DataType)}Style");
+                    $"TableHeader{size}{DocumentRendererHelper.GetAlignment(column.DataType)}Style");
 
                 if (_table.IsUnbordered)
                 {

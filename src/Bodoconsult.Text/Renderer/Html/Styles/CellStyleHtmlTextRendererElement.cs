@@ -52,7 +52,7 @@ public abstract class CellStyleHtmlTextRendererElement : HtmlParagraphStyleTextR
         sb.AppendLine($"     border-left: {tableStyle.BorderThickness.Left.FromCmToPoint()}pt solid {color};");
         sb.AppendLine($"     border-top: {tableStyle.BorderThickness.Top.FromCmToPoint()}pt solid  {color};");
         sb.AppendLine($"     border-right: {tableStyle.BorderThickness.Right.FromCmToPoint()}pt solid  {color};");
-        sb.AppendLine($"     border-bottom: {tableStyle.BorderThickness.Bottom.FromCmToPoint()}pt solid # {color};");
+        sb.AppendLine($"     border-bottom: {tableStyle.BorderThickness.Bottom.FromCmToPoint()}pt solid {color};");
         sb.AppendLine($"     text-align: {Style.TextAlignment.ToString().ToLowerInvariant()};");
 
         foreach (var css in AdditionalCss)
