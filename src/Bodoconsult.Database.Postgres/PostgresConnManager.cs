@@ -153,10 +153,10 @@ public class PostgresConnManager : AdapterConnManager
         }
         var reader = cmd.ExecuteReader(CommandBehavior.CloseConnection);
 
-        if (reader == null)
-        {
-            return null;
-        }
+        //if (reader == null)
+        //{
+        //    return null;
+        //}
 
         var dt = new DataTable();
         dt.Load(reader);
@@ -179,18 +179,21 @@ public class PostgresConnManager : AdapterConnManager
         {
             cmd.CommandTimeout = _commandTimeOut;
         }
+
+        ArgumentNullException.ThrowIfNull(cmd.Connection);
         cmd.Connection.Open();
         var reader = cmd.ExecuteReader();
-        if (reader.HasRows)
+        if (!reader.HasRows)
         {
-            reader.Read();
-            var values = new object[reader.FieldCount];
-            // ReSharper disable ReturnValueOfPureMethodIsNotUsed
-            reader.GetValues(values);
-            // ReSharper restore ReturnValueOfPureMethodIsNotUsed
-            return values;
+            return null;
         }
-        return null;
+
+        reader.Read();
+        var values = new object[reader.FieldCount];
+        // ReSharper disable ReturnValueOfPureMethodIsNotUsed
+        reader.GetValues(values);
+        // ReSharper restore ReturnValueOfPureMethodIsNotUsed
+        return values;
     }
 
     /// <summary>
@@ -211,6 +214,7 @@ public class PostgresConnManager : AdapterConnManager
         {
             cmd.CommandTimeout = _commandTimeOut;
         }
+        ArgumentNullException.ThrowIfNull(cmd.Connection);
         cmd.Connection.Open();
         cmd.ExecuteNonQuery();
         conn.Close();
@@ -229,10 +233,11 @@ public class PostgresConnManager : AdapterConnManager
         {
             cmd.CommandTimeout = _commandTimeOut;
         }
+        ArgumentNullException.ThrowIfNull(cmd.Connection);
         cmd.Connection.Open();
-        object value = cmd.ExecuteScalar();
+        var value = cmd.ExecuteScalar();
         conn.Close();
-        string val = (value != null) ? value.ToString() : "";
+        var val = value != null ? value.ToString() : string.Empty;
         return val;
     }
 
@@ -244,7 +249,6 @@ public class PostgresConnManager : AdapterConnManager
     /// <returns>Scalar value as string</returns>
     public override string ExecWithResult(DbCommand cmd)
     {
-
         try
         {
             using var conn = new NpgsqlConnection(ConnectionString);
@@ -394,73 +398,46 @@ public class PostgresConnManager : AdapterConnManager
     /// <returns>Npgsql data type</returns>
     public static NpgsqlDbType MapGeneralDbTypeToNpgsqlDbType(GeneralDbType dataType)
     {
-
-        switch (dataType)
+        return dataType switch
         {
-            case GeneralDbType.BigInt:
-                return NpgsqlDbType.Bigint;
+            GeneralDbType.BigInt => NpgsqlDbType.Bigint,
             //case GeneralDbType.Binary:
             //    break;
-            case GeneralDbType.Bit:
-                return NpgsqlDbType.Bit;
-            case GeneralDbType.Char:
-                return NpgsqlDbType.Char;
-            case GeneralDbType.DateTime:
-                return NpgsqlDbType.Date;
-            case GeneralDbType.Decimal:
-                return NpgsqlDbType.Numeric;
-            case GeneralDbType.Float:
-                return NpgsqlDbType.Double;
+            GeneralDbType.Bit => NpgsqlDbType.Bit,
+            GeneralDbType.Char => NpgsqlDbType.Char,
+            GeneralDbType.DateTime => NpgsqlDbType.Date,
+            GeneralDbType.Decimal => NpgsqlDbType.Numeric,
+            GeneralDbType.Float => NpgsqlDbType.Double,
             //case GeneralDbType.Image:
             //    break;
-            case GeneralDbType.Int:
-                return NpgsqlDbType.Integer;
-            case GeneralDbType.Money:
-                return NpgsqlDbType.Money;
-            case GeneralDbType.NChar:
-                return NpgsqlDbType.Char;
-            case GeneralDbType.NText:
-                return NpgsqlDbType.Text;
-            case GeneralDbType.NVarChar:
-                return NpgsqlDbType.Text;
-            case GeneralDbType.Real:
-                return NpgsqlDbType.Double;
-            case GeneralDbType.UniqueIdentifier:
-                return NpgsqlDbType.Uuid;
-            case GeneralDbType.SmallDateTime:
-                return NpgsqlDbType.Date;
-            case GeneralDbType.SmallInt:
-                return NpgsqlDbType.Smallint;
-            case GeneralDbType.SmallMoney:
-                return NpgsqlDbType.Money;
-            case GeneralDbType.Text:
-                return NpgsqlDbType.Text;
-            case GeneralDbType.Timestamp:
-                return NpgsqlDbType.Timestamp;
-            case GeneralDbType.TinyInt:
-                return NpgsqlDbType.Smallint;
+            GeneralDbType.Int => NpgsqlDbType.Integer,
+            GeneralDbType.Money => NpgsqlDbType.Money,
+            GeneralDbType.NChar => NpgsqlDbType.Char,
+            GeneralDbType.NText => NpgsqlDbType.Text,
+            GeneralDbType.NVarChar => NpgsqlDbType.Text,
+            GeneralDbType.Real => NpgsqlDbType.Double,
+            GeneralDbType.UniqueIdentifier => NpgsqlDbType.Uuid,
+            GeneralDbType.SmallDateTime => NpgsqlDbType.Date,
+            GeneralDbType.SmallInt => NpgsqlDbType.Smallint,
+            GeneralDbType.SmallMoney => NpgsqlDbType.Money,
+            GeneralDbType.Text => NpgsqlDbType.Text,
+            GeneralDbType.Timestamp => NpgsqlDbType.Timestamp,
+            GeneralDbType.TinyInt => NpgsqlDbType.Smallint,
             //case GeneralDbType.VarBinary:
             //    break;
-            case GeneralDbType.VarChar:
-                return NpgsqlDbType.Varchar;
+            GeneralDbType.VarChar => NpgsqlDbType.Varchar,
             //case GeneralDbType.Variant:
             //    break;
-            case GeneralDbType.Xml:
-                return NpgsqlDbType.Text;
+            GeneralDbType.Xml => NpgsqlDbType.Text,
             //case GeneralDbType.Udt:
             //    break;
             //case GeneralDbType.Structured:
             //    break;
-            case GeneralDbType.Date:
-                return NpgsqlDbType.Date;
-            case GeneralDbType.Time:
-                return NpgsqlDbType.Date;
-            case GeneralDbType.DateTime2:
-                return NpgsqlDbType.Date;
-            case GeneralDbType.DateTimeOffset:
-                return NpgsqlDbType.TimeTz;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(dataType), dataType, null);
-        }
+            GeneralDbType.Date => NpgsqlDbType.Date,
+            GeneralDbType.Time => NpgsqlDbType.Date,
+            GeneralDbType.DateTime2 => NpgsqlDbType.Date,
+            GeneralDbType.DateTimeOffset => NpgsqlDbType.TimeTz,
+            _ => throw new ArgumentOutOfRangeException(nameof(dataType), dataType, null)
+        };
     }
 }

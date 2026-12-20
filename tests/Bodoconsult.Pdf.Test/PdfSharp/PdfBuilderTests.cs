@@ -140,7 +140,7 @@ public class PdfBuilderTests
         CreateFile(fileName2);
     }
 
-    private void CreateFile(string fileName, bool landscape = false)
+    private static void CreateFile(string fileName, bool landscape = false)
     {
         var code = ResourceHelper.GetTextResource("code1.txt").Replace("\\t", "\t");
 
@@ -339,7 +339,7 @@ public class PdfBuilderTests
     }
 
 
-    private void LoadLandScapeSettings(IStyleSet styleSet)
+    private static void LoadLandScapeSettings(IStyleSet styleSet)
     {
         var width = styleSet.TypeAreaWidth;
 

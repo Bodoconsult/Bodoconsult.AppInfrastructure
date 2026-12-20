@@ -10,26 +10,19 @@ namespace Bodoconsult.Text.Documents;
 /// List for LDML text elements
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public sealed class LdmlList<T> : List<T> where T : DocumentElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="parent">Parent text element</param>
+public sealed class LdmlList<T>(object parent) : List<T> where T : DocumentElement
 {
-    private readonly object _parent;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="parent">Parent text element</param>
-    public LdmlList(object parent)
-    {
-        _parent = parent;
-    }
-
     /// <summary>
     /// Add an item to the list
     /// </summary>
     /// <param name="item"></param>
     public new void Add(T item)
     {
-        item.Parent = (DocumentElement)_parent;
+        item.Parent = (DocumentElement)parent;
         base.Add(item);
     }
 
@@ -39,7 +32,7 @@ public sealed class LdmlList<T> : List<T> where T : DocumentElement
     /// <returns>Returns copied list</returns>
     public ReadOnlyLdmlList<T> ToList()
     {
-        var result = new ReadOnlyLdmlList<T>(_parent);
+        var result = new ReadOnlyLdmlList<T>(parent);
         result.AddRange(this);
         return result;
     }
@@ -51,7 +44,7 @@ public sealed class LdmlList<T> : List<T> where T : DocumentElement
     /// <returns>Returns copied list</returns>
     public ReadOnlyLdmlList<T> ToList(Func<T, bool> predicate)
     {
-        var result = new ReadOnlyLdmlList<T>(_parent);
+        var result = new ReadOnlyLdmlList<T>(parent);
         result.AddRange(this.Where(predicate));
         return result;
     }
@@ -63,7 +56,7 @@ public sealed class LdmlList<T> : List<T> where T : DocumentElement
     /// <returns>Returns copied list</returns>
     public ReadOnlyLdmlList<TTarget> ToList<TTarget>(Func<T, bool> predicate) where TTarget : DocumentElement
     {
-        var result = new ReadOnlyLdmlList<TTarget>(_parent);
+        var result = new ReadOnlyLdmlList<TTarget>(parent);
 
         foreach (var item in this.Where(predicate))
         {

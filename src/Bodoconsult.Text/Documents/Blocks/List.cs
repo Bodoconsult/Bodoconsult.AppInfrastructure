@@ -14,7 +14,7 @@ public sealed class List : ParagraphBase
     /// <summary>
     /// Static list with all allowed block elements for lists
     /// </summary>
-    public static List<Type> AllAllowedBlocks =
+    private static readonly List<Type> AllAllowedBlocks =
     [
         typeof(ListItem),
     ];

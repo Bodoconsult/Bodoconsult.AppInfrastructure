@@ -22,13 +22,12 @@ public class TestDocuHelperHandler : ITestDocuHelperHandler
     /// </summary>
     public TestDocuHelperHandler()
     {
-        Helpers = new List<ITestDocuHelper>();
+        Helpers = [];
         DefaultNumberFormatDouble = "N3";
         DefaultNumberFormatInteger = "#,##0";
-        IgnoredNamespaces = new List<string> { "Bodoconsult.Test" };
-        IgnoredTypes = new List<string>();
+        IgnoredNamespaces = ["Bodoconsult.Test"];
+        IgnoredTypes = [];
     }
-
 
     /// <summary>
     /// Name of the company run the tests
@@ -49,7 +48,6 @@ public class TestDocuHelperHandler : ITestDocuHelperHandler
     ///Types ignored for getting class and method names via reflection
     /// </summary>
     public IList<string> IgnoredTypes { get; set; }
-
 
     internal string DirPath;
 

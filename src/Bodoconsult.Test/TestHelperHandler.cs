@@ -21,11 +21,11 @@ public class TestHelperHandler : ITestDocuHelperHandler
     /// </summary>
     public TestHelperHandler()
     {
-        Helpers = new List<ITestDocuHelper>();
+        Helpers = [];
         DefaultNumberFormatDouble = "N3";
         DefaultNumberFormatInteger = "#,##0";
-        IgnoredNamespaces = new List<string> { "Bodoconsult.Test" };
-        IgnoredTypes = new List<string>();
+        IgnoredNamespaces = ["Bodoconsult.Test"];
+        IgnoredTypes = [];
     }
 
 

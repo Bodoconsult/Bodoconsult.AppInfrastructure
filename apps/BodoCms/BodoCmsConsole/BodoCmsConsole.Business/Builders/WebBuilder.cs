@@ -1,9 +1,5 @@
 // Copyright (c) Bodoconsult EDV-Dienstleistungen. All rights reserved.
 
-using System.Diagnostics;
-using System.Runtime.Versioning;
-using System.Text;
-using System.Web;
 using BodoCmsConsole.Business.Enums;
 using BodoCmsConsole.Business.Helpers;
 using BodoCmsConsole.Business.Interfaces;
@@ -12,6 +8,11 @@ using Bodoconsult.App.Abstractions.Delegates;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.App.Helpers;
 using Bodoconsult.Drawing;
+using Dia2Lib;
+using System.Diagnostics;
+using System.Runtime.Versioning;
+using System.Text;
+using System.Web;
 
 namespace BodoCmsConsole.Business.Builders;
 
@@ -19,7 +20,7 @@ namespace BodoCmsConsole.Business.Builders;
 /// Current implementation of website generation
 /// </summary>
 [SupportedOSPlatform("windows")]
-public class WebsiteBuilder : IWebsiteBuilder
+public partial class WebsiteBuilder : IWebsiteBuilder
 {
     private const string ScriptPath = @"src\";
     private readonly IAppLoggerProxy _logger;
@@ -598,22 +599,14 @@ public class WebsiteBuilder : IWebsiteBuilder
             {
                 Name = page.Name,
                 Title = string.IsNullOrEmpty(page.TitleUrl) ? page.Name : page.TitleUrl,
-                Url = GetPageLink(page.Id, page.Url)
+                Url = GetPageLink(page.Id, page.Url),
+                Level = page.Css switch
+                {
+                    "Up" => MenuLevel.Up,
+                    "Same" => MenuLevel.Same,
+                    _ => MenuLevel.Down
+                }
             };
-
-
-            switch (page.Css)
-            {
-                case "Up":
-                    menuUrl.Level = MenuLevel.Up;
-                    break;
-                case "Same":
-                    menuUrl.Level = MenuLevel.Same;
-                    break;
-                default:
-                    menuUrl.Level = MenuLevel.Down;
-                    break;
-            }
 
             menuUrls.Add(menuUrl);
         }
@@ -1335,11 +1328,22 @@ public class WebsiteBuilder : IWebsiteBuilder
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing)
+        {
+            return;
+        }
+
         DatabaseHandler.Exec("EXEC [dbo].[spFilesUpdateEnd]");
         _logger.LogInformation("Done!");
     }
-
-
+    
     /// <summary>
     /// Send an error mail
     /// </summary>

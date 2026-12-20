@@ -10,18 +10,11 @@ namespace Bodoconsult.Text.Renderer.PlainText;
 /// <summary>
 /// Plain text rendering element for <see cref="Section"/> instances
 /// </summary>
-public class SectionPlainTextRendererElement : ITextRendererElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class SectionPlainTextRendererElement(Section section) : ITextRendererElement
 {
-    private readonly Section _section;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public SectionPlainTextRendererElement(Section section)
-    {
-        _section = section;
-    }
-
     /// <summary>
     /// Render the element
     /// </summary>
@@ -31,9 +24,9 @@ public class SectionPlainTextRendererElement : ITextRendererElement
         // Get the content of all inlines as string
         var sb = new StringBuilder();
 
-        DocumentRendererHelper.RenderBlockChildsToPlain(renderer, _section.ChildBlocks);
+        DocumentRendererHelper.RenderBlockChildsToPlain(renderer, section.ChildBlocks);
 
-        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, _section.ChildInlines, string.Empty, true);
+        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, section.ChildInlines, string.Empty);
         renderer.Content.Append(sb);
     }
 }

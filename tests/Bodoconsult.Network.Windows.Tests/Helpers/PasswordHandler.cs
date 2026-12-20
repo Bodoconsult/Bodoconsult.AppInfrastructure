@@ -27,13 +27,14 @@ public class PasswordHandler
     /// <returns>Encrypted string</returns>
     public static string Encrypt(string originalString)
     {
-        if (string.IsNullOrEmpty(originalString))
-        {
-            throw new ArgumentNullException
-                // ReSharper disable NotResolvedInText
-                ("The string which needs to be encrypted can not be null.");
-            // ReSharper restore NotResolvedInText
-        }
+        ArgumentException.ThrowIfNullOrEmpty(originalString);
+        //if (string.IsNullOrEmpty(originalString))
+        //{
+        //    throw new ArgumentNullException
+        //        // ReSharper disable NotResolvedInText
+        //        ("The string which needs to be encrypted can not be null.");
+        //    // ReSharper restore NotResolvedInText
+        //}
         var cryptoProvider = DES.Create();
         var memoryStream = new MemoryStream();
         var cryptoStream = new CryptoStream(memoryStream,
@@ -55,13 +56,14 @@ public class PasswordHandler
     /// <returns>Encrypted string</returns>
     public static string Encrypt2(string originalString)
     {
-        if (string.IsNullOrEmpty(originalString))
-        {
-            throw new ArgumentNullException
-                // ReSharper disable NotResolvedInText
-                ("The string which needs to be encrypted can not be null.");
-            // ReSharper restore NotResolvedInText
-        }
+        ArgumentException.ThrowIfNullOrEmpty(originalString);
+        //if (string.IsNullOrEmpty(originalString))
+        //{
+        //    throw new ArgumentNullException
+        //        // ReSharper disable NotResolvedInText
+        //        ("The string which needs to be encrypted can not be null.");
+        //    // ReSharper restore NotResolvedInText
+        //}
         var cryptoProvider = DES.Create();
         var memoryStream = new MemoryStream();
         var cryptoStream = new CryptoStream(memoryStream,
@@ -82,13 +84,14 @@ public class PasswordHandler
     /// <returns>Encrypted string</returns>
     public static string Encrypt3(string originalString)
     {
-        if (string.IsNullOrEmpty(originalString))
-        {
-            throw new ArgumentNullException
-                // ReSharper disable NotResolvedInText
-                ("The string which needs to be encrypted can not be null.");
-            // ReSharper restore NotResolvedInText
-        }
+        ArgumentException.ThrowIfNullOrEmpty(originalString);
+        //if (string.IsNullOrEmpty(originalString))
+        //{
+        //    throw new ArgumentNullException
+        //        // ReSharper disable NotResolvedInText
+        //        ("The string which needs to be encrypted can not be null.");
+        //    // ReSharper restore NotResolvedInText
+        //}
         var cryptoProvider = DES.Create();
         var memoryStream = new MemoryStream();
         var cryptoStream = new CryptoStream(memoryStream,
@@ -100,8 +103,6 @@ public class PasswordHandler
         writer.Flush();
         return Convert.ToBase64String(memoryStream.GetBuffer(), 0, (int)memoryStream.Length);
     }
-
-
 
     /// <summary>
     /// Decrypt as string

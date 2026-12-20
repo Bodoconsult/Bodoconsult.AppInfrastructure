@@ -16,17 +16,14 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
     /// </summary>
     public const int MaximumLength = 16;
 
-#pragma warning disable IDE0032 // Use auto property
-    private readonly DhcpServerHardwareType _hwAddrType;
     private readonly byte _hwAddrLen;
     private readonly ulong _hwAddr1;
     private readonly ulong _hwAddr2;
-#pragma warning restore IDE0032 // Use auto property
 
     /// <summary>
     /// Type of hardware address (see RFC 1700 Assigned Numbers - Number Hardware Type (hrd))
     /// </summary>
-    public readonly DhcpServerHardwareType Type => _hwAddrType;
+    public DhcpServerHardwareType Type { get; }
 
     /// <summary>
     /// Length of hardware address in bytes
@@ -51,7 +48,7 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
         if (length > MaximumLength)
             throw new ArgumentOutOfRangeException(nameof(length), $"Exceeds maximum length {MaximumLength}");
 
-        _hwAddrType = type;
+        Type = type;
         _hwAddrLen = length;
         _hwAddr1 = addr1;
         _hwAddr2 = addr2;
@@ -66,10 +63,11 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
     public readonly void ToNative(byte[] buffer, int offset, int length)
     {
-        if (length < _hwAddrLen)
-        {
-            throw new ArgumentOutOfRangeException(nameof(length));
-        }
+        ArgumentOutOfRangeException.ThrowIfLessThan(length, _hwAddrLen);
+        //if (length < _hwAddrLen)
+        //{
+        //    throw new ArgumentOutOfRangeException(nameof(length));
+        //}
 
         for (var i = 0; i < length; i++)
         {
@@ -212,14 +210,11 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
     /// <returns>DHCP server hardware address instance</returns>
     public static DhcpServerHardwareAddress FromNative(DhcpServerHardwareType type, byte[] buffer, int hardwareAddressOffset, int hardwareAddressLength)
     {
-        if (hardwareAddressLength > MaximumLength)
-        {
-            throw new ArgumentOutOfRangeException(nameof(hardwareAddressLength));
-        }
-        if (buffer is null)
-        {
-            throw new ArgumentNullException(nameof(buffer));
-        }
+
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(hardwareAddressLength, MaximumLength);
+
+        ArgumentNullException.ThrowIfNull(buffer);
+
         if (buffer.Length < hardwareAddressOffset + hardwareAddressLength)
         {
             throw new ArgumentOutOfRangeException(nameof(hardwareAddressOffset));
@@ -245,10 +240,8 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
         {
             throw new ArgumentNullException(nameof(pointer));
         }
-        if (length > MaximumLength)
-        {
-            throw new ArgumentOutOfRangeException(nameof(length));
-        }
+
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(length, MaximumLength);
 
         var hwAddr1 = 0UL;
         var hwAddr2 = 0UL;
@@ -270,10 +263,8 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
 
     private static ulong Marshal(byte[] address, int offset)
     {
-        if (address is null)
-        {
-            throw new ArgumentNullException(nameof(address));
-        }
+        ArgumentNullException.ThrowIfNull(address);
+
         if (offset < 0 || address.Length == 0 || offset >= address.Length)
         {
             return 0UL;
@@ -286,10 +277,8 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
 
     private static ulong Marshal(byte[] address, int offset, int length)
     {
-        if (address is null)
-        {
-            throw new ArgumentNullException(nameof(address));
-        }
+        ArgumentNullException.ThrowIfNull(address);
+
         if (offset < 0 || address.Length == 0 || offset >= address.Length)
         {
             return 0UL;
@@ -312,13 +301,13 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
 
     /// <summary>Returns the hash code for this instance.</summary>
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
-    public override int GetHashCode()
+    public readonly override int GetHashCode()
     {
         return
             (int)(_hwAddr1 >> 32) ^
             (int)(_hwAddr1 & 0xFFFFFFFF) ^
             (int)(_hwAddr2 >> 32) ^
-            ((int)_hwAddrType << 24) ^
+            ((int)Type << 24) ^
             (_hwAddrLen << 16);
     }
 
@@ -348,7 +337,7 @@ public struct DhcpServerHardwareAddress : IEquatable<DhcpServerHardwareAddress>
     public bool Equals(DhcpServerHardwareAddress other)
     {
         return
-            _hwAddrType == other._hwAddrType &&
+            Type == other.Type &&
             _hwAddrLen == other._hwAddrLen &&
             _hwAddr1 == other._hwAddr1 &&
             _hwAddr2 == other._hwAddr2;

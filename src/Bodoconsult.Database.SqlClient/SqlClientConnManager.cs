@@ -1,12 +1,13 @@
 // Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH. All rights reserved.
 
+using Bodoconsult.Database.Interfaces;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
-using Bodoconsult.Database.Interfaces;
-using Microsoft.Data.SqlClient;
+using System.Net;
 
 namespace Bodoconsult.Database.SqlClient;
 
@@ -470,10 +471,7 @@ public class SqlClientConnManager : AdapterConnManager
     /// <param name="tableName">Table name to insert the data in</param>
     public override void BulkInsertAll<TEntity>(IEnumerable<TEntity> entities, string tableName)
     {
-        if (entities == null)
-        {
-            throw new ArgumentNullException(nameof(entities));
-        }
+        ArgumentNullException.ThrowIfNull(entities);
 
         using var conn = new SqlConnection(ConnectionString);
         conn.Open();
@@ -514,7 +512,7 @@ public class SqlClientConnManager : AdapterConnManager
 
         foreach (var entity in entities)
         {
-            table.Rows.Add(properties.Select(property => property.GetValue(entity, null) ?? DBNull.Value).ToArray());
+            table.Rows.Add([.. properties.Select(property => property.GetValue(entity, null) ?? DBNull.Value)]);
         }
 
         bulkCopy.BulkCopyTimeout = 0;

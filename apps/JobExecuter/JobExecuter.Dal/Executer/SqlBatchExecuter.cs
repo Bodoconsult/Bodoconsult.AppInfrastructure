@@ -19,11 +19,15 @@ namespace JobExecuter.Dal.Executer;
 ///
 /// If you try to access a remote SqlServer from JobExecuter started by TaskScheduler you may receive a error message "Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'". In this case there may be issues with the Service Principal Names (SPNs) connecting the SqlServer service account with the SqlServ instance in Active Directory. The SPN is used to evaluate the user permission of the user starting the TaskScheduler job in the database. For general info on this topic see [consistent-authentication-connectivity-issues] (https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/consistent-authentication-connectivity-issues#types-of-errors). A more practical guide is [sql-server-spns-and-kerberos-a-practical-end-to-end-guide](https://sqlyard.com/2025/09/29/sql-server-spns-and-kerberos-a-practical-end-to-end-guide/).
 /// </remarks>
-internal class SqlBatchExecuter : BaseExecuter
+/// <remarks>
+/// ctor to initialize task with job data
+/// </remarks>
+/// <param name="jobTask">job task to run</param>
+internal class SqlBatchExecuter(IJobTask jobTask) : BaseExecuter(jobTask)
 {
     //private const string ConnectionString = "Data Source={0};Initial Catalog={1};Integrated Security=SSPI;TrustServerCertificate=True";
 
-    private readonly SqlBatchJobTask _jobTask;
+    private readonly SqlBatchJobTask _jobTask = (SqlBatchJobTask)jobTask;
 
 
     /// <summary>
@@ -78,15 +82,5 @@ internal class SqlBatchExecuter : BaseExecuter
         }
 
         return result;
-    }
-
-    /// <summary>
-    /// ctor to initialize task with job data
-    /// </summary>
-    /// <param name="jobTask">job task to run</param>
-    public SqlBatchExecuter(IJobTask jobTask)
-        : base(jobTask)
-    {
-        _jobTask = (SqlBatchJobTask)jobTask;
     }
 }

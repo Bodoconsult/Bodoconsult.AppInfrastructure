@@ -14,14 +14,13 @@ public sealed class Heading5 : HeadingBase
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
     /// </summary>
-    public static List<Type> AllAllowedInlines =
+    private static readonly List<Type> AllAllowedInlines =
     [
         typeof(Span),
         typeof(Bold),
         typeof(Italic),
         typeof(LineBreak)
     ];
-
 
     /// <summary>
     /// Default ctor

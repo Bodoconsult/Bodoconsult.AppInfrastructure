@@ -375,12 +375,12 @@ public class PlainTextParagraphFormatter
 
             if (pos >= length)
             {
-                Lines.Add(_content.Substring(altPos, _content.Length - altPos));
+                Lines.Add(_content[altPos..]);
                 return;
             }
 
             // Take the part of the content from altPos up to pos as new line
-            var value = _bytes.Slice(altPos, pos - altPos).Span.ToString();
+            var value = _bytes[altPos..].Span.ToString(); // , pos - altPos
 
             if (_maxLength < value.Length)
             {

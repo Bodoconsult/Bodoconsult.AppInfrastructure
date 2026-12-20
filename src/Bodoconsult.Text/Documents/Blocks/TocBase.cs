@@ -13,7 +13,7 @@ public abstract class TocBase: ParagraphBase
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
     /// </summary>
-    public static List<Type> AllAllowedInlines =
+    private protected static readonly List<Type> AllAllowedInlines =
     [
         typeof(Span),
         typeof(Bold),

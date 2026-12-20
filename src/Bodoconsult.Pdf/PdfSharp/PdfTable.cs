@@ -31,10 +31,10 @@ public class PdfTable
     /// </summary>
     public List<PdfRow> Rows { get;  } = [];
 
-    /// <summary>
-    /// The name of the table style. Defaults to table
-    /// </summary>
-    public string TableStyleName { get; set; } = "Table";
+    ///// <summary>
+    ///// The name of the table style. Defaults to table
+    ///// </summary>
+    //public string TableStyleName { get; set; } = "Table";
 
     /// <summary>
     /// Legend to be written below the table

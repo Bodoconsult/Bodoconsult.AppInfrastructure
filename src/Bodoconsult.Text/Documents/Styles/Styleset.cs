@@ -68,7 +68,7 @@ public class Styleset : Block
     /// <summary>
     /// Current style dictionary. Do not use directly. Public for testing only
     /// </summary>
-    public readonly Dictionary<string, StyleBase> StyleDictionary = new();
+    public readonly Dictionary<string, StyleBase> StyleDictionary = [];
 
     /// <summary>
     /// Default ctor
@@ -98,7 +98,7 @@ public class Styleset : Block
     /// <returns>Index of the stylename</returns>
     public int GetIndexOfStyle(string styleName)
     {
-        _keys ??= StyleDictionary.Keys.ToList();
+        _keys ??= [.. StyleDictionary.Keys];
         var index = _keys.IndexOf(styleName);
         return index;
     }

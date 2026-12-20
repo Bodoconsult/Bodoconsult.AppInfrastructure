@@ -12,14 +12,11 @@ namespace Bodoconsult.Text.Renderer.Html.Styles;
 /// <summary>
 /// HTML rendering element for table cells instances
 /// </summary>
-public abstract class CellStyleHtmlTextRendererElement : HtmlParagraphStyleTextRendererElementBase
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public abstract class CellStyleHtmlTextRendererElement(ParagraphStyleBase style) : HtmlParagraphStyleTextRendererElementBase(style)
 {
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    protected CellStyleHtmlTextRendererElement(ParagraphStyleBase style) : base(style)
-    { }
-
     /// <summary>
     /// Render the element
     /// </summary>

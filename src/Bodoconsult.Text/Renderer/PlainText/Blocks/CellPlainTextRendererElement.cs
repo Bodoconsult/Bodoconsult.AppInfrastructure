@@ -11,18 +11,11 @@ namespace Bodoconsult.Text.Renderer.PlainText;
 /// <summary>
 /// HTML rendering element for <see cref="Cell"/> instances
 /// </summary>
-public class CellPlainTextRendererElement : ITextRendererElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class CellPlainTextRendererElement(Cell cell) : ITextRendererElement
 {
-    private readonly Cell _cell;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public CellPlainTextRendererElement(Cell cell)
-    {
-        _cell = cell;
-    }
-
     /// <summary>
     /// Render the element
     /// </summary>
@@ -40,7 +33,7 @@ public class CellPlainTextRendererElement : ITextRendererElement
     public void RenderToString(ITextDocumentRenderer renderer, List<string> row)
     {
         var sb = new StringBuilder();
-        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, _cell.ChildInlines);
+        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, cell.ChildInlines);
         row.Add(sb.ToString());
     }
 }

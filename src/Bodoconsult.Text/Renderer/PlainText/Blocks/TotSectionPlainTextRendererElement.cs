@@ -10,18 +10,11 @@ namespace Bodoconsult.Text.Renderer.PlainText;
 /// <summary>
 /// Plain text rendering element for <see cref="TotSection"/> instances
 /// </summary>
-public class TotSectionPlainTextRendererElement : ITextRendererElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class TotSectionPlainTextRendererElement(TotSection totSection) : ITextRendererElement
 {
-    private readonly TotSection _totSection;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public TotSectionPlainTextRendererElement(TotSection totSection)
-    {
-        _totSection = totSection;
-    }
-
     /// <summary>
     /// Render the element
     /// </summary>
@@ -29,7 +22,7 @@ public class TotSectionPlainTextRendererElement : ITextRendererElement
     public void RenderIt(ITextDocumentRenderer renderer)
     {
         // Get the content of all inlines as string
-        if (_totSection.ChildBlocks.Count == 0)
+        if (totSection.ChildBlocks.Count == 0)
         {
             return;
         }
@@ -46,9 +39,9 @@ public class TotSectionPlainTextRendererElement : ITextRendererElement
         pr.FormatText();
         sb.Append(pr.GetFormattedText());
 
-        DocumentRendererHelper.RenderBlockChildsToPlain(renderer, _totSection.ChildBlocks);
+        DocumentRendererHelper.RenderBlockChildsToPlain(renderer, totSection.ChildBlocks);
 
-        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, _totSection.ChildInlines, string.Empty, true);
+        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, totSection.ChildInlines, string.Empty);
         renderer.Content.Append(sb);
     }
 }

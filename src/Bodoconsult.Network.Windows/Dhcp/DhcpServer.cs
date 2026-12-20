@@ -163,13 +163,7 @@ public class DhcpServer : IDhcpServer
 
         var dnsEntry = System.Net.Dns.GetHostEntry(hostNameOrAddress);
 
-        var dnsAddress = dnsEntry.AddressList.FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork);
-
-        if (dnsAddress is null)
-        {
-            throw new NotSupportedException("Unable to resolve an IPv4 address for the DHCP Server");
-        }
-
+        var dnsAddress = dnsEntry.AddressList.FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork) ?? throw new NotSupportedException("Unable to resolve an IPv4 address for the DHCP Server");
         var address = (DhcpServerIpAddress)dnsAddress;
 
         return new DhcpServer(address, dnsEntry.HostName);

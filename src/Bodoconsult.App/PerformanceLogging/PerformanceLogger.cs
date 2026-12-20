@@ -55,7 +55,7 @@ public class PerformanceLogger : IPerformanceLogger
     public PerformanceLogger()
     {
         _numberOfProcessors = Environment.ProcessorCount;
-        _diagnosticsClient = new DiagnosticsClient(Process.GetCurrentProcess().Id);
+        _diagnosticsClient = new DiagnosticsClient(Environment.ProcessId);
     }
 
     /// <summary>

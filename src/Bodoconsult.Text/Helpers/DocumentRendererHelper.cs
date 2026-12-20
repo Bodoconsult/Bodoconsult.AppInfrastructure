@@ -48,8 +48,7 @@ public static class DocumentRendererHelper
     /// <param name="sb">String to render the nested inlines in</param>
     /// <param name="childInlines">Current child inlines</param>
     /// <param name="tag">Tag to add before and after the inlines</param>
-    /// <param name="isBlock">Parent element is a block</param>
-    public static void RenderInlineChildsToPlainText(ITextDocumentRenderer renderer, StringBuilder sb, List<Inline> childInlines, string tag = null, bool isBlock = false)
+    public static void RenderInlineChildsToPlainText(ITextDocumentRenderer renderer, StringBuilder sb, List<Inline> childInlines, string tag = null)
     {
         if (!string.IsNullOrEmpty(tag))
         {
@@ -58,8 +57,7 @@ public static class DocumentRendererHelper
 
         foreach (var inline in childInlines)
         {
-            var rendererElement =
-                (InlinePlainTextRendererElementBase)renderer.TextRendererElementFactory.CreateInstance(inline);
+            var rendererElement = (InlinePlainTextRendererElementBase)renderer.TextRendererElementFactory.CreateInstance(inline);
             rendererElement.RenderToString(renderer, sb);
         }
 
@@ -76,10 +74,9 @@ public static class DocumentRendererHelper
     /// <param name="sb">String to render the nested inlines in</param>
     /// <param name="childInlines">Current child inlines</param>
     /// <param name="tag">Tag to add before and after the inlines</param>
-    /// <param name="isBlock">Parent element is a block</param>
     public static void RenderInlineChildsToHtml(ITextDocumentRenderer renderer, StringBuilder sb,
         List<Inline> childInlines,
-        string tag = null, bool isBlock = false)
+        string tag = null)
     {
 
         if (!string.IsNullOrEmpty(tag))
@@ -270,14 +267,6 @@ public static class DocumentRendererHelper
         //}
 
         var table = (Table)cells[0].Column.Parent;
-
-        var size = table.TableSize switch
-        {
-            TableSizeEnum.Small => "Small",
-            TableSizeEnum.ExtraSmall => "ExtraSmall",
-            _ => string.Empty
-        };
-
         var colorIndex = renderer.Styleset.GetIndexOfColor(color) + 1;
 
         var sb = new StringBuilder();
@@ -423,7 +412,7 @@ public static class DocumentRendererHelper
 
         sb.Append($@"\picw{width}\pich{height}\picwgoal{width}\pichgoal{height}\bin{{");
 
-        var str = BitConverter.ToString(bytes, 0).Replace("-", string.Empty);
+        var str = Convert.ToHexString(bytes.AsSpan()[..]);
         sb.Append(str);
         sb.Append("}}{\\line{");
 
@@ -517,7 +506,7 @@ public static class DocumentRendererHelper
 
         childs.AddRange(image.ChildInlines);
 
-        RenderInlineChildsToPlainText(renderer, sb, childs, tag: string.Empty, isBlock: true);
+        RenderInlineChildsToPlainText(renderer, sb, childs, tag: string.Empty);
         renderer.Content.Append($"![{sb}]({image.Uri} \"{sb}\"){Environment.NewLine}{Environment.NewLine}");
     }
 }

@@ -41,23 +41,17 @@ namespace Bodoconsult.Office;
 /// <summary>
 /// Create OpenXML DOCX files
 /// </summary>
-public class DocxBuilder : IDisposable
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="documentMetaData">Current document meta data</param>
+public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
 {
     private int _imageCounter = -1;
     private int _bookmarkCounter = -1;
-
-    private readonly Dictionary<SectionProperties, HeaderPart> _headerParts = new();
-    private readonly Dictionary<SectionProperties, FooterPart> _footerParts = new();
-    private readonly Dictionary<SectionProperties, ITypoPageStyle> _pageStyles = new();
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="documentMetaData">Current document meta data</param>
-    public DocxBuilder(ITypoMetaData documentMetaData)
-    {
-        DocumentMetaData = documentMetaData;
-    }
+    private readonly Dictionary<SectionProperties, HeaderPart> _headerParts = [];
+    private readonly Dictionary<SectionProperties, FooterPart> _footerParts = [];
+    private readonly Dictionary<SectionProperties, ITypoPageStyle> _pageStyles = [];
 
     /// <summary>
     /// DOCX document
@@ -97,7 +91,7 @@ public class DocxBuilder : IDisposable
     /// <summary>
     /// Document meta data
     /// </summary>
-    public ITypoMetaData? DocumentMetaData { get; }
+    public ITypoMetaData? DocumentMetaData { get; } = documentMetaData;
 
     /// <summary>
     /// Memory stream representing the document. Is only set if <see cref="CreateDocument()"/> was used to create the document
@@ -444,16 +438,13 @@ public class DocxBuilder : IDisposable
         var sections = DocumentMetaData.HeaderTemplate.ToLowerInvariant().Split('|');
 
         // Draw left element
-        CreateHeaderFooterElement(headerPart, DocumentMetaData, sections[0], para, 0, true, posTwips, pageNumberFormat,
-            styleId);
+        CreateHeaderFooterElement(headerPart, DocumentMetaData, sections[0], para, 0, true, posTwips, pageNumberFormat);
 
         // Draw middle element
-        CreateHeaderFooterElement(headerPart, DocumentMetaData, sections[1], para, 1, true, posTwips, pageNumberFormat,
-            styleId);
+        CreateHeaderFooterElement(headerPart, DocumentMetaData, sections[1], para, 1, true, posTwips, pageNumberFormat);
 
         // Draw right element
-        CreateHeaderFooterElement(headerPart, DocumentMetaData, sections[2], para, 2, true, posTwips, pageNumberFormat,
-            styleId);
+        CreateHeaderFooterElement(headerPart, DocumentMetaData, sections[2], para, 2, true, posTwips, pageNumberFormat);
 
 
         //var para = CreateHeaderFooterParagraph(headerPart, $"\t{headerText}", styleId, posTwips, pageNumberFormat, true);
@@ -468,8 +459,7 @@ public class DocxBuilder : IDisposable
     }
 
     private void CreateHeaderFooterElement(OpenXmlPart docPart, ITypoMetaData typoMetaData, string section,
-        Paragraph para, int position, bool isHeader, int posTwips, PageNumberFormatEnum pageNumberFormat,
-        string styleId)
+        Paragraph para, int position, bool isHeader, int posTwips, PageNumberFormatEnum pageNumberFormat)
     {
         if (position == 1)
         {
@@ -569,7 +559,6 @@ public class DocxBuilder : IDisposable
                 PageNumberFormatEnum.LowerRoman => "roman",
                 PageNumberFormatEnum.UpperLatin => "ALPHABETIC",
                 PageNumberFormatEnum.LowerLatin => "alphabetic",
-                PageNumberFormatEnum.Decimal => "Arabic",
                 _ => "Arabic"
             };
 
@@ -681,16 +670,13 @@ public class DocxBuilder : IDisposable
         var sections = DocumentMetaData.FooterTemplate.ToLowerInvariant().Split('|');
 
         // Draw left element
-        CreateHeaderFooterElement(footerPart, DocumentMetaData, sections[0], para, 0, false, posTwips, pageNumberFormat,
-            styleId);
+        CreateHeaderFooterElement(footerPart, DocumentMetaData, sections[0], para, 0, false, posTwips, pageNumberFormat);
 
         // Draw middle element
-        CreateHeaderFooterElement(footerPart, DocumentMetaData, sections[1], para, 1, false, posTwips, pageNumberFormat,
-            styleId);
+        CreateHeaderFooterElement(footerPart, DocumentMetaData, sections[1], para, 1, false, posTwips, pageNumberFormat);
 
         // Draw right element
-        CreateHeaderFooterElement(footerPart, DocumentMetaData, sections[2], para, 2, false, posTwips, pageNumberFormat,
-            styleId);
+        CreateHeaderFooterElement(footerPart, DocumentMetaData, sections[2], para, 2, false, posTwips, pageNumberFormat);
 
         footerPart.Footer = new Footer(para);
 
@@ -795,7 +781,6 @@ public class DocxBuilder : IDisposable
         {
             LineSpacingRuleEnum.Exact => LineSpacingRuleValues.Auto,
             LineSpacingRuleEnum.AtLeast => LineSpacingRuleValues.AtLeast,
-            LineSpacingRuleEnum.Auto => LineSpacingRuleValues.Auto,
             _ => LineSpacingRuleValues.Auto
         };
 
@@ -895,7 +880,7 @@ public class DocxBuilder : IDisposable
         var tblBorders = new ParagraphBorders();
         pPr.Append(tblBorders);
         var borderColor = new StringValue
-        { Value = (typoStyle.TypoBorderBrush?.TypoColor ?? TypoColors.Black).ToHtml2() };
+        { Value = (typoStyle.TypoBorderBrush.TypoColor).ToHtml2() };
 
         // Top border
         if (typoStyle.TypoBorderThickness.Top > 0)
@@ -1000,24 +985,16 @@ public class DocxBuilder : IDisposable
     /// <param name="paragraphProperties">Style run properties to set</param>
     private static void CreateJustification(ITypoParagraphStyle typoStyle, ParagraphProperties paragraphProperties)
     {
-        var justification = new Justification();
-
-        switch (typoStyle.TextAlignment)
+        var justification = new Justification
         {
-            case TypoTextAlignment.Center:
-                justification.Val = JustificationValues.Center;
-                break;
-            case TypoTextAlignment.Justify:
-                justification.Val = JustificationValues.Both;
-                break;
-            case TypoTextAlignment.Right:
-                justification.Val = JustificationValues.Right;
-                break;
-            case TypoTextAlignment.Left:
-            default:
-                justification.Val = JustificationValues.Left;
-                break;
-        }
+            Val = typoStyle.TextAlignment switch
+            {
+                TypoTextAlignment.Center => JustificationValues.Center,
+                TypoTextAlignment.Justify => JustificationValues.Both,
+                TypoTextAlignment.Right => JustificationValues.Right,
+                _ => JustificationValues.Left
+            }
+        };
 
         paragraphProperties.Append(justification);
     }
@@ -1053,6 +1030,18 @@ public class DocxBuilder : IDisposable
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing)
+        {
+            return;
+        }
+
         // Dispose doc first
         Docx?.Dispose();
 

@@ -10,18 +10,11 @@ namespace Bodoconsult.Text.Renderer.PlainText;
 /// <summary>
 /// HTML rendering element for <see cref="Row"/> instances
 /// </summary>
-public class RowPlainTextRendererElement : ITextRendererElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class RowPlainTextRendererElement(Row row) : ITextRendererElement
 {
-    private readonly Row _row;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public RowPlainTextRendererElement(Row row) 
-    {
-        _row = row;
-    }
-
     /// <summary>
     /// Render the element
     /// </summary>
@@ -40,8 +33,8 @@ public class RowPlainTextRendererElement : ITextRendererElement
     /// <param name="rows">Current row list</param>
     public void RenderToString(ITextDocumentRenderer renderer, List<List<string>> rows)
     {
-        var row = new List<string>();
-        DocumentRendererHelper.RenderCellsToPlain(renderer, _row.Cells, row);
-        rows.Add(row);
+        var row1 = new List<string>();
+        DocumentRendererHelper.RenderCellsToPlain(renderer, row.Cells, row1);
+        rows.Add(row1);
     }
 }

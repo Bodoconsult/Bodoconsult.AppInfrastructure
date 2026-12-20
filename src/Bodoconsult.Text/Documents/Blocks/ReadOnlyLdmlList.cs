@@ -9,19 +9,12 @@ namespace Bodoconsult.Text.Documents;
 /// List for LDML text elements
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public sealed class ReadOnlyLdmlList<T> : List<T> where T : DocumentElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="parent">Parent text element</param>
+public sealed class ReadOnlyLdmlList<T>(object parent) : List<T> where T : DocumentElement
 {
-    private readonly object _parent;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="parent">Parent text element</param>
-    public ReadOnlyLdmlList(object parent)
-    {
-        _parent = parent;
-    }
-
     /// <summary>
     /// Add an item to the list
     /// </summary>

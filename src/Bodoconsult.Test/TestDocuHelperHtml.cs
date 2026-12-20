@@ -257,7 +257,7 @@ public class TestDocuHelperHtml : TestDocuHelperBase
     /// Load the embedded default stylesheet
     /// </summary>
     /// <returns></returns>
-    public string LoadDefaultStyleSheet()
+    public static string LoadDefaultStyleSheet()
     {
         var assembly = Assembly.GetExecutingAssembly();
         const string resourceName = "Bodoconsult.Test.StyleSheet.css";
@@ -275,7 +275,7 @@ public class TestDocuHelperHtml : TestDocuHelperBase
     /// Load the embedded default stylesheet
     /// </summary>
     /// <returns></returns>
-    public string LoadDefaultStyleSheetPrint()
+    public static string LoadDefaultStyleSheetPrint()
     {
         var assembly = Assembly.GetExecutingAssembly();
         const string resourceName = "Bodoconsult.Test.StyleSheetPrint.css";

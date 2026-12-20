@@ -14,7 +14,7 @@ public sealed class DefinitionListTerm : ParagraphBase
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
     /// </summary>
-    public static List<Type> AllAllowedInlines =
+    private static readonly List<Type> AllAllowedInlines =
     [
         typeof(Span),
         typeof(Bold),
@@ -60,7 +60,7 @@ public sealed class DefinitionListTerm : ParagraphBase
     /// <summary>
     /// Definition list items
     /// </summary>
-    public ReadOnlyLdmlList<DefinitionListItem> DefinitionListItems => Blocks.ToList<DefinitionListItem>(x => x.GetType() == typeof(DefinitionListItem));
+    public ReadOnlyLdmlList<DefinitionListItem> DefinitionListItems => Blocks.ToList<DefinitionListItem>(x => x is DefinitionListItem);
 
     /// <summary>
     /// Add a block element

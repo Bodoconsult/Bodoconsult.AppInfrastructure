@@ -32,12 +32,13 @@ namespace JobExecuter.Dal.Helpers;
 
  */
 
+#pragma warning disable CA1401 // P/Invokes dürfen nicht sichtbar sein
+
 /// <summary>
 /// Provides a virtual desktop
 /// </summary>
-public class VirtualDesktop : IDisposable
+public partial class VirtualDesktop : IDisposable
 {
-
     /// <summary>
     /// These security descriptors below are required to let us manipulate the desktop objects.
     /// </summary>
@@ -65,16 +66,16 @@ public class VirtualDesktop : IDisposable
     /// This will point to the current desktop we are using.
     /// </summary>
     public IntPtr DesktopPtr;
-        
+
     /// <summary>
     /// This will hold the name for the desktop object we created.
     /// </summary>
-    private string _sMyDesk; 
-        
+    private readonly string _sMyDesk;
+
     /// <summary>
     /// // This will remember the very first desktop we spawned on.
     /// </summary>
-    IntPtr _hOrigDesktop; 
+    private readonly IntPtr _hOrigDesktop;
 
     #endregion
 
@@ -87,8 +88,8 @@ public class VirtualDesktop : IDisposable
     /// <returns></returns>
     [DllImport("user32.dll", EntryPoint = "CloseDesktop", CharSet = CharSet.Unicode, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool CloseDesktop(IntPtr handle);
 
+    public static extern bool CloseDesktop(IntPtr handle);
 
     /// <summary>
     /// Create a desktop session
@@ -139,7 +140,7 @@ public class VirtualDesktop : IDisposable
 
     #region Destructors
 
-      
+
     /// <summary>
     /// Switch to the desktop we were on before.
     /// </summary>
@@ -182,7 +183,7 @@ public class VirtualDesktop : IDisposable
     /// Get the pointer for the desktop thread
     /// </summary>
     /// <returns></returns>
-    public IntPtr GetCurrentDesktopPtr()
+    public static IntPtr GetCurrentDesktopPtr()
     {
         return GetThreadDesktop(GetCurrentThreadId());
     }

@@ -15,7 +15,7 @@ public sealed class ParagraphJustify : ParagraphBase
     /// <summary>
     /// Static list with all allowed inline elements for paragraphs
     /// </summary>
-    public static List<Type>AllAllowedInlines =
+    private static readonly List<Type>AllAllowedInlines =
     [
         typeof(Span),
         typeof(Bold),
@@ -26,7 +26,6 @@ public sealed class ParagraphJustify : ParagraphBase
         typeof(Figure),
         typeof(Equation)
     ];
-
 
     /// <summary>
     /// Default ctor

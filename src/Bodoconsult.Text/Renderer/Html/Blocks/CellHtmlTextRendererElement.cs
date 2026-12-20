@@ -62,7 +62,7 @@ public class CellHtmlTextRendererElement : HtmlTextRendererElementBase
         renderer.Content.Append($"</{TagToUse}>{Environment.NewLine}");
     }
 
-    private string GetClassName(Cell cell)
+    private static string GetClassName(Cell cell)
     {
         var table = (Table)cell.Column.Parent;
 

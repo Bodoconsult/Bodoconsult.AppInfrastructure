@@ -10,23 +10,15 @@ namespace Bodoconsult.Text.Renderer.Rtf.Blocks;
 /// <summary>
 /// Rtf rendering element for <see cref="Row"/> instances
 /// </summary>
-public class RowRtfTextRendererElement : ITextRendererElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+public class RowRtfTextRendererElement(Row row) : ITextRendererElement
 {
-    private readonly Row _row;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    public RowRtfTextRendererElement(Row row) 
-    {
-        _row = row;
-    }
-
     /// <summary>
     /// Cell background color
     /// </summary>
     public Color Color { get; set; }
-
 
     /// <summary>
     /// Render the element
@@ -38,7 +30,7 @@ public class RowRtfTextRendererElement : ITextRendererElement
 
         //DocumentRendererHelper.RenderCellWidthsToRtf(renderer, _row.Cells);
 
-        DocumentRendererHelper.RenderCellsToRtf(renderer, _row.Cells, Color);
+        DocumentRendererHelper.RenderCellsToRtf(renderer, row.Cells, Color);
 
         renderer.Content.Append($"\\row{Environment.NewLine}");
     }

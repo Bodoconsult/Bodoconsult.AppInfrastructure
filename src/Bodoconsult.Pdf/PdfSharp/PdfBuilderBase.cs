@@ -1483,7 +1483,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
         table.TopPadding = topPadding;
         table.BottomPadding = bottomPadding;
         table.Rows.Alignment = RowAlignment.Center;
-        table.Style = dt.TableStyleName;
+        //table.Style = dt.TableStyleName;
 
         // Calculate column length
         CalculateColumnWidth(dt, table, style.Font.Size.Millimeter);
@@ -1743,7 +1743,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
         pdfTable.HeadingStyleName = headingStyleName;
         pdfTable.AdditionalInfos = additionalInfos;
         pdfTable.AdditionalInfosStyleName = additionalInfosStyleName;
-        pdfTable.TableStyleName = tableStyle;
+        //pdfTable.TableStyleName = tableStyle;
 
         AddTable(pdfTable);
     }
@@ -2341,9 +2341,19 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
-        Content = null;
-        Toc = null;
-        Document = null;
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Content = null;
+            Toc = null;
+            Document = null;
+        }
     }
 
     /// <summary>

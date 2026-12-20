@@ -11,12 +11,16 @@ namespace Bodoconsult.Text.Renderer.Docx.Styles;
 /// <summary>
 /// Base class for <see cref="ParagraphStyleBase"/> based styles
 /// </summary>
-public class DocxParagraphStyleTextRendererElementBase : IDocxTextRendererElement
+/// <remarks>
+/// Default ctor
+/// </remarks>
+/// <param name="style">Current paragraph style</param>
+public class DocxParagraphStyleTextRendererElementBase(ParagraphStyleBase style) : IDocxTextRendererElement
 {
     /// <summary>
     /// Current block to renderer
     /// </summary>
-    public ParagraphStyleBase Style { get; }
+    public ParagraphStyleBase Style { get; } = style;
 
     /// <summary>
     /// CSS class name
@@ -27,15 +31,6 @@ public class DocxParagraphStyleTextRendererElementBase : IDocxTextRendererElemen
     /// Additonal CSS styling tags
     /// </summary>
     public List<string> AdditionalCss { get; } = [];
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="style">Current paragraph style</param>
-    public DocxParagraphStyleTextRendererElementBase(ParagraphStyleBase style)
-    {
-        Style = style;
-    }
 
     /// <summary>
     /// Render the element

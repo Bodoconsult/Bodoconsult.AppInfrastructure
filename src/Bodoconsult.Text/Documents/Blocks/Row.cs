@@ -1,8 +1,5 @@
 // Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using System;
-using System.Collections.Generic;
-
 namespace Bodoconsult.Text.Documents;
 
 /// <summary>
@@ -10,13 +7,13 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public sealed class Row : Block
 {
-    /// <summary>
-    /// Static list with all allowed inline elements for rows
-    /// </summary>
-    public static List<Type> AllAllowedBlocks =
-    [
-        typeof(Cell),
-    ];
+    ///// <summary>
+    ///// Static list with all allowed inline elements for rows
+    ///// </summary>
+    //private  static readonly List<Type> _allAllowedBlocks =
+    //[
+    //    typeof(Cell),
+    //];
 
     /// <summary>
     /// Default ctor
@@ -34,7 +31,7 @@ public sealed class Row : Block
     /// <summary>
     /// Cells in the row
     /// </summary>
-    public ReadOnlyLdmlList<Cell> Cells => Blocks.ToList<Cell>(x => x.GetType() == typeof(Cell));
+    public ReadOnlyLdmlList<Cell> Cells => Blocks.ToList<Cell>(x => x is Cell);
 
     ///// <summary>
     ///// Add the current element to a document defined in LDML (Logical document markup language)

@@ -3,3 +3,6 @@ file_header_template = Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All
 
 # IDE0063: 'using' statement can be simplified
 csharp_prefer_simple_using_statement = false:suggestion
+
+[*.{cs,vb}]
+dotnet_diagnostic.IDE0130.severity = none

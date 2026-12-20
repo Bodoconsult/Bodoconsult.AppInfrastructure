@@ -13,7 +13,7 @@ namespace Bodoconsult.Text.Renderer.PlainText;
 /// </summary>
 public class ListPlainTextRendererElement : ParagraphBasePlainTextRendererElement
 {
-    private List _list;
+    private readonly List _list;
 
 
     /// <summary>
@@ -30,7 +30,6 @@ public class ListPlainTextRendererElement : ParagraphBasePlainTextRendererElemen
     /// </summary>
     public ListStyle ListStyle { get; set; }
 
-
     /// <summary>
     /// Render the element
     /// </summary>
@@ -45,7 +44,7 @@ public class ListPlainTextRendererElement : ParagraphBasePlainTextRendererElemen
         // Get the content of all inlines as string
         var sb = new StringBuilder();
         DocumentRendererHelper.RenderBlockChildsToPlain(renderer, Paragraph.ChildBlocks);
-        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, Paragraph.ChildInlines, string.Empty, true);
+        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, Paragraph.ChildInlines, string.Empty);
 
         // Now add the formatted text to the rendered content
         renderer.Content.Append(sb);

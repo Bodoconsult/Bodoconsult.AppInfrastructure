@@ -36,7 +36,7 @@ public abstract class ParagraphBasePlainTextRendererElement : ITextRendererEleme
         // Get the content of all inlines as string
         var sb = new StringBuilder();
         DocumentRendererHelper.RenderBlockChildsToPlain(renderer, Paragraph.ChildBlocks);
-        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, Paragraph.ChildInlines, string.Empty, true);
+        DocumentRendererHelper.RenderInlineChildsToPlainText(renderer, sb, Paragraph.ChildInlines, string.Empty);
 
         //Debug.Print(sb.ToString());
 

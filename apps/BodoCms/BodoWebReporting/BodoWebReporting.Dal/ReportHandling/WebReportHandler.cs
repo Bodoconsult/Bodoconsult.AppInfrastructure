@@ -11,22 +11,16 @@ using BodoWebReporting.Dal.Model;
 
 namespace BodoWebReporting.Dal.ReportHandling;
 
+/// <summary>
+/// Default ctor
+/// </summary>
+/// <param name="dataHandler">Current data handler</param>
+/// <param name="webReportExporterFactory">Current factory for WebReportExporter</param>
+/// <param name="appGlobals">Current app globals</param>
 [SupportedOSPlatform("windows")]
-public class WebReportHandler : BaseObjectHandler, IWebReportHandler
+public class WebReportHandler(IDataHandler dataHandler, IWebReportExporterFactory webReportExporterFactory, IAppGlobals appGlobals) : BaseObjectHandler(dataHandler, appGlobals), IWebReportHandler
 {
     private readonly List<Task> _exportTasks = [];
-    private readonly IWebReportExporterFactory _webReportExporterFactory;
-
-    /// <summary>
-    /// Default ctor
-    /// </summary>
-    /// <param name="dataHandler">Current data handler</param>
-    /// <param name="webReportExporterFactory">Current factory for WebReportExporter</param>
-    /// <param name="appGlobals">Current app globals</param>
-    public WebReportHandler(IDataHandler dataHandler, IWebReportExporterFactory webReportExporterFactory, IAppGlobals appGlobals) : base(dataHandler, appGlobals)
-    {
-        _webReportExporterFactory = webReportExporterFactory;
-    }
 
     /// <summary>
     /// The kind of reporting to be created
@@ -72,7 +66,7 @@ public class WebReportHandler : BaseObjectHandler, IWebReportHandler
         SetStatus($"Export report '{file.FileName}'");
         var itemCount = file.ReportingFileParts.Count;
 
-        var wr = _webReportExporterFactory.CreateInstance(file, id);
+        var wr = webReportExporterFactory.CreateInstance(file, id);
         wr.AddPageSetup();
         wr.StartDocument();
 
@@ -299,7 +293,7 @@ public class WebReportHandler : BaseObjectHandler, IWebReportHandler
 
         var errors = CopyTaskHelper.RunAllTasks(ct);
 
-        if (!errors.Any())
+        if (errors.Count == 0)
         {
             return;
         }

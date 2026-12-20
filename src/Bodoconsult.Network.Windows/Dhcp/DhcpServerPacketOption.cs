@@ -49,8 +49,7 @@ public struct DhcpServerPacketOption
 
     internal DhcpServerPacketOption(DhcpServerOptionIds optionId, ulong data, int length)
     {
-        if (length > 8)
-            throw new ArgumentOutOfRangeException(nameof(length));
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(length, 8);
 
         _id = optionId;
         _dataLong = data;
@@ -60,23 +59,26 @@ public struct DhcpServerPacketOption
 
     private static void EnsureTypesCache()
     {
-        if (_optionIdTypesCache is null)
+        if (_optionIdTypesCache is not null)
         {
-            var cache = new DhcpServerOptionIdTypes[256];
+            return;
+        }
 
-            foreach (var field in typeof(DhcpServerOptionIds).GetFields(BindingFlags.Public | BindingFlags.Static))
+        var cache = new DhcpServerOptionIdTypes[256];
+
+        foreach (var field in typeof(DhcpServerOptionIds).GetFields(BindingFlags.Public | BindingFlags.Static))
+        {
+            var attributes = field.GetCustomAttributes(typeof(DhcpServerOptionIdTypeAttribute), false);
+            if (attributes.Length != 1 || attributes[0] is not DhcpServerOptionIdTypeAttribute attribute)
             {
-                var attributes = field
-                    .GetCustomAttributes(typeof(DhcpServerOptionIdTypeAttribute), false);
-                if (attributes.Length == 1 && attributes[0] is DhcpServerOptionIdTypeAttribute attribute)
-                {
-                    var id = (byte)field.GetValue(null);
-                    cache[id] = attribute.Type;
-                }
+                continue;
             }
 
-            _optionIdTypesCache = cache;
+            var id = (byte)field.GetValue(null);
+            cache[id] = attribute.Type;
         }
+
+        _optionIdTypesCache = cache;
     }
 
     /// <summary>
@@ -541,7 +543,7 @@ public struct DhcpServerPacketOption
                     builder.Append(((DhcpServerPacketMessageTypes)type).ToString());
                     builder.Append(" [");
                     builder.Append(type);
-                    builder.Append("]");
+                    builder.Append(']');
                     return;
                 }
                 break;
@@ -557,7 +559,7 @@ public struct DhcpServerPacketOption
                         builder.Append(((DhcpServerOptionIds)optionId).ToString());
                         builder.Append(" [");
                         builder.Append(optionId);
-                        builder.Append("]");
+                        builder.Append(']');
                     }
                     return;
                 }
@@ -586,7 +588,7 @@ public struct DhcpServerPacketOption
                     if (flags != 0)
                     {
                         builder.Append("[flags: ");
-                        builder.Append(Convert.ToString(flags, 2).Substring(0, 4));
+                        builder.Append(Convert.ToString(flags, 2)[..4]);
 
                         if ((flags & 0b1000) != 0)
                         {
@@ -755,7 +757,7 @@ public struct DhcpServerPacketOption
         builder.Append(DataAsHexString(' '));
         builder.Append(" [length: ");
         builder.Append(_length);
-        builder.Append("]");
+        builder.Append(']');
     }
 
     internal static DhcpServerPacketOption Parse(byte[] buffer, ref int index)
@@ -771,7 +773,9 @@ public struct DhcpServerPacketOption
             default:
                 // variable length
                 if (index >= buffer.Length)
+                {
                     return new DhcpServerPacketOption(DhcpServerOptionIds.End);
+                }
 
                 var dataLength = buffer[index++];
 
@@ -796,7 +800,9 @@ public struct DhcpServerPacketOption
     internal static ReadOnlyCollection<DhcpServerPacketOption> ParseAll(byte[] buffer, int index, int length)
     {
         if (buffer.Length < length)
+        {
             length = buffer.Length;
+        }
 
         var results = new List<DhcpServerPacketOption>();
 
@@ -805,10 +811,14 @@ public struct DhcpServerPacketOption
             var option = Parse(buffer, ref i);
 
             if (option.Id == DhcpServerOptionIds.End)
+            {
                 break;
+            }
 
             if (option.Id != DhcpServerOptionIds.Pad)
+            {
                 results.Add(option);
+            }
         }
 
         return results.AsReadOnly();
