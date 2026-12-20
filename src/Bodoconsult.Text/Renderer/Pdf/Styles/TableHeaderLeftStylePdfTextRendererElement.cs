@@ -17,6 +17,6 @@ public class TableHeaderLeftStylePdfTextRendererElement : PdfParagraphStyleTextR
     public TableHeaderLeftStylePdfTextRendererElement(TableHeaderLeftStyle tableHeaderStyle) : base(tableHeaderStyle)
     {
         _tableHeaderStyle = tableHeaderStyle;
-        ClassName = "TableHeaderStyle";
+        ClassName = "TableHeaderLeftStyle";
     }
 }

@@ -24,7 +24,7 @@ public class DefaultStyleSet : IStyleSet
     public Unit TypeAreaWidth => Unit.FromCentimeter(PageSetup.PageWidth.Centimeter - PageSetup.LeftMargin.Centimeter - PageSetup.RightMargin.Centimeter);
 
     /// <summary>
-    /// Default vertical margin
+    /// Default vertical margin in pt
     /// </summary>
     protected double DefaultVerticalMargin = 3;
 
@@ -178,10 +178,31 @@ public class DefaultStyleSet : IStyleSet
         Figure = CreateFigureStyle();
         Equation = CreateEquationStyle();
 
-        Table = CreateTableStyle();
-        TableSmall = CreateTableSmallStyle();
-        TableExtraSmall = CreateTableExtraSmallStyle();
         TableLegend = CreateTableLegendStyle();
+
+        CellLeft = CreateCellLeftStyle();
+        CellCenter = CreateCellCenterStyle();
+        CellRight = CreateCellRightStyle();
+
+        CellSmallLeft = CreateCellSmallLeftStyle();
+        CellSmallCenter = CreateCellSmallCenterStyle();
+        CellSmallRight = CreateCellSmallRightStyle();
+
+        CellExtraSmallLeft = CreateCellExtraSmallLeftStyle();
+        CellExtraSmallCenter = CreateCellExtraSmallCenterStyle();
+        CellExtraSmallRight = CreateCellExtraSmallRightStyle();
+
+        TableHeaderLeft = CreateTableHeaderLeftStyle();
+        TableHeaderCenter = CreateTableHeaderCenterStyle();
+        TableHeaderRight = CreateTableHeaderRightStyle();
+
+        TableHeaderSmallLeft = CreateTableHeaderSmallLeftStyle();
+        TableHeaderSmallCenter = CreateTableHeaderSmallCenterStyle();
+        TableHeaderSmallRight = CreateTableHeaderSmallRightStyle();
+
+        TableHeaderExtraSmallLeft = CreateTableHeaderExtraSmallLeftStyle();
+        TableHeaderExtraSmallCenter = CreateTableHeaderExtraSmallCenterStyle();
+        TableHeaderExtraSmallRight = CreateTableHeaderExtraSmallRightStyle();
 
         Bullet1 = CreateBullet1Style();
 
@@ -189,6 +210,429 @@ public class DefaultStyleSet : IStyleSet
         DefinitionListItem = CreateDefinitionListItemStyle();
 
         Watermark = CreateWatermarkStyle();
+    }
+
+    /// <summary>
+    /// Create a TableHeaderExtraSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderExtraSmallRightStyle()
+    {
+        return new Style("TableHeaderExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderExtraSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderExtraSmallCenterStyle()
+    {
+        return new Style("TableHeaderExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderExtraSmallLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderExtraSmallLeftStyle()
+    {
+        return new Style("TableHeaderExtraSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderSmallRightStyle()
+    {
+        return new Style("TableHeaderSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderSmallCenterStyle()
+    {
+        return new Style("TableHeaderSmallCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderSmallLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderSmallLeftStyle()
+    {
+        return new Style("TableHeaderSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderRightStyle()
+    {
+        return new Style("TableHeaderRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize ,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right    
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderCenterStyle()
+    {
+        return new Style("TableHeaderCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateTableHeaderLeftStyle()
+    {
+        return new Style("TableHeaderLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellExtraSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellExtraSmallRightStyle()
+    {
+        return new Style("CellExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellExtraSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellExtraSmallCenterStyle()
+    {
+        return new Style("CellExtraSmallCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellExtraSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellExtraSmallLeftStyle()
+    {
+        return new Style("CellExtraSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 4,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellSmallRightStyle()
+    {
+        return new Style("CellSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellSmallCenterStyle()
+    {
+        return new Style("CellSmallCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellSmallLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellSmallLeftStyle()
+    {
+        return new Style("CellSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize - 2,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellRightStyle()
+    {
+        return new Style("CellRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize ,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellCenterStyle()
+    { 
+        return new Style("CellCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected virtual Style CreateCellLeftStyle()
+    {
+        return new Style("CellLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = DefaultFontSize,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
     }
 
     /// <summary>
@@ -216,8 +660,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint( DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Left,
             }
@@ -240,8 +684,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Left,
             }
@@ -265,8 +709,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Left,
             }
@@ -289,8 +733,8 @@ public class DefaultStyleSet : IStyleSet
             ParagraphFormat =
             {
                 Alignment = ParagraphAlignment.Left,
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin)
             }
         };
         style.ParagraphFormat.AddTabStop("26.7cm", TabAlignment.Right);
@@ -319,8 +763,8 @@ public class DefaultStyleSet : IStyleSet
             ParagraphFormat =
             {
                 Alignment = ParagraphAlignment.Left,
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = 2 * DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin)
             }
         };
         style.ParagraphFormat.TabStops.ClearAll();
@@ -366,8 +810,8 @@ public class DefaultStyleSet : IStyleSet
             ParagraphFormat =
             {
                 Alignment = ParagraphAlignment.Left,
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = 2 * DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin)
             }
         };
         style.ParagraphFormat.TabStops.ClearAll();
@@ -413,8 +857,8 @@ public class DefaultStyleSet : IStyleSet
             ParagraphFormat =
             {
                 Alignment = ParagraphAlignment.Left,
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = 2 * DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin)
             }
         };
         style.ParagraphFormat.TabStops.ClearAll();
@@ -497,7 +941,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -519,7 +963,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore= 3 * DefaultVerticalMargin,
+                SpaceBefore= Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -541,7 +985,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -563,80 +1007,80 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
     }
 
-    /// <summary>
-    /// Create <see cref="Table"/> style
-    /// </summary>
-    /// <returns>Style</returns>
-    protected virtual Style CreateTableStyle()
-    {
-        return new Style("Table", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = DefaultFontSize,
-                Color = Colors.Black
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 3 * DefaultVerticalMargin,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
+    ///// <summary>
+    ///// Create <see cref="Table"/> style
+    ///// </summary>
+    ///// <returns>Style</returns>
+    //protected virtual Style CreateTableStyle()
+    //{
+    //    return new Style("Table", "Normal")
+    //    {
+    //        Font =
+    //        {
+    //            Name = "Arial Narrow",
+    //            Size = DefaultFontSize,
+    //            Color = Colors.Black
+    //        },
+    //        ParagraphFormat =
+    //        {
+    //            SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+    //            SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+    //            Alignment = ParagraphAlignment.Center
+    //        }
+    //    };
+    //}
 
-    /// <summary>
-    /// Create <see cref="TableSmall"/> style
-    /// </summary>
-    /// <returns>Style</returns>
-    protected virtual Style CreateTableSmallStyle()
-    {
-        return new Style("TableSmall", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = DefaultFontSize - 2,
-                Color = Colors.Black
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = 2 * DefaultVerticalMargin,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
+    ///// <summary>
+    ///// Create <see cref="TableSmall"/> style
+    ///// </summary>
+    ///// <returns>Style</returns>
+    //protected virtual Style CreateTableSmallStyle()
+    //{
+    //    return new Style("TableSmall", "Normal")
+    //    {
+    //        Font =
+    //        {
+    //            Name = "Arial Narrow",
+    //            Size = DefaultFontSize - 2,
+    //            Color = Colors.Black
+    //        },
+    //        ParagraphFormat =
+    //        {
+    //            SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+    //            SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+    //            Alignment = ParagraphAlignment.Center
+    //        }
+    //    };
+    //}
 
-    /// <summary>
-    /// Create <see cref="TableExtraSmall"/> style
-    /// </summary>
-    /// <returns>Style</returns>
-    protected virtual Style CreateTableExtraSmallStyle()
-    {
-        return new Style("TableExtraSmall", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = DefaultFontSize - 4,
-                Color = Colors.Black
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 1 * DefaultVerticalMargin,
-                SpaceAfter = 1 * DefaultVerticalMargin,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
+    ///// <summary>
+    ///// Create <see cref="TableExtraSmall"/> style
+    ///// </summary>
+    ///// <returns>Style</returns>
+    //protected virtual Style CreateTableExtraSmallStyle()
+    //{
+    //    return new Style("TableExtraSmall", "Normal")
+    //    {
+    //        Font =
+    //        {
+    //            Name = "Arial Narrow",
+    //            Size = DefaultFontSize - 4,
+    //            Color = Colors.Black
+    //        },
+    //        ParagraphFormat =
+    //        {
+    //            SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+    //            SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+    //            Alignment = ParagraphAlignment.Center
+    //        }
+    //    };
+    //}
 
     /// <summary>
     /// Create <see cref="Error"/> style
@@ -654,8 +1098,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -679,8 +1123,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -704,8 +1148,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -730,7 +1174,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -752,7 +1196,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
                 SpaceAfter = 0,
                 Alignment = ParagraphAlignment.Center
             }
@@ -775,7 +1219,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -824,7 +1268,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 SpaceBefore = 0,
                 Alignment = ParagraphAlignment.Left
             }
@@ -850,11 +1294,11 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                PageBreakBefore = true,
+                //PageBreakBefore = true,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                SpaceBefore = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -878,7 +1322,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 SpaceBefore = 0,
                 Alignment = ParagraphAlignment.Left
             }
@@ -904,11 +1348,11 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                PageBreakBefore = true,
+                //PageBreakBefore = true,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                SpaceBefore = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -932,7 +1376,7 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 SpaceBefore = 0,
                 Alignment = ParagraphAlignment.Left
             }
@@ -958,11 +1402,11 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                PageBreakBefore = true,
+                //PageBreakBefore = true,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                SpaceBefore = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -988,8 +1432,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin)
             }
         };
 
@@ -1019,8 +1463,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin)
             }
         };
 
@@ -1050,8 +1494,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin)
             }
         };
 
@@ -1081,8 +1525,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin)
             }
         };
         style.ParagraphFormat.Borders.Bottom.Width = 0;
@@ -1110,8 +1554,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 LeftIndent = 0,
                 RightIndent = 0
             }
@@ -1145,11 +1589,11 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                PageBreakBefore = true,
+                //PageBreakBefore = true,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = DefaultVerticalMargin,
-                SpaceBefore = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -1214,8 +1658,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = DefaultVerticalMargin,
-                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
             }
         };
@@ -1333,8 +1777,8 @@ public class DefaultStyleSet : IStyleSet
                 PageBreakBefore = false,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = DefaultVerticalMargin,
-                SpaceBefore = DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -1360,8 +1804,8 @@ public class DefaultStyleSet : IStyleSet
                 PageBreakBefore = false,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = DefaultVerticalMargin,
-                SpaceBefore = DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -1387,8 +1831,8 @@ public class DefaultStyleSet : IStyleSet
                 PageBreakBefore = false,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = DefaultVerticalMargin,
-                SpaceBefore = 2 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left
             }
         };
@@ -1413,7 +1857,7 @@ public class DefaultStyleSet : IStyleSet
                 PageBreakBefore = false,
                 KeepTogether = true,
                 KeepWithNext = true,
-                SpaceAfter = 3 * DefaultVerticalMargin,
+                SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
                 SpaceBefore = 4 * DefaultVerticalMargin,
                 Alignment = ParagraphAlignment.Left
             }
@@ -1442,7 +1886,7 @@ public class DefaultStyleSet : IStyleSet
                 KeepTogether = true,
                 KeepWithNext = true,
                 SpaceAfter = 6 * DefaultVerticalMargin,
-                SpaceBefore = 3 * DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Left,
             }
         };
@@ -1465,8 +1909,8 @@ public class DefaultStyleSet : IStyleSet
     //        },
     //        ParagraphFormat =
     //        {
-    //            SpaceBefore = 3 * DefaultVerticalMargin,
-    //            SpaceAfter = 3 * DefaultVerticalMargin,
+    //            SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
+    //            SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
     //            PageBreakBefore = false,
     //            Alignment = ParagraphAlignment.Center
     //        }
@@ -1489,8 +1933,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Justify,
             }
@@ -1514,8 +1958,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = 2 * DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Left,
             }
@@ -1538,8 +1982,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Center,
             }
@@ -1562,8 +2006,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Right,
             }
@@ -1586,8 +2030,8 @@ public class DefaultStyleSet : IStyleSet
             },
             ParagraphFormat =
             {
-                SpaceBefore = DefaultVerticalMargin,
-                SpaceAfter = DefaultVerticalMargin,
+                SpaceBefore = Unit.FromPoint(DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(DefaultVerticalMargin),
                 PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Left,
 
@@ -1728,6 +2172,51 @@ public class DefaultStyleSet : IStyleSet
     public Style DefinitionListItem { get; set; }
 
     /// <summary>
+    /// Table header style left
+    /// </summary>
+    public Style TableHeaderLeft { get; set; }
+
+    /// <summary>
+    /// Table header style centered
+    /// </summary>
+    public Style TableHeaderCenter { get; set; }
+
+    /// <summary>
+    /// Table header style right
+    /// </summary>
+    public Style TableHeaderRight { get; set; }
+
+    /// <summary>
+    /// Table header style small left
+    /// </summary>
+    public Style TableHeaderSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table header style small centered
+    /// </summary>
+    public Style TableHeaderSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table header style small right
+    /// </summary>
+    public Style TableHeaderSmallRight { get; set; }
+
+    /// <summary>
+    /// Table header style extrasmall left
+    /// </summary>
+    public Style TableHeaderExtraSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table header style extrasmall centered
+    /// </summary>
+    public Style TableHeaderExtraSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table header style extrasmall right
+    /// </summary>
+    public Style TableHeaderExtraSmallRight { get; set; }
+
+    /// <summary>
     /// Normal paragraphs (default style)
     /// </summary>
     public PageSetup PageSetup { get; set; }
@@ -1772,20 +2261,65 @@ public class DefaultStyleSet : IStyleSet
     ///// </summary>
     //public Style NormalTable { get; set; }
 
-    /// <summary>
-    /// Table format
-    /// </summary>
-    public Style Table { get; set; }
+    ///// <summary>
+    ///// Table format
+    ///// </summary>
+    //public Style Table { get; set; }
+
+    ///// <summary>
+    ///// Table small format
+    ///// </summary>
+    //public Style TableSmall { get; set; }
+
+    ///// <summary>
+    ///// Table extrasmall format
+    ///// </summary>
+    //public Style TableExtraSmall { get; set; }
 
     /// <summary>
-    /// Table small format
+    /// Table cell style left
     /// </summary>
-    public Style TableSmall { get; set; }
+    public Style CellLeft { get; set; }
 
     /// <summary>
-    /// Table extrasmall format
+    /// Table cell style centered
     /// </summary>
-    public Style TableExtraSmall { get; set; }
+    public Style CellCenter { get; set; }
+
+    /// <summary>
+    /// Table cell style right
+    /// </summary>
+    public Style CellRight { get; set; }
+
+    /// <summary>
+    /// Table cell style small left
+    /// </summary>
+    public Style CellSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table cell style small centered
+    /// </summary>
+    public Style CellSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table cell style small right
+    /// </summary>
+    public Style CellSmallRight { get; set; }
+
+    /// <summary>
+    /// Table cell style extrasmall left
+    /// </summary>
+    public Style CellExtraSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table cell style extrasmall centered
+    /// </summary>
+    public Style CellExtraSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table cell style extrasmall right
+    /// </summary>
+    public Style CellExtraSmallRight { get; set; }
 
     /// <summary>
     /// Style used for table legends

@@ -128,21 +128,66 @@ public interface IStyleSet
     /// </summary>
     Style ChartYLabel { get; }
 
-    /// <summary>
-    /// Style used for tables
-    /// </summary>
-    Style Table { get; }
+    ///// <summary>
+    ///// Style used for tables
+    ///// </summary>
+    //Style Table { get; }
+
+    ///// <summary>
+    ///// Table small format
+    ///// </summary>
+    //Style TableSmall { get; set; }
+
+    ///// <summary>
+    ///// Table extrasmall format
+    ///// </summary>
+    //Style TableExtraSmall { get; set; }
 
     /// <summary>
-    /// Table small format
+    /// Table cell style left
     /// </summary>
-    Style TableSmall { get; set; }
+    Style CellLeft { get; set; }
 
     /// <summary>
-    /// Table extrasmall format
+    /// Table cell style centered
     /// </summary>
-    Style TableExtraSmall { get; set; }
+    Style CellCenter { get; set; }
 
+    /// <summary>
+    /// Table cell style right
+    /// </summary>
+    Style CellRight { get; set; }
+
+    /// <summary>
+    /// Table cell style small left
+    /// </summary>
+    Style CellSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table cell style small centered
+    /// </summary>
+    Style CellSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table cell style small right
+    /// </summary>
+    Style CellSmallRight { get; set; }
+
+    /// <summary>
+    /// Table cell style extrasmall left
+    /// </summary>
+    Style CellExtraSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table cell style extrasmall centered
+    /// </summary>
+    Style CellExtraSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table cell style extrasmall right
+    /// </summary>
+    Style CellExtraSmallRight{ get; set; }
+    
     /// <summary>
     /// Style used for table legends
     /// </summary>
@@ -302,6 +347,51 @@ public interface IStyleSet
     /// Style for definition list item
     /// </summary>
     Style DefinitionListItem { get; }
+
+    /// <summary>
+    /// Table header style left
+    /// </summary>
+    Style TableHeaderLeft { get; set; }
+
+    /// <summary>
+    /// Table header style centered
+    /// </summary>
+    Style TableHeaderCenter { get; set; }
+
+    /// <summary>
+    /// Table header style right
+    /// </summary>
+    Style TableHeaderRight { get; set; }
+
+    /// <summary>
+    /// Table header style small left
+    /// </summary>
+    Style TableHeaderSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table header style small centered
+    /// </summary>
+    Style TableHeaderSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table header style small right
+    /// </summary>
+    Style TableHeaderSmallRight { get; set; }
+
+    /// <summary>
+    /// Table header style extrasmall left
+    /// </summary>
+    Style TableHeaderExtraSmallLeft { get; set; }
+
+    /// <summary>
+    /// Table header style extrasmall centered
+    /// </summary>
+    Style TableHeaderExtraSmallCenter { get; set; }
+
+    /// <summary>
+    /// Table header style extrasmall right
+    /// </summary>
+    Style TableHeaderExtraSmallRight { get; set; }
 
     /// <summary>
     /// Current page setup

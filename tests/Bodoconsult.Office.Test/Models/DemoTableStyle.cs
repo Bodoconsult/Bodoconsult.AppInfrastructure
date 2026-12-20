@@ -8,6 +8,11 @@ namespace Bodoconsult.Office.Test.Models;
 public class DemoTableStyle : ITypoTableStyle
 {
     /// <summary>
+    /// Space before the table in point
+    /// </summary>
+    public double SpaceBefore { get; } = 2;
+
+    /// <summary>
     /// Border spacing in cm
     /// </summary>
     public double BorderSpacing { get; set; } = 0.1;

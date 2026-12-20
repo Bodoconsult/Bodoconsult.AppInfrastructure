@@ -347,14 +347,14 @@ public class PdfBuilderTests
         style.Font.Name = "Arial Narrow";
         style.Font.Size = 9;
 
-        // Spezielles Format für Tabellenbasis (nicht ändern!)
-        style = styleSet.Table;
-        style.Font.Name = "Arial Narrow";
-        style.Font.Size = 8;
-        style.ParagraphFormat.SpaceBefore = 0;
-        style.ParagraphFormat.SpaceAfter = 0;
-        style.ParagraphFormat.PageBreakBefore = false;
-        style.ParagraphFormat.Alignment = ParagraphAlignment.Center;
+        //// Spezielles Format für Tabellenbasis (nicht ändern!)
+        //style = styleSet.Table;
+        //style.Font.Name = "Arial Narrow";
+        //style.Font.Size = 8;
+        //style.ParagraphFormat.SpaceBefore = 0;
+        //style.ParagraphFormat.SpaceAfter = 0;
+        //style.ParagraphFormat.PageBreakBefore = false;
+        //style.ParagraphFormat.Alignment = ParagraphAlignment.Center;
 
         style = styleSet.Heading1;
         style.Font.Name = "Arial Black";

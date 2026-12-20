@@ -8,6 +8,11 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 public interface ITypoTableStyle
 {
     /// <summary>
+    /// Space before the table in point
+    /// </summary>
+    double SpaceBefore { get; }
+
+    /// <summary>
     /// Border spacing in cm
     /// </summary>
     double BorderSpacing { get; }

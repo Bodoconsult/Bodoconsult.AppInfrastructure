@@ -18,6 +18,5 @@ public class CellCenterStylePdfTextRendererElement : PdfParagraphStyleTextRender
     {
         _cellCenterStyle = cellCenterStyle;
         ClassName = "CellCenterStyle";
-        
     }
 }

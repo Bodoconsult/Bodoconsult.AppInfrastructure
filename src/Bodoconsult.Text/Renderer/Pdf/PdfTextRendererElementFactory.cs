@@ -357,6 +357,36 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
             return new CellCenterStylePdfTextRendererElement(cellCenterStyle);
         }
 
+        if (textElement is CellSmallLeftStyle cellSmallLeftStyle)
+        {
+            return new CellSmallLeftStylePdfTextRendererElement(cellSmallLeftStyle);
+        }
+
+        if (textElement is CellSmallRightStyle cellSmallRightStyle)
+        {
+            return new CellSmallRightStylePdfTextRendererElement(cellSmallRightStyle);
+        }
+
+        if (textElement is CellSmallCenterStyle cellSmallCenterStyle)
+        {
+            return new CellSmallCenterStylePdfTextRendererElement(cellSmallCenterStyle);
+        }
+
+        if (textElement is CellExtraSmallLeftStyle cellExtraSmallLeftStyle)
+        {
+            return new CellExtraSmallLeftStylePdfTextRendererElement(cellExtraSmallLeftStyle);
+        }
+
+        if (textElement is CellExtraSmallRightStyle cellExtraSmallRightStyle)
+        {
+            return new CellExtraSmallRightStylePdfTextRendererElement(cellExtraSmallRightStyle);
+        }
+
+        if (textElement is CellExtraSmallCenterStyle cellExtraSmallCenterStyle)
+        {
+            return new CellExtraSmallCenterStylePdfTextRendererElement(cellExtraSmallCenterStyle);
+        }
+
         if (textElement is ColumnStyle columnStyle)
         {
             return new ColumnStylePdfTextRendererElement(columnStyle);
@@ -531,6 +561,36 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
         if (textElement is TableHeaderCenterStyle tableHeaderCenterStyle)
         {
             return new TableHeaderCenterStylePdfTextRendererElement(tableHeaderCenterStyle);
+        }
+
+        if (textElement is TableHeaderSmallLeftStyle tableHeaderSmallLeftStyle)
+        {
+            return new TableHeaderSmallLeftStylePdfTextRendererElement(tableHeaderSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderSmallRightStyle tableHeaderSmallRightStyle)
+        {
+            return new TableHeaderSmallRightStylePdfTextRendererElement(tableHeaderSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderSmallCenterStyle tableHeaderSmallCenterStyle)
+        {
+            return new TableHeaderSmallCenterStylePdfTextRendererElement(tableHeaderSmallCenterStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallLeftStyle tableHeaderExtraSmallLeftStyle)
+        {
+            return new TableHeaderExtraSmallLeftStylePdfTextRendererElement(tableHeaderExtraSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallRightStyle tableHeaderExtraSmallRightStyle)
+        {
+            return new TableHeaderExtraSmallRightStylePdfTextRendererElement(tableHeaderExtraSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallCenterStyle tableHeaderExtraSmallCenterStyle)
+        {
+            return new TableHeaderExtraSmallCenterStylePdfTextRendererElement(tableHeaderExtraSmallCenterStyle);
         }
 
         if (textElement is TableLegendStyle tableLegendStyle)

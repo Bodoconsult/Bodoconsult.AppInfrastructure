@@ -52,3 +52,10 @@ NOT intended for public use
 -   Added header row to tables if PdfTable.IsHeaderRow=true for first row
 
 -   Added PdfTable.TableSize to choose normal table fontsize, small table fontsize or extrasmall table fontsize
+
+-   Minor bugfixes for PdfBuilder and PdfCreator class related to table presentation and page breaks
+
+
+# ToDos
+
+-   

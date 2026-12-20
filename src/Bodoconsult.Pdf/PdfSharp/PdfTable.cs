@@ -7,7 +7,7 @@ using Bodoconsult.Pdf.Interfaces;
 namespace Bodoconsult.Pdf.PdfSharp;
 
 /// <summary>
-/// A table in Pdf
+/// A table in PDF
 /// </summary>
 public class PdfTable
 {
@@ -52,7 +52,7 @@ public class PdfTable
     public string HeadingStyleName { get; set; } = "Normal";
 
     /// <summary>
-    /// Additional info for the table to be presented before the table
+    /// Additional info for the table to be presented before the table. Requires to set a value for <see cref="Heading"/> too
     /// </summary>
     public string AdditionalInfos { get; set; }
 
@@ -64,7 +64,7 @@ public class PdfTable
     /// <summary>
     /// The style to use for the table
     /// </summary>
-    public ITypoTableStyle TableStyle { get; set; }
+    public ITypoTableStyle TableStyle { get; set; } = new PdfDefaultTableStyle();
 
     /// <summary>
     /// Fit the table to the given  page (or text column) width. Default: false

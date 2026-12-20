@@ -31,6 +31,11 @@ public sealed class TableStyle : StyleBase, ITypoTableStyle
     public TypoThickness TypoMargins => Margins;
 
     /// <summary>
+    /// Space before the table in point
+    /// </summary>
+    public double SpaceBefore { get; set; } = 2;
+ 
+    /// <summary>
     /// Border spacing in cm
     /// </summary>
     public double BorderSpacing { get; set; } = Styleset.DefaultTablePaddingWidth;

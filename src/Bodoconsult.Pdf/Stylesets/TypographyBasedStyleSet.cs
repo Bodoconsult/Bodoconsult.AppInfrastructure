@@ -301,29 +301,6 @@ public class TypographyBasedStyleSet : DefaultStyleSet
     }
 
     /// <summary>
-    /// Create <see cref="DefaultStyleSet.Table"/> style
-    /// </summary>
-    /// <returns>Style</returns>
-    protected override Style CreateTableStyle()
-    {
-        return new Style("Table", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = DefaultFontSize,
-                Color = Colors.Black
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 3 * DefaultVerticalMargin,
-                SpaceAfter = 3 * DefaultVerticalMargin,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
-
-    /// <summary>
     /// Create <see cref="DefaultStyleSet.Error"/> style
     /// </summary>
     /// <returns>Style</returns>

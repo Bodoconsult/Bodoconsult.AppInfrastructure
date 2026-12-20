@@ -78,25 +78,25 @@ public static class PdfDocumentRendererHelper
         // ToDo: Border
         var black = TypoColors.Black.ToLdmlColor();
 
-        var color = (Documents.Color)style.BorderBrush?.TypoColor ?? black;
+        var color = GetPdfColor((Documents.Color)style.BorderBrush?.TypoColor ?? black);
 
         var lb = pdfStyle.ParagraphFormat.Borders.Left;
-        lb.Color = GetPdfColor(color);
+        lb.Color = color;
         lb.Visible = style.BorderThickness.Left > 0;
         lb.Width = Unit.FromCentimeter(style.BorderThickness.Left);
 
         var rb = pdfStyle.ParagraphFormat.Borders.Right;
-        rb.Color = GetPdfColor(color);
+        rb.Color = color;
         rb.Visible = style.BorderThickness.Right > 0;
         rb.Width = Unit.FromCentimeter(style.BorderThickness.Right);
 
         var tb = pdfStyle.ParagraphFormat.Borders.Top;
-        tb.Color = GetPdfColor(color);
+        tb.Color = color;
         tb.Visible = style.BorderThickness.Top > 0;
         tb.Width = Unit.FromCentimeter(style.BorderThickness.Top);
 
         var bb = pdfStyle.ParagraphFormat.Borders.Bottom;
-        bb.Color = GetPdfColor(color);
+        bb.Color = color;
         bb.Visible = style.BorderThickness.Bottom > 0;
         bb.Width = Unit.FromCentimeter(style.BorderThickness.Bottom);
 

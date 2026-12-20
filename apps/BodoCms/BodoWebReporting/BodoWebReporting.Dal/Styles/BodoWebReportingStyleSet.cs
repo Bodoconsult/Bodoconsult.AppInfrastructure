@@ -136,9 +136,390 @@ public class BodoWebReportingStyleSet : DefaultStyleSet
         };
     }
 
-    protected override Style CreateTableStyle()
+    /// <summary>
+    /// Create a TableHeaderExtraSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderExtraSmallRightStyle()
     {
-        return new Style("Table", "Normal")
+        return new Style("TableHeaderExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 7,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderExtraSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderExtraSmallCenterStyle()
+    {
+        return new Style("TableHeaderExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 7,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderExtraSmallLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderExtraSmallLeftStyle()
+    {
+        return new Style("TableHeaderExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 7,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderSmallRightStyle()
+    {
+        return new Style("TableHeaderSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 8,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderSmallCenterStyle()
+    {
+        return new Style("TableHeaderSmallCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 8,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderSmallLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderSmallLeftStyle()
+    {
+        return new Style("TableHeaderSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 8,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderRightStyle()
+    {
+        return new Style("TableHeaderRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 9 ,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderCenterStyle()
+    {
+        return new Style("TableHeaderCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 9,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a TableHeaderLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateTableHeaderLeftStyle()
+    {
+        return new Style("TableHeaderLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 9,
+                Color = Colors.Black,
+                Bold = true
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellExtraSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellExtraSmallRightStyle()
+    {
+        return new Style("CellHeaderExtraSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 7,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellExtraSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellExtraSmallCenterStyle()
+    {
+        return new Style("CellExtraSmallCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 7,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellExtraSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellExtraSmallLeftStyle()
+    {
+        return new Style("CellExtraSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 7,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellSmallRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellSmallRightStyle()
+    {
+        return new Style("CellSmallRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 8,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellSmallCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellSmallCenterStyle()
+    {
+        return new Style("CellSmallCenter", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 8,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellSmallLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellSmallLeftStyle()
+    {
+        return new Style("CellSmallLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 8,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellRightStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellRightStyle()
+    {
+        return new Style("CellRight", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 9 ,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Right
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellCenterStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellCenterStyle()
+    {
+        return new Style("CellCenter", "Normal")
         {
             Font =
             {
@@ -148,8 +529,32 @@ public class BodoWebReportingStyleSet : DefaultStyleSet
             },
             ParagraphFormat =
             {
-                SpaceAfter = 3 * VerticalMargin,
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
                 Alignment = ParagraphAlignment.Center
+            }
+        };
+    }
+
+    /// <summary>
+    /// Create a CellLeftStyle style
+    /// </summary>
+    /// <returns>Style</returns>
+    protected override Style CreateCellLeftStyle()
+    {
+        return new Style("CellLeft", "Normal")
+        {
+            Font =
+            {
+                Name = "Arial Narrow",
+                Size = 9,
+                Color = Colors.Black
+            },
+            ParagraphFormat =
+            {
+                SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
+                SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
+                Alignment = ParagraphAlignment.Left
             }
         };
     }
@@ -485,25 +890,6 @@ public class BodoWebReportingStyleSet : DefaultStyleSet
                 KeepWithNext = true,
                 //SpaceAfter = verticalMargin,
                 //SpaceBefore = 2 * verticalMargin,
-                Alignment = ParagraphAlignment.Center
-            }
-        };
-    }
-
-    protected override Style CreateNormalTableStyle()
-    {
-        return new Style("NormalTable", "Normal")
-        {
-            Font =
-            {
-                Name = "Arial Narrow",
-                Size = 8
-            },
-            ParagraphFormat =
-            {
-                SpaceBefore = 0,
-                SpaceAfter = 0,
-                PageBreakBefore = false,
                 Alignment = ParagraphAlignment.Center
             }
         };

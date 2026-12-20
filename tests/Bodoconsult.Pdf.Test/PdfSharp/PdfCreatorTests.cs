@@ -156,14 +156,14 @@ public class PdfCreatorTests
         style.Font.Name = "Arial Narrow";
         style.Font.Size = 9;
 
-        // Spezielles Format für Tabellenbasis (nicht ändern!)
-        style = styleSet.Table;
-        style.Font.Name = "Arial Narrow";
-        style.Font.Size = 8;
-        style.ParagraphFormat.SpaceBefore = 0;
-        style.ParagraphFormat.SpaceAfter = 0;
-        style.ParagraphFormat.PageBreakBefore = false;
-        style.ParagraphFormat.Alignment = ParagraphAlignment.Center;
+        //// Spezielles Format für Tabellenbasis (nicht ändern!)
+        //style = styleSet.Table;
+        //style.Font.Name = "Arial Narrow";
+        //style.Font.Size = 8;
+        //style.ParagraphFormat.SpaceBefore = 0;
+        //style.ParagraphFormat.SpaceAfter = 0;
+        //style.ParagraphFormat.PageBreakBefore = false;
+        //style.ParagraphFormat.Alignment = ParagraphAlignment.Center;
 
         style = styleSet.Heading1;
         style.Font.Name = "Arial Black";
@@ -223,7 +223,6 @@ public class PdfCreatorTests
         style.ParagraphFormat.Borders.Right.Width = 0;
         style.ParagraphFormat.Borders.Left.Width = 0;
 
-
         style = styleSet.TocHeading;
         style.Font.Name = "Arial Black";
         style.Font.Size = 12;
@@ -242,7 +241,6 @@ public class PdfCreatorTests
         style.ParagraphFormat.SpaceBefore = Unit.FromCentimeter(0.5);
         style.ParagraphFormat.Borders.Bottom.Width = 1;
         style.ParagraphFormat.Borders.Bottom.Color = Colors.Black;
-
 
         style = styleSet.Details;
         style.Font.Name = "Arial Narrow";

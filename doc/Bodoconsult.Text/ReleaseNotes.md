@@ -50,3 +50,8 @@ NOT intended for public use
 -   Minor bugfixes for HTML text renderer regarding padding
 
 -   Added Table.TableSize to choose normal table fontsize, small table fontsize or extrasmall table fontsize
+
+
+# ToDos
+
+-   

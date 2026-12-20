@@ -10,6 +10,11 @@ namespace Bodoconsult.Pdf.PdfSharp;
 public class PdfDefaultTableStyle : ITypoTableStyle
 {
     /// <summary>
+    /// Space before the table in point
+    /// </summary>
+    public double SpaceBefore { get; set; } = 2;
+
+    /// <summary>
     /// Border spacing in cm
     /// </summary>
     public double BorderSpacing { get; set; } = 2 * TypoThickness.LineWidth1Pt;

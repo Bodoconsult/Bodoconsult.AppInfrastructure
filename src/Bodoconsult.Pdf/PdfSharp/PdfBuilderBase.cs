@@ -778,6 +778,11 @@ public abstract class PdfBuilderBase : IPdfBuilder
         paragraph.AddBookmark(tag);
         paragraph.AddText(text ?? string.Empty);
 
+        if (Content.Elements.Count == 0)
+        {
+            paragraph.Format.PageBreakBefore = false;
+        }
+
         Content.Add(paragraph);
 
         return paragraph;
@@ -1399,9 +1404,9 @@ public abstract class PdfBuilderBase : IPdfBuilder
         // Load the table style
         var styleName = dt.TableSize switch
         {
-            PdfTableSizeEnum.Small => "TableSmall",
-            PdfTableSizeEnum.ExtraSmall => "TableExtraSmall",
-            _ => "Table"
+            PdfTableSizeEnum.Small => "TableHeaderSmallLeft",
+            PdfTableSizeEnum.ExtraSmall => "TableHeaderExtraSmallLeft",
+            _ => "TableHeaderLeft"
         };
 
         var style = Document.Styles[styleName];
@@ -1409,20 +1414,25 @@ public abstract class PdfBuilderBase : IPdfBuilder
         ArgumentNullException.ThrowIfNull(style);
 
         // Add a heading
-        if (!string.IsNullOrEmpty(dt.Heading))
+        if (string.IsNullOrEmpty(dt.Heading))
+        {
+            // Add an empty paragraph to keep distance
+            var par = Content.AddParagraph(string.Empty, "Empty");
+            par.Format.SpaceBefore = dt.TableStyle.SpaceBefore;
+        }
+        else
         {
             AddParagraph(dt.Heading, dt.HeadingStyleName);
-        }
 
-        // Add aditional infos
-        if (!string.IsNullOrEmpty(dt.AdditionalInfos))
-        {
-            AddParagraph(dt.AdditionalInfos, dt.AdditionalInfosStyleName);
+            // Add additional infos
+            if (!string.IsNullOrEmpty(dt.AdditionalInfos))
+            {
+                AddParagraph(dt.AdditionalInfos, dt.AdditionalInfosStyleName);
+            }
         }
 
         // Create table and set basic table settings
         var borderColor = dt.TableStyle.TypoBorderBrush.TypoColor.ToPdfColor();
-
 
         // Place the table
         Table table;
@@ -1439,27 +1449,28 @@ public abstract class PdfBuilderBase : IPdfBuilder
             throw new ArgumentException("Wrong DocumentObject type. Must be Section or TextFrame");
         }
 
+        var unit0 = Unit.FromPoint(0);
+        var unit2 = Unit.FromPoint(1);
+
+        var leftPadding = unit2;
+        var topPadding = unit2;
+        var rightPadding = unit2;
+        var bottomPadding = unit2;
+
         // Borders?
         if (dt.IsUnbordered)
         {
-            table.LeftPadding = 0;
-            table.RightPadding = 2;
-            table.TopPadding = 0;
-            table.BottomPadding = 2;
+            leftPadding = unit0;
+            rightPadding = unit0;
 
-            table.Borders.Left.Width = 0;
-            table.Borders.Top.Width = 0;
-            table.Borders.Right.Width = 0;
-            table.Borders.Bottom.Width = 0;
+            table.Borders.Left.Width = unit0;
+            table.Borders.Top.Width = unit0;
+            table.Borders.Right.Width = unit0;
+            table.Borders.Bottom.Width = unit0;
             table.Borders.Color = Colors.Transparent;
         }
         else
         {
-            table.LeftPadding = 2;
-            table.RightPadding = 2;
-            table.TopPadding = 2;
-            table.BottomPadding = 2;
-
             table.Borders.Left.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Left);
             table.Borders.Top.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Top);
             table.Borders.Right.Width = Unit.FromCentimeter(dt.TableStyle.TypoBorderThickness.Right);
@@ -1467,12 +1478,12 @@ public abstract class PdfBuilderBase : IPdfBuilder
             table.Borders.Color = borderColor;
         }
 
+        table.LeftPadding = leftPadding;
+        table.RightPadding = rightPadding;
+        table.TopPadding = topPadding;
+        table.BottomPadding = bottomPadding;
         table.Rows.Alignment = RowAlignment.Center;
         table.Style = dt.TableStyleName;
-
-        // Add an empty paragraph to keep distance
-        var par = Content.AddParagraph(string.Empty, "Empty");
-        par.Format.SpaceBefore = StyleSet.Table.ParagraphFormat.SpaceBefore;
 
         // Calculate column length
         CalculateColumnWidth(dt, table, style.Font.Size.Millimeter);
@@ -1501,17 +1512,23 @@ public abstract class PdfBuilderBase : IPdfBuilder
         {
             var header = table.AddRow();
             header.Shading.Color = dt.TableStyle.TypoTableHeaderBackColor.ToPdfColor();
-            header.Format.Font.Color = Colors.Black;
-            header.Format.Font.Size = style.Font.Size;
-            header.Format.Font.Name = style.Font.Name;
+            //header.Format.Font.Color = Colors.Black;
+            //header.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
+            //header.Format.Font.Name = style.Font.Name;
+            header.TopPadding = topPadding;
+            header.BottomPadding = bottomPadding;
+
 
             for (var i = 0; i < table.Columns.Count; i++)
             {
                 var cell = header.Cells[i];
                 var p = cell.AddParagraph(dt.Columns[i].ColumnName);
-                p.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
-                p.Format.Font.Name = style.Font.Name;
-                p.Format.Font.Bold = true;
+                //p.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
+                //p.Format.Font.Name = style.Font.Name;
+                //p.Format.Font.Bold = true;
+                p.Format.SpaceAfter = bottomPadding;
+                p.Format.SpaceBefore = topPadding;
+                p.Style = GetStyleName(dt.Columns[i], dt.TableSize, true);
             }
         }
 
@@ -1521,6 +1538,8 @@ public abstract class PdfBuilderBase : IPdfBuilder
         foreach (var r in dt.Rows)
         {
             var row = table.AddRow();
+            row.TopPadding = topPadding;
+            row.BottomPadding = bottomPadding;
 
             if (r.ShadingColor.HasValue)
             {
@@ -1539,8 +1558,11 @@ public abstract class PdfBuilderBase : IPdfBuilder
                 var dataCell = r.Cells[i];
 
                 var p = cell.AddParagraph(dataCell.Content);
-                p.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
-                p.Format.Font.Name = style.Font.Name;
+                //p.Format.Font.Size = Unit.FromPoint(style.Font.Size.Point);
+                //p.Format.Font.Name = style.Font.Name;
+                p.Format.SpaceAfter = bottomPadding;
+                p.Format.SpaceBefore = topPadding;
+                p.Style = GetStyleName(dt.Columns[i], dt.TableSize, false);
             }
 
             shadow = !shadow;
@@ -1553,6 +1575,25 @@ public abstract class PdfBuilderBase : IPdfBuilder
 
         CreateTableLegend(dt.Legend, dt.Tag);
         return table;
+    }
+
+    private static string GetStyleName(PdfColumn column, PdfTableSizeEnum tableSize, bool isHeader)
+    {
+        var prefix = isHeader ? "TableHeader" : "Cell";
+
+        var size = tableSize switch
+        {
+            PdfTableSizeEnum.Small => "Small",
+            PdfTableSizeEnum.ExtraSmall => "ExtraSmall",
+            _ => string.Empty
+        };
+
+        return column.TextAlignment switch
+        {
+            PdfTextAlignment.Right => $"{prefix}{size}Right",
+            PdfTextAlignment.Center => $"{prefix}{size}Center",
+            _ => $"{prefix}{size}Left"
+        };
     }
 
     private void CalculateColumnWidth(PdfTable dt, Table table, double fontSizeinMm)
@@ -2372,10 +2413,27 @@ public abstract class PdfBuilderBase : IPdfBuilder
         AddStyle(styleSet.Heading4);
         AddStyle(styleSet.Heading5);
         AddStyle(styleSet.NoHeading1);
-        AddStyle(styleSet.Table);
-        AddStyle(styleSet.TableSmall);
-        AddStyle(styleSet.TableExtraSmall);
+
+        AddStyle(styleSet.CellLeft);
+        AddStyle(styleSet.CellCenter);
+        AddStyle(styleSet.CellRight);
+        AddStyle(styleSet.CellSmallLeft);
+        AddStyle(styleSet.CellSmallCenter);
+        AddStyle(styleSet.CellSmallRight);
+        AddStyle(styleSet.CellExtraSmallLeft);
+        AddStyle(styleSet.CellExtraSmallCenter);
+        AddStyle(styleSet.CellExtraSmallRight);
+        AddStyle(styleSet.TableHeaderLeft);
+        AddStyle(styleSet.TableHeaderCenter);
+        AddStyle(styleSet.TableHeaderRight);
+        AddStyle(styleSet.TableHeaderSmallLeft);
+        AddStyle(styleSet.TableHeaderSmallCenter);
+        AddStyle(styleSet.TableHeaderSmallRight);
+        AddStyle(styleSet.TableHeaderExtraSmallLeft);
+        AddStyle(styleSet.TableHeaderExtraSmallCenter);
+        AddStyle(styleSet.TableHeaderExtraSmallRight);
         AddStyle(styleSet.TableLegend);
+
         AddStyle(styleSet.Image);
         AddStyle(styleSet.Figure);
         AddStyle(styleSet.Equation);
