@@ -63,11 +63,6 @@ public interface IStyleSet
     /// </summary>
     Style Normal { get; }
 
-    ///// <summary>
-    ///// Style used a table base. Do NOT change this style
-    ///// </summary>
-    //Style NormalTable { get; }
-
     /// <summary>
     /// Title
     /// </summary>
@@ -127,21 +122,6 @@ public interface IStyleSet
     /// Chart y-axis label style
     /// </summary>
     Style ChartYLabel { get; }
-
-    ///// <summary>
-    ///// Style used for tables
-    ///// </summary>
-    //Style Table { get; }
-
-    ///// <summary>
-    ///// Table small format
-    ///// </summary>
-    //Style TableSmall { get; set; }
-
-    ///// <summary>
-    ///// Table extrasmall format
-    ///// </summary>
-    //Style TableExtraSmall { get; set; }
 
     /// <summary>
     /// Table cell style left

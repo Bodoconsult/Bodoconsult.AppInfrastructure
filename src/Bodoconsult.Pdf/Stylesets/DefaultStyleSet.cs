@@ -242,7 +242,7 @@ public class DefaultStyleSet : IStyleSet
     /// <returns>Style</returns>
     protected virtual Style CreateTableHeaderExtraSmallCenterStyle()
     {
-        return new Style("TableHeaderExtraSmallRight", "Normal")
+        return new Style("TableHeaderExtraSmallCenter", "Normal")
         {
             Font =
             {
@@ -1012,76 +1012,6 @@ public class DefaultStyleSet : IStyleSet
             }
         };
     }
-
-    ///// <summary>
-    ///// Create <see cref="Table"/> style
-    ///// </summary>
-    ///// <returns>Style</returns>
-    //protected virtual Style CreateTableStyle()
-    //{
-    //    return new Style("Table", "Normal")
-    //    {
-    //        Font =
-    //        {
-    //            Name = "Arial Narrow",
-    //            Size = DefaultFontSize,
-    //            Color = Colors.Black
-    //        },
-    //        ParagraphFormat =
-    //        {
-    //            SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
-    //            SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
-    //            Alignment = ParagraphAlignment.Center
-    //        }
-    //    };
-    //}
-
-    ///// <summary>
-    ///// Create <see cref="TableSmall"/> style
-    ///// </summary>
-    ///// <returns>Style</returns>
-    //protected virtual Style CreateTableSmallStyle()
-    //{
-    //    return new Style("TableSmall", "Normal")
-    //    {
-    //        Font =
-    //        {
-    //            Name = "Arial Narrow",
-    //            Size = DefaultFontSize - 2,
-    //            Color = Colors.Black
-    //        },
-    //        ParagraphFormat =
-    //        {
-    //            SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
-    //            SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
-    //            Alignment = ParagraphAlignment.Center
-    //        }
-    //    };
-    //}
-
-    ///// <summary>
-    ///// Create <see cref="TableExtraSmall"/> style
-    ///// </summary>
-    ///// <returns>Style</returns>
-    //protected virtual Style CreateTableExtraSmallStyle()
-    //{
-    //    return new Style("TableExtraSmall", "Normal")
-    //    {
-    //        Font =
-    //        {
-    //            Name = "Arial Narrow",
-    //            Size = DefaultFontSize - 4,
-    //            Color = Colors.Black
-    //        },
-    //        ParagraphFormat =
-    //        {
-    //            SpaceBefore = Unit.FromPoint(2 * DefaultVerticalMargin),
-    //            SpaceAfter = Unit.FromPoint(2 * DefaultVerticalMargin),
-    //            Alignment = ParagraphAlignment.Center
-    //        }
-    //    };
-    //}
-
     /// <summary>
     /// Create <see cref="Error"/> style
     /// </summary>
@@ -1894,29 +1824,6 @@ public class DefaultStyleSet : IStyleSet
         return style;
     }
 
-    ///// <summary>
-    ///// Create <see cref="NormalTable"/> style
-    ///// </summary>
-    ///// <returns>Style</returns>
-    //protected virtual Style CreateNormalTableStyle()
-    //{
-    //    return new Style("NormalTable", "Normal")
-    //    {
-    //        Font =
-    //        {
-    //            Name = "Arial Narrow",
-    //            Size = DefaultFontSize-2
-    //        },
-    //        ParagraphFormat =
-    //        {
-    //            SpaceBefore = Unit.FromPoint(3 * DefaultVerticalMargin),
-    //            SpaceAfter = Unit.FromPoint(3 * DefaultVerticalMargin),
-    //            PageBreakBefore = false,
-    //            Alignment = ParagraphAlignment.Center
-    //        }
-    //    };
-    //}
-
     /// <summary>
     /// Create <see cref="ParagraphJustify"/> style
     /// </summary>
@@ -2255,26 +2162,6 @@ public class DefaultStyleSet : IStyleSet
     /// Style for subheader paragraphs
     /// </summary>
     public Style SubHeader { get; set; }
-
-    ///// <summary>
-    ///// Style used a table base. Do NOT change this style
-    ///// </summary>
-    //public Style NormalTable { get; set; }
-
-    ///// <summary>
-    ///// Table format
-    ///// </summary>
-    //public Style Table { get; set; }
-
-    ///// <summary>
-    ///// Table small format
-    ///// </summary>
-    //public Style TableSmall { get; set; }
-
-    ///// <summary>
-    ///// Table extrasmall format
-    ///// </summary>
-    //public Style TableExtraSmall { get; set; }
 
     /// <summary>
     /// Table cell style left
