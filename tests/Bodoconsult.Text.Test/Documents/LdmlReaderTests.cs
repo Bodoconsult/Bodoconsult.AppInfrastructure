@@ -145,7 +145,7 @@ public class LdmlReaderTests
         {
             Table =
             {
-                TableSize = TableSizeEnum.ExtraSmall,
+                TableSize = TableSize.ExtraSmall,
                 IsNoHeader = true
             }
         };
@@ -166,7 +166,7 @@ public class LdmlReaderTests
         var table = (Table)r.TextElement;
 
         Assert.That(table.IsNoHeader, Is.True);
-        Assert.That(table.TableSize, Is.EqualTo(TableSizeEnum.ExtraSmall));
+        Assert.That(table.TableSize, Is.EqualTo(TableSize.ExtraSmall));
     }
 
     [Test]

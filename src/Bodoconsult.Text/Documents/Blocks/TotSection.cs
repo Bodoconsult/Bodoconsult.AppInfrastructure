@@ -20,6 +20,6 @@ public sealed class TotSection : SectionBase
         AllowedBlocks.Clear();
         AllowedBlocks.Add(typeof(Tot));
         PageBreakBefore = true;
-        PageNumberFormat = PageNumberFormatEnum.UpperRoman;
+        PageNumberFormat = App.Abstractions.Interfaces.PageNumberFormat.UpperRoman;
     }
 }

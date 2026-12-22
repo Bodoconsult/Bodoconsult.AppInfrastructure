@@ -430,7 +430,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    public void CreateContentSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    public void CreateContentSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         //if (_content is null)
         //{
@@ -464,7 +464,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    public void CreateTocSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    public void CreateTocSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         Toc = Document.AddSection();
         Toc.PageSetup = StyleSet.PageSetup.Clone();
@@ -499,7 +499,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    public void CreateTofSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    public void CreateTofSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         Tof = Document.AddSection();
         Tof.PageSetup = StyleSet.PageSetup.Clone();
@@ -532,7 +532,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    public void CreateToeSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    public void CreateToeSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         Toe = Document.AddSection();
         Toe.PageSetup = StyleSet.PageSetup.Clone();
@@ -565,7 +565,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    public void CreateTotSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    public void CreateTotSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         Tot = Document.AddSection();
         Content = Tot;
@@ -1175,7 +1175,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="section">Section to add the footer to</param>
     /// <param name="pageNumberFormat">Null or ROMAN, roman, ALPHABETIC, alphabetic</param>
-    protected virtual void AddFooterInternal(Section section, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    protected virtual void AddFooterInternal(Section section, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         var md = StyleSet.DocumentMetaData;
 
@@ -1208,7 +1208,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
         section.Footers.Primary.Add(para);
     }
 
-    private void CreateHeaderFooterElement(ITypoMetaData documentMetaData, string section, Paragraph para, int position, bool isHeader, PageNumberFormatEnum pageNumberFormat)
+    private void CreateHeaderFooterElement(ITypoMetaData documentMetaData, string section, Paragraph para, int position, bool isHeader, PageNumberFormat pageNumberFormat)
     {
         ArgumentNullException.ThrowIfNull(documentMetaData);
 
@@ -1276,19 +1276,19 @@ public abstract class PdfBuilderBase : IPdfBuilder
 
             switch (pageNumberFormat)
             {
-                case PageNumberFormatEnum.UpperRoman:
+                case PageNumberFormat.UpperRoman:
                     p.Format = "ROMAN";
                     break;
-                case PageNumberFormatEnum.LowerRoman:
+                case PageNumberFormat.LowerRoman:
                     p.Format = "roman";
                     break;
-                case PageNumberFormatEnum.UpperLatin:
+                case PageNumberFormat.UpperLatin:
                     p.Format = "ALPHABETIC";
                     break;
-                case PageNumberFormatEnum.LowerLatin:
+                case PageNumberFormat.LowerLatin:
                     p.Format = "alphabetic";
                     break;
-                case PageNumberFormatEnum.Decimal:
+                case PageNumberFormat.Decimal:
                 default:
                     break;
             }
@@ -1339,7 +1339,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
     /// </summary>
     /// <param name="section">Section to add the header to</param>
     /// <param name="pageNumberFormat">Null or ROMAN, roman, ALPHABETIC, alphabetic</param>
-    protected virtual void AddHeaderInternal(Section section, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    protected virtual void AddHeaderInternal(Section section, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         var md = StyleSet.DocumentMetaData;
 
@@ -1404,8 +1404,8 @@ public abstract class PdfBuilderBase : IPdfBuilder
         // Load the table style
         var styleName = dt.TableSize switch
         {
-            PdfTableSizeEnum.Small => "TableHeaderSmallLeft",
-            PdfTableSizeEnum.ExtraSmall => "TableHeaderExtraSmallLeft",
+            PdfTableSize.Small => "TableHeaderSmallLeft",
+            PdfTableSize.ExtraSmall => "TableHeaderExtraSmallLeft",
             _ => "TableHeaderLeft"
         };
 
@@ -1577,14 +1577,14 @@ public abstract class PdfBuilderBase : IPdfBuilder
         return table;
     }
 
-    private static string GetStyleName(PdfColumn column, PdfTableSizeEnum tableSize, bool isHeader)
+    private static string GetStyleName(PdfColumn column, PdfTableSize tableSize, bool isHeader)
     {
         var prefix = isHeader ? "TableHeader" : "Cell";
 
         var size = tableSize switch
         {
-            PdfTableSizeEnum.Small => "Small",
-            PdfTableSizeEnum.ExtraSmall => "ExtraSmall",
+            PdfTableSize.Small => "Small",
+            PdfTableSize.ExtraSmall => "ExtraSmall",
             _ => string.Empty
         };
 
@@ -2499,6 +2499,6 @@ public abstract class PdfBuilderBase : IPdfBuilder
         /// <summary>
         /// Page number format
         /// </summary>
-        public PageNumberFormatEnum PageNumberFormat { get; set; } = PageNumberFormatEnum.Decimal;
+        public PageNumberFormat PageNumberFormat { get; set; } = PageNumberFormat.Decimal;
     }
 }

@@ -162,7 +162,7 @@ public class WpfTextDocumentRenderer : BaseDocumentRenderer
         FileSystemHelper.RunInDebugMode(fileName);
     }
 
-    private void SaveAsPdf(FlowDocument wpfDocument, string path, PageNumberFormatEnum pageNumberFormat)
+    private void SaveAsPdf(FlowDocument wpfDocument, string path, PageNumberFormat pageNumberFormat)
     {
         Dispatcher.Invoke(() =>
         {
@@ -192,7 +192,7 @@ public class WpfTextDocumentRenderer : BaseDocumentRenderer
     /// <param name="page">The page number (starting with 0) to print in</param>
     /// <param name="dpi">The dpi number to use</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    private void DefaultFooter(DrawingContext context, Rect area, int page, double dpi, PageNumberFormatEnum pageNumberFormat)
+    private void DefaultFooter(DrawingContext context, Rect area, int page, double dpi, PageNumberFormat pageNumberFormat)
     {
         if (string.IsNullOrEmpty(Document.DocumentMetaData.FooterTemplate))
         {
@@ -207,13 +207,13 @@ public class WpfTextDocumentRenderer : BaseDocumentRenderer
         Dispatcher.Invoke(() =>
         {
             // Draw left element
-            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, Document.DocumentMetaData, sections[0], 0, dpi, false, page, PageNumberFormatEnum.Decimal, style.FontName, style.FontSize, margin);
+            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, Document.DocumentMetaData, sections[0], 0, dpi, false, page, PageNumberFormat.Decimal, style.FontName, style.FontSize, margin);
 
             // Draw middle element
-            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, Document.DocumentMetaData, sections[1], 1, dpi, false, page, PageNumberFormatEnum.Decimal, style.FontName, style.FontSize, margin);
+            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, Document.DocumentMetaData, sections[1], 1, dpi, false, page, PageNumberFormat.Decimal, style.FontName, style.FontSize, margin);
 
             // Draw right element
-            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, Document.DocumentMetaData, sections[2], 2, dpi, false, page, PageNumberFormatEnum.Decimal, style.FontName, style.FontSize, margin);
+            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, Document.DocumentMetaData, sections[2], 2, dpi, false, page, PageNumberFormat.Decimal, style.FontName, style.FontSize, margin);
         });
     }
 
@@ -228,7 +228,7 @@ public class WpfTextDocumentRenderer : BaseDocumentRenderer
     /// <param name="page">The page number (starting with 0) to print in</param>
     /// <param name="dpi">The dpi number to use</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    private void DefaultHeader(DrawingContext context, Rect area, int page, double dpi, PageNumberFormatEnum pageNumberFormat)
+    private void DefaultHeader(DrawingContext context, Rect area, int page, double dpi, PageNumberFormat pageNumberFormat)
     {
         if (string.IsNullOrEmpty(Document.DocumentMetaData.HeaderTemplate))
         {

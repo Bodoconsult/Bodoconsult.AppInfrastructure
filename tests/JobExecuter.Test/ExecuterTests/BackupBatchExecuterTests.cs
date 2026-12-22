@@ -55,7 +55,7 @@ internal class BackupBatchExecuterTests
 
         cb.BackupTargets.Add(new BackupTargetSettings
         {
-            BackupMode = BackupModeEnum.Simple,
+            BackupMode = BackupMode.Simple,
             Count = 5,
             Logfile = Path.Combine(_targetPath, "logfile.log"),
             Source = _sourcePath,

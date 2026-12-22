@@ -79,7 +79,7 @@ public sealed class List : ParagraphBase
     /// <summary>
     /// List style type
     /// </summary>
-    public ListStyleTypeEnum ListStyleType { get; set; }
+    public ListStyleType ListStyleType { get; set; }
 
     /// <summary>
     /// List style type char

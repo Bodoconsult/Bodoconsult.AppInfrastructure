@@ -20,7 +20,7 @@ public interface IChart3DStyle : IChartStyle
     /// <summary>
     /// Mesh line pattern to use for series
     /// </summary>
-    TypoLinePatternEnum MeshLinePattern { get; set; }
+    TypoLinePattern MeshLinePattern { get; set; }
 
     /// <summary>
     /// Numberformat to use for z-axis labels only: default is value of <see cref="Chart2DStyle.XNumberFormat"/>
@@ -95,7 +95,7 @@ public interface IChart3DStyle : IChartStyle
     /// <summary>
     /// Type of colormap paint. Defaults to ColormapPaintEnum.Jet
     /// </summary>
-    ColormapPaintEnum ColormapPaintType { get; set; }
+    ColormapPaintType ColormapPaintType { get; set; }
 
     /// <summary>
     /// Lower limit value for x-axis datapoint generation (used in math formulas)

@@ -19,7 +19,7 @@ public class HeaderFooterPaginator : DocumentPaginator
 {
     private readonly DocumentPaginator _paginator;
     private readonly IPageSettingsService _pageSettings;
-    private PageNumberFormatEnum _pageNumberFormat;
+    private PageNumberFormat _pageNumberFormat;
 
     /// <summary>
     /// Current table
@@ -39,7 +39,7 @@ public class HeaderFooterPaginator : DocumentPaginator
     /// <param name="dispatcher">the dispatcher to use for the paginator</param>
     /// <param name="pageNumberFormat"></param>
     public HeaderFooterPaginator(FlowDocument document, IPageSettingsService pageSettings, Dispatcher dispatcher,
-        PageNumberFormatEnum pageNumberFormat)
+        PageNumberFormat pageNumberFormat)
     {
         _pageSettings = pageSettings;
         _pageNumberFormat = pageNumberFormat;

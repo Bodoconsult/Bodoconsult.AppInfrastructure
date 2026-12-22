@@ -54,13 +54,13 @@ public class RobocopyBackupTarget : IBackupTarget
         // Set target depending on mode
         switch (_backupTargetSettings.BackupMode)
         {
-            case BackupModeEnum.Simple:
+            case BackupMode.Simple:
                 _backupTarget = _backupTargetSettings.Target;
                 break;
-            case BackupModeEnum.Days:
+            case BackupMode.Days:
                 _backupTarget = _backupTargetSettings.Target + Weekday();
                 break;
-            case BackupModeEnum.DaysDate:
+            case BackupMode.DaysDate:
                 _backupTarget = $"{_backupTargetSettings.Target}{BackupDate():yyyyMMdd}";
 
                 // Falls Zielverzeichnis nicht existiert, benenne ‰lteste Woche um in aktuelle Woche
@@ -82,10 +82,10 @@ public class RobocopyBackupTarget : IBackupTarget
                 }
 
                 break;
-            case BackupModeEnum.Week:
+            case BackupMode.Week:
                 _backupTarget = _backupTargetSettings.Target + CalenderWeek(BackupDate());
                 break;
-            case BackupModeEnum.Week1:
+            case BackupMode.Week1:
                 _backupTarget = _backupTargetSettings.Target + CalenderWeek(BackupDate());
 
                 // Falls Zielverzeichnis nicht existiert, benenne ‰lteste Woche um in aktuelle Woche
@@ -108,7 +108,7 @@ public class RobocopyBackupTarget : IBackupTarget
                 }
 
                 break;
-            case BackupModeEnum.Month:
+            case BackupMode.Month:
                 _backupTarget = _backupTargetSettings.Target + BackupDate().ToString("yyyyMM");
 
                 // Falls Zielverzeichnis nicht existiert, benenne ‰lteste Woche um in aktuelle Woche
@@ -145,11 +145,11 @@ public class RobocopyBackupTarget : IBackupTarget
 
         switch (_backupTargetSettings.BackupMode)
         {
-            case BackupModeEnum.Month:
-            case BackupModeEnum.Week1:
-            case BackupModeEnum.Week:
-            case BackupModeEnum.DaysDate:
-            case BackupModeEnum.Simple:
+            case BackupMode.Month:
+            case BackupMode.Week1:
+            case BackupMode.Week:
+            case BackupMode.DaysDate:
+            case BackupMode.Simple:
                 break;
             default:
                 RemoveDirectory(_backupTarget);
@@ -231,14 +231,14 @@ public class RobocopyBackupTarget : IBackupTarget
         // Alles auﬂer Modus Woche: hier beenden
         switch (_backupTargetSettings.BackupMode)
         {
-            case BackupModeEnum.Week:
-            case BackupModeEnum.Week1:
+            case BackupMode.Week:
+            case BackupMode.Week1:
                 ClearWeeks();
                 break;
-            case BackupModeEnum.DaysDate:
+            case BackupMode.DaysDate:
                 ClearDays();
                 break;
-            case BackupModeEnum.Month:
+            case BackupMode.Month:
                 ClearMonths();
                 break;
             default:

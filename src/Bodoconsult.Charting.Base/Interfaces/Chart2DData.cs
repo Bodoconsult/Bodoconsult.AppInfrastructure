@@ -154,7 +154,7 @@ public class Chart2DData : IChart2DData
     /// <summary>
     /// Gridline pattern. Default: TypoLinePatternEnum.Dash
     /// </summary>
-    public TypoLinePatternEnum GridlinePattern { get; set; }
+    public TypoLinePattern GridlinePattern { get; set; }
 
     /// <summary>
     /// Color of the chart area border
@@ -229,7 +229,7 @@ public class Chart2DData : IChart2DData
     /// <summary>
     /// Axis line pattern
     /// </summary>
-    public TypoLinePatternEnum AxisPattern { get; set; }
+    public TypoLinePattern AxisPattern { get; set; }
 
     /// <summary>
     /// Font name used for the chart title

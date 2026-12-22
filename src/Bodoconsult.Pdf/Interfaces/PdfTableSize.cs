@@ -5,7 +5,7 @@ namespace Bodoconsult.Pdf.Interfaces;
 /// <summary>
 /// Table size enum
 /// </summary>
-public enum PdfTableSizeEnum
+public enum PdfTableSize
 {
     /// <summary>
     /// Normal (CellLeftStyle, CellRightStyle, CellCenterStyle)

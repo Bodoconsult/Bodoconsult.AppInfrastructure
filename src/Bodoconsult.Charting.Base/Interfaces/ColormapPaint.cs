@@ -13,7 +13,7 @@ public class ColormapPaint
     /// <summary>
     /// Type of color map
     /// </summary>
-    public ColormapPaintEnum ColormapPaintType { get; set; } = ColormapPaintEnum.Jet;
+    public ColormapPaintType ColormapPaintType { get; set; } = ColormapPaintType.Jet;
 
     /// <summary>
     /// Length of color map
@@ -51,7 +51,7 @@ public class ColormapPaint
 
         switch (ColormapPaintType)
         {
-            case ColormapPaintEnum.Spring:
+            case ColormapPaintType.Spring:
                 for (var i = 0; i < ColormapLength; i++)
                 {
                     array[i] = 1.0 * i / (ColormapLength - 1);
@@ -62,7 +62,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Summer:
+            case ColormapPaintType.Summer:
                 for (var i = 0; i < ColormapLength; i++)
                 {
                     array[i] = 1.0 * i / (ColormapLength - 1);
@@ -73,7 +73,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Autumn:
+            case ColormapPaintType.Autumn:
                 for (var i = 0; i < ColormapLength; i++)
                 {
                     array[i] = 1.0 * i / (ColormapLength - 1);
@@ -84,7 +84,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Winter:
+            case ColormapPaintType.Winter:
                 for (var i = 0; i < ColormapLength; i++)
                 {
                     array[i] = 1.0 * i / (ColormapLength - 1);
@@ -95,7 +95,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Gray:
+            case ColormapPaintType.Gray:
                 for (var i = 0; i < ColormapLength; i++)
                 {
                     array[i] = 1.0 * i / (ColormapLength - 1);
@@ -106,7 +106,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Jet:
+            case ColormapPaintType.Jet:
                 var n = (int)Math.Ceiling(ColormapLength / 4.0);
                 var cMatrix = new double[ColormapLength, 3];
                 var nMod = 0;
@@ -183,7 +183,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Hot:
+            case ColormapPaintType.Hot:
                 var n1 = 3 * ColormapLength / 8;
                 var red1 = new double[ColormapLength];
                 var green1 = new double[ColormapLength];
@@ -228,7 +228,7 @@ public class ColormapPaint
                 }
                 break;
 
-            case ColormapPaintEnum.Cool:
+            case ColormapPaintType.Cool:
                 for (var i = 0; i < ColormapLength; i++)
                 {
                     array[i] = 1.0 * i / (ColormapLength - 1);

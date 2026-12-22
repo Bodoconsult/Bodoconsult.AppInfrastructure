@@ -1,13 +1,15 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Text.Extensions;
 using Bodoconsult.Text.Helpers;
 using Bodoconsult.Text.Interfaces;
+using DocumentFormat.OpenXml.Wordprocessing;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using Bodoconsult.App.Abstractions.Delegates;
 
 namespace Bodoconsult.Text.Documents;
 
@@ -42,6 +44,11 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// Styleset to use for the document
     /// </summary>
     public Styleset Styleset { get; private set; } = StylesetHelper.CreateDefaultStyleset();
+
+    /// <summary>
+    /// Delegate for getting an image as byte array from a resource
+    /// </summary>
+    public ImageFromResourceDelegate ImageFromResourceDelegate { get; set; } = _ => [];
 
     /// <summary>
     /// Current LDML document
@@ -197,11 +204,187 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     }
 
     /// <summary>
+    /// Add a text block containing tags like p and image
+    /// </summary>
+    /// <param name="paragraphType">Type of paragraph to use</param>
+    /// <param name="textblock">Text block to insert in the document</param>
+    /// <example>
+    /// &gt;P&lt;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut 
+    /// labore et dolore magna aliquyam erat, sed diam voluptua.&gt;/P&lt;&gt;Image src=\"c:\\temp\\charts3d.jpg\" /&lt;&gt;P&lt;At vero 
+    /// eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren.&gt;/P&lt;
+    /// </example>
+    public void AddTextblock(ParagraphType paragraphType, string textblock)
+    {
+        if (string.IsNullOrEmpty(textblock))
+        {
+            return;
+        }
+
+        //if (content.Contains("<Paragraph"))
+        //{
+        //    AddXamlTextblock(content);
+        //    return;
+        //}
+
+
+        var blocks = GetBlocks(textblock);
+
+        foreach (var block in blocks)
+        {
+            var block1 = block.Trim().Replace("\r", string.Empty).Replace("\n", string.Empty);
+
+            if (string.IsNullOrEmpty(block1)) continue;
+
+            //if (block1.StartsWith("<P>"))
+            //{
+            //    AddContent(block1.Replace("<P>", string.Empty).Trim());
+            //    continue;
+            //}
+
+            
+
+            if (block1.StartsWith("<H1>"))
+            {
+                AddHeading(HeadingLevel.Level1 , block1.Replace("<H1>", string.Empty).Trim());
+                continue;
+            }
+
+            if (block1.StartsWith("<H2>"))
+            {
+                AddHeading(HeadingLevel.Level2, block1.Replace("<H2>", string.Empty).Trim());
+                continue;
+            }
+
+            //if (!block1.StartsWith("<Image"))
+            //{
+            //    AddContent(block1, styleName);
+            //    continue;
+            //}
+
+
+
+            //var source = GetTag(block1, "src=");
+
+            //var title = GetTag(block1, "title=");
+
+            //var widthTag = GetTag(block1, "width=");
+
+            //var heightTag = GetTag(block1, "height=");
+
+            //var width = 0;
+
+            //if (!string.IsNullOrEmpty(widthTag))
+            //{
+            //    width = Convert.ToInt32(widthTag);
+            //}
+
+            //var height = 0;
+
+            //if (!string.IsNullOrEmpty(heightTag))
+            //{
+            //    height = Convert.ToInt32(heightTag);
+            //}
+
+            //if (!string.IsNullOrEmpty(title))
+            //{
+            //    if (width > 0 || height > 0)
+            //    {
+            //        AddFigure(source, title, width, height);
+            //    }
+            //    else
+            //    {
+            //        AddFigure(source, title);
+            //    }
+            //}
+            //else
+            //{
+            //    if (width > 0 || height > 0)
+            //    {
+            //        AddImage(source, width, height);
+            //    }
+            //    else
+            //    {
+            //        AddImage(source);
+            //    }
+            //}
+        }
+    }
+
+    /// <summary>
+    /// Get blocks from a textblock
+    /// </summary>
+    /// <param name="textblock">Current blocks</param>
+    /// <returns></returns>
+    public static string[] GetBlocks(string textblock)
+    {
+        // Clean block marker
+        textblock = textblock.Replace("<p>", "??Block??<P>", StringComparison.OrdinalIgnoreCase)
+            .Replace("<h1>", "??Block??<H1>", StringComparison.OrdinalIgnoreCase)
+            .Replace("<h2>", "??Block??<H2>", StringComparison.OrdinalIgnoreCase)
+            //.Replace("</h1>", "</H1>", StringComparison.OrdinalIgnoreCase)
+            //.Replace("</h2>", "</H2>", StringComparison.OrdinalIgnoreCase)
+            //.Replace("</p>", "</P>", StringComparison.OrdinalIgnoreCase)
+            .Replace("<image", "??Block??<Image", StringComparison.OrdinalIgnoreCase)
+            .Replace("</H2>", string.Empty, StringComparison.OrdinalIgnoreCase)
+            .Replace("</H1>", string.Empty, StringComparison.OrdinalIgnoreCase)
+            .Replace("</P>", string.Empty, StringComparison.OrdinalIgnoreCase);
+
+        // Check for images as block
+        var imageIndex = textblock.IndexOf("<Image", StringComparison.OrdinalIgnoreCase);
+
+        while (imageIndex > 0)
+        {
+            var endIndex = textblock.IndexOf("/>", imageIndex, StringComparison.OrdinalIgnoreCase);
+
+            var leftPart = textblock[..endIndex];
+            var rightPart = textblock.Substring(endIndex + 2, textblock.Length - endIndex - 2);
+
+            // Check first block in case of now tags at all
+            if (rightPart.Length >0 && !rightPart.StartsWith("??block", StringComparison.OrdinalIgnoreCase))
+            {
+                rightPart = $"<P>{rightPart}";
+            }
+
+            textblock = $"{leftPart}??Block??{rightPart}";
+
+            imageIndex = textblock.IndexOf("<Image", imageIndex + 10, StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Now get blocks
+        var blocks = textblock.Split(["??Block??"], StringSplitOptions.RemoveEmptyEntries);
+
+        // Check first block in case of now tags at all
+        if (blocks.Length == 1 && !blocks[0].StartsWith("??block", StringComparison.OrdinalIgnoreCase))
+        {
+            blocks[0] = $"<P>{blocks[0]}";
+        }
+
+        return blocks;
+    }
+
+    private void AddContent(string content, string styleName)
+    {
+        if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(styleName))
+        {
+            return;
+        }
+
+
+        //    var paragraph = CheckContent(content, prefix);
+        //    paragraph.BreakPageBefore = _isPageBreak;
+        //    //paragraph.TextIndent = TextIndent;
+        //    paragraph.Style = style;
+        //    CurrentSection.Blocks.Add(paragraph);
+        //    _isPageBreak = false;
+        //});
+    }
+
+    /// <summary>
     /// Add a list
     /// </summary>
     /// <param name="list">List items</param>
     /// <param name="listStyle">List style</param>
-    public void AddList(List<string> list, ListStyleTypeEnum listStyle)
+    public void AddList(List<string> list, ListStyleType listStyle)
     {
         var block = new List();
 
@@ -218,13 +401,37 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// Add an image
     /// </summary>
     /// <param name="content">Title of the equation</param>
-    /// <param name="uri">URI of the equation image</param>
+    /// <param name="uri">URI of the equation image. If the URI starts with resx:, the <see cref="IDocumentFactory.ImageFromResourceDelegate"/> is called to fetch the image as byte array from resources</param>
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
     public void AddImage(string content, string uri, int originalWidth, int originalHeight)
     {
-        var result = new Image(content, uri)
+        Image result;
+
+        if (uri.StartsWith("resx:", StringComparison.OrdinalIgnoreCase))
+        {
+            ArgumentNullException.ThrowIfNull(ImageFromResourceDelegate);
+
+            var image = ImageFromResourceDelegate.Invoke(uri[5..]);
+
+            if (image.Length == 0)
+            {
+                throw new ArgumentException("ImageData from resource not valid due to to length 0");
+            }
+
+            result = new Image(content, uri)
+            {
+                OriginalWidth = originalWidth,
+                OriginalHeight = originalHeight,
+                ImageData = new MemoryStream( image)
+            };
+            CurrentSection.AddBlock(result);
+
+            return;
+        }
+        
+        result = new Image(content, uri)
         {
             OriginalWidth = originalWidth,
             OriginalHeight = originalHeight
@@ -256,13 +463,37 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// Add a figure
     /// </summary>
     /// <param name="content">Title of the equation</param>
-    /// <param name="uri">URI of the equation image</param>
+    /// <param name="uri">URI of the equation image. If the URI starts with resx:, the <see cref="IDocumentFactory.ImageFromResourceDelegate"/> is called to fetch the image as byte array from resources</param>
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
     public Figure AddFigure(string content, string uri, int originalWidth, int originalHeight)
     {
-        var result = new Figure(content, uri)
+        Figure result;
+
+        if (uri.StartsWith("resx:", StringComparison.OrdinalIgnoreCase))
+        {
+            ArgumentNullException.ThrowIfNull(ImageFromResourceDelegate);
+
+            var image = ImageFromResourceDelegate.Invoke(uri[5..]);
+
+            if (image.Length == 0)
+            {
+                throw new ArgumentException("ImageData from resource not valid due to to length 0");
+            }
+
+            result = new Figure(content, uri)
+            {
+                OriginalWidth = originalWidth,
+                OriginalHeight = originalHeight,
+                ImageData = new MemoryStream(image)
+            };
+            CurrentSection.AddBlock(result);
+
+            return result;
+        }
+        
+        result = new Figure(content, uri)
         {
             OriginalWidth = originalWidth,
             OriginalHeight = originalHeight
@@ -292,17 +523,42 @@ public abstract class BaseDocumentFactory : IDocumentFactory
         return result;
     }
 
+
     /// <summary>
     /// Add an equation
     /// </summary>
     /// <param name="content">Title of the equation</param>
-    /// <param name="uri">URI of the equation image</param>
+    /// <param name="uri">URI of the equation image. If the URI starts with resx:, the <see cref="IDocumentFactory.ImageFromResourceDelegate"/> is called to fetch the image as byte array from resources</param>
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
     public Equation AddEquation(string content, string uri, int originalWidth, int originalHeight)
     {
-        var result = new Equation(content, uri)
+        Equation result;
+
+        if (uri.StartsWith("resx:", StringComparison.OrdinalIgnoreCase))
+        {
+            ArgumentNullException.ThrowIfNull(ImageFromResourceDelegate);
+
+            var image = ImageFromResourceDelegate.Invoke(uri[5..]);
+
+            if (image.Length == 0)
+            {
+                throw new ArgumentException("ImageData from resource not valid due to to length 0");
+            }
+
+            result = new Equation(content, uri)
+            {
+                OriginalWidth = originalWidth,
+                OriginalHeight = originalHeight,
+                ImageData = new MemoryStream(image)
+            };
+            CurrentSection.AddBlock(result);
+
+            return result;
+        }
+
+        result = new Equation(content, uri)
         {
             OriginalWidth = originalWidth,
             OriginalHeight = originalHeight

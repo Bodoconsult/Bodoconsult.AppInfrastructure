@@ -86,12 +86,12 @@ public interface IPageSettingsService
     /// <summary>
     /// Page number format for TOC, TOE, TOF and TOT sections
     /// </summary>
-    PageNumberFormatEnum TocPageNumberFormat { get; set; }
+    PageNumberFormat TocPageNumberFormat { get; set; }
 
     /// <summary>
     /// Page number format for content sections
     /// </summary>
-    PageNumberFormatEnum ContentPageNumberFormat { get; set; }
+    PageNumberFormat ContentPageNumberFormat { get; set; }
 
     #endregion
 }

@@ -19,7 +19,7 @@ public abstract class ImageStyleBase : ParagraphStyleBase
         Margins.Top = MeasurementHelper.GetCmFromPt(1 * Styleset.DefaultFontSize);
         Margins.Bottom = MeasurementHelper.GetCmFromPt(0.5 * Styleset.DefaultFontSize);
         Italic = true;
-        LineSpacingRule = LineSpacingRuleEnum.Auto;
+        LineSpacingRule = App.Abstractions.Interfaces.LineSpacingRule.Auto;
     }
 
     /// <summary>

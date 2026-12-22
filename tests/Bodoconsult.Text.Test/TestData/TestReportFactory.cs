@@ -77,7 +77,7 @@ internal class TestReportFactory : BaseDocumentFactory
             "Liquidity"
         };
 
-        AddList(list, ListStyleTypeEnum.Disc);
+        AddList(list, ListStyleType.Disc);
 
         // Add a simple Central paragraph
         AddParagraph(ParagraphType.ParagraphCenter, TestDataHelper.MassText);

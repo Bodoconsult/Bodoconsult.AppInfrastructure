@@ -15,4 +15,4 @@ namespace Bodoconsult.App.Wpf.Documents.Delegates;
 /// <param name="page">The page number (starting with 0) to print in</param>
 /// <param name="dpi">The dpi number to use</param>
 /// <param name="pageNumberFormat">Page number format</param>
-public delegate void DrawSectionDelegate(DrawingContext context, Rect area, int page, double dpi, PageNumberFormatEnum pageNumberFormat);
+public delegate void DrawSectionDelegate(DrawingContext context, Rect area, int page, double dpi, PageNumberFormat pageNumberFormat);

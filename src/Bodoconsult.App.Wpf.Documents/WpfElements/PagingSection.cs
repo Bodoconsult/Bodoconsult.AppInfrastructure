@@ -33,6 +33,6 @@ public class PagingSection: Section
     /// <summary>
     /// Page number format
     /// </summary>
-    public PageNumberFormatEnum PageNumberFormat { get; set; } = PageNumberFormatEnum.Decimal;
+    public PageNumberFormat PageNumberFormat { get; set; } = PageNumberFormat.Decimal;
 
 }

@@ -19,6 +19,6 @@ public sealed class ToeSection : SectionBase
         DoNotIncludeInNumbering = true;
         AllowedBlocks.Add(typeof(Toe));
         PageBreakBefore = true;
-        PageNumberFormat = PageNumberFormatEnum.UpperRoman;
+        PageNumberFormat = PageNumberFormat.UpperRoman;
     }
 }

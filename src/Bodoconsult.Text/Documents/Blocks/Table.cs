@@ -95,7 +95,7 @@ public sealed class Table : Block
     /// <summary>
     /// The requested size of the table. Defaults to TableSizeEnum.Normal
     /// </summary>
-    public TableSizeEnum TableSize { get; set; } = TableSizeEnum.Normal;
+    public TableSize TableSize { get; set; } = TableSize.Normal;
 
     ///// <summary>
     ///// Add the current element to a document defined in LDML (Logical document markup language)

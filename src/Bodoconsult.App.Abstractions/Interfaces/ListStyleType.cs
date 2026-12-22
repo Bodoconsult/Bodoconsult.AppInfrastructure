@@ -5,7 +5,7 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 /// <summary>
 /// List style type enum like bullet, square
 /// </summary>
-public enum ListStyleTypeEnum
+public enum ListStyleType
 {
     /// <summary>
     /// Disc or bullet

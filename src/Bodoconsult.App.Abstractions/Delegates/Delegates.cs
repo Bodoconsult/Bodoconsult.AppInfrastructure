@@ -62,3 +62,10 @@ public delegate string? TranslateDelegate(string key);
 /// <param name="args">Optional args</param>
 /// <returns>Translated string</returns>
 public delegate string? TranslateWithParamsDelegate(string key, params object[] args);
+
+/// <summary>
+/// Get an image as byte array from a resource
+/// </summary>
+/// <param name="resourcePath">A path to resource. The delegate method has to know how to handle the path</param>
+/// <returns>Image as byte array</returns>
+public delegate byte[] ImageFromResourceDelegate(string resourcePath);

@@ -37,10 +37,10 @@ public class TablePdfTextRendererElement : PdfTextRendererElementBase
             IsUnbordered = _table.IsUnbordered,
             TableSize = _table.TableSize switch
             {
-                TableSizeEnum.Normal => PdfTableSizeEnum.Normal,
-                TableSizeEnum.Small => PdfTableSizeEnum.Small,
-                TableSizeEnum.ExtraSmall => PdfTableSizeEnum.ExtraSmall,
-                _ => PdfTableSizeEnum.Normal
+                TableSize.Normal => PdfTableSize.Normal,
+                TableSize.Small => PdfTableSize.Small,
+                TableSize.ExtraSmall => PdfTableSize.ExtraSmall,
+                _ => PdfTableSize.Normal
             }
         };
 

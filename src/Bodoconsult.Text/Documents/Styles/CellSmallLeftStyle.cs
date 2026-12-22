@@ -20,7 +20,7 @@ public sealed class CellSmallLeftStyle : ParagraphStyleBase
         //BorderBrush = new SolidColorBrush(Styleset.DefaultColor);
         //BorderThickness = new Thickness(1.0, 1.0, 1.0, 1.0);
         Paddings = new Thickness(0.5 * Styleset.DefaultTablePaddingWidth);
-        LineSpacingRule = LineSpacingRuleEnum.Auto;
+        LineSpacingRule = App.Abstractions.Interfaces.LineSpacingRule.Auto;
         FontSize = Styleset.DefaultFontSize - 2;
     }
 }

@@ -409,7 +409,7 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     /// <param name="position">Position of the page number (if &lt;&lt;Page&gt;&gt; is used) in cm relative to typearea</param>
     /// <param name="pageNumberFormat">Page number format</param>
     public void AddHeaderToCurrentSection(double position,
-        PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+        PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         ArgumentNullException.ThrowIfNull(DocumentMetaData);
         ArgumentNullException.ThrowIfNull(CurrentSection);
@@ -459,7 +459,7 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     }
 
     private void CreateHeaderFooterElement(OpenXmlPart docPart, ITypoMetaData typoMetaData, string section,
-        Paragraph para, int position, bool isHeader, int posTwips, PageNumberFormatEnum pageNumberFormat)
+        Paragraph para, int position, bool isHeader, int posTwips, PageNumberFormat pageNumberFormat)
     {
         if (position == 1)
         {
@@ -555,10 +555,10 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
         {
             var pNf = pageNumberFormat switch
             {
-                PageNumberFormatEnum.UpperRoman => "ROMAN",
-                PageNumberFormatEnum.LowerRoman => "roman",
-                PageNumberFormatEnum.UpperLatin => "ALPHABETIC",
-                PageNumberFormatEnum.LowerLatin => "alphabetic",
+                PageNumberFormat.UpperRoman => "ROMAN",
+                PageNumberFormat.LowerRoman => "roman",
+                PageNumberFormat.UpperLatin => "ALPHABETIC",
+                PageNumberFormat.LowerLatin => "alphabetic",
                 _ => "Arabic"
             };
 
@@ -645,7 +645,7 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     /// <param name="position">Position of the page number (if &lt;&lt;Page&gt;&gt; is used) in cm relative to typearea</param>
     /// <param name="pageNumberFormat">Page number format</param>
     public void AddFooterToCurrentSection(double position,
-        PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+        PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     {
         ArgumentNullException.ThrowIfNull(CurrentSection);
         ArgumentNullException.ThrowIfNull(MainDocumentPart);
@@ -779,8 +779,8 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
 
         var lsrv = typoStyle.LineSpacingRule switch
         {
-            LineSpacingRuleEnum.Exact => LineSpacingRuleValues.Auto,
-            LineSpacingRuleEnum.AtLeast => LineSpacingRuleValues.AtLeast,
+            LineSpacingRule.Exact => LineSpacingRuleValues.Auto,
+            LineSpacingRule.AtLeast => LineSpacingRuleValues.AtLeast,
             _ => LineSpacingRuleValues.Auto
         };
 
@@ -1699,7 +1699,7 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     /// <param name="listItems">List of paragraph items</param>
     /// <param name="styleId">Style ID to use for the paragraphs</param>
     /// <param name="listStyleType">List style type</param>
-    public void AddList(List<List<OpenXmlElement>> listItems, string styleId, ListStyleTypeEnum listStyleType)
+    public void AddList(List<List<OpenXmlElement>> listItems, string styleId, ListStyleType listStyleType)
     {
         // Paragraph properties
         var sblUl = new SpacingBetweenLines { After = "0" }; // Get rid of space between bullets
@@ -1714,32 +1714,32 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
 
         switch (listStyleType)
         {
-            case ListStyleTypeEnum.Circle:
+            case ListStyleType.Circle:
                 numberingId = 1;
                 break;
-            case ListStyleTypeEnum.Square:
+            case ListStyleType.Square:
                 numberingId = 1;
                 break;
-            case ListStyleTypeEnum.Decimal:
+            case ListStyleType.Decimal:
                 numberingId = 3;
                 break;
-            case ListStyleTypeEnum.DecimalLeadingZero:
+            case ListStyleType.DecimalLeadingZero:
                 break;
-            case ListStyleTypeEnum.UpperRoman:
+            case ListStyleType.UpperRoman:
                 numberingId = 5;
                 break;
-            case ListStyleTypeEnum.LowerRoman:
+            case ListStyleType.LowerRoman:
                 numberingId = 4;
                 break;
-            case ListStyleTypeEnum.UpperLatin:
+            case ListStyleType.UpperLatin:
                 numberingId = 7;
                 break;
-            case ListStyleTypeEnum.LowerLatin:
+            case ListStyleType.LowerLatin:
                 numberingId = 6;
                 break;
-            case ListStyleTypeEnum.Customized:
+            case ListStyleType.Customized:
                 break;
-            case ListStyleTypeEnum.Disc:
+            case ListStyleType.Disc:
             default:
                 numberingId = 1;
                 break;

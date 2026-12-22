@@ -108,14 +108,14 @@ public class TableDocxTextRendererElement : DocxTextRendererElementBase
         renderer.DocxDocument.AddParagraph(runs, "TableLegend");
     }
 
-    private static string GetStyleName(Column column, TableSizeEnum tableSize, bool isHeader)
+    private static string GetStyleName(Column column, TableSize tableSize, bool isHeader)
     {
         var prefix = isHeader ? "TableHeader" : "Cell";
 
         var size = tableSize switch
         {
-            TableSizeEnum.Small => "Small",
-            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            TableSize.Small => "Small",
+            TableSize.ExtraSmall => "ExtraSmall",
             _ => string.Empty
         };
 

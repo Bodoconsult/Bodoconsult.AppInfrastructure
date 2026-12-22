@@ -54,7 +54,7 @@ public class ChartStyle3D: Chart2DStyle
     /// <summary>
     /// Mesh line pattern to use for series
     /// </summary>
-    public TypoLinePatternEnum MeshLinePattern { get; set; } = TypoLinePatternEnum.Solid;
+    public TypoLinePattern MeshLinePattern { get; set; } = TypoLinePattern.Solid;
 
     /// <summary>
     /// Numberformat to use for z-axis labels only: default is value of <see cref="Chart2DStyle.XNumberFormat"/>

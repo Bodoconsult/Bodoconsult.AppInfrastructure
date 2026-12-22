@@ -40,42 +40,42 @@ public class ListItemPlainTextRendererElement : ParagraphBasePlainTextRendererEl
 
         switch (list.ListStyleType)
         {
-            case ListStyleTypeEnum.Disc:
+            case ListStyleType.Disc:
                 listChars = "*";
                 break;
-            case ListStyleTypeEnum.Circle:
+            case ListStyleType.Circle:
                 listChars = "o";
                 break;
-            case ListStyleTypeEnum.Square:
+            case ListStyleType.Square:
                 listChars = "-";
                 break;
-            case ListStyleTypeEnum.Decimal:
+            case ListStyleType.Decimal:
                 list.Counter++;
                 listChars = $"{list.Counter}";
                 break;
-            case ListStyleTypeEnum.DecimalLeadingZero:
+            case ListStyleType.DecimalLeadingZero:
                 list.Counter++;
                 listChars = $"{list.Counter:00}";
                 break;
-            case ListStyleTypeEnum.UpperRoman:
+            case ListStyleType.UpperRoman:
                 list.Counter++;
                 listChars = $"{list.Counter.ArabicToRoman().ToUpperInvariant()}";
                 break;
-            case ListStyleTypeEnum.LowerRoman:
+            case ListStyleType.LowerRoman:
                 list.Counter++;
                 listChars = $"{list.Counter.ArabicToRoman().ToLowerInvariant()}";
                 break;
-            case ListStyleTypeEnum.UpperLatin:
+            case ListStyleType.UpperLatin:
                 // ToDo: Get latin letter
                 list.Counter++;
                 listChars = $"{list.Counter}";
                 break;
-            case ListStyleTypeEnum.LowerLatin:
+            case ListStyleType.LowerLatin:
                 // ToDo: Get latin letter
                 list.Counter++;
                 listChars = $"{list.Counter}";
                 break;
-            case ListStyleTypeEnum.Customized:
+            case ListStyleType.Customized:
                 listChars = list.ListStyleTypeChar.ToString();
                 break;
             default:

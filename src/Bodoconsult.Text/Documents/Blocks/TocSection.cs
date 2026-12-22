@@ -24,6 +24,6 @@ public sealed class TocSection : SectionBase
         AllowedBlocks.Add(typeof(Toc4));
         AllowedBlocks.Add(typeof(Toc5));
         PageBreakBefore = true;
-        PageNumberFormat = PageNumberFormatEnum.UpperRoman;
+        PageNumberFormat = PageNumberFormat.UpperRoman;
     }
 }

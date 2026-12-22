@@ -80,7 +80,7 @@ public class Chart3DStyle: IChart3DStyle
     /// <summary>
     /// Gridline pattern. Default: TypoLinePatternEnum.Dash
     /// </summary>
-    public TypoLinePatternEnum GridlinePattern { get; set; } = TypoLinePatternEnum.Dash;
+    public TypoLinePattern GridlinePattern { get; set; } = TypoLinePattern.Dash;
 
     /// <summary>
     /// Color of the chart area border
@@ -155,7 +155,7 @@ public class Chart3DStyle: IChart3DStyle
     /// <summary>
     /// Axis line pattern
     /// </summary>
-    public TypoLinePatternEnum AxisPattern { get; set; } = TypoLinePatternEnum.Solid;
+    public TypoLinePattern AxisPattern { get; set; } = TypoLinePattern.Solid;
 
     /// <summary>
     /// Font name used for the chart title
@@ -337,7 +337,7 @@ public class Chart3DStyle: IChart3DStyle
     /// <summary>
     /// Mesh line pattern to use for series
     /// </summary>
-    public TypoLinePatternEnum MeshLinePattern { get; set; } = TypoLinePatternEnum.Solid;
+    public TypoLinePattern MeshLinePattern { get; set; } = TypoLinePattern.Solid;
 
     /// <summary>
     /// Numberformat to use for z-axis labels only: default is value of <see cref="Chart2DStyle.XNumberFormat"/>
@@ -412,7 +412,7 @@ public class Chart3DStyle: IChart3DStyle
     /// <summary>
     /// Type of colormap paint. Defaults to ColormapPaintEnum.Jet
     /// </summary>
-    public ColormapPaintEnum ColormapPaintType { get; set; } = ColormapPaintEnum.Jet;
+    public ColormapPaintType ColormapPaintType { get; set; } = ColormapPaintType.Jet;
 
     #endregion
 

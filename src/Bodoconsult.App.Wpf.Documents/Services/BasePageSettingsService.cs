@@ -152,11 +152,11 @@ public abstract class BasePageSettingsService : IPageSettingsService
     /// <summary>
     /// Page number format for TOC, TOE, TOF and TOT sections
     /// </summary>
-    public PageNumberFormatEnum TocPageNumberFormat { get; set; } = PageNumberFormatEnum.UpperRoman;
+    public PageNumberFormat TocPageNumberFormat { get; set; } = PageNumberFormat.UpperRoman;
 
     /// <summary>
     /// Page number format for content sections
     /// </summary>
-    public PageNumberFormatEnum ContentPageNumberFormat { get; set; } = PageNumberFormatEnum.Decimal;
+    public PageNumberFormat ContentPageNumberFormat { get; set; } = PageNumberFormat.Decimal;
 
 }

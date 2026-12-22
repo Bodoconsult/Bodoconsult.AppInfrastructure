@@ -438,7 +438,7 @@ public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
     /// </summary>
     protected void AddGridlinePattern()
     {
-        if (ChartStyle.GridlineWidth < 0.001 || ChartStyle.GridlinePattern == TypoLinePatternEnum.None)
+        if (ChartStyle.GridlineWidth < 0.001 || ChartStyle.GridlinePattern == TypoLinePattern.None)
         {
             _gridline.Stroke = TypoColors.Transparent.ToSolidBrush();
             _gridline.StrokeThickness = 0;
@@ -450,16 +450,16 @@ public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
 
         switch (ChartStyle.GridlinePattern)
         {
-            case TypoLinePatternEnum.Dash:
+            case TypoLinePattern.Dash:
                 _gridline.StrokeDashArray = [4, 3];
                 break;
-            case TypoLinePatternEnum.Dot:
+            case TypoLinePattern.Dot:
                 _gridline.StrokeDashArray = [1, 2];
                 break;
-            case TypoLinePatternEnum.DashDot:
+            case TypoLinePattern.DashDot:
                 _gridline.StrokeDashArray = [4, 2, 1, 2];
                 break;
-            case TypoLinePatternEnum.Solid:
+            case TypoLinePattern.Solid:
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
@@ -471,7 +471,7 @@ public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
     /// </summary>
     protected void AddAxisPattern()
     {
-        if (ChartStyle.AxisWidth < 0.001 || ChartStyle.AxisPattern == TypoLinePatternEnum.None)
+        if (ChartStyle.AxisWidth < 0.001 || ChartStyle.AxisPattern == TypoLinePattern.None)
         {
             _axisLine.Stroke = TypoColors.Transparent.ToSolidBrush();
             _axisLine.StrokeThickness = 0;
@@ -483,16 +483,16 @@ public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
 
         switch (ChartStyle.AxisPattern)
         {
-            case TypoLinePatternEnum.Dash:
+            case TypoLinePattern.Dash:
                 _axisLine.StrokeDashArray = [4, 3];
                 break;
-            case TypoLinePatternEnum.Dot:
+            case TypoLinePattern.Dot:
                 _axisLine.StrokeDashArray = [1, 2];
                 break;
-            case TypoLinePatternEnum.DashDot:
+            case TypoLinePattern.DashDot:
                 _axisLine.StrokeDashArray = [4, 2, 1, 2];
                 break;
-            case TypoLinePatternEnum.Solid:
+            case TypoLinePattern.Solid:
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
@@ -1472,7 +1472,7 @@ public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
         polygon.Fill = GetBrushDependingOnValue(currentZ, ChartStyle.Zmin, ChartStyle.Zmax);
 
         // Stroke and pattern
-        if (ChartStyle.MeshLineWidth < 0.001 || ChartStyle.MeshLinePattern == TypoLinePatternEnum.None)
+        if (ChartStyle.MeshLineWidth < 0.001 || ChartStyle.MeshLinePattern == TypoLinePattern.None)
         {
             _gridline.Stroke = TypoColors.Transparent.ToSolidBrush();
             _gridline.StrokeThickness = 0;
@@ -1484,16 +1484,16 @@ public abstract class BaseChart3DBuilder(ChartStyle3D chartStyle, Canvas canvas)
 
         switch (ChartStyle.MeshLinePattern)
         {
-            case TypoLinePatternEnum.Dash:
+            case TypoLinePattern.Dash:
                 _gridline.StrokeDashArray = [4, 3];
                 break;
-            case TypoLinePatternEnum.Dot:
+            case TypoLinePattern.Dot:
                 _gridline.StrokeDashArray = [1, 2];
                 break;
-            case TypoLinePatternEnum.DashDot:
+            case TypoLinePattern.DashDot:
                 _gridline.StrokeDashArray = [4, 2, 1, 2];
                 break;
-            case TypoLinePatternEnum.Solid:
+            case TypoLinePattern.Solid:
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(ChartStyle.MeshLinePattern));

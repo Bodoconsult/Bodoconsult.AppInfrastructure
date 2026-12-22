@@ -3,28 +3,28 @@
 namespace Bodoconsult.App.Abstractions.Interfaces;
 
 /// <summary>
-/// Line patterns available
+/// Enum for page number formats
 /// </summary>
-public enum TypoLinePatternEnum
+public enum PageNumberFormat
 {
     /// <summary>
-    /// Solid pattern
+    /// Decimal
     /// </summary>
-    Solid = 0,
+    Decimal,
     /// <summary>
-    /// Dashed pattern
+    /// Upper roman numbers
     /// </summary>
-    Dash = 1,
+    UpperRoman,
     /// <summary>
-    /// Dotted pattern
+    /// Lower roman numbers
     /// </summary>
-    Dot = 2,
+    LowerRoman,
     /// <summary>
-    /// Dashed and dotted pattern
+    /// Upper letters from alphabet
     /// </summary>
-    DashDot = 3,
+    UpperLatin,
     /// <summary>
-    /// No pattern
+    /// Upper letters from alphabet
     /// </summary>
-    None = 4
+    LowerLatin
 }

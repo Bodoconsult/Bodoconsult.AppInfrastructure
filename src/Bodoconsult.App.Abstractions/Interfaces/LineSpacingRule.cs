@@ -5,7 +5,7 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 /// <summary>
 /// Defines the line spacing rules available
 /// </summary>
-public enum LineSpacingRuleEnum
+public enum LineSpacingRule
 {
     /// <summary>
     /// Automatically determined line height

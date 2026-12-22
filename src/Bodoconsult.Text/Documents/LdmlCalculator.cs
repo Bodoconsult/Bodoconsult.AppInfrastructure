@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace Bodoconsult.Text.Documents;
@@ -20,7 +22,7 @@ public class LdmlCalculator
     {
         Document = document;
 
-        _documentMetaData = (DocumentMetaData)Document.ChildBlocks.FirstOrDefault(x => x.GetType() == typeof(DocumentMetaData));
+        _documentMetaData = (DocumentMetaData)Document.ChildBlocks.FirstOrDefault(x => x is DocumentMetaData);
 
         if (_documentMetaData != null)
         {
@@ -48,7 +50,6 @@ public class LdmlCalculator
     /// </summary>
     public int[] HeadingCounters { get; } = new int[5];
 
-
     /// <summary>
     /// All figures in the document to count
     /// </summary>
@@ -68,7 +69,6 @@ public class LdmlCalculator
     /// Current figure counter
     /// </summary>
     public int FigureCounter { get; private set; }
-
 
     /// <summary>
     /// Current table counter
@@ -100,7 +100,7 @@ public class LdmlCalculator
     /// </summary>
     public void UpdateAllTables()
     {
-        var sections = Document.ChildBlocks.Where(x => x.GetType() == typeof(Section));
+        var sections = Document.ChildBlocks.Where(x => x is Section);
 
         foreach (var section in sections)
         {
@@ -114,7 +114,7 @@ public class LdmlCalculator
     /// <param name="section">Current section</param>
     public static void  UpdateTableSection(Section section)
     {
-        foreach (var table in section.ChildBlocks.Where(x => x.GetType() == typeof(Table)))
+        foreach (var table in section.ChildBlocks.Where(x => x is Table))
         {
             UpdateTable((Table)table);
         }
@@ -137,6 +137,71 @@ public class LdmlCalculator
         }
     }
 
+    /// <summary>
+    /// Replace counter placeholders ??TableCount??, ??NextTableCount?? with values
+    /// </summary>
+    public void ReplaceTableCounterPlaceHolders(ParagraphBase paragraph)
+    {
+        foreach (var inline in paragraph.ChildInlines)
+        {
+            ReplaceInlinePlaceHolders(inline, "??TableCount??", TableCounter);
+            ReplaceInlinePlaceHolders(inline, "??NextTableCount??", TableCounter + 1);
+        }
+    }
+
+    /// <summary>
+    /// Replace counter placeholders ??FigureCount??, ??NextFigureCount?? with values
+    /// </summary>
+    public void ReplaceFigureCounterPlaceHolders(ParagraphBase paragraph)
+    {
+        foreach (var inline in paragraph.ChildInlines)
+        {
+            ReplaceInlinePlaceHolders(inline, "??FigureCount??", FigureCounter);
+            ReplaceInlinePlaceHolders(inline, "??NextFigureCount??", FigureCounter + 1);
+        }
+    }
+
+    /// <summary>
+    /// Replace counter placeholders ??EquationCount??, ??NextEquationCount?? with values
+    /// </summary>
+    public void ReplaceEquationCounterPlaceHolders(ParagraphBase paragraph)
+    {
+        foreach (var inline in paragraph.ChildInlines)
+        {
+            ReplaceInlinePlaceHolders(inline, "??EquationCount??", EquationCounter);
+            ReplaceInlinePlaceHolders(inline, "??NextEquationCount??", EquationCounter + 1);
+        }
+    }
+
+
+
+    private static void ReplaceInlinePlaceHolders(Inline inline, string placeHolder, int counter)
+    {
+        if (inline.ChildInlines.Count > 0)
+        {
+            foreach (var subInline in inline.ChildInlines)
+            {
+                ReplaceInlinePlaceHolders(subInline, placeHolder, counter);
+            }
+
+            return;
+        }
+
+        if (inline is not SpanBase span)
+        {
+            return;
+        }
+
+        if (string.IsNullOrEmpty(span.Content))
+        {
+            return;
+        }
+
+        if (span.Content.Contains(placeHolder, StringComparison.OrdinalIgnoreCase))
+        {
+            span.Content = span.Content.Replace(placeHolder, counter.ToString("0", CultureInfo.InvariantCulture));
+        }
+    }
 
     /// <summary>
     /// Enumerate all items needed for TOC, TO´F and TOE
@@ -260,6 +325,11 @@ public class LdmlCalculator
         {
             if (block is not Equation equation)
             {
+                if (block is ParagraphBase paragraph)
+                {
+                    ReplaceEquationCounterPlaceHolders(paragraph);
+                }
+
                 continue;
             }
 
@@ -304,6 +374,11 @@ public class LdmlCalculator
         {
             if (block is not Figure figure)
             {
+                if (block is ParagraphBase paragraph)
+                {
+                    ReplaceFigureCounterPlaceHolders(paragraph);
+                }
+
                 continue;
             }
 
@@ -348,6 +423,11 @@ public class LdmlCalculator
         {
             if (block is not Table table)
             {
+                if (block is ParagraphBase paragraph)
+                {
+                    ReplaceTableCounterPlaceHolders(paragraph);
+                }
+
                 continue;
             }
 

@@ -30,16 +30,16 @@ public class ListWpfTextRendererElement : WpfTextRendererElementBase
 
         _markerStyle = list.ListStyleType switch
         {
-            ListStyleTypeEnum.Disc => TextMarkerStyle.Disc,
-            ListStyleTypeEnum.Circle => TextMarkerStyle.Circle,
-            ListStyleTypeEnum.Square => TextMarkerStyle.Square,
-            ListStyleTypeEnum.Customized => TextMarkerStyle.Disc,
-            ListStyleTypeEnum.Decimal => TextMarkerStyle.Decimal,
-            ListStyleTypeEnum.DecimalLeadingZero => TextMarkerStyle.Decimal,
-            ListStyleTypeEnum.UpperRoman => TextMarkerStyle.UpperRoman,
-            ListStyleTypeEnum.LowerRoman => TextMarkerStyle.LowerRoman,
-            ListStyleTypeEnum.UpperLatin => TextMarkerStyle.UpperLatin,
-            ListStyleTypeEnum.LowerLatin => TextMarkerStyle.LowerLatin,
+            ListStyleType.Disc => TextMarkerStyle.Disc,
+            ListStyleType.Circle => TextMarkerStyle.Circle,
+            ListStyleType.Square => TextMarkerStyle.Square,
+            ListStyleType.Customized => TextMarkerStyle.Disc,
+            ListStyleType.Decimal => TextMarkerStyle.Decimal,
+            ListStyleType.DecimalLeadingZero => TextMarkerStyle.Decimal,
+            ListStyleType.UpperRoman => TextMarkerStyle.UpperRoman,
+            ListStyleType.LowerRoman => TextMarkerStyle.LowerRoman,
+            ListStyleType.UpperLatin => TextMarkerStyle.UpperLatin,
+            ListStyleType.LowerLatin => TextMarkerStyle.LowerLatin,
             _ => throw new ArgumentOutOfRangeException()
         };
     }

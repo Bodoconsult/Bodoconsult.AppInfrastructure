@@ -178,7 +178,7 @@ public class CreateSamplesAndDocumentationTests
 
         backup.BackupTargets.Add(new BackupTargetSettings
         {
-            BackupMode = BackupModeEnum.Simple,
+            BackupMode = BackupMode.Simple,
             Count = 5,
             Logfile = Path.Combine(localPath, "logfile.log"),
             Source = SourcePath,

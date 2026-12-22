@@ -105,35 +105,35 @@ public interface IPdfBuilder : IDisposable
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    void CreateContentSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal);
+    void CreateContentSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal);
 
     /// <summary>
     /// Add a TOC section to the document
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    void CreateTocSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal);
+    void CreateTocSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal);
 
     /// <summary>
     /// Add a TOF section to the document
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    void CreateTofSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal);
+    void CreateTofSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal);
 
     /// <summary>
     /// Add a TOF section to the document
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    void CreateToeSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal);
+    void CreateToeSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal);
 
     /// <summary>
     /// Add a TOT section to the document
     /// </summary>
     /// <param name="isRestartPageNumberingRequired">Is a restart of the page numbering required for this section?</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    void CreateTotSection(bool isRestartPageNumberingRequired = false, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal);
+    void CreateTotSection(bool isRestartPageNumberingRequired = false, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal);
 
     /// <summary>
     /// Add an TOC entry level 1 to the TOC

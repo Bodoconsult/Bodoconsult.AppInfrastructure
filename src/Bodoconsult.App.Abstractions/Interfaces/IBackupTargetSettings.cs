@@ -42,7 +42,7 @@ public interface IBackupTargetSettings
     /// <summary>
     /// Backup mode to use for the backup target
     /// </summary>
-    BackupModeEnum BackupMode { get; set; }
+    BackupMode BackupMode { get; set; }
 
     /// <summary>
     /// The number of the thread the backup should run on

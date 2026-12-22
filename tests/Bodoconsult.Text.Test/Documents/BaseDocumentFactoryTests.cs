@@ -1,5 +1,7 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using System;
+using System.IO;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Helpers;
 using Bodoconsult.Text.Test.Helpers;
@@ -527,5 +529,310 @@ internal class BaseDocumentFactoryTests
 
         Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
         Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Table)));
+    }
+
+    [Test]
+    public void GetBlocks_NoTags_Returns1Block()
+    {
+        // Arrange 
+        const string textBlock = "Test";
+
+        // Act  
+        var result = BaseDocumentFactory.GetBlocks(textBlock);
+
+        // Assert
+        Assert.That(result.Length, Is.EqualTo(1));
+        Assert.That(result[0], Is.EqualTo("<P>Test"));
+    }
+
+    [Test]
+    public void GetBlocks_2ParagraphTags_Returns2Blocks()
+    {
+        // Arrange 
+        const string textBlock = "<p>Test</p><p>Test2</p>";
+
+        // Act  
+        var result = BaseDocumentFactory.GetBlocks(textBlock);
+
+        // Assert
+        Assert.That(result.Length, Is.EqualTo(2));
+        Assert.That(result[0], Is.EqualTo("<P>Test"));
+        Assert.That(result[1], Is.EqualTo("<P>Test2"));
+    }
+
+    [Test]
+    public void GetBlocks_3ParagraphTags_Returns3Blocks()
+    {
+        // Arrange 
+        const string textBlock = "<p>Test</p><p>Test2</p><p>Test3</p>";
+
+        // Act  
+        var result = BaseDocumentFactory.GetBlocks(textBlock);
+
+        // Assert
+        Assert.That(result.Length, Is.EqualTo(3));
+        Assert.That(result[0], Is.EqualTo("<P>Test"));
+        Assert.That(result[1], Is.EqualTo("<P>Test2"));
+        Assert.That(result[2], Is.EqualTo("<P>Test3"));
+    }
+
+    [Test]
+    public void GetBlocks_2ParagraphTags1Image_Returns3Blocks()
+    {
+        // Arrange 
+        const string textBlock = "<p>Test</p><image src=\"blubb.png\" title=\"Test2\" height=\"300\"/><p>Test3</p>";
+
+        // Act  
+        var result = BaseDocumentFactory.GetBlocks(textBlock);
+
+        // Assert
+        Assert.That(result.Length, Is.EqualTo(3));
+        Assert.That(result[0], Is.EqualTo("<P>Test"));
+        Assert.That(result[1], Is.EqualTo("<Image src=\"blubb.png\" title=\"Test2\" height=\"300\""));
+        Assert.That(result[2], Is.EqualTo("<P>Test3"));
+    }
+
+    [Test]
+    public void GetBlocks_InlineImage_Returns3Blocks()
+    {
+        // Arrange 
+        const string textBlock = "<p>Test<image src=\"blubb.png\" title=\"Test2\" height=\"300\"/>Test3</p>";
+
+        // Act  
+        var result = BaseDocumentFactory.GetBlocks(textBlock);
+
+        // Assert
+        Assert.That(result.Length, Is.EqualTo(3));
+        Assert.That(result[0], Is.EqualTo("<P>Test"));
+        Assert.That(result[1], Is.EqualTo("<Image src=\"blubb.png\" title=\"Test2\" height=\"300\""));
+        Assert.That(result[2], Is.EqualTo("<P>Test3"));
+    }
+
+    [Test]
+    public void AddImage_ImageAsPath_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        // Act  
+        report.AddImage("blubb", TestHelper.TestChartImage, 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Image)));
+    }
+
+    [Test]
+    public void AddImage_ImageAsMemoryStream_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        var ms = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage));
+
+        // Act  
+        report.AddImage("blubb.png", ms, "blubb.png", 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Image)));
+    }
+
+    [Test]
+    public void AddImage_ImageAsResourcePath_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory
+        {
+            ImageFromResourceDelegate = LoadImageFromResource
+        };
+        report.PrepareTheDocument();
+
+        var resourcePath = $"resx:{TestHelper.TestChartImage}";
+
+        // Act  
+        report.AddImage("blubb", resourcePath, 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+
+        var image = (Image)section.ChildBlocks[0];
+
+        Assert.That(image.GetType(), Is.EqualTo(typeof(Image)));
+        Assert.That(image.ImageData, Is.Not.Null);
+    }
+
+    [Test]
+    public void AddFigure_ImageAsPath_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        // Act  
+        report.AddFigure("blubb", TestHelper.TestChartImage, 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Figure)));
+    }
+
+    [Test]
+    public void AddFigure_ImageAsMemoryStream_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        var ms = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage));
+
+        // Act  
+        report.AddFigure("blubb.png", ms, "blubb.png", 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Figure)));
+    }
+
+    [Test]
+    public void AddFigure_ImageAsResourcePath_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory
+        {
+            ImageFromResourceDelegate = LoadImageFromResource
+        };
+        report.PrepareTheDocument();
+
+        var resourcePath = $"resx:{TestHelper.TestChartImage}";
+
+        // Act  
+        report.AddFigure("blubb", resourcePath, 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+
+        var image = (Figure)section.ChildBlocks[0];
+
+        Assert.That(image.GetType(), Is.EqualTo(typeof(Figure)));
+        Assert.That(image.ImageData, Is.Not.Null);
+    }
+
+    [Test]
+    public void AddEquation_ImageAsPath_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        // Act  
+        report.AddEquation( "blubb", TestHelper.TestChartImage, 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Equation)));
+    }
+
+    [Test]
+    public void AddEquation_ImageAsMemoryStream_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory();
+        report.PrepareTheDocument();
+
+        var ms = new MemoryStream(File.ReadAllBytes(TestHelper.TestChartImage));
+
+        // Act  
+        report.AddEquation("blubb.png", ms, "blubb.png", 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+        Assert.That(section.ChildBlocks[0].GetType(), Is.EqualTo(typeof(Equation)));
+    }
+
+    [Test]
+    public void AddEquation_ImageAsResourcePath_ImageAdded()
+    {
+        // Arrange 
+        var report = new TestReportFactory
+        {
+            ImageFromResourceDelegate = LoadImageFromResource
+        };
+        report.PrepareTheDocument();
+
+        var resourcePath = $"resx:{TestHelper.TestChartImage}";
+
+        // Act  
+        report.AddEquation("blubb", resourcePath, 300, 300);
+
+        // Assert
+        var section = report.Document.ChildBlocks[2] as Section;
+        Assert.That(section, Is.Not.Null);
+
+        Assert.That(report.Styleset, Is.Not.Null);
+        Assert.That(report.CurrentSection, Is.Not.Null);
+
+        Assert.That(section.ChildBlocks.Count, Is.EqualTo(1));
+
+        var image = (Equation)section.ChildBlocks[0];
+
+        Assert.That(image.GetType(), Is.EqualTo(typeof(Equation)));
+        Assert.That(image.ImageData, Is.Not.Null);
+    }
+
+    private static byte[] LoadImageFromResource(string resourcePath)
+    {
+        Assert.That(resourcePath.StartsWith("resx:", StringComparison.OrdinalIgnoreCase), Is.False);
+        return File.ReadAllBytes(resourcePath);
     }
 }

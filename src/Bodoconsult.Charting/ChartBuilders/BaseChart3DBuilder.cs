@@ -378,11 +378,11 @@ public abstract class BaseChart3DBuilder(IChart3DData chartData, IBitmapService 
     /// <param name="paint"></param>
     /// <param name="lineWidth"></param>
     /// <param name="linePattern"></param>
-    protected void AddLinePattern(SKPaint paint, double lineWidth, TypoLinePatternEnum linePattern)
+    protected void AddLinePattern(SKPaint paint, double lineWidth, TypoLinePattern linePattern)
     {
         paint.IsAntialias = true;
         
-        if (lineWidth < 0.001 || linePattern == TypoLinePatternEnum.None)
+        if (lineWidth < 0.001 || linePattern == TypoLinePattern.None)
         {
             paint.StrokeWidth=0;
             paint.Color = TypoColors.Transparent.ToSKColor();
@@ -394,16 +394,16 @@ public abstract class BaseChart3DBuilder(IChart3DData chartData, IBitmapService 
 
         switch (linePattern)
         {
-            case TypoLinePatternEnum.Dash:
+            case TypoLinePattern.Dash:
                 paint.PathEffect = SKPathEffect.CreateDash([4, 3], 0);
                 break;
-            case TypoLinePatternEnum.Dot:
+            case TypoLinePattern.Dot:
                 paint.PathEffect = SKPathEffect.CreateDash([1, 2], 0);
                 break;
-            case TypoLinePatternEnum.DashDot:
+            case TypoLinePattern.DashDot:
                 paint.PathEffect = SKPathEffect.CreateDash([4, 2, 1, 2], 0);
                 break;
-            case TypoLinePatternEnum.Solid:
+            case TypoLinePattern.Solid:
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(linePattern));

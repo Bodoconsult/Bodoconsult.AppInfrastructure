@@ -85,7 +85,7 @@ public interface ITypoParagraphStyle
     /// <summary>
     /// Current line spacing rule
     /// </summary>
-    LineSpacingRuleEnum LineSpacingRule { get;  }
+    LineSpacingRule LineSpacingRule { get;  }
 
     /// <summary>
     /// Activate widow control

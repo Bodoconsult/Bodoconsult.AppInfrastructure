@@ -23,16 +23,16 @@ public class ListPdfTextRendererElement : PdfTextRendererElementBase
 
         LocalCss = list.ListStyleType switch
         {
-            ListStyleTypeEnum.Disc => "list-style-type: disc",
-            ListStyleTypeEnum.Circle => "list-style-type: circle",
-            ListStyleTypeEnum.Square => "list-style-type: square",
-            ListStyleTypeEnum.Customized => $"list-style-type: '{_list.ListStyleTypeChar}'",
-            ListStyleTypeEnum.Decimal => "list-style-type: decimal",
-            ListStyleTypeEnum.DecimalLeadingZero => "list-style-type: decimal-leading-zero",
-            ListStyleTypeEnum.UpperRoman => "list-style-type: upper-roman",
-            ListStyleTypeEnum.LowerRoman => "list-style-type: lower-roman",
-            ListStyleTypeEnum.UpperLatin => "list-style-type: upper-latin",
-            ListStyleTypeEnum.LowerLatin => "list-style-type: lower-latin",
+            ListStyleType.Disc => "list-style-type: disc",
+            ListStyleType.Circle => "list-style-type: circle",
+            ListStyleType.Square => "list-style-type: square",
+            ListStyleType.Customized => $"list-style-type: '{_list.ListStyleTypeChar}'",
+            ListStyleType.Decimal => "list-style-type: decimal",
+            ListStyleType.DecimalLeadingZero => "list-style-type: decimal-leading-zero",
+            ListStyleType.UpperRoman => "list-style-type: upper-roman",
+            ListStyleType.LowerRoman => "list-style-type: lower-roman",
+            ListStyleType.UpperLatin => "list-style-type: upper-latin",
+            ListStyleType.LowerLatin => "list-style-type: lower-latin",
             _ => throw new ArgumentOutOfRangeException()
         };
     }

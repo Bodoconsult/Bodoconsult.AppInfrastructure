@@ -20,6 +20,6 @@ public sealed class TofSection : SectionBase
         AllowedBlocks.Clear();
         AllowedBlocks.Add(typeof(Tof));
         PageBreakBefore = true;
-        PageNumberFormat = PageNumberFormatEnum.UpperRoman;
+        PageNumberFormat = PageNumberFormat.UpperRoman;
     }
 }

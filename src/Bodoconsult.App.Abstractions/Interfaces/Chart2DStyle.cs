@@ -63,7 +63,7 @@ public class Chart2DStyle : IChart2DStyle
     /// <summary>
     /// Gridline pattern. Default: TypoLinePatternEnum.Dash
     /// </summary>
-    public TypoLinePatternEnum GridlinePattern { get; set; } = TypoLinePatternEnum.Dash;
+    public TypoLinePattern GridlinePattern { get; set; } = TypoLinePattern.Dash;
 
     /// <summary>
     /// Color of the chart area border
@@ -138,7 +138,7 @@ public class Chart2DStyle : IChart2DStyle
     /// <summary>
     /// Axis line pattern
     /// </summary>
-    public TypoLinePatternEnum AxisPattern { get; set; } = TypoLinePatternEnum.Solid;
+    public TypoLinePattern AxisPattern { get; set; } = TypoLinePattern.Solid;
 
     /// <summary>
     /// Font name used for the chart title

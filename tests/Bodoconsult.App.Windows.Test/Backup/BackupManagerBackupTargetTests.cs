@@ -66,7 +66,7 @@ internal class BackupManagerTests
 
         jobTask.BackupTargets.Add(new BackupTargetSettings
         {
-            BackupMode = BackupModeEnum.Simple,
+            BackupMode = BackupMode.Simple,
             Count = 5,
             Source = newDir,
             Target =    targetDir,
@@ -120,7 +120,7 @@ internal class BackupManagerTests
 
         jobTask.BackupTargets.Add(new BackupTargetSettings
         {
-            BackupMode = BackupModeEnum.Simple,
+            BackupMode = BackupMode.Simple,
             Count = 5,
             Source = shadow,
             Target = targetDir,
@@ -173,7 +173,7 @@ internal class BackupManagerTests
 
         jobTask.BackupTargets.Add(new BackupTargetSettings
         {
-            BackupMode = BackupModeEnum.Simple,
+            BackupMode = BackupMode.Simple,
             Count = 5,
             Source = newDir,
             Target = targetDir,

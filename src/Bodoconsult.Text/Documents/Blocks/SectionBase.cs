@@ -109,7 +109,7 @@ public abstract class SectionBase : Block
     /// <summary>
     /// Page number format
     /// </summary>
-    public PageNumberFormatEnum PageNumberFormat { get; set; } = PageNumberFormatEnum.Decimal;
+    public PageNumberFormat PageNumberFormat { get; set; } = PageNumberFormat.Decimal;
     
     /// <summary>
     /// Add the current element to a document defined in LDML (Logical document markup language)

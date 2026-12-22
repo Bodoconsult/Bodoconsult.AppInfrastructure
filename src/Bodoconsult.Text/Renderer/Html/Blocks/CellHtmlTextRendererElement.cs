@@ -68,8 +68,8 @@ public class CellHtmlTextRendererElement : HtmlTextRendererElementBase
 
         var size = table.TableSize switch
         {
-            TableSizeEnum.Small => "Small",
-            TableSizeEnum.ExtraSmall => "ExtraSmall",
+            TableSize.Small => "Small",
+            TableSize.ExtraSmall => "ExtraSmall",
             _ => string.Empty
         };
         

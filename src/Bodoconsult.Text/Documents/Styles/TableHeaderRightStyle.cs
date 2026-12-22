@@ -19,6 +19,6 @@ public sealed class TableHeaderRightStyle : ParagraphStyleBase
         //BorderThickness = new Thickness(1.0, 1.0, 1.0, 1.0);
         Paddings = new Thickness(Styleset.DefaultTablePaddingWidth);
         TextAlignment = TypoTextAlignment.Right;
-        LineSpacingRule = LineSpacingRuleEnum.Auto;
+        LineSpacingRule = App.Abstractions.Interfaces.LineSpacingRule.Auto;
     }
 }

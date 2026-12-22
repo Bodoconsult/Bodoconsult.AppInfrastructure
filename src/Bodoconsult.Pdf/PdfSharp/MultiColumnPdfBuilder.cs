@@ -193,7 +193,7 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
     /// </summary>
     /// <param name="section">Section to add the header to</param>
     /// <param name="pageNumberFormat">Null or ROMAN, roman, ALPHABETIC, alphabetic</param>
-    protected override void AddHeaderInternal(Section section, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    protected override void AddHeaderInternal(Section section, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     { }
 
     /// <summary>
@@ -201,7 +201,7 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
     /// </summary>
     /// <param name="section">Section to add the footer to</param>
     /// <param name="pageNumberFormat">Null or ROMAN, roman, ALPHABETIC, alphabetic</param>
-    protected override void AddFooterInternal(Section section, PageNumberFormatEnum pageNumberFormat = PageNumberFormatEnum.Decimal)
+    protected override void AddFooterInternal(Section section, PageNumberFormat pageNumberFormat = PageNumberFormat.Decimal)
     { }
 
     /// <summary>
@@ -334,7 +334,7 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
 
             var si = SectionInfos.FirstOrDefault(x => x.Section == section);
 
-            var pageNumberFormat = si?.PageNumberFormat ?? PageNumberFormatEnum.Decimal;
+            var pageNumberFormat = si?.PageNumberFormat ?? PageNumberFormat.Decimal;
 
             if (idx != 0 && section != oldSection)
             {
@@ -401,7 +401,7 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
     /// <param name="gfx">Graphics</param>
     /// <param name="pageNum">Current page number</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    protected virtual void PrintHeader(XGraphics gfx, int pageNum, PageNumberFormatEnum pageNumberFormat)
+    protected virtual void PrintHeader(XGraphics gfx, int pageNum, PageNumberFormat pageNumberFormat)
     {
         var md = StyleSet.DocumentMetaData;
 
@@ -465,7 +465,7 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
     }
 
     private void CreateHeaderFooterElement(ITypoMetaData documentMetaData, string section, XGraphics gfx, int xPosition,
-        bool isHeader, PageNumberFormatEnum pageNumberFormat, XFont font, XBrush brush, Style style, double marginHeaderFooter, int pageNumber)
+        bool isHeader, PageNumberFormat pageNumberFormat, XFont font, XBrush brush, Style style, double marginHeaderFooter, int pageNumber)
     {
         var x = StyleSet.PageSetupOriginal.LeftMargin.Point;
         var y = 0.85 * StyleSet.PageSetupOriginal.TopMargin.Point;
@@ -616,19 +616,19 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
             string text;
             switch (pageNumberFormat)
             {
-                case PageNumberFormatEnum.UpperRoman:
+                case PageNumberFormat.UpperRoman:
                     text = $"{StyleSet.DocumentMetaData.PageNumberPrefix} {(pageNumber + 1).ArabicToRoman().ToUpperInvariant()}";
                     break;
-                case PageNumberFormatEnum.LowerRoman:
+                case PageNumberFormat.LowerRoman:
                     text = $"{StyleSet.DocumentMetaData.PageNumberPrefix} {(pageNumber + 1).ArabicToRoman().ToLowerInvariant()}";
                     break;
-                case PageNumberFormatEnum.UpperLatin:
+                case PageNumberFormat.UpperLatin:
                     text = $"{StyleSet.DocumentMetaData.PageNumberPrefix} {(pageNumber + 1).ToUpperLatin()}";
                     break;
-                case PageNumberFormatEnum.LowerLatin:
+                case PageNumberFormat.LowerLatin:
                     text = $"{StyleSet.DocumentMetaData.PageNumberPrefix} {(pageNumber + 1).ToLowerLatin()}";
                     break;
-                case PageNumberFormatEnum.Decimal:
+                case PageNumberFormat.Decimal:
                 default:
                     text = $"{StyleSet.DocumentMetaData.PageNumberPrefix} {pageNumber + 1}";
                     break;
@@ -727,7 +727,7 @@ public class MultiColumnPdfBuilder : PdfBuilderBase
     /// <param name="gfx">Graphics</param>
     /// <param name="pageNum">Current page number</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    protected virtual void PrintFooter(XGraphics gfx, int pageNum, PageNumberFormatEnum pageNumberFormat)
+    protected virtual void PrintFooter(XGraphics gfx, int pageNum, PageNumberFormat pageNumberFormat)
     {
         var md = StyleSet.DocumentMetaData;
 

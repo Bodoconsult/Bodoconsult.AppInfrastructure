@@ -28,15 +28,15 @@ public static class DocumentRendererHelper
     /// <param name="pageNumberFormat">Page number format</param>
     /// <returns>Formatted number string</returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    public static string GetFormattedNumber(int page, PageNumberFormatEnum pageNumberFormat)
+    public static string GetFormattedNumber(int page, PageNumberFormat pageNumberFormat)
     {
         return pageNumberFormat switch
         {
-            PageNumberFormatEnum.Decimal => page.ToString("0", CultureInfo.InvariantCulture),
-            PageNumberFormatEnum.UpperRoman => page.ArabicToRoman().ToUpperInvariant(),
-            PageNumberFormatEnum.LowerRoman => page.ArabicToRoman().ToLowerInvariant(),
-            PageNumberFormatEnum.UpperLatin => page.ToUpperLatin(),
-            PageNumberFormatEnum.LowerLatin => page.ToLowerLatin(),
+            PageNumberFormat.Decimal => page.ToString("0", CultureInfo.InvariantCulture),
+            PageNumberFormat.UpperRoman => page.ArabicToRoman().ToUpperInvariant(),
+            PageNumberFormat.LowerRoman => page.ArabicToRoman().ToLowerInvariant(),
+            PageNumberFormat.UpperLatin => page.ToUpperLatin(),
+            PageNumberFormat.LowerLatin => page.ToLowerLatin(),
             _ => throw new ArgumentOutOfRangeException(nameof(pageNumberFormat), pageNumberFormat, null)
         };
     }

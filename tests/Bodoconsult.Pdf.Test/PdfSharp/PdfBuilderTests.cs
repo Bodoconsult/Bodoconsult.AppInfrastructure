@@ -202,14 +202,14 @@ public class PdfBuilderTests
         pdf.AddTable(pdfTable);
 
         // Small table
-        pdfTableSmall.TableSize = PdfTableSizeEnum.Small;
+        pdfTableSmall.TableSize = PdfTableSize.Small;
         pdfTableSmall.Heading = "Small table";
         pdfTableSmall.HeadingStyleName = "NoHeading1";
 
         pdf.AddTable(pdfTableSmall);
 
         // Extrasmall table
-        pdfTableExtraSmall.TableSize = PdfTableSizeEnum.ExtraSmall;
+        pdfTableExtraSmall.TableSize = PdfTableSize.ExtraSmall;
         pdfTableExtraSmall.Heading = "Extrasmall table";
         pdfTableExtraSmall.HeadingStyleName = "NoHeading1";
 

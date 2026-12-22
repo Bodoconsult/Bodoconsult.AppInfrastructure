@@ -211,17 +211,17 @@ public abstract class BaseBackupManager : IBackupManager
     {
         switch (backupSettings.BackupMode)
         {
-            case BackupModeEnum.Simple:
-            case BackupModeEnum.Days:
-            case BackupModeEnum.DaysDate:
+            case BackupMode.Simple:
+            case BackupMode.Days:
+            case BackupMode.DaysDate:
                 if (backupSettings.Count == 0)
                 {
                     backupSettings.Count = BackupConfig.Days;
                 }
                 break;
-            case BackupModeEnum.Week:
-            case BackupModeEnum.Week1:
-            case BackupModeEnum.Month:
+            case BackupMode.Week:
+            case BackupMode.Week1:
+            case BackupMode.Month:
                 if (backupSettings.Count == 0)
                 {
                     backupSettings.Count = BackupConfig.Weeks;

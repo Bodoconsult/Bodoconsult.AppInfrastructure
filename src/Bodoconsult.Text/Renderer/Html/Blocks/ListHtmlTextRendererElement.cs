@@ -23,43 +23,43 @@ public class ListHtmlTextRendererElement : HtmlTextRendererElementBase
 
         switch (list.ListStyleType)
         {
-            case ListStyleTypeEnum.Disc:
+            case ListStyleType.Disc:
                 LocalCss = "list-style-type: disc";
                 TagToUse = "ul";
                 break;
-            case ListStyleTypeEnum.Circle:
+            case ListStyleType.Circle:
                 LocalCss = "list-style-type: circle";
                 TagToUse = "ul";
                 break;
-            case ListStyleTypeEnum.Square:
+            case ListStyleType.Square:
                 LocalCss = "list-style-type: square";
                 TagToUse = "ul";
                 break;
-            case ListStyleTypeEnum.Customized:
+            case ListStyleType.Customized:
                 LocalCss = $"list-style-type: '{_list.ListStyleTypeChar}'";
                 TagToUse = "ul";
                 break;
-            case ListStyleTypeEnum.Decimal:
+            case ListStyleType.Decimal:
                 LocalCss = "list-style-type: decimal";
                 TagToUse = "ol";
                 break;
-            case ListStyleTypeEnum.DecimalLeadingZero:
+            case ListStyleType.DecimalLeadingZero:
                 LocalCss = "list-style-type: decimal-leading-zero";
                 TagToUse = "ol";
                 break;
-            case ListStyleTypeEnum.UpperRoman:
+            case ListStyleType.UpperRoman:
                 LocalCss = "list-style-type: upper-roman";
                 TagToUse = "ol";
                 break;
-            case ListStyleTypeEnum.LowerRoman:
+            case ListStyleType.LowerRoman:
                 LocalCss = "list-style-type: lower-roman";
                 TagToUse = "ol";
                 break;
-            case ListStyleTypeEnum.UpperLatin:
+            case ListStyleType.UpperLatin:
                 LocalCss = "list-style-type: upper-latin";
                 TagToUse = "ol";
                 break;
-            case ListStyleTypeEnum.LowerLatin:
+            case ListStyleType.LowerLatin:
                 LocalCss = "list-style-type: lower-latin";
                 TagToUse = "ol";
                 break;

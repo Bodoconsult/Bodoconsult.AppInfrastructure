@@ -12,7 +12,7 @@ public static class DataHelper
     {
         var model = new Chart3DData(new Chart3DStyle())
         {
-            GridlinePattern = TypoLinePatternEnum.Dot,
+            GridlinePattern = TypoLinePattern.Dot,
             Elevation = 30,
             Azimuth = -37,
             Title = "Risikoanalyse Projekt Infrastruktur XY",
@@ -20,7 +20,7 @@ public static class DataHelper
             XLabel = "Absatz",
             YLabel = "Betriebskosten",
             ZLabel = "Wahrscheinlichkeit",
-            MeshLinePattern = TypoLinePatternEnum.Dash
+            MeshLinePattern = TypoLinePattern.Dash
         };
 
         SurfaceSample1(model);
@@ -31,7 +31,7 @@ public static class DataHelper
     {
         var model = new Chart3DData(new Chart3DStyle())
         {
-            GridlinePattern = TypoLinePatternEnum.Solid,
+            GridlinePattern = TypoLinePattern.Solid,
             Elevation = 30,
             Azimuth = -37,
             Title = "Risikoanalyse Projekt Infrastruktur XY",
@@ -60,7 +60,7 @@ public static class DataHelper
 
     public static void SetModel(IChart3DData model)
     {
-        model.GridlinePattern = TypoLinePatternEnum.Solid;
+        model.GridlinePattern = TypoLinePattern.Solid;
         model.Elevation = 30;
         model.Azimuth = -37;
         model.Title = "Ertrag in Abhängigkeit von Nutzungsentgelt und Betriebskosten";

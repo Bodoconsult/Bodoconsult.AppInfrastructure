@@ -5,7 +5,7 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 /// <summary>
 /// Time intervals for backup 
 /// </summary>
-public enum BackupModeEnum
+public enum BackupMode
 {
     /// <summary>
     /// Simple: only one backup is stored

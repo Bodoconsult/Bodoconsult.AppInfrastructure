@@ -29,7 +29,10 @@ public static class ResourceHelper
     {
         var str = assembly.GetManifestResourceStream(resourceName);
 
-        if (str is null) return [];
+        if (str is null)
+        {
+            return [];
+        }
 
         var data = new byte[str.Length];
 

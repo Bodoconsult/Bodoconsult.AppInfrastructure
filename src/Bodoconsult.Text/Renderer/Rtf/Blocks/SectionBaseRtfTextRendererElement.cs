@@ -50,16 +50,16 @@ public abstract class SectionBaseRtfTextRendererElement : RtfTextRendererElement
         // Set page numbering format
         switch (_section.PageNumberFormat)
         {
-            case PageNumberFormatEnum.UpperRoman:
+            case PageNumberFormat.UpperRoman:
                 renderer.Content.Append("\\pgnucrm");
                 break;
-            case PageNumberFormatEnum.LowerRoman:
+            case PageNumberFormat.LowerRoman:
                 renderer.Content.Append("\\pgnlcrm");
                 break;
-            case PageNumberFormatEnum.UpperLatin:
+            case PageNumberFormat.UpperLatin:
                 renderer.Content.Append("\\pgnucltr");
                 break;
-            case PageNumberFormatEnum.LowerLatin:
+            case PageNumberFormat.LowerLatin:
                 renderer.Content.Append("\\pgnlcltr");
                 break;
             default:

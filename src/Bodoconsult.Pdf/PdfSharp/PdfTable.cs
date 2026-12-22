@@ -89,5 +89,5 @@ public class PdfTable
     /// <summary>
     /// The requested size of the table. Defaults to TableSizeEnum.Normal
     /// </summary>
-    public PdfTableSizeEnum TableSize { get; set; } = PdfTableSizeEnum.Normal;
+    public PdfTableSize TableSize { get; set; } = PdfTableSize.Normal;
 }

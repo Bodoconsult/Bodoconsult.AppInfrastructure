@@ -66,7 +66,7 @@ public class BackupTargetSettings : IBackupTargetSettings
     /// <summary>
     /// Backup mode to use for the backup target
     /// </summary>
-    public BackupModeEnum BackupMode { get; set; } = BackupModeEnum.Simple;
+    public BackupMode BackupMode { get; set; } = BackupMode.Simple;
 
     /// <summary>
     /// The number of the thread the backup should run on

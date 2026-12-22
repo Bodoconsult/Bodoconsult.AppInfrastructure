@@ -118,7 +118,7 @@ public abstract class ParagraphStyleBase : StyleBase, ITypoParagraphStyle
     /// <summary>
     /// Current line spacing rule
     /// </summary>
-    public LineSpacingRuleEnum LineSpacingRule { get; set; } = LineSpacingRuleEnum.Auto;
+    public LineSpacingRule LineSpacingRule { get; set; } = LineSpacingRule.Auto;
 
     /// <summary>
     /// Activate widow control

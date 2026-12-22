@@ -807,7 +807,7 @@ internal class DocxBuilderTests
             listItems.Add(runs);
         }
 
-        docx.AddList(listItems, "Normal", ListStyleTypeEnum.Circle);
+        docx.AddList(listItems, "Normal", ListStyleType.Circle);
 
         // Assert
         Assert.That(File.Exists(path));
@@ -1101,7 +1101,7 @@ internal class DocxBuilderTests
             listItems.Add(runs);
         }
 
-        docx.AddList(listItems, "Normal", ListStyleTypeEnum.Circle);
+        docx.AddList(listItems, "Normal", ListStyleType.Circle);
 
         docx.AddParagraph(TestHelper.MassText, "Normal");
 

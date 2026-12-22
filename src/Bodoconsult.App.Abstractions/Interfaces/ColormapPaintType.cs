@@ -5,7 +5,7 @@ namespace Bodoconsult.App.Abstractions.Interfaces;
 /// <summary>
 /// Type of color map
 /// </summary>
-public enum ColormapPaintEnum
+public enum ColormapPaintType
 {
 #pragma warning disable 1591
     Spring = 0,

@@ -1,7 +1,9 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
+using Bodoconsult.App.Abstractions.Delegates;
 using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Text.Documents;
+using Bodoconsult.Text.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -15,9 +17,24 @@ namespace Bodoconsult.Text.Interfaces;
 public interface IDocumentFactory
 {
     /// <summary>
+    /// Delegate for getting an image as byte array from a resource
+    /// </summary>
+    ImageFromResourceDelegate ImageFromResourceDelegate { get; set; }
+    
+    /// <summary>
     /// Current LDML document
     /// </summary>
     Document Document { get; }
+
+    /// <summary>
+    /// Metadata to use for the document
+    /// </summary>
+    DocumentMetaData DocumentMetaData { get; }
+
+    /// <summary>
+    /// Styleset to use for the document
+    /// </summary>
+    public Styleset Styleset { get; }
 
     /// <summary>
     /// Load existing document metadata and replace the existing one
@@ -64,17 +81,29 @@ public interface IDocumentFactory
     void AddParagraph(ParagraphType paragraphType, string content, string source = null);
 
     /// <summary>
+    /// Add a text block containing tags like p and image
+    /// </summary>
+    /// <param name="paragraphType">Type of paragraph to use</param>
+    /// <param name="textblock">Text block to insert in the document</param>
+    /// <example>
+    /// &gt;P&lt;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut 
+    /// labore et dolore magna aliquyam erat, sed diam voluptua.&gt;/P&lt;&gt;Image src=\"c:\\temp\\charts3d.jpg\" /&lt;&gt;P&lt;At vero 
+    /// eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren.&gt;/P&lt;
+    /// </example>
+    public void AddTextblock(ParagraphType paragraphType, string textblock);
+
+    /// <summary>
     /// Add a list
     /// </summary>
     /// <param name="list">List items</param>
     /// <param name="listStyle">List style</param>
-    void AddList(List<string> list, ListStyleTypeEnum listStyle);
+    void AddList(List<string> list, ListStyleType listStyle);
 
     /// <summary>
     /// Add an image
     /// </summary>
     /// <param name="content">Title of the equation</param>
-    /// <param name="uri">URI of the equation image</param>
+    /// <param name="uri">URI of the equation image. If the URI starts with resx:, the <see cref="ImageFromResourceDelegate"/> is called to fetch the image as byte array from resources</param>
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
@@ -95,7 +124,7 @@ public interface IDocumentFactory
     /// Add a figure
     /// </summary>
     /// <param name="content">Title of the equation</param>
-    /// <param name="uri">URI of the equation image</param>
+    /// <param name="uri">URI of the equation image. If the URI starts with resx:, the <see cref="ImageFromResourceDelegate"/> is called to fetch the image as byte array from resources</param>
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>
@@ -116,7 +145,7 @@ public interface IDocumentFactory
     /// Add an equation
     /// </summary>
     /// <param name="content">Title of the equation</param>
-    /// <param name="uri">URI of the equation image</param>
+    /// <param name="uri">URI of the equation image. If the URI starts with resx:, the <see cref="ImageFromResourceDelegate"/> is called to fetch the image as byte array from resources</param>
     /// <param name="originalWidth">Original image width</param>
     /// <param name="originalHeight">Original image height</param>
     /// <returns>Equation instance for setting enhanced properties</returns>

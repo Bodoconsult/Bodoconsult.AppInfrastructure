@@ -60,7 +60,7 @@ internal class RobocopyBackupTargetRealTests
         {
             Source = newDir,
             Target = targetDir,
-            BackupMode = BackupModeEnum.Week1,
+            BackupMode = BackupMode.Week1,
             Count = 5,
             Errors = errors,
             StatusChanged = StatusChanged,
@@ -103,7 +103,7 @@ internal class RobocopyBackupTargetRealTests
         {
             Source = newDir,
             Target = targetDir,
-            BackupMode = BackupModeEnum.Week1,
+            BackupMode = BackupMode.Week1,
             Count = 5,
             Errors = errors,
             StatusChanged = StatusChanged,
@@ -147,7 +147,7 @@ internal class RobocopyBackupTargetRealTests
         {
             Source = newDir,
             Target = targetDir,
-            BackupMode = BackupModeEnum.Week1,
+            BackupMode = BackupMode.Week1,
             Count = 5,
             Errors = errors,
             StatusChanged = StatusChanged,
@@ -190,7 +190,7 @@ internal class RobocopyBackupTargetRealTests
         {
             Source = newDir,
             Target = targetDir,
-            BackupMode = BackupModeEnum.Week1,
+            BackupMode = BackupMode.Week1,
             Count = 5,
             Errors = errors,
             StatusChanged = StatusChanged,
@@ -233,7 +233,7 @@ internal class RobocopyBackupTargetRealTests
         {
             Source = newDir,
             Target = targetDir,
-            BackupMode = BackupModeEnum.Week1,
+            BackupMode = BackupMode.Week1,
             Count = 5,
             Errors = errors,
             StatusChanged = StatusChanged,

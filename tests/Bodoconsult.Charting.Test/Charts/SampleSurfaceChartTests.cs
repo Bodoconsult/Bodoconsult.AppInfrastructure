@@ -55,7 +55,7 @@ public class SampleSurfaceChartTests
 
         DataHelper.SetModel(c.ChartData);
         c.ChartData.IsColormap = false;
-        c.ChartData.GridlinePattern = TypoLinePatternEnum.DashDot;
+        c.ChartData.GridlinePattern = TypoLinePattern.DashDot;
 
         c.LoadGeneralData();
         c.CalculateValues();

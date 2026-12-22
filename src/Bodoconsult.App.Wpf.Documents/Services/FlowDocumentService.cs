@@ -191,10 +191,6 @@ public class FlowDocumentService
     ///// </summary>
     //public ResourceDictionary LanguageRd { get; private set; }
 
-
-
-
-
     //private static Semaphore _pool;
 
     /// <summary>
@@ -212,15 +208,10 @@ public class FlowDocumentService
     /// </summary>
     public int TableCounter { get; set; }
 
-
     ///// <summary>
     ///// Indent of the first line in a paragraph
     ///// </summary>
     //public double TextIndent { get; set; }
-
-
-
-
 
     #region internally used counters and variables
 
@@ -234,13 +225,6 @@ public class FlowDocumentService
     private int _oldLevel;
 
     #endregion
-
-
-
-
-
-
-
 
 
     /// <summary>
@@ -1513,7 +1497,7 @@ public class FlowDocumentService
     /// <param name="page">The page number (starting with 0) to print in</param>
     /// <param name="dpi">The dpi number to use</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    private void DefaultFooter(DrawingContext context, Rect area, int page, double dpi, PageNumberFormatEnum pageNumberFormat)
+    private void DefaultFooter(DrawingContext context, Rect area, int page, double dpi, PageNumberFormat pageNumberFormat)
     {
         if (string.IsNullOrEmpty(TypographySettingsService.DocumentMetaData.FooterTemplate))
         {
@@ -1545,7 +1529,7 @@ public class FlowDocumentService
     /// <param name="page">The page number (starting with 0) to print in</param>
     /// <param name="dpi">The dpi number to use</param>
     /// <param name="pageNumberFormat">Page number format</param>
-    private void DefaultHeader(DrawingContext context, Rect area, int page, double dpi, PageNumberFormatEnum pageNumberFormat)
+    private void DefaultHeader(DrawingContext context, Rect area, int page, double dpi, PageNumberFormat pageNumberFormat)
     {
         if (string.IsNullOrEmpty(TypographySettingsService.DocumentMetaData.HeaderTemplate))
         {
@@ -1556,13 +1540,13 @@ public class FlowDocumentService
         Dispatcher.Invoke(() =>
         {
             // Draw left element
-            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[0], 0, dpi, true, page, PageNumberFormatEnum.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
+            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[0], 0, dpi, true, page, PageNumberFormat.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
 
             // Draw middle element
-            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[1], 1, dpi, true, page, PageNumberFormatEnum.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
+            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[1], 1, dpi, true, page, PageNumberFormat.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
 
             // Draw right element
-            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[2], 2, dpi, true, page, PageNumberFormatEnum.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
+            WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[2], 2, dpi, true, page, PageNumberFormat.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
         });
     }
 
@@ -1738,7 +1722,7 @@ public class FlowDocumentService
                     //if (PageFooter != null) definition.Header += PageHeader;
 
                     var pn = new HeaderFooterPaginator(Document, TypographySettingsService, Dispatcher,
-                        PageNumberFormatEnum.Decimal);
+                        PageNumberFormat.Decimal);
 
                     rsm.SaveAsXaml(pn);
 
@@ -1783,7 +1767,7 @@ public class FlowDocumentService
                     //    definition.Header += PageHeader;
                     //}
 
-                    rsm.SaveAsXaml(new HeaderFooterPaginator(Document, TypographySettingsService, Dispatcher, PageNumberFormatEnum.Decimal));
+                    rsm.SaveAsXaml(new HeaderFooterPaginator(Document, TypographySettingsService, Dispatcher, PageNumberFormat.Decimal));
 
                     //rsm.SaveAsXaml(((IDocumentPaginatorSource) Document).DocumentPaginator);
                     rsm.Commit();
@@ -1831,7 +1815,7 @@ public class FlowDocumentService
 
             //var paginator = ((IDocumentPaginatorSource)Document).DocumentPaginator;
 
-            var paginator = new HeaderFooterPaginator(Document, TypographySettingsService, Dispatcher, PageNumberFormatEnum.Decimal);
+            var paginator = new HeaderFooterPaginator(Document, TypographySettingsService, Dispatcher, PageNumberFormat.Decimal);
             rsm.SaveAsXaml(paginator);
 
             //Trace.WriteLine("Xps export 2...");

@@ -80,7 +80,7 @@ public static class WpfDocumentUtility
             FooterHeight = 25,
             DrawFooterDelegate = Footer
         };
-        dialog.PrintDocument(new HeaderFooterPaginator(document, definition, document.Dispatcher, PageNumberFormatEnum.Decimal), "Print document");
+        dialog.PrintDocument(new HeaderFooterPaginator(document, definition, document.Dispatcher, PageNumberFormat.Decimal), "Print document");
 
         //var paginator = document as IDocumentPaginatorSource;
         //dialog.PrintDocument(paginator.DocumentPaginator, "Print document");
@@ -91,7 +91,7 @@ public static class WpfDocumentUtility
         document.ColumnWidth = colWidth;
     }
 
-    private static void Footer(DrawingContext context, Rect bounds, int pageNr, double dpi, PageNumberFormatEnum pageNumberFormat)
+    private static void Footer(DrawingContext context, Rect bounds, int pageNr, double dpi, PageNumberFormat pageNumberFormat)
     {
         // Create the initial formatted text string.
         var formattedText = new FormattedText(
@@ -228,7 +228,7 @@ public static class WpfDocumentUtility
             DrawFooterDelegate = Footer
         };
 
-        rsm.SaveAsXaml(new HeaderFooterPaginator(document, definition, document.Dispatcher, PageNumberFormatEnum.Decimal));
+        rsm.SaveAsXaml(new HeaderFooterPaginator(document, definition, document.Dispatcher, PageNumberFormat.Decimal));
         rsm.Commit();
     }
 

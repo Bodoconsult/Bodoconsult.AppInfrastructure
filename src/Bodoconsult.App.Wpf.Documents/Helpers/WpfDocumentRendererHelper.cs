@@ -440,7 +440,7 @@ public static class WpfDocumentRendererHelper
     /// <param name="pageNumberFormat">Page number format</param>
     /// <returns>Section Visual</returns>
     public static Visual CreateSectionVisual(DrawSectionDelegate drawDelegate, Rect area, int page, double dpi,
-        PageNumberFormatEnum pageNumberFormat)
+        PageNumberFormat pageNumberFormat)
     {
         var visual = new DrawingVisual();
         using var context = visual.RenderOpen();
@@ -463,7 +463,7 @@ public static class WpfDocumentRendererHelper
     /// <param name="fontName">Font name</param>
     /// <param name="fontSize">Font size</param>
     /// <param name="marginHeaderFooter">Margin</param>
-    public static void CreateHeaderFooterElement(DrawingContext context, Rect area, ITypoMetaData documentMetaData, string section, int xPosition, double dpi, bool isHeader, int pageNumber, PageNumberFormatEnum pageNumberFormat, string fontName, double fontSize, double marginHeaderFooter)
+    public static void CreateHeaderFooterElement(DrawingContext context, Rect area, ITypoMetaData documentMetaData, string section, int xPosition, double dpi, bool isHeader, int pageNumber, PageNumberFormat pageNumberFormat, string fontName, double fontSize, double marginHeaderFooter)
     {
         double x;
         double y;

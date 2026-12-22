@@ -252,6 +252,12 @@ public static class TestDataHelper
         };
         section.AddBlock(figure1);
 
+        paragraph = new Paragraph("Figure ??FigureCount?? shows something");
+        section.AddBlock(paragraph);
+
+        paragraph = new Paragraph("Next figure ??NextFigureCount?? shows something");
+        section.AddBlock(paragraph);
+
         var figure3 = new Figure("Figure 1 in-memory", TestHelper.TestChartImage)
         {
             OriginalHeight = 1075,
@@ -275,6 +281,12 @@ public static class TestDataHelper
             OriginalWidth = 300
         }; 
         section.AddBlock(equiation1);
+
+        paragraph = new Paragraph("Equation ??EquationCount?? shows something");
+        section.AddBlock(paragraph);
+
+        paragraph = new Paragraph("Next Equation ??NextEquationCount?? shows something");
+        section.AddBlock(paragraph);
 
         var equiation3 = new Equation("Equation 1 in-memory", TestHelper.TestEquationImage)
         {
@@ -314,7 +326,7 @@ public static class TestDataHelper
         {
             Table =
             {
-                TableSize = TableSizeEnum.Normal
+                TableSize = TableSize.Normal
             }
         };
         dtp.ParseColumns();
@@ -327,7 +339,7 @@ public static class TestDataHelper
         {
             Table =
             {
-                TableSize = TableSizeEnum.Small
+                TableSize = TableSize.Small
             }
         };
         dtp2.ParseColumns();
@@ -340,7 +352,7 @@ public static class TestDataHelper
         {
             Table =
             {
-                TableSize = TableSizeEnum.ExtraSmall
+                TableSize = TableSize.ExtraSmall
             }
         };
         dtp3.ParseColumns();
@@ -353,7 +365,7 @@ public static class TestDataHelper
         {
             Table =
             {
-                TableSize = TableSizeEnum.Normal,
+                TableSize = TableSize.Normal,
                 IsNoHeader = true
             }
         };
@@ -367,7 +379,7 @@ public static class TestDataHelper
         {
             Table =
             {
-                TableSize = TableSizeEnum.Normal,
+                TableSize = TableSize.Normal,
                 IsNoHeader = true,
                 IsUnbordered = true
             }

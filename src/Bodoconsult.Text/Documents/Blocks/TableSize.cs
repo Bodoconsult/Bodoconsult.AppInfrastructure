@@ -5,7 +5,7 @@ namespace Bodoconsult.Text.Documents;
 /// <summary>
 /// Table size enum
 /// </summary>
-public enum TableSizeEnum
+public enum TableSize
 {
     /// <summary>
     /// Normal (CellLeftStyle, CellRightStyle, CellCenterStyle)
