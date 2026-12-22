@@ -178,6 +178,11 @@ public class DocxTextRendererElementFactory : IDocxTextRendererElementFactory
             return new ListItemDocxTextRendererElement(listItem);
         }
 
+        if (textElement is PageBreak pageBreak)
+        {
+            return new PageBreakDocxTextRendererElement(pageBreak);
+        }
+
         if (textElement is Paragraph paragraph)
         {
             return new ParagraphDocxTextRendererElement(paragraph);

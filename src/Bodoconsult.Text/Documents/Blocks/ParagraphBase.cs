@@ -3,7 +3,7 @@
 namespace Bodoconsult.Text.Documents;
 
 /// <summary>
-/// Base class for aragraph block element
+/// Base class for paragraph block element
 /// </summary>
 public abstract class ParagraphBase : Block
 {

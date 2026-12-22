@@ -173,8 +173,6 @@ public class LdmlCalculator
         }
     }
 
-
-
     private static void ReplaceInlinePlaceHolders(Inline inline, string placeHolder, int counter)
     {
         if (inline.ChildInlines.Count > 0)

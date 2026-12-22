@@ -385,8 +385,11 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
         }
     }
 
-
-    // Add a StylesDefinitionsPart to the document.  Returns a reference to it.
+    /// <summary>
+    /// Add a StylesDefinitionsPart to the document and returns a reference to it
+    /// </summary>
+    /// <returns></returns>
+    /// <exception cref="ArgumentNullException"></exception>
     private StyleDefinitionsPart AddStylesPartToPackage()
     {
         if (MainDocumentPart is null)
@@ -871,16 +874,18 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     /// <param name="pPr">Paragraph properties</param>
     private static void CreateBorders(ITypoParagraphStyle typoStyle, ParagraphProperties pPr)
     {
-        //if (typoStyle.TypoBorderBrush is null)
-        //{
-        //    return;
-        //}
+        // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+        if (typoStyle.TypoBorderBrush is null)
+        {
+            return;
+        }
 
         // Borders
         var tblBorders = new ParagraphBorders();
         pPr.Append(tblBorders);
         var borderColor = new StringValue
-        { Value = (typoStyle.TypoBorderBrush.TypoColor).ToHtml2() };
+            // ReSharper disable once NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract
+            { Value = (typoStyle.TypoBorderBrush.TypoColor ?? TypoColors.Black).ToHtml2() };
 
         // Top border
         if (typoStyle.TypoBorderThickness.Top > 0)
@@ -1007,7 +1012,7 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     /// <param name="stylename">Style name</param>
     /// <param name="uiPriority">UI priority</param>
     /// <param name="styleRunProperties">Current style run properties</param>
-    /// <returns></returns>
+    /// <returns>Style</returns>
     private static Style CreateStyle(Styles styles, string styleid, string stylename, int uiPriority,
         StyleRunProperties styleRunProperties)
     {
@@ -1056,7 +1061,7 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
     }
 
     /// <summary>
-    /// Add a paragraphic
+    /// Add a paragraph
     /// </summary>
     /// <param name="text">Text for the paragraph</param>
     /// <param name="styleName">Name of the style fosr the paragraph</param>
@@ -1066,6 +1071,17 @@ public class DocxBuilder(ITypoMetaData documentMetaData) : IDisposable
 
         var list = new List<OpenXmlElement> { run };
         return AddParagraph(list, styleName);
+    }
+
+    /// <summary>
+    /// Add a paragraph
+    /// </summary>
+    public Paragraph AddPageBreak()
+    {
+        var run = new Run(new W.Break { Type = BreakValues.Page });
+
+        var list = new List<OpenXmlElement> { run };
+        return AddParagraph(list, "Normal");
     }
 
     /// <summary>

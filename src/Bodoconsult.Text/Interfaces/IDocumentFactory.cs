@@ -197,4 +197,9 @@ public interface IDocumentFactory
     /// <param name="isUnbordered">Is the table unbordered?</param>
     /// <returns>Table object for further formatting if required</returns>
     Table AddTable(string[,] data, string legend, bool isNoHeader, bool isUnbordered);
+
+    /// <summary>
+    /// Add a page break
+    /// </summary>
+    void AddPageBreak();
 }

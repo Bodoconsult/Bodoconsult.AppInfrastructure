@@ -3,6 +3,7 @@
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Interfaces;
 using Bodoconsult.Text.Renderer.Html.Styles;
+using Bodoconsult.Text.Renderer.PlainText;
 
 namespace Bodoconsult.Text.Renderer.Html;
 
@@ -163,6 +164,11 @@ public class HtmlTextRendererElementFactory : ITextRendererElementFactory
         if (textElement is ListItem listItem)
         {
             return new ListItemHtmlTextRendererElement(listItem);
+        }
+
+        if (textElement is PageBreak pageBreak)
+        {
+            return new PageBreakHtmlTextRendererElement(pageBreak);
         }
 
         if (textElement is Paragraph paragraph)

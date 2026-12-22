@@ -1,11 +1,12 @@
 ﻿// Copyright (c) Bodoconsult EDV-Dienstleistungen GmbH.  All rights reserved.
 
-using System;
 using Bodoconsult.Text.Documents;
 using Bodoconsult.Text.Interfaces;
 using Bodoconsult.Text.Renderer.Pdf.Blocks;
 using Bodoconsult.Text.Renderer.Pdf.Inlines;
 using Bodoconsult.Text.Renderer.Pdf.Styles;
+using Bodoconsult.Text.Renderer.PlainText;
+using System;
 
 namespace Bodoconsult.Text.Renderer.Pdf;
 
@@ -176,6 +177,11 @@ public class PdfTextRendererElementFactory : IPdfTextRendererElementFactory
         if (textElement is ListItem listItem)
         {
             return new ListItemPdfTextRendererElement(listItem);
+        }
+
+        if (textElement is PageBreak pageBreak)
+        {
+            return new PageBreakPdfTextRendererElement(pageBreak);
         }
 
         if (textElement is Paragraph paragraph)

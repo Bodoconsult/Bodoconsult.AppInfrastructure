@@ -136,6 +136,7 @@ internal class TestReportFactory : BaseDocumentFactory
 }
 ```
 
+ParagraphBase based items like AddParagraph() method i.e. now support placeholders ??TableCount??, ??NextTableCount??, ??FigureCount??, ??NextFigureCount??, ??EquationCount??, ??NextEquationCount?? for counters to be shown in the paragraph text.
 
 Then setup a DocumentBuilder instance with this factory and choose a IDocumentRendererFactory as requested. Currently available are PlainTextDocumentRendererFactory, RtfDocumentRendererFactory and HtmlDocumentRendererFactory in Bodoconsult.Text Nuget package, PdfDocumentRendererFactory in Bodoconsult.Text.Pdf Nuget package and WpfDocumentRendererFactory in Bodoconsult.App.Wpf.Documents Nuget package.
 
@@ -667,4 +668,4 @@ Block elements can be serialized with its ToLdmlString() method. For deserializa
 
 ## More renderers
 
-Additional renderers for RTF, OpenXml DOCX, LaTex var planned.
+Additional renderers for MarkDown or LaTex are planned.

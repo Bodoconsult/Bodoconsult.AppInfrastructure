@@ -51,6 +51,8 @@ NOT intended for public use
 
 -   Added Table.TableSize to choose normal table fontsize, small table fontsize or extrasmall table fontsize
 
+-   ParagraphBase based items now support placeholders ??TableCount??, ??NextTableCount??, ??FigureCount??, ??NextFigureCount??, ??EquationCount??, ??NextEquationCount??
+
 
 # ToDos
 

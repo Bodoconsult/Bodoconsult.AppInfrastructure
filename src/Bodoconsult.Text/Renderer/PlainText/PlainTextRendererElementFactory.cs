@@ -165,6 +165,11 @@ public class PlainTextRendererElementFactory : ITextRendererElementFactory
             return new ListItemPlainTextRendererElement(listItem);
         }
 
+        if (textElement is PageBreak pageBreak)
+        {
+            return new PageBreakPlainTextRendererElement(pageBreak);
+        }
+
         if (textElement is Paragraph paragraph)
         {
             return new ParagraphPlainTextRendererElement(paragraph);

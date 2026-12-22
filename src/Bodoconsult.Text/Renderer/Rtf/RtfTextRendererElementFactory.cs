@@ -170,6 +170,11 @@ public class RtfTextRendererElementFactory : ITextRendererElementFactory
             return new ListItemRtfTextRendererElement(listItem);
         }
 
+        if (textElement is PageBreak pageBreak)
+        {
+            return new PageBreakRtfTextRendererElement(pageBreak);
+        }
+
         if (textElement is Paragraph paragraph)
         {
             return new ParagraphRtfTextRendererElement(paragraph);

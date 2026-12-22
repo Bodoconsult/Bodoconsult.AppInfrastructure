@@ -11,6 +11,52 @@ namespace Bodoconsult.Text.Renderer.Rtf.Blocks;
 /// <summary>
 /// Base renderer implementation for Rtf elements
 /// </summary>
+public class PageBreakRtfTextRendererElement : ITextRendererElement
+{
+    /// <summary>
+    /// Current block to renderer
+    /// </summary>
+    public Block Block { get; private set; }
+
+    ///// <summary>
+    ///// CSS class name
+    ///// </summary>
+    //public string ClassName { get; protected set; }
+
+    ///// <summary>
+    ///// CSS to be added to the local tag
+    ///// </summary>
+    //public string LocalCss { get; set; }
+
+    ///// <summary>
+    ///// Rtf tag to use for rendering
+    ///// </summary>
+    //protected string TagToUse = "p";
+
+    /// <summary>
+    /// Default ctor
+    /// </summary>
+    /// <param name="block">Current block</param>
+    public PageBreakRtfTextRendererElement(Block block)
+    {
+        Block = block;
+    }
+
+    /// <summary>
+    /// Render the element
+    /// </summary>
+    /// <param name="renderer">Current renderer</param>
+    public void RenderIt(ITextDocumentRenderer renderer)
+    {
+        renderer.Content.Append(@"\pard\plain{\page");
+        renderer.Content.Append($"}}\\par{Environment.NewLine}");
+    }
+}
+
+
+/// <summary>
+/// Base renderer implementation for Rtf elements
+/// </summary>
 public class RtfTextRendererElementBase : ITextRendererElement
 {
     /// <summary>

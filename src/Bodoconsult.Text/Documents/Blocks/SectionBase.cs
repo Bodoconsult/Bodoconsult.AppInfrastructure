@@ -35,6 +35,7 @@ public abstract class SectionBase : Block
         typeof(ParagraphCenter),
         typeof(ParagraphJustify),
         typeof(ParagraphRight),
+        typeof(PageBreak),
         typeof(SubHeader),
         typeof(Image),
         typeof(Figure),

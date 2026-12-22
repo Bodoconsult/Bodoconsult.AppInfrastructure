@@ -37,7 +37,7 @@ public abstract class HtmlTextRendererElementBase : ITextRendererElement
     /// Default ctor
     /// </summary>
     /// <param name="block">Current block</param>
-    public HtmlTextRendererElementBase(Block block)
+    protected HtmlTextRendererElementBase(Block block)
     {
         Block = block;
     }

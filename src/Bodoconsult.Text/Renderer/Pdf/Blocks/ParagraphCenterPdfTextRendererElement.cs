@@ -29,6 +29,4 @@ public class ParagraphCenterPdfTextRendererElement : ParagraphPdfTextRendererEle
         base.RenderIt(renderer);
         Paragraph = renderer.PdfDocument.AddParagraphCenter(Content.ToString());
     }
-
-
 }

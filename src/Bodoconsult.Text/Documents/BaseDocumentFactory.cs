@@ -673,6 +673,14 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     }
 
     /// <summary>
+    /// Add a page break
+    /// </summary>
+    public void AddPageBreak()
+    {
+        throw new NotImplementedException();
+    }
+
+    /// <summary>
     /// Create the full document. Implement all logic needed to create the full document you want to get
     /// </summary>
     public virtual void CreateDocument()

@@ -319,6 +319,9 @@ public static class TestDataHelper
         paragraph = new Paragraph(MassText);
         section.AddBlock(paragraph);
 
+        // Add a pagebreak
+        section.AddBlock(new PageBreak());
+
         // Add a table
         var dt = DataHelper.GetDataTable();
 

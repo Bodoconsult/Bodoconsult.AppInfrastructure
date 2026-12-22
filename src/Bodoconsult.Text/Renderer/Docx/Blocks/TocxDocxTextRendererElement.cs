@@ -53,21 +53,18 @@ public class TocxDocxTextRendererElement : ParagraphDocxTextRendererElementBase
         DocxDocumentRendererHelper.RenderBlockInlinesToRunsForDocx(renderer, childs, runs);
         runs.Add(new Run(new TabChar()));
 
-        
-
         var para = renderer.DocxDocument.AddParagraph(runs, styleName);
         para.ParagraphProperties ??= new ParagraphProperties();
         para.ParagraphProperties.Tabs = new Tabs();
         var docStyle = (PageStyleBase)renderer.Styleset.FindStyle("DocumentStyle");
 
-
+        // Add tabulator
         var tabStop = new TabStop
         {
             Val = TabStopValues.Right,
             Position = MeasurementHelper.GetTwipsFromCm(docStyle.ColumnWidth)
         };
         para.ParagraphProperties.Tabs.Append(tabStop);
-
 
         // Add bookmark page ref
         DocxBuilder.AddBookmarkRef(para, ParagraphBase.TagName);
