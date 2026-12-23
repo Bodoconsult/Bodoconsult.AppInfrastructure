@@ -7,14 +7,14 @@ namespace Bodoconsult.App.Wpf.Documents.Renderer.Styles;
 /// </summary>
 public class TableHeaderLeftStyleWpfTextRendererElement : WpfParagraphStyleTextRendererElementBase
 {
-    private readonly TableHeaderLeftStyle _tableHeaderStyle;
+    private readonly TableHeaderLeftStyle _style;
 
     /// <summary>
     /// Default ctor
     /// </summary>
-    public TableHeaderLeftStyleWpfTextRendererElement(TableHeaderLeftStyle tableHeaderStyle) : base(tableHeaderStyle)
+    public TableHeaderLeftStyleWpfTextRendererElement(TableHeaderLeftStyle style) : base(style)
     {
-        _tableHeaderStyle = tableHeaderStyle;
-        ClassName = "TableHeaderStyle";
+        _style = style;
+        ClassName = "TableHeaderLeftStyle";
     }
 }

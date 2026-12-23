@@ -39,6 +39,12 @@ public sealed class Column : Block
     public int MaxLength { get; set; }
 
     /// <summary>
+    /// Calculated width of the column in cm
+    /// </summary>
+    [DoNotSerialize]
+    public double Width { get; set; }
+
+    /// <summary>
     /// Add the current element to a document defined in LDML (Logical document markup language)
     /// </summary>
     /// <param name="document">StringBuilder instance to create the LDML in</param>

@@ -4,7 +4,6 @@ using Bodoconsult.App.Abstractions.Interfaces;
 using Bodoconsult.Text.Extensions;
 using Bodoconsult.Text.Helpers;
 using Bodoconsult.Text.Interfaces;
-using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -677,7 +676,25 @@ public abstract class BaseDocumentFactory : IDocumentFactory
     /// </summary>
     public void AddPageBreak()
     {
-        throw new NotImplementedException();
+        CurrentSection.AddBlock(new PageBreak());
+    }
+
+    /// <summary>
+    /// Add a title
+    /// </summary>
+    /// <param name="content">Content</param>
+    public void AddTitle(string content)
+    {
+        AddParagraph(ParagraphType.Title, content);
+    }
+
+    /// <summary>
+    /// Add a subtitle
+    /// </summary>
+    /// <param name="content">Content</param>
+    public void AddSubTitle(string content)
+    {
+        AddParagraph(ParagraphType.SubTitle, content);
     }
 
     /// <summary>

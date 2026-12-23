@@ -60,5 +60,4 @@ public abstract class ParagraphWpfTextRendererElementBase : WpfTextRendererEleme
             WpfDocumentRendererHelper.RenderBlockInlinesToWpf(renderer, childs, Paragraph);
         });
     }
-
 }

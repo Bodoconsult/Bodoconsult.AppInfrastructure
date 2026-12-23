@@ -9,14 +9,14 @@ namespace Bodoconsult.App.Wpf.Documents.Renderer.Styles;
 /// </summary>
 public class CellLeftStyleWpfTextRendererElement : WpfParagraphStyleTextRendererElementBase
 {
-    private readonly CellLeftStyle _cellLeftStyle;
+    private readonly CellLeftStyle _style;
 
     /// <summary>
     /// Default ctor
     /// </summary>
-    public CellLeftStyleWpfTextRendererElement(CellLeftStyle cellLeftStyle) : base(cellLeftStyle)
+    public CellLeftStyleWpfTextRendererElement(CellLeftStyle style) : base(style)
     {
-        _cellLeftStyle = cellLeftStyle;
+        _style = style;
         ClassName = "CellLeftStyle";
     }
 }

@@ -9,14 +9,14 @@ namespace Bodoconsult.App.Wpf.Documents.Renderer.Styles;
 /// </summary>
 public class TableHeaderCenterStyleWpfTextRendererElement : WpfParagraphStyleTextRendererElementBase
 {
-    private readonly TableHeaderCenterStyle _tableHeaderStyle;
+    private readonly TableHeaderCenterStyle _style;
 
     /// <summary>
     /// Default ctor
     /// </summary>
-    public TableHeaderCenterStyleWpfTextRendererElement(TableHeaderCenterStyle tableHeaderStyle): base(tableHeaderStyle)
+    public TableHeaderCenterStyleWpfTextRendererElement(TableHeaderCenterStyle style): base(style)
     {
-        _tableHeaderStyle = tableHeaderStyle;
+        _style = style;
         ClassName = "TableCenterHeaderStyle";
     }
 }

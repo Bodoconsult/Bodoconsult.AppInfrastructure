@@ -55,6 +55,12 @@ NOT intended for public use
 
 -   Minor bugfixes for PdfBuilder and PdfCreator class related to table presentation and page breaks
 
+-   Add new document blocks to handle tables with normal, small and extrasmall fontsize. Use Table.TableSize property
+
+-   Added new document block for page break. Use PageBreak element.
+
+-   Added IDocumentFactory.AddPageBreak() to add a page break to a document
+
 
 # ToDos
 

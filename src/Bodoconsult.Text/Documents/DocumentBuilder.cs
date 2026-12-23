@@ -10,7 +10,6 @@ namespace Bodoconsult.Text.Documents;
 /// </summary>
 public class DocumentBuilder: IDocumentBuilder
 {
-
     private IDocumentRenderer _renderer;
 
     /// <summary>
@@ -55,8 +54,6 @@ public class DocumentBuilder: IDocumentBuilder
     /// </summary>
     public void CreateDocument()
     {
-
-
         DocumentMetaData ??= new DocumentMetaData();
         DocumentFactory.LoadDocumentMetaData(DocumentMetaData);
 

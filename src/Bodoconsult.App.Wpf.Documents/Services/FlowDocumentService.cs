@@ -38,13 +38,9 @@ namespace Bodoconsult.App.Wpf.Documents.Services;
 [SupportedOSPlatform("windows")]
 public class FlowDocumentService
 {
-
     private string _currentStyleSheetPath;
-
     private ResourceDictionary _styleRd;
-
     private readonly II18N _i18N;
-
     private string _currentDir;
 
     #region Ctor
@@ -178,20 +174,10 @@ public class FlowDocumentService
 
     #endregion
 
-
-
     /// <summary>
     /// Tag prefix used to declare content as resource key
     /// </summary>
     public const string ResxTag = "Resx:";
-
-
-    ///// <summary>
-    ///// Currently used resource dictionary for language issues
-    ///// </summary>
-    //public ResourceDictionary LanguageRd { get; private set; }
-
-    //private static Semaphore _pool;
 
     /// <summary>
     /// Document
@@ -207,11 +193,6 @@ public class FlowDocumentService
     /// Counter for tables
     /// </summary>
     public int TableCounter { get; set; }
-
-    ///// <summary>
-    ///// Indent of the first line in a paragraph
-    ///// </summary>
-    //public double TextIndent { get; set; }
 
     #region internally used counters and variables
 
@@ -307,7 +288,6 @@ public class FlowDocumentService
         AddContent(content, "StandardCenter");
     }
 
-
     /// <summary>
     /// Add a centered paragraph to the current section
     /// </summary>
@@ -337,7 +317,6 @@ public class FlowDocumentService
         AddContent(content, "SmallText");
     }
 
-
     /// <summary>
     /// Add a centered smaller paragraph to the current section (smaller font-size and line-height)
     /// </summary>
@@ -347,7 +326,6 @@ public class FlowDocumentService
         AddContent(content, "SmallTextCentered");
     }
 
-
     /// <summary>
     /// Add a smaller paragraph with right text alignment to the current section (smaller font-size and line-height)
     /// </summary>
@@ -356,7 +334,6 @@ public class FlowDocumentService
     {
         AddContent(content, "SmallTextRight");
     }
-
 
     /// <summary>
     /// Add a smaller paragraph to the current section (smaller font-size and line-height)
@@ -370,7 +347,7 @@ public class FlowDocumentService
     }
 
     /// <summary>
-    /// Add a smaller paragraph to the current section (smaller font-size and line-height)
+    /// Add an extrasmall paragraph to the current section (smaller font-size and line-height)
     /// </summary>
     /// <param name="content"></param>
     public void AddExtraSmallParagraph(string content)
@@ -378,9 +355,8 @@ public class FlowDocumentService
         AddContent(content, "ExtraSmallText");
     }
 
-
     /// <summary>
-    /// Add a centered extra small paragraph to the current section (smaller font-size and line-height)
+    /// Add a centered extrasmall paragraph to the current section (smaller font-size and line-height)
     /// </summary>
     /// <param name="content"></param>
     public void AddExtraSmallParagraphCentered(string content)
@@ -388,9 +364,8 @@ public class FlowDocumentService
         AddContent(content, "ExtraSmallTextCentered");
     }
 
-
     /// <summary>
-    /// Add an extra small paragraph with right text alignment to the current section (smaller font-size and line-height)
+    /// Add an extrasmall paragraph with right text alignment to the current section (smaller font-size and line-height)
     /// </summary>
     /// <param name="content"></param>
     public void AddExtraSmallParagraphRight(string content)
@@ -408,7 +383,6 @@ public class FlowDocumentService
         content = string.Format(content, array);
         AddContent(content, "ExtraSmallText");
     }
-
 
     /// <summary>
     /// Add a text block containing tags like p and image
@@ -436,7 +410,6 @@ public class FlowDocumentService
     /// </example>
     public void AddTextBlock(string content, string styleName)
     {
-
         if (string.IsNullOrEmpty(content))
         {
             return;
@@ -447,7 +420,6 @@ public class FlowDocumentService
             AddXamlTextblock(content);
             return;
         }
-
 
         content = content.Replace("<p>", "<P>").Replace("<h1>", "<H1>").Replace("<h2>", "<H2>")
             .Replace("</h1>", "</H1>").Replace("</h2>", "</H2>")
@@ -470,8 +442,6 @@ public class FlowDocumentService
 
             imageIndex = content.IndexOf("<Image", imageIndex + 10, StringComparison.OrdinalIgnoreCase);
         }
-
-
 
         var blocks = content.Split(["??Block??"],
             StringSplitOptions.RemoveEmptyEntries);
@@ -506,8 +476,6 @@ public class FlowDocumentService
                 AddContent(block1, styleName);
                 continue;
             }
-
-
 
             var source = GetTag(block1, "src=");
 
@@ -556,7 +524,6 @@ public class FlowDocumentService
         }
     }
 
-
     /// <summary>
     /// Add a XAML textblock. May contain only XAML for <see cref="System.Windows.Documents.Paragraph"/> objects and their valid content
     /// </summary>
@@ -602,8 +569,6 @@ public class FlowDocumentService
             }
         });
     }
-
-
     private static string GetTag(string block1, string tag)
     {
         var tagLength = tag.Length + 1;
@@ -619,8 +584,6 @@ public class FlowDocumentService
 
         return source;
     }
-
-
     private void AddContent(string content, string styleName, string prefix = "")
     {
         if (string.IsNullOrEmpty(content) || string.IsNullOrEmpty(styleName))
@@ -753,7 +716,6 @@ public class FlowDocumentService
         return p;
     }
 
-
     /// <summary>
     /// Add a numbered list to the document with bullets, numbers and others ahead of the paragraph
     /// </summary>
@@ -785,12 +747,7 @@ public class FlowDocumentService
 
             CurrentSection.Blocks.Add(list);
         });
-
-
     }
-
-
-
 
     /// <summary>
     /// Add a manual page break to the document
@@ -1243,7 +1200,6 @@ public class FlowDocumentService
         //CurrentSection.Blocks.Add(new Paragraph(container));
     }
 
-
     /// <summary>
     /// Add an image from a local or web path
     /// </summary>
@@ -1272,7 +1228,6 @@ public class FlowDocumentService
             AddFigureBase(image, title, 0, 0);
         });
     }
-
 
     /// <summary>
     /// Add an image from a local or web path
@@ -1304,7 +1259,6 @@ public class FlowDocumentService
             AddFigureBase(image, title, width, height);
         });
     }
-
     private void AddFigureBase(FrameworkElement image, string title, double maxWidth, double maxHeight)
     {
         Dispatcher.Invoke(() =>
@@ -1360,9 +1314,8 @@ public class FlowDocumentService
         });
     }
 
-
     /// <summary>
-    /// Add a image from a local or web path
+    /// Add an image from a local or web path
     /// </summary>
     /// <param name="stream"></param>
     /// <param name="title"></param>
@@ -1397,7 +1350,7 @@ public class FlowDocumentService
     }
 
     /// <summary>
-    /// Add a image from a local or web path
+    /// Add an image from a local or web path
     /// </summary>
     /// <param name="stream">Image as <see cref="Stream"/></param>
     /// <param name="width">Width of the image in pixels</param>
@@ -1454,6 +1407,7 @@ public class FlowDocumentService
             AddFigure(stream, title);
         });
     }
+
     /// <summary>
     /// Add a canvas object as figure to the document
     /// </summary>
@@ -1474,7 +1428,6 @@ public class FlowDocumentService
         });
     }
 
-
     /// <summary>
     /// Add the default footer and header for the current paginator to the page
     /// </summary>
@@ -1487,7 +1440,6 @@ public class FlowDocumentService
 
         TypographySettingsService.DrawFooterDelegate = DefaultFooter;
     }
-
 
     /// <summary>
     /// Add a footer with page numbering
@@ -1518,9 +1470,6 @@ public class FlowDocumentService
         });
     }
 
-
-
-
     /// <summary>
     /// Add a header with a logo on the rightend side
     /// </summary>
@@ -1549,7 +1498,6 @@ public class FlowDocumentService
             WpfDocumentRendererHelper.CreateHeaderFooterElement(context, area, TypographySettingsService.DocumentMetaData, sections[2], 2, dpi, true, page, PageNumberFormat.Decimal, TypographySettingsService.HeaderFontName, TypographySettingsService.HeaderFontSize, TypographySettingsService.HeaderMarginBottom);
         });
     }
-
 
     /// <summary>
     /// Add a normal table with border
@@ -1611,7 +1559,6 @@ public class FlowDocumentService
         AddTable(data, TableTypes.ExtraSmallUnbordered);
     }
 
-
     /// <summary>
     /// Add a table to the flow document
     /// </summary>
@@ -1652,7 +1599,6 @@ public class FlowDocumentService
         return style;
     }
 
-
     /// <summary>
     /// Update a resource key in the typography dictionary
     /// </summary>
@@ -1663,8 +1609,6 @@ public class FlowDocumentService
     {
         _styleRd[resourceKey] = value;
     }
-
-
 
     /// <summary>
     /// Find a resource string an external assembly. Used for resolution of Resx: tags in <see cref="CheckContent"/>.
@@ -1686,8 +1630,6 @@ public class FlowDocumentService
 
         return erg;
     }
-
-
 
     #region Export document
 
@@ -1842,6 +1784,4 @@ public class FlowDocumentService
     {
         AddContent(content, "Subheader");
     }
-
-
 }

@@ -178,6 +178,11 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
             return new ListItemWpfTextRendererElement(listItem);
         }
 
+        if (textElement is PageBreak pageBreak)
+        {
+            return new PageBreakWpfTextRendererElement(pageBreak);
+        }
+
         if (textElement is Paragraph paragraph)
         {
             return new ParagraphWpfTextRendererElement(paragraph);
@@ -355,6 +360,36 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
         if (textElement is CellCenterStyle cellCenterStyle)
         {
             return new CellCenterStyleWpfTextRendererElement(cellCenterStyle);
+        }
+
+        if (textElement is CellSmallLeftStyle cellSmallLeftStyle)
+        {
+            return new CellSmallLeftStyleWpfTextRendererElement(cellSmallLeftStyle);
+        }
+
+        if (textElement is CellSmallRightStyle cellSmallRightStyle)
+        {
+            return new CellSmallRightStyleWpfTextRendererElement(cellSmallRightStyle);
+        }
+
+        if (textElement is CellSmallCenterStyle cellSmallCenterStyle)
+        {
+            return new CellSmallCenterStyleWpfTextRendererElement(cellSmallCenterStyle);
+        }
+
+        if (textElement is CellExtraSmallLeftStyle cellExtraSmallLeftStyle)
+        {
+            return new CellExtraSmallLeftStyleWpfTextRendererElement(cellExtraSmallLeftStyle);
+        }
+
+        if (textElement is CellExtraSmallRightStyle cellExtraSmallRightStyle)
+        {
+            return new CellExtraSmallRightStyleWpfTextRendererElement(cellExtraSmallRightStyle);
+        }
+
+        if (textElement is CellExtraSmallCenterStyle cellExtraSmallCenterStyle)
+        {
+            return new CellExtraSmallCenterStyleWpfTextRendererElement(cellExtraSmallCenterStyle);
         }
 
         if (textElement is ColumnStyle columnStyle)
@@ -535,6 +570,36 @@ public class WpfTextRendererElementFactory : IWpfTextRendererElementFactory
         if (textElement is TableHeaderCenterStyle tableHeaderCenterStyle)
         {
             return new TableHeaderCenterStyleWpfTextRendererElement(tableHeaderCenterStyle);
+        }
+
+        if (textElement is TableHeaderSmallLeftStyle tableHeaderSmallLeftStyle)
+        {
+            return new TableHeaderSmallLeftStyleWpfTextRendererElement(tableHeaderSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderSmallRightStyle tableHeaderSmallRightStyle)
+        {
+            return new TableHeaderSmallRightStyleWpfTextRendererElement(tableHeaderSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderSmallCenterStyle tableHeaderSmallCenterStyle)
+        {
+            return new TableHeaderSmallCenterStyleWpfTextRendererElement(tableHeaderSmallCenterStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallLeftStyle tableHeaderExtraSmallLeftStyle)
+        {
+            return new TableHeaderExtraSmallLeftStyleWpfTextRendererElement(tableHeaderExtraSmallLeftStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallRightStyle tableHeaderExtraSmallRightStyle)
+        {
+            return new TableHeaderExtraSmallRightStyleWpfTextRendererElement(tableHeaderExtraSmallRightStyle);
+        }
+
+        if (textElement is TableHeaderExtraSmallCenterStyle tableHeaderExtraSmallCenterStyle)
+        {
+            return new TableHeaderExtraSmallCenterStyleWpfTextRendererElement(tableHeaderExtraSmallCenterStyle);
         }
 
         if (textElement is TableLegendStyle tableLegendStyle)

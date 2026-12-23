@@ -1486,7 +1486,11 @@ public abstract class PdfBuilderBase : IPdfBuilder
         //table.Style = dt.TableStyleName;
 
         // Calculate column length
-        CalculateColumnWidth(dt, table, style.Font.Size.Millimeter);
+        var width = dt.Width == 0
+            ? StyleSet.TypeAreaWidth.Value
+            : dt.Width - 2 * table.LeftPadding.Centimeter - table.RightPadding.Centimeter;
+
+        CalculateColumnWidth(dt, width, style.Font.Size.Millimeter);
 
         // Format columns
         var colCount = dt.Columns.Count;
@@ -1596,7 +1600,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
         };
     }
 
-    private void CalculateColumnWidth(PdfTable dt, Table table, double fontSizeinMm)
+    private void CalculateColumnWidth(PdfTable dt, double availableWidth, double fontSizeinMm)
     {
         const int columnMaxLength = 25;
 
@@ -1662,7 +1666,7 @@ public abstract class PdfBuilderBase : IPdfBuilder
             }
         }
 
-        var availableWidth = dt.Width == 0 ? StyleSet.TypeAreaWidth.Value : dt.Width - 2 * table.LeftPadding.Centimeter - table.RightPadding.Centimeter;
+        //var availableWidth = dt.Width == 0 ? StyleSet.TypeAreaWidth.Value : dt.Width - 2 * table.LeftPadding.Centimeter - table.RightPadding.Centimeter;
 
         var remainingWidth = availableWidth - width;
 

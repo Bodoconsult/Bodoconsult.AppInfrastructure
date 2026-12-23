@@ -202,4 +202,16 @@ public interface IDocumentFactory
     /// Add a page break
     /// </summary>
     void AddPageBreak();
+
+    /// <summary>
+    /// Add a title
+    /// </summary>
+    /// <param name="content">Content</param>
+    void AddTitle(string content);
+
+    /// <summary>
+    /// Add a subtitle
+    /// </summary>
+    /// <param name="content">Content</param>
+    void AddSubTitle(string content);
 }
